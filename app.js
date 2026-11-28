@@ -40,12 +40,12 @@ const I18N = {
     m1formulaNote: 'Accuracy weighs more than speed.',
     qcLabel: 'Quebec typography', qcHint: 'Quebec typography: the space before ? ! : ; is optional. Tap to switch.', qcOffHint: 'France typography: a missing space before ? ! : ; is only a notice. Tap for Quebec typography.',
     keysLabel: 'French keys', keysHint: 'Inserts at the cursor', fieldLabel: 'Your copy', placeholder: 'Tap here and start typing…',
-    start: 'Start', restart: 'Restart', next: 'New text', again: 'Try again', myBests: 'My best scores',
+    start: 'Start', restart: 'Restart', finishRun: 'Finish', next: 'New text', again: 'Try again', myBests: 'My best scores',
     resultsTitle: 'Sprint result', progress: 'Text done',
     backSprint: 'Back to the Typing Sprint', close: 'Close', copy: 'Copy', copied: 'Copied',
     contact: 'Contact:',
     lvlLabel: 'Level', lvlAll: 'All', lvlC1: 'Advanced', rvLevel: 'Level',
-    plangLabel: 'Practice', plangAria: 'Practice language', plangBusy: 'Finish or restart the current run to change the practice language.',
+    plangLabel: 'Practice', plangAria: 'Practice language', fbAria: 'Feedback', fbReportAria: 'Report', shiftAria: 'Shift', m2sbHint: 'Tap to see the whole situation', plangBusy: 'Finish or restart the current run to change the practice language.',
     lvlFallback: (l) => `There are no ${l} exercises in this mode yet. Showing all levels for now.`,
     lvlNoBank: 'No exercises are loaded for this mode yet. Please try another mode or come back soon.',
     lvlBusy: 'Finish or restart the current run to change level.',
@@ -157,6 +157,8 @@ const I18N = {
       space: 'French needs a space before ? ! : and ;',
       timeup: 'Time! The page is locked.',
       done: 'Text finished before the bell. Bravo.',
+      atEnd: 'You reached the end. Fix what is red, or tap Finish.',
+      nearMax: 'Too many extra letters: delete some before going on.',
       victory: 'Into your personal top 10. Excellent!',
       record: 'New personal record! Excellent!',
       flagged: 'Over 130 WPM looks automated, so this run is not saved.',
@@ -196,12 +198,12 @@ const I18N = {
     m1formulaNote: 'La precisión pesa más que la velocidad.',
     qcLabel: 'Tipografía de Quebec', qcHint: 'Tipografía de Quebec: el espacio antes de ? ! : ; es opcional. Toca para cambiar.', qcOffHint: 'Tipografía de Francia: si falta el espacio antes de ? ! : ; solo se muestra un aviso. Toca para usar la tipografía de Quebec.',
     keysLabel: 'Teclas francesas', keysHint: 'Se insertan en el cursor', fieldLabel: 'Tu copia', placeholder: 'Toca aquí y empieza a escribir…',
-    start: 'Empezar', restart: 'Reiniciar', next: 'Otro texto', again: 'Intentar de nuevo', myBests: 'Mis mejores puntajes',
+    start: 'Empezar', restart: 'Reiniciar', finishRun: 'Terminar', next: 'Otro texto', again: 'Intentar de nuevo', myBests: 'Mis mejores puntajes',
     resultsTitle: 'Resultado del sprint', progress: 'Texto completado',
     backSprint: 'Volver al Sprint de tipeo', close: 'Cerrar', copy: 'Copiar', copied: 'Copiado',
     contact: 'Contacto:',
     lvlLabel: 'Nivel', lvlAll: 'Todos', lvlC1: 'Avanzado', rvLevel: 'Nivel',
-    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
+    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', fbAria: 'Opinión', fbReportAria: 'Reporte', shiftAria: 'Mayúsculas', m2sbHint: 'Toca para ver la situación completa', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
     lvlFallback: (l) => `Todavía no hay ejercicios de nivel ${l} en este modo. Mientras tanto, te mostramos todos los niveles.`,
     lvlNoBank: 'Todavía no hay ejercicios cargados para este modo. Prueba otro modo o vuelve pronto.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
@@ -313,6 +315,8 @@ const I18N = {
       space: 'Aviso: en la tipografía de Francia va un espacio antes de ? ! : y ;',
       timeup: '¡Tiempo! La hoja quedó bloqueada.',
       done: 'Terminaste el texto antes de la campana. Bravo.',
+      atEnd: 'Llegaste al final. Corrige lo que está en rojo o toca Terminar.',
+      nearMax: 'Sobran letras: borra algunas antes de seguir.',
       victory: 'Entraste en tu top 10 personal. ¡Excelente!',
       record: '¡Nuevo récord personal! ¡Excelente!',
       flagged: 'Más de 130 PPM parece automático: este intento no se guarda.',
@@ -513,7 +517,7 @@ const PRACTICE = practiceSheet(window.PC_BANK && window.PC_BANK.active);
 
 /* Accents(): the French key bar. Inserts at the real cursor of whichever field getField() returns,
    keeps the tablet keyboard open (buttons cancel pointerdown/touchstart), respects maxLength. */
-function Accents(box, getField, canInsert) {
+function Accents(box, getField, canInsert, onFull) {
   let shiftOn = false;
   const UPPER = PRACTICE.upper, KEYS = PRACTICE.keys;   // from the practice-language sheet
   if (!KEYS.length) {                                   // this language has no special keys (English): hide the bar and its label row
@@ -531,7 +535,7 @@ function Accents(box, getField, canInsert) {
     if (!field || field.readOnly || field.disabled || (canInsert && !canInsert())) return;
     if (document.activeElement !== field) field.focus({ preventScroll: true });
     const val = field.value;
-    if (val.length + ch.length > (field.maxLength > 0 ? field.maxLength : Infinity)) return;
+    if (val.length + ch.length > (field.maxLength > 0 ? field.maxLength : Infinity)) { if (onFull) onFull(); return; }   // at the cap: say why nothing happened
     let s = field.selectionStart, e = field.selectionEnd;
     if (typeof s !== 'number' || typeof e !== 'number') { s = e = val.length; }
     if (s > e) { const x = s; s = e; e = x; }
@@ -542,7 +546,7 @@ function Accents(box, getField, canInsert) {
   }
   box.innerHTML = '';
   const sh = document.createElement('button');
-  sh.type = 'button'; sh.className = 'key shift'; sh.tabIndex = -1; sh.textContent = '⇧ Aa'; sh.setAttribute('aria-pressed', 'false'); sh.setAttribute('aria-label', 'Shift');
+  sh.type = 'button'; sh.className = 'key shift'; sh.tabIndex = -1; sh.textContent = '⇧ Aa'; sh.setAttribute('aria-pressed', 'false'); sh.setAttribute('aria-label', t('shiftAria'));
   guard(sh); sh.addEventListener('click', () => { shiftOn = !shiftOn; sh.setAttribute('aria-pressed', shiftOn); paint(); });
   box.appendChild(sh);
   KEYS.forEach(ch => {
@@ -728,14 +732,21 @@ const Board = {
       runs.map((r, i) => `<tr class="${Board.lastAt && r.at === Board.lastAt ? 'mine' : ''}"><td>${i + 1}</td><td class="r">${Math.round(fin(r.score))}</td><td class="r">${fin(r.wpm)}</td><td class="r">${fin(r.acc)}%</td><td>${new Date(r.at).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}</td></tr>`).join('') +
       `</tbody></table>`;
   },
-  open() { if (busy) return; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
+  opener: null,
+  open() { if (busy) return; Board.opener = document.activeElement; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
+  close() {   // hide the sheet and give the focus back to whatever opened it (the Ranking button)
+    if ($('boardSheet').hidden) return;
+    $('boardSheet').hidden = true;
+    const o = Board.opener; Board.opener = null;
+    quiet(() => (o && document.contains(o) ? o : $('boardBtn')).focus({ preventScroll: true }));
+  },
   paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName()); },   // "Spanish ranking" / "Ranking de español": which practice language this ranking and list belong to
   refresh() { Board.paintLang(); Board.render(); LBView.sheet(); }
 };
 $('boardBtn').addEventListener('click', Board.open);
-$('closeBoard').addEventListener('click', () => { $('boardSheet').hidden = true; });
-$('boardSheet').addEventListener('click', (e) => { if (e.target.id === 'boardSheet') $('boardSheet').hidden = true; });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('boardSheet').hidden = true; });
+$('closeBoard').addEventListener('click', () => Board.close());
+$('boardSheet').addEventListener('click', (e) => { if (e.target.id === 'boardSheet') Board.close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Board.close(); });
 
 /* =================== SITE CONFIG (edit when going live) =================== */
 /* kit: product page of the PDF Kit per language. ads: AdSense publisher and slot ids.
@@ -1267,7 +1278,9 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('langEN').setAttribute('aria-pressed', lang === 'en');
   $('langES').setAttribute('aria-pressed', lang === 'es');
-  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board')); });
+  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
+    $('fbBox').setAttribute('aria-label', t('fbAria')); $('fbManual').setAttribute('aria-label', t('fbReportAria'));
+    document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
   safe(() => PLANG.paint());
   $('rulesList').innerHTML = t('rules').concat(LB.prizes() ? [t('lbPrize1'), t('lbPrize10')] : []).map(r => `<li>${esc(r)}</li>`).join('');
@@ -1453,7 +1466,7 @@ Modules[1] = (function TypingSprint() {
   let prev = '';
   let errors = new Map();        // mistakes: current aligned edits (key: target index * 2, +1 = extra char) + corrected ones ('f'+n) -> 'accent' | 'space' | 'other'
   let fixed = [], eraseCounted = false;   // kinds of mistakes the learner erased: one per erase streak, like before
-  let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false;
+  let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false, atEndSaid = false;
   const field = $('field');
 
   /* ----- coach mime (the only mime that reacts) ----- */
@@ -1647,7 +1660,8 @@ Modules[1] = (function TypingSprint() {
     alKey = null; alVal = null; $('lsClock').textContent = fmt(DURATION); $('lsClock').classList.remove('critical');
     strip.classList.remove('active'); $('mod1').classList.remove('kb');
     field.value = ''; field.readOnly = false; field.disabled = false;
-    field.maxLength = [...target].length + 15;
+    field.maxLength = [...target].length + 60;   // room for a few slips; a hint warns before the cap (see onInput)
+    atEndSaid = false; $('finishBtn').hidden = true;
     if (!target) { field.readOnly = true; field.placeholder = ''; }
     $('clock').textContent = fmt(DURATION); $('timefill').style.transform = 'scaleX(1)';
     setCritical(false); setMime('calm'); say('ready');
@@ -1667,7 +1681,7 @@ Modules[1] = (function TypingSprint() {
     if (timerId !== null) { Timers.stop(timerId); timerId = null; }
     const r = compute(prev);
     phase = 'done';
-    field.readOnly = true; field.blur();
+    field.readOnly = true; field.blur(); $('finishBtn').hidden = true;
     accents.setDisabled(true);
     setCritical(false);
     if (reason === 'time') { $('clock').textContent = '0:00'; $('lsClock').textContent = '0:00'; $('timefill').style.transform = 'scaleX(0)'; Sound.alarm(); }
@@ -1725,8 +1739,14 @@ Modules[1] = (function TypingSprint() {
     const now = performance.now();
     if (hint && mimeState !== 'critical' && now > hintCooldown) { say(hint, true); hintCooldown = now + 2500; }
     else if (!hint && mimeState === 'typing' && $('bubble').classList.contains('warn') && now > hintCooldown) say('typing');
-    // Done when the text is exact, or when the last model character has been reached with a match (even after a slip earlier).
-    if (v === target || (tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1)) finish('complete');
+    // Done on its own only when the text is exact. Reaching the last model character with mistakes earlier shows a
+    // Finish button instead, so the learner can still go back and correct until the clock runs out.
+    if (v === target) { finish('complete'); return; }
+    const atEnd = !!tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1;
+    $('finishBtn').hidden = !atEnd;
+    if (atEnd && !atEndSaid && mimeState !== 'critical') { say('atEnd'); atEndSaid = true; }
+    else if (!atEnd) atEndSaid = false;
+    if (field.maxLength > 0 && field.value.length >= field.maxLength - 5 && now > hintCooldown) { say('nearMax', true); hintCooldown = now + 2500; }
   }
   field.addEventListener('input', onInput);
   const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
@@ -1745,7 +1765,7 @@ Modules[1] = (function TypingSprint() {
   }));
 
   /* ----- French accent bar (shared service) ----- */
-  const accents = Accents($('accents'), () => field, () => phase !== 'done');
+  const accents = Accents($('accents'), () => field, () => phase !== 'done', () => say('nearMax', true));
 
   /* ----- buttons ----- */
   function paintQc() {
@@ -1764,6 +1784,7 @@ Modules[1] = (function TypingSprint() {
   }));
   $('startBtn').addEventListener('click', () => { Sound.unlock(); field.focus(); });
   $('restartBtn').addEventListener('click', () => { reset(); field.focus(); });
+  $('finishBtn').addEventListener('click', () => finish('complete'));
   $('nextBtn').addEventListener('click', () => loadExercise(Levels.next('sprint', exIndex)));
 
   loadExercise(exIndex);
@@ -1793,7 +1814,8 @@ Modules[2] = (function Improv() {
     <h1 class="h-serif" style="font-size:1.55rem;margin:2px 0 0" data-i18n="m2title"></h1>
     <p class="intro work" data-i18n="m2intro"></p>
     <div class="stickybar">${coachHTML('m2')}
-      <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div></div>
+      <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div>
+      <button type="button" class="sb-prompt" id="m2sbPrompt" aria-expanded="false" aria-controls="m2prompt" hidden><span class="sbp-text" id="m2sbText" lang="${PL}"></span><span class="sbp-conns" id="m2sbConns"></span></button></div>
     <div id="m2pre" class="work flex flex-wrap items-center gap-3 mt-4">
       <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
       <span class="pre-note" data-i18n="m2preNote"></span></div>
@@ -1819,6 +1841,15 @@ Modules[2] = (function Improv() {
     </div>`;
   const coach = Coach('m2', 'say2', 'mod2');
   const notes = $('m2notes'), editor = $('m2editor');
+  /* Touch keyboard open: a one-line copy of the situation and its connectors rides in the sticky bar, so the prompt stays
+     visible while writing (same rule and same idea as the Sprint #liveStrip). Tapping it unfolds the whole text. */
+  const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
+  const sbp = $('m2sbPrompt');
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => sbp.addEventListener(ev, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }));   // keep the keyboard open
+  sbp.addEventListener('touchend', (e) => { if (e.cancelable) { e.preventDefault(); sbp.click(); } }, { passive: false });
+  sbp.addEventListener('click', () => { const o = !sbp.classList.contains('open'); sbp.classList.toggle('open', o); sbp.setAttribute('aria-expanded', String(o)); });
+  function setKb(on) { root.classList.toggle('kb', !!on); if (!on) { sbp.classList.remove('open'); sbp.setAttribute('aria-expanded', 'false'); } }
+  [notes, editor].forEach(f => f.addEventListener('focus', () => { if (phase === 'plan' || phase === 'write') setKb(kbMode()); }));
   const accents = Accents($('m2accents'), () => (phase === 'plan' ? notes : editor), () => phase === 'plan' || phase === 'write');
 
   let phase = 'ready';            // ready | plan | write | done
@@ -1839,7 +1870,7 @@ Modules[2] = (function Improv() {
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
-    $('m2prompt').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
     renderConns(editor.value);
     Levels.note('improv');
   }
@@ -1859,6 +1890,7 @@ Modules[2] = (function Improv() {
       chip.addEventListener('click', () => { exOpen = exOpen === i ? -1 : i; renderConns(editor.value); });
       box.appendChild(chip);
     });
+    $('m2sbConns').textContent = conns.map(c => `${detect(v, c).found ? '✓' : '○'} ${c.fr}`).join('  ·  ');
     const ex = $('m2connEx'), c = conns[exOpen];
     if (c && c.ex) {
       ex.innerHTML = `<span class="k"></span> <span class="s" lang="${PL}"></span>`;
@@ -1870,6 +1902,7 @@ Modules[2] = (function Improv() {
     $('m2notesLabel').textContent = t(phase === 'plan' || phase === 'ready' ? 'm2notesLabel' : 'm2notesLocked');
     $('m2skipBtn').hidden = phase !== 'plan'; $('m2finishBtn').hidden = phase !== 'write';
     $('m2restartBtn').hidden = phase === 'done';
+    sbp.hidden = !(phase === 'plan' || phase === 'write') || !scenario; sbp.title = t('m2sbHint');
     $('m2ph1').classList.toggle('on', phase === 'plan'); $('m2ph2').classList.toggle('on', phase === 'write'); $('m2ph3').classList.toggle('on', phase === 'done');
     coach.label(t(phase === 'write' ? 'm2phaseWriteShort' : phase === 'done' ? 'm2phaseDone' : 'm2phasePlanShort'));
     notes.placeholder = t('m2notesPh'); editor.placeholder = t('m2editorPh');
@@ -1901,7 +1934,7 @@ Modules[2] = (function Improv() {
     notes.value = ''; editor.value = ''; notes.readOnly = false; editor.readOnly = false;
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
-    accents.setDisabled(true); renderConns(''); setLabels();
+    accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
     $('m2startBtn').disabled = !scenario || conns.length < 2;
   }
   function start() {
@@ -1929,7 +1962,7 @@ Modules[2] = (function Improv() {
     if (phase !== 'write') return;
     stopTimer();
     const now = performance.now(), v = editor.value;
-    phase = 'done'; editor.readOnly = true; notes.readOnly = true; editor.blur(); accents.setDisabled(true);
+    phase = 'done'; editor.readOnly = true; notes.readOnly = true; editor.blur(); accents.setDisabled(true); setKb(false);
     coach.critical(false);
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));

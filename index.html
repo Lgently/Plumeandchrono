@@ -30,7 +30,7 @@
   };
 </script>
 <!-- ASSET VERSION: when you upload new files, change v= on these 4 lines (same value everywhere) so tablets do not mix old and new files. -->
-<link rel="stylesheet" href="style.css?v=20261120i">
+<link rel="stylesheet" href="style.css?v=20261120j">
 </head>
 <body>
 <!-- ============ BRAND MARK (isotipo) ============ -->
@@ -153,6 +153,7 @@
 
     <div class="flex flex-wrap gap-2 mt-3">
       <button type="button" class="btn quill" id="startBtn" data-i18n="start">Start</button>
+      <button type="button" class="btn quill" id="finishBtn" data-i18n="finishRun" hidden>Finish</button>
       <button type="button" class="btn alt" id="restartBtn" data-i18n="restart">Restart</button>
       <button type="button" class="btn alt" id="nextBtn" data-i18n="next">New text</button>
     </div>
@@ -221,8 +222,8 @@
 </div>
 
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
-<script src="exercises.js?v=20261120i"></script>
-<script src="audio.js?v=20261120i"></script>
-<script src="app.js?v=20261120i"></script>
+<script src="exercises.js?v=20261120j"></script>
+<script src="audio.js?v=20261120j"></script>
+<script src="app.js?v=20261120j"></script>
 </body>
 </html>
