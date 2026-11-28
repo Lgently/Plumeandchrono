@@ -135,20 +135,18 @@
 
   /* ===== Feedback (footer, collapsed by default) ===== */
   .fb { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--pencil); max-width: 560px; }
-  .fb-toggle { border: 0; background: transparent; padding: 8px 0; min-height: 40px; font: inherit; font-size: .84rem; font-weight: 600; color: var(--quill); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
-  .fb-form { display: grid; gap: 12px; margin-top: 8px; }
-  .fb-form[hidden] { display: none !important; }
-  .fb-row { display: grid; gap: 4px; min-width: 0; }
-  .fb-field { width: 100%; max-width: 100%; font-family: var(--sans, Inter, system-ui, sans-serif); font-size: 1rem; line-height: 1.5; color: var(--ink); background: #FFFDF9; border: 1px solid var(--pencil); border-radius: 10px; padding: 10px 12px; min-height: 44px; outline: none; box-sizing: border-box; }
-  textarea.fb-field { min-height: 110px; resize: vertical; }
-  .fb-field:focus { border-color: var(--quill); box-shadow: 0 0 0 3px var(--quill-wash); }
-  .fb-field::placeholder { color: var(--pending); font-style: italic; }
-  .fb-meta { display: flex; justify-content: space-between; gap: 8px; font-size: .74rem; color: var(--ink-soft); }
-  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .fb-actions .btn { min-height: 44px; padding: 8px 16px; }
-  .fb-status { min-height: 1.2em; margin: 0; font-size: .82rem; color: var(--ink-soft); }
-  .fb-status.err { color: var(--seal); }
-  .fb-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  .fb-meta { margin: 6px 0 0; font-size: .74rem; color: var(--ink-soft); }
+  .fb-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .fb-open { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; text-decoration: none; }
+  .fb-status { margin: 0; font-size: .82rem; color: var(--ink-soft); }
+  .legal-links { margin: 12px 0 0; font-size: .8rem; }
+  .legal-links a { color: var(--quill); text-underline-offset: 3px; display: inline-block; padding: 10px 2px; }
+  /* Results: "How did it go?" nudge (from the 2nd result, at most every 5 days) */
+  .fb-nudge { border: 1px dashed var(--pencil); border-radius: 12px; padding: 12px 14px; background: var(--card); max-width: 560px; }
+  .fb-nudge p { margin: 0 0 8px; font-family: var(--serif); }
+  .fb-nudge .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  .fb-later { border: 0; background: transparent; min-height: 44px; padding: 8px 6px; font: inherit; font-size: .86rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+  .kit-notify { font-size: .86rem; font-weight: 600; color: var(--quill); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 
   .colophon { border-top: 1px solid var(--pencil); color: var(--ink-soft); font-size: .8rem; }
   .copy-btn { border: 1px solid var(--pencil); background: var(--card); border-radius: 8px; padding: 2px 10px; font-size: .76rem; min-height: 30px; }
