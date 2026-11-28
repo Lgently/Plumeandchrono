@@ -332,3 +332,11 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, `Timers.clearAll()`, puntaje e IDs de `exercises.js`.
 - **Qué revisar en la tablet y el celular:** vertical y horizontal, EN y ES, los tres idiomas de práctica: que el nombre no choque con EN | ES, que la lista de nivel cambie el ejercicio y que no haya scroll lateral.
 - **Corrección (auditoría de lanzamiento):** el Sprint en inglés no terminaba solo aunque el texto estuviera perfecto. Dos textos EN (A1) usan el apóstrofo curvo ’, y lo que se escribe pasa por `norm()`, que lo convierte en '. Por eso `v === target` nunca se cumplía y aparecía «Corrige lo que está en rojo» sin nada en rojo. Ahora también termina cuando la alineación llega al final sin marcas (`al.edits` vacío), con las mismas reglas que los colores: apóstrofos equivalentes en inglés y espacio opcional antes de ? ! : ; en modo Quebec. Prueba nueva en `tests/ml_test.js`.
+
+## Banco: tanda 1 en francés, inglés y español (`?v=20261120m`)
+**Archivos modificados:** `exercises.js` (solo datos), `index.html` (`?v=`) y este archivo. El motor (`app.js`) no cambia.
+- **A1 y A2 llegan a 20 ejercicios por modo en los tres idiomas de práctica** (Sprint, Expresión escrita y Lectura). Son 310 ítems nuevos: FR 102, EN 104 y ES 104. Los IDs siguen la numeración existente (`fr_sp_a1_03…`, `en_rd_a2_04…`, `es_a1_03…`) y no se renombró ninguno.
+- **Reglas de escritura de los Sprints:** en inglés, solo ASCII más el apóstrofo curvo ’ (no hay barra de acentos, por eso «cafe» y «resume»); en ningún idioma se usan comillas curvas “ ”, que `norm()` no convierte. El español usa las teclas de su barra (á é í ó ú ü ñ ¿ ¡).
+- **Lecturas:** 3 preguntas, 4 opciones distintas, respuestas repartidas entre las 4 posiciones (la app además las mezcla) y un `why` citado del texto.
+- **Comprobado:** `tests/ml_test.js` (169) y `tests/ranking_test.js` (21) en verde, ningún aviso del banco en la consola, y los 120 Sprints A1/A2 de los tres idiomas cargan por ID y terminan solos al escribirlos exactos.
+- **Revisión:** los textos para revisar están en la carpeta del proyecto `banco-tanda1/` (`tanda1_fr.md`, `tanda1_en.md`, `tanda1_es.md`), con `PROMPT_AUDITORIA.md` para auditarlos con otras IA.
