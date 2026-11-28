@@ -30,9 +30,9 @@ const store = {
 /* =================== I18N =================== */
 const I18N = {
   en: {
-    board: 'Weekly Leaderboard', tab1: 'Typing Sprint', tab2: 'Improvisation', tab3: 'Speed Reading', soon: 'Soon',
+    board: 'Weekly Leaderboard', tab1: 'Typing Sprint', tab2: 'Written Expression', tab3: 'Speed Reading', soon: 'Soon',
     audioOn: 'Exam Audio: ON', audioOff: 'Exam Audio: OFF', audioShortOn: 'Audio on', audioShortOff: 'Audio off',
-    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisation', tab3s: 'Reading', langLabel: 'Interface language', tabsLabel: 'Training modes',
+    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Writing', tab3s: 'Reading', langLabel: 'Interface language', tabsLabel: 'Training modes',
     m1eyebrow: 'Module I · 2 minutes', m1title: 'Typing Sprint & Accents',
     m1intro: 'Train speed and accuracy at the keyboard: copy the French text in 2 minutes. Accents and capitals count, and the clock starts on your first letter.',
     time: 'Time', wpm: 'WPM', acc: 'Accuracy', score: 'Score',
@@ -93,7 +93,7 @@ const I18N = {
     kitCta: 'See the Plume Training Kit', kitNotify: 'Notify me when it is out', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
     adLabel: 'Advertisement', adReserved: 'Space reserved for Google AdSense',
     boardBusy: 'Finish or stop the exercise to open the ranking.',
-    m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Improvisation',
+    m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Written Expression',
     m2intro: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the introduction and first argument using your two connectors.',
     m2preNote: 'The situation and connectors appear when you start.',
     m2start: 'Start planning', m2skip: 'Go to writing now', m2finish: 'Finish',
@@ -180,15 +180,15 @@ const I18N = {
       'For now this is a practice ranking with no prizes. Rows tagged “example” are samples, not real people.',
       'Paste is blocked in every exercise box. Runs above 130 WPM or with a very large single input are discarded.'
     ],
-    soonEyebrow2: 'Module II · coming in Iteration 2', soonTitle2: 'Improvisation',
+    soonEyebrow2: 'Module II · coming in Iteration 2', soonTitle2: 'Written Expression',
     soonText2: '60 seconds to plan three ideas, then 4 minutes to write an introduction using two French connectors drawn at random.',
     soonEyebrow3: 'Module III · coming in Iteration 2', soonTitle3: 'Speed Reading',
     soonText3: 'A French text beside three multiple-choice questions, against a strict 3-minute clock.'
   },
   es: {
-    board: 'Ranking semanal', tab1: 'Sprint de tipeo', tab2: 'Improvisación', tab3: 'Lectura exprés', soon: 'Pronto',
+    board: 'Ranking semanal', tab1: 'Sprint de tipeo', tab2: 'Expresión escrita', tab3: 'Lectura exprés', soon: 'Pronto',
     audioOn: 'Audio de examen: activado', audioOff: 'Audio de examen: desactivado', audioShortOn: 'Audio: sí', audioShortOff: 'Audio: no',
-    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisación', tab3s: 'Lectura', langLabel: 'Idioma de la interfaz', tabsLabel: 'Modos de práctica',
+    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Expresión', tab3s: 'Lectura', langLabel: 'Idioma de la interfaz', tabsLabel: 'Modos de práctica',
     m1eyebrow: 'Módulo I · 2 minutos', m1title: 'Sprint de tipeo y acentos',
     m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en francés en 2 minutos. Cuentan las tildes y las mayúsculas, y el reloj empieza con tu primera letra.',
     time: 'Tiempo', wpm: 'PPM', acc: 'Precisión', score: 'Puntaje',
@@ -249,7 +249,7 @@ const I18N = {
     kitCta: 'Ver el Plume Training Kit', kitNotify: 'Avisarme cuando salga', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
     adLabel: 'Publicidad', adReserved: 'Espacio reservado para Google AdSense',
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
-    m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Improvisación',
+    m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Expresión escrita',
     m2intro: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar la introducción y el primer argumento con tus dos conectores.',
     m2preNote: 'La situación y los conectores aparecen al empezar.',
     m2start: 'Empezar planificación', m2skip: 'Pasar a redactar ya', m2finish: 'Terminar',
@@ -336,7 +336,7 @@ const I18N = {
       'Por ahora es un ranking de práctica, sin premios. Las filas marcadas «ejemplo» son de muestra y no son personas reales.',
       'La función de pegar está bloqueada en todos los campos de ejercicio. Se descartan los intentos de más de 130 PPM o con una entrada muy grande de una sola vez.'
     ],
-    soonEyebrow2: 'Módulo II · llega en la Iteración 2', soonTitle2: 'Improvisación',
+    soonEyebrow2: 'Módulo II · llega en la Iteración 2', soonTitle2: 'Expresión escrita',
     soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores franceses sorteados.',
     soonEyebrow3: 'Módulo III · llega en la Iteración 2', soonTitle3: 'Lectura exprés',
     soonText3: 'Un texto en francés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.'
@@ -1185,7 +1185,7 @@ const Results = {
     if (n === 1) Results.board(p);
     if (n === 2) Results.copyDraft(p);
   },
-  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Improvisation → Reading → Sprint,
+  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Written Expression → Reading → Sprint,
      same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
      (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
   goMode(n) { return n % 3 + 1; },

@@ -27,6 +27,8 @@ const url = 'file://' + dir + '/index.html';
       return { sel: getComputedStyle(sel).display !== 'none', chips: getComputedStyle(chips).display !== 'none', sw: document.documentElement.scrollWidth, tag: getComputedStyle(document.querySelector('.brand-tag')).display !== 'none' }; });
     ok(`levels at ${w} px: ${w <= 600 ? 'list' : 'chips'}, tagline ${w <= 600 ? 'hidden' : 'shown'}, no side scroll (${pl}/ui-${lang})`,
       (w <= 600 ? lay.sel && !lay.chips && !lay.tag : !lay.sel && lay.chips && lay.tag) && lay.sw <= w, JSON.stringify(lay));
+    const tabs = await q.evaluate(() => [...document.querySelectorAll('.tab')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
+    ok(`tabs at ${w} px: same top and height, one line (${pl}/ui-${lang})`, tabs.every(x => x[0] === tabs[0][0] && x[1] === tabs[0][1]) && tabs[0][1] <= 46, JSON.stringify(tabs));
     await ctx.close();
   }
   // ---------- default: fr ----------
@@ -90,6 +92,10 @@ const url = 'file://' + dir + '/index.html';
     await p.ctx.close();
   }
 
+  // Mode II name: «Expresión escrita» / «Written Expression» (internal key stays improv)
+  p = await open('fr', 'es', 1024);
+  ok('mode II is called Expresión escrita (ES)', await p.evaluate(() => document.querySelector('#tab2 .lbl-long').textContent === 'Expresión escrita'));
+  await p.ctx.close();
   // Phone: the level list changes the level like the chips, and is locked while a run is in progress
   p = await open('fr', 'es', 360);
   await p.selectOption('#lvlSelect', 'A2');
