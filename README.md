@@ -22,7 +22,7 @@ Five plain files (see below) with:
 
 - Iteration 3: shared results screen for all 3 modes (retry / new exercise / switch mode); weekly Top 20 (resets Monday 00:00 Toronto time) with anti-cheat (>130 WPM, <30 s, <60 chars or a single big input are discarded), public nickname with profanity filter and private optional email for Top 10; demo data in `localStorage` with a Supabase hook (`SITE` config + SQL schema comment); PDF Kit card with EN/ES links; AdSense slot on results only; legal footer. Only the Typing Sprint is ranked.
 
-- Feedback: discreet collapsed form in the footer (suggestion / bug / opinion), `mailto:` or `SITE.feedbackEndpoint`, copy backup.
+- Feedback: footer button and a results nudge open the external form `SITE.feedbackForm` (Tally) with optional email and two unchecked consent boxes. `privacy.html` and `terms.html` are linked from the footer.
 - Iteration 4: level selector (All, A1, A2, B1, B2, Advanced) that filters the exercise picker and "new exercise" in all 3 modes, shows the level on the results screen and in the weekly ranking, and splits the project into 5 files.
 
 Real prizes need the live Supabase ranking with server-side checks.

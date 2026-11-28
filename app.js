@@ -15,7 +15,7 @@
    - Module II ... Modules[2] (Improv): own phases, clock, coach mime, scenario + 2 connectors of the scenario's level
    - Module III .. Modules[3] (Reading): own text/answers, 3-minute clock, coach mime, correction
    - Results ...... Results service (payload from each module, level tag, kit card, #adSlot)
-   - Feedback ..... Feedback module (footer #fbBox, mailto / SITE.feedbackEndpoint, no timers)
+   - Feedback ..... Feedback module (links to the external form SITE.feedbackForm from the footer, results and kit card; no timers)
    ========================================================= */
 
 (function () {
@@ -45,20 +45,14 @@ const I18N = {
     backSprint: 'Back to the Typing Sprint', close: 'Close', copy: 'Copy', copied: 'Copied',
     contact: 'Contact:',
     lvlLabel: 'Level', lvlAll: 'All', lvlC1: 'Advanced', rvLevel: 'Level',
-    plangLabel: 'Practice', plangAria: 'Practice language', fbAria: 'Feedback', fbReportAria: 'Report', shiftAria: 'Shift', m2sbHint: 'Tap to see the whole situation', plangBusy: 'Finish or restart the current run to change the practice language.',
+    plangLabel: 'Practice', plangAria: 'Practice language', fbAria: 'Feedback', shiftAria: 'Shift', m2sbHint: 'Tap to see the whole situation', plangBusy: 'Finish or restart the current run to change the practice language.',
     lvlFallback: (l) => `No ${l} exercises here yet. Showing all levels.`,
     lvlNoBank: 'No exercises in this mode yet.',
     lvlBusy: 'Finish or restart the current run to change level.',
-    fbOpen: 'Send feedback / suggestion / report a bug', fbIntro: 'Tell us what to improve.',
-    fbType: 'Type', fbTypeSug: 'Suggestion', fbTypeBug: 'Error / Bug', fbTypeOpi: 'Opinion',
-    fbCtx: 'Where', fbCtxGen: 'General', fbCtxM1: 'Typing Sprint', fbCtxM2: 'Improvisation', fbCtxM3: 'Speed Reading', fbCtxRes: 'Results',
-    fbMsg: 'Message', fbMsgPh: 'What happened, or what would you like to see?', fbAttach: 'Mode, language and device type are attached.',
-    fbEmail: 'Email (optional)', fbEmailPh: 'Only if you want a reply', fbEmailNote: 'Only to reply to you.',
-    fbSend: 'Send', fbCopy: 'Copy report', fbClose: 'Close',
-    fbErrEmpty: 'Write a short message first (at least 5 characters).', fbErrEmail: 'That email does not look right. Fix it or leave it empty.',
-    fbErrWait: 'Please wait a few seconds before sending again.', fbErrNet: 'We could not send it. Use Copy report and email it to us.',
-    fbOkMail: 'Your email app should open with the report ready. If it did not, use Copy report.', fbOkCopy: 'Report copied. You can paste it in an email.',
-    fbOkSent: 'Thank you! Your message was sent.', fbManual: 'Select the text below and copy it.',
+    fbOpen: 'Give my feedback', fbIntro: 'Tell us what to improve or report a bug. It takes 1 minute.', fbNote: 'Opens a short form in a new tab. Email is optional.',
+    privacyLink: 'Privacy', termsLink: 'Terms',
+    nudgeQ: 'How did it go? Tell us in 1 minute.', nudgeYes: 'Give my feedback', nudgeNo: 'Not now',
+    goQ: 'Shall we keep practising?', goYes: 'Yes, let’s go', goNo: 'No, that’s enough for today', goNext: 'Next up:', goBye: 'Good work. See you next time.',
     legal: 'Plume & Chrono is an independent training tool. It is not affiliated with or endorsed by CCIP (Paris Île-de-France Chamber of Commerce), France Éducation international or IRCC. Scores are indicative only and do not predict official exam results.',
     words: 'words',
     rvEyebrow: 'Results',
@@ -80,23 +74,23 @@ const I18N = {
     lbNoPrize: 'Practice ranking, no prizes. “Example” rows are samples.', lbLocal: 'Saved on this device only.',
     lbRulesMin: (a) => `To enter: ${a}% accuracy, 30 s and 60 characters. One ranking per practice language and level.`, lbYou: 'you', lbNick: 'Nickname',
     lbReset: (d, h) => `Resets Monday 00:00 Eastern Time · in ${d} d ${h} h`,
-    lbPrize1: '#1 of the week receives the Plume Writing Kit for free.',
+    lbPrize1: '#1 of the week receives the Plume Training Kit for free.',
     lbPrize10: '#2 to #10 receive a 30% discount code.',
     lbDemo: 'Demo mode: sample entries. Your email stays on this device.',
     lbSeeAll: 'See the full Top 20',
     lbQualify10: (k) => `You are #${k} this week: Top 10!`, lbQualify20: (k) => `You are #${k} this week: you can publish your score.`,
     lbOut: 'Not in the weekly Top 20 yet. Keep practising.',
     lbNickLabel: 'Public nickname', lbNickHint: '3 to 16 characters: letters, numbers, spaces, . _ -',
-    lbEmailLabel: 'Email (optional, private)', lbEmailHint: 'Only used to send the #1 prize or a 30% coupon for #2 to #10. It is never shown publicly.',
+
     lbSubmit: 'Publish my score', lbDone: (k) => `Published! You are #${k} this week.`,
     lbErr: { acc: 'This run cannot enter the ranking.', 'nick-len': 'The nickname needs 3 to 16 characters.', 'nick-chars': 'Use only letters, numbers, spaces and . _ -', 'nick-bad': 'Please choose another nickname.',
              email: 'That email does not look right.', speed: 'This run cannot be ranked.', short: 'This run cannot be ranked.', suspect: 'This run cannot be ranked.', empty: 'This run cannot be ranked.', other: 'Something went wrong. Try again.' },
-    kitEyebrow: 'Writing kit · Life and Gently', kitTitle: 'Plume Writing Kit',
+    kitEyebrow: 'Training kit · Life and Gently', kitTitle: 'Plume Training Kit',
     kitText: 'A calm, step-by-step method to write better in French: order your ideas, link your sentences, develop a topic.',
     kitShort: 'Write more clearly in French: order your ideas, link your sentences and develop a topic.',
     kitLead: 'To keep building on what you just wrote:',
     kitPoints: ['Put your ideas in order before you write', 'Link sentences with connectors that make sense', 'Develop a topic in clear, well-built paragraphs'],
-    kitCta: 'See the Plume Writing Kit', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
+    kitCta: 'See the Plume Training Kit', kitNotify: 'Notify me when it is out', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
     adLabel: 'Advertisement', adReserved: 'Space reserved for Google AdSense',
     boardBusy: 'Finish or stop the exercise to open the ranking.',
     m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Improvisation',
@@ -207,20 +201,14 @@ const I18N = {
     backSprint: 'Volver al Sprint de tipeo', close: 'Cerrar', copy: 'Copiar', copied: 'Copiado',
     contact: 'Contacto:',
     lvlLabel: 'Nivel', lvlAll: 'Todos', lvlC1: 'Avanzado', rvLevel: 'Nivel',
-    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', fbAria: 'Opinión', fbReportAria: 'Reporte', shiftAria: 'Mayúsculas', m2sbHint: 'Toca para ver la situación completa', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
+    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', fbAria: 'Opinión', shiftAria: 'Mayúsculas', m2sbHint: 'Toca para ver la situación completa', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
     lvlFallback: (l) => `Aún no hay ejercicios ${l} aquí. Se muestran todos los niveles.`,
     lvlNoBank: 'Aún no hay ejercicios en este modo.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
-    fbOpen: 'Enviar comentarios o sugerencias, o reportar un error', fbIntro: 'Cuéntanos qué mejorar.',
-    fbType: 'Tipo', fbTypeSug: 'Sugerencia', fbTypeBug: 'Error técnico', fbTypeOpi: 'Opinión',
-    fbCtx: 'Dónde', fbCtxGen: 'General', fbCtxM1: 'Sprint de tipeo', fbCtxM2: 'Improvisación', fbCtxM3: 'Lectura exprés', fbCtxRes: 'Resultados',
-    fbMsg: 'Mensaje', fbMsgPh: '¿Qué pasó, o qué te gustaría ver?', fbAttach: 'Se adjuntan modo, idioma y tipo de dispositivo.',
-    fbEmail: 'Email (opcional)', fbEmailPh: 'Solo si quieres respuesta', fbEmailNote: 'Solo para responderte.',
-    fbSend: 'Enviar', fbCopy: 'Copiar reporte', fbClose: 'Cerrar',
-    fbErrEmpty: 'Primero escribe un mensaje breve (mínimo 5 caracteres).', fbErrEmail: 'Ese email no parece correcto. Corrígelo o déjalo vacío.',
-    fbErrWait: 'Espera unos segundos antes de enviar de nuevo.', fbErrNet: 'No pudimos enviarlo. Usa Copiar reporte y envíanoslo por email.',
-    fbOkMail: 'Se debería abrir tu app de correo con el reporte listo. Si no se abrió, usa Copiar reporte.', fbOkCopy: 'Reporte copiado. Puedes pegarlo en un email.',
-    fbOkSent: '¡Gracias! Tu mensaje fue enviado.', fbManual: 'Selecciona el texto de abajo y cópialo.',
+    fbOpen: 'Dar mi opinión', fbIntro: 'Cuéntanos qué mejorar o reporta un error. Toma 1 minuto.', fbNote: 'Abre un formulario breve en otra pestaña. El email es opcional.',
+    privacyLink: 'Privacidad', termsLink: 'Términos',
+    nudgeQ: '¿Cómo te fue? Cuéntanos en 1 minuto.', nudgeYes: 'Dar mi opinión', nudgeNo: 'Ahora no',
+    goQ: '¿Seguimos practicando?', goYes: 'Sí, vamos', goNo: 'No, por hoy está bien', goNext: 'Sigue:', goBye: 'Buen trabajo. Hasta la próxima.',
     legal: 'Plume & Chrono es una herramienta de entrenamiento independiente. No está afiliada ni avalada por la CCIP (Cámara de Comercio de París Île-de-France), France Éducation international ni IRCC. Los puntajes son orientativos y no predicen resultados de exámenes oficiales.',
     words: 'palabras',
     rvEyebrow: 'Resultados',
@@ -242,23 +230,23 @@ const I18N = {
     lbNoPrize: 'Ranking de práctica, sin premios. Las filas «ejemplo» son de muestra.', lbLocal: 'Se guarda solo en este dispositivo.',
     lbRulesMin: (a) => `Para entrar: ${a} % de precisión, 30 s y 60 caracteres. Un ranking por idioma de práctica y nivel.`, lbYou: 'tú', lbNick: 'Apodo',
     lbReset: (d, h) => `Se reinicia el lunes a las 00:00 hora del Este · en ${d} d ${h} h`,
-    lbPrize1: 'El puesto #1 de la semana recibe gratis el Plume Writing Kit.',
+    lbPrize1: 'El puesto #1 de la semana recibe gratis el Plume Training Kit.',
     lbPrize10: 'Del #2 al #10 reciben un código de descuento del 30%.',
     lbDemo: 'Modo demo: entradas de muestra. Tu email queda en este dispositivo.',
     lbSeeAll: 'Ver el Top 20 completo',
     lbQualify10: (k) => `Estás en el puesto #${k} de la semana: ¡Top 10!`, lbQualify20: (k) => `Estás en el puesto #${k} de la semana: puedes publicar tu puntaje.`,
     lbOut: 'Todavía no entras al Top 20 semanal de este nivel. Sigue practicando.',
     lbNickLabel: 'Apodo público', lbNickHint: 'De 3 a 16 caracteres: letras, números, espacios, . _ -',
-    lbEmailLabel: 'Email (opcional, privado)', lbEmailHint: 'Solo se usa para enviarte el premio del #1 o un cupón del 30% del #2 al #10. Nunca se muestra en público.',
+
     lbSubmit: 'Publicar mi puntaje', lbDone: (k) => `¡Publicado! Estás en el puesto #${k} de la semana.`,
     lbErr: { acc: 'Este intento no puede entrar al ranking.', 'nick-len': 'El apodo necesita entre 3 y 16 caracteres.', 'nick-chars': 'Usa solo letras, números, espacios y . _ -', 'nick-bad': 'Elige otro apodo, por favor.',
              email: 'Ese email no parece correcto.', speed: 'Este intento no puede entrar al ranking.', short: 'Este intento no puede entrar al ranking.', suspect: 'Este intento no puede entrar al ranking.', empty: 'Este intento no puede entrar al ranking.', other: 'Algo salió mal. Inténtalo de nuevo.' },
-    kitEyebrow: 'Kit de escritura · Life and Gently', kitTitle: 'Plume Writing Kit',
+    kitEyebrow: 'Kit de entrenamiento · Life and Gently', kitTitle: 'Plume Training Kit',
     kitText: 'Un método sereno, paso a paso, para escribir mejor en francés: ordena tus ideas, conecta tus frases, desarrolla un tema.',
     kitShort: 'Escribe con más claridad en francés: ordena tus ideas, conecta tus frases y desarrolla un tema.',
     kitLead: 'Para seguir trabajando sobre lo que acabas de escribir:',
     kitPoints: ['Ordenar tus ideas antes de escribir', 'Conectar frases con conectores que tengan sentido', 'Desarrollar un tema en párrafos claros y bien armados'],
-    kitCta: 'Ver el Plume Writing Kit', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
+    kitCta: 'Ver el Plume Training Kit', kitNotify: 'Avisarme cuando salga', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
     adLabel: 'Publicidad', adReserved: 'Espacio reservado para Google AdSense',
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
     m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Improvisación',
@@ -764,8 +752,8 @@ const SITE = {
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
-  prizesLive: false,     // prizes and the email field stay hidden until this is true AND the ranking is live with server-side validation
-  feedbackEndpoint: ''   // optional: https URL that accepts a JSON POST (e.g. a Supabase function or form service). Empty = mailto + copy only.
+  prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
+  feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.
 };
 /* Supabase schema (run once in the SQL editor), then add a row-level policy that allows insert/select to anon
    and CHECK constraints so the server also rejects cheats:
@@ -1058,7 +1046,7 @@ const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
     setBusy(false);
-    Results.cur = { n, p: payload };
+    Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
     $('resultsView').hidden = false;
@@ -1152,8 +1140,10 @@ const Results = {
     const url = SITE.kit[lang] || '', ready = /^https:\/\//.test(url);
     const cta = ready
       ? `<a class="btn quill kit-cta" href="${esc(url)}" target="_blank" rel="noopener sponsored">${esc(t('kitCta'))}</a>`
-      : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span><span class="kit-fine">${esc(t('kitPrepNote'))}</span>`;
-    // Plume Writing Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
+      : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
+          ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
+          : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`;
+    // Plume Training Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
     const kit = n === 2
       ? `<aside class="kit kit-full mt-5" id="rvKit">
         <p class="kit-lead">${esc(t('kitLead'))}</p>
@@ -1183,15 +1173,56 @@ const Results = {
         ${n === 3 ? '' : `<button type="button" class="btn alt" id="rvNew">${esc(t('rvNew'))}</button>`}
         <span class="rv-switch"><span class="eyebrow">${esc(t('rvSwitch'))}</span>${others.map(m => `<button type="button" class="btn alt" data-go="${m}">${esc(t('tab' + m))}</button>`).join('')}</span>
       </div>
+      <div id="rvGo" class="mt-5">${Results.goBox(n, c, ready)}</div>
       ${n === 2 ? '' : kit}
       <div class="ad-wrap mt-6${adsOn ? '' : ' ads-off'}" id="adWrap" ${adsOn ? '' : 'hidden aria-hidden="true"'}><div class="ad-label">${esc(t('adLabel'))}</div>
         <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div>`;
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    Results.bindGo(n);
     Results.ads();
     if (n === 1) Results.board(p);
     if (n === 2) Results.copyDraft(p);
+  },
+  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Improvisation → Reading → Sprint,
+     same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
+     (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
+  goMode(n) { return n % 3 + 1; },
+  goBox(n, c, kitReady) {
+    if (c.stage === 'ask') {
+      const m = Results.goMode(n), lv = LEVELS.indexOf(Levels.cur) !== -1 ? ` · ${esc(Levels.full(Levels.cur))}` : '';
+      return `<div class="go-box" role="group" aria-labelledby="rvGoQ"><p id="rvGoQ" class="go-q">${esc(t('goQ'))}</p>
+        <p class="go-next">${esc(t('goNext'))} <b>${esc(t('tab' + m))}</b>${lv}</p>
+        <div class="flex flex-wrap items-center gap-3"><button type="button" class="btn quill" id="rvGoYes">${esc(t('goYes'))}</button>
+        <button type="button" class="fb-later" id="rvGoNo">${esc(t('goNo'))}</button></div></div>`;
+    }
+    if (c.stage === 'closed' && c.nudge) {
+      return `<div class="fb-nudge" id="rvNudge"><p>${esc(t('nudgeQ'))}</p>
+        <div class="flex flex-wrap items-center gap-3"><a class="btn alt" id="rvNudgeYes" href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeYes'))}</a>
+        <button type="button" class="fb-later" id="rvNudgeNo">${esc(t('nudgeNo'))}</button></div>
+        ${kitReady ? '' : `<p class="go-kit"><a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a> <span class="kit-fine">· ${esc(t('kitTitle'))}</span></p>`}</div>`;
+    }
+    if (c.stage === 'closed') return `<p class="go-bye" role="status">${esc(t('goBye'))}</p>`;
+    return '';
+  },
+  bindGo(n) {
+    const box = $('rvGo'), c = Results.cur; if (!box || !c) return;
+    const paint = () => { box.innerHTML = Results.goBox(n, c, /^https:\/\//.test(SITE.kit[lang] || '')); Results.bindGo(n); };
+    if ($('rvGoYes')) $('rvGoYes').onclick = () => {
+      const m = Results.goMode(n);
+      if (m === currentMod) Results.hide(); else showMod(m);
+      safe(() => Modules[m].next());
+      $('mod' + m).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // start right away: Improvisation and Reading have a start button; the Sprint clock starts on the first letter
+      safe(() => { if (m === 2) $('m2startBtn').click(); else if (m === 3) $('m3startBtn').click(); else $('field').focus({ preventScroll: true }); });
+    };
+    if ($('rvGoNo')) $('rvGoNo').onclick = () => { c.stage = 'closed'; paint(); const f = box.querySelector('a, button, .go-bye'); if (f && f.focus) quiet(() => f.focus({ preventScroll: true })); };
+    if ($('rvNudge')) {
+      const off = () => { Feedback.snooze(); c.nudge = false; paint(); };
+      $('rvNudgeNo').onclick = off;
+      box.querySelectorAll('a[data-fb]').forEach(a => a.addEventListener('click', () => Timers.after(off, 0)));
+    }
   },
   ads() {                                  // AdSense: empty placeholder until SITE.ads is filled and the page loads the AdSense script
     const slot = $('adSlot'); if (!slot || !SITE.ads.client || !SITE.ads.slot) return;
@@ -1222,9 +1253,6 @@ const Results = {
           <label class="lb-label" for="lbNick">${esc(t('lbNickLabel'))}</label>
           <input id="lbNick" class="input" type="text" maxlength="16" autocomplete="nickname" autocapitalize="off" autocorrect="off" spellcheck="false" value="${prefill}">
           <div class="hint">${esc(t('lbNickHint'))}</div>
-          ${rank <= LB.PRIZE && LB.prizes() ? `<label class="lb-label" for="lbEmail">${esc(t('lbEmailLabel'))}</label>
-            <input id="lbEmail" class="input" type="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false">
-            <div class="hint">${esc(t('lbEmailHint'))}</div>` : ''}
           <div class="err" id="lbErr" role="alert"></div>
           <button type="submit" class="btn quill">${esc(t('lbSubmit'))}</button></form>`;
       } else qual = `<div class="rv-note">${esc(t('lbOut'))}</div>`;
@@ -1239,9 +1267,9 @@ const Results = {
     const form = $('lbForm');
     if (form) form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const err = $('lbErr'), nick = $('lbNick').value, email = $('lbEmail') ? $('lbEmail').value : '';
+      const err = $('lbErr'), nick = $('lbNick').value;
       err.textContent = '';
-      const res = await LB.submit(p, nick, email);
+      const res = await LB.submit(p, nick);   // no email here: the only optional email is in the feedback form (SITE.feedbackForm)
       if (!res.ok) { err.textContent = t('lbErr')[res.error] || t('lbErr').other; return; }
       Results.submitted[p.at] = res.rank;
       Results.board(p);
@@ -1287,7 +1315,7 @@ function applyLang() {
   $('langEN').setAttribute('aria-pressed', lang === 'en');
   $('langES').setAttribute('aria-pressed', lang === 'es');
   quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
-    $('fbBox').setAttribute('aria-label', t('fbAria')); $('fbManual').setAttribute('aria-label', t('fbReportAria'));
+    $('fbBox').setAttribute('aria-label', t('fbAria'));
     document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
   safe(() => PLANG.paint());
@@ -2212,99 +2240,35 @@ Modules[3] = (function Reading() {
   };
 })();
 
-/* =================== FEEDBACK (isolated: footer form, no timers, no modals) =================== */
-/* Owns: #fbBox DOM only. Reads currentMod / Results.visible() to prefill the context; never touches clocks, Accents, Coach or Results.
-   Send = SITE.feedbackEndpoint (JSON POST) when configured, else a mailto: draft; Copy is always available as backup. */
+/* =================== FEEDBACK (isolated: links to an external form, no timers, no modals) =================== */
+/* Owns: #fbLink in the footer and every a[data-fb] (results nudge, kit card). The form itself (Tally) holds the optional email and
+   the two unchecked consent boxes, and records their date and text. Context goes as URL params: where, mode, ui, practice, level, v
+   (Tally only keeps them if the form has hidden fields with those names). pc_results counts results shown; pc_fb_last is the last
+   time the learner opened the form or said "Not now". Never touches clocks, Accents, Coach or Results state. */
 const Feedback = (function () {
-  const LIMIT = 600, COOLDOWN = 8000, CTX_BY_MOD = { 1: 'sprint', 2: 'improv', 3: 'reading' };
-  let open = false, busy = false, lastSend = 0, ctxTouched = false, statusTimer = 0;
-  const el = (id) => $(id);
-  const clean = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim().slice(0, n);
-  function detectCtx() { try { return Results.visible() ? 'results' : (CTX_BY_MOD[currentMod] || 'general'); } catch (e) { return 'general'; } }
-  function status(msg, isErr) {
-    const s = el('fbStatus'); if (!s) return;
-    s.textContent = msg || ''; s.classList.toggle('err', !!isErr);
-    clearTimeout(statusTimer);
-    if (msg && !isErr) statusTimer = setTimeout(() => { try { s.textContent = ''; } catch (e) {} }, 9000);
+  const CTX_BY_MOD = { 1: 'sprint', 2: 'improv', 3: 'reading' }, GAP = 5 * 864e5, FROM = 2;
+  const ver = () => { const sc = document.querySelector('script[src*="app.js"]'), m = sc && /[?&]v=([\w.-]+)/.exec(sc.getAttribute('src') || ''); return m ? m[1] : ''; };
+  const ready = () => /^https:\/\//.test(SITE.feedbackForm || '');
+  function url(where) {
+    if (!ready()) return 'mailto:' + (SITE.feedbackEmail || 'lifeandgently@gmail.com') + '?subject=' + encodeURIComponent('[Plume & Chrono] Feedback');
+    const q = { where: where || 'footer', mode: CTX_BY_MOD[currentMod] || '', ui: lang, practice: practiceCode(PRACTICE.code), level: (typeof Levels !== 'undefined' && Levels.cur) || '', v: ver() };
+    return SITE.feedbackForm + (SITE.feedbackForm.indexOf('?') === -1 ? '?' : '&') + Object.keys(q).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
   }
-  function setOpen(v) {
-    open = v; const f = el('fbForm'), b = el('fbToggle'); if (!f || !b) return;
-    f.hidden = !v; b.setAttribute('aria-expanded', String(v));
-    if (v) {
-      if (!ctxTouched) el('fbCtx').value = detectCtx();
-      try { el('fbMsg').focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) {}
-    } else { status(''); el('fbManual').hidden = true; }
-  }
-  function collect() {
-    const type = clean(el('fbType').value, 12), ctx = ctxTouched ? clean(el('fbCtx').value, 12) : detectCtx();
-    return { type, ctx, msg: clean(el('fbMsg').value, LIMIT), email: clean(el('fbEmail').value, 120), lang,
-             device: clean((navigator.userAgent || '').replace(/\s+/g, ' '), 140) + ' · ' + innerWidth + 'x' + innerHeight, at: new Date().toISOString() };
-  }
-  function validate(d) {
-    if (d.msg.length < 5) return t('fbErrEmpty');
-    if (d.email && !emailOk(d.email)) return t('fbErrEmail');
-    return '';
-  }
-  const label = (d) => ({ suggestion: t('fbTypeSug'), bug: t('fbTypeBug'), opinion: t('fbTypeOpi') }[d.type] || d.type);
-  const ctxLabel = (d) => ({ general: t('fbCtxGen'), sprint: t('fbCtxM1'), improv: t('fbCtxM2'), reading: t('fbCtxM3'), results: t('fbCtxRes') }[d.ctx] || d.ctx);
-  const subject = (d) => '[Plume & Chrono] ' + label(d) + ' · ' + ctxLabel(d);
-  const report = (d) => ['Plume & Chrono · Feedback', 'Type: ' + label(d), 'Where: ' + ctxLabel(d), 'Language: ' + d.lang, 'Level filter: ' + Levels.cur, 'Device: ' + d.device,
-                         'Reply to: ' + (d.email || '-'), '', d.msg].join('\n');
-  function mailto(d) {
-    const url = 'mailto:' + (SITE.feedbackEmail || 'lifeandgently@gmail.com') + '?subject=' + encodeURIComponent(subject(d)) + '&body=' + encodeURIComponent(report(d));
-    const a = document.createElement('a'); a.href = url; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove();
-  }
-  async function post(d) {
-    const ctl = typeof AbortController === 'function' ? new AbortController() : null, to = setTimeout(() => { try { ctl && ctl.abort(); } catch (e) {} }, 8000);
-    try {
-      const r = await fetch(SITE.feedbackEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d), signal: ctl ? ctl.signal : undefined });
-      return !!r && r.ok;
-    } finally { clearTimeout(to); }
-  }
-  function reset() { el('fbMsg').value = ''; el('fbEmail').value = ''; el('fbCount').textContent = '0/' + LIMIT; ctxTouched = false; el('fbManual').hidden = true; }
-  async function submit(ev) {
-    if (ev) ev.preventDefault();
-    if (busy) return;
-    try {
-      if (el('fbWeb').value) { reset(); status(t('fbOkSent')); return; }       // honeypot: bots only
-      const d = collect(), bad = validate(d);
-      if (bad) { status(bad, true); return; }
-      if (Date.now() - lastSend < COOLDOWN) { status(t('fbErrWait'), true); return; }
-      busy = true; el('fbSend').disabled = true;
-      if (SITE.feedbackEndpoint) {
-        let ok = false; try { ok = await post(d); } catch (e) { ok = false; }
-        if (ok) { lastSend = Date.now(); reset(); status(t('fbOkSent')); }
-        else status(t('fbErrNet'), true);
-      } else {
-        mailto(d); lastSend = Date.now(); status(t('fbOkMail'));     // draft opened; the text stays until the user closes or edits it
-      }
-    } catch (e) { status(t('fbErrNet'), true); }
-    finally { busy = false; const b = el('fbSend'); if (b) b.disabled = false; }
-  }
-  function copy() {
-    try {
-      const d = collect(), bad = validate(d); if (bad) { status(bad, true); return; }
-      const txt = report(d), box = el('fbManual');
-      const manual = () => { box.value = txt; box.hidden = false; status(t('fbManual')); try { box.focus(); box.select(); } catch (e) {} };
-      let done = false;
-      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(() => status(t('fbOkCopy')), manual); done = true; } } catch (e) { done = false; }
-      if (!done) manual();
-    } catch (e) { status(t('fbErrNet'), true); }
+  const snooze = () => store.set('pc_fb_last', Date.now());
+  function countResult() {                 // called once per results screen: true = show the "How did it go?" nudge
+    const n = (+store.get('pc_results', 0) || 0) + 1; store.set('pc_results', n);
+    const last = +store.get('pc_fb_last', 0) || 0;
+    return ready() && n >= FROM && Date.now() - last > GAP;
   }
   function init() {
-    if (!el('fbBox')) return;
-    el('fbToggle').addEventListener('click', () => safe(() => setOpen(!open)));
-    el('fbClose').addEventListener('click', () => safe(() => setOpen(false)));
-    el('fbForm').addEventListener('submit', (e) => { safe(() => submit(e)); });
-    el('fbCopy').addEventListener('click', copy);
-    el('fbCtx').addEventListener('change', () => { ctxTouched = true; });
-    el('fbMsg').addEventListener('input', () => { const m = el('fbMsg'); if (m.value.length > LIMIT) m.value = m.value.slice(0, LIMIT); el('fbCount').textContent = m.value.length + '/' + LIMIT; });
+    // fresh context right before the browser follows the link (tap, click, long press "open in new tab")
+    const fresh = (e) => { const a = e.target && e.target.closest && e.target.closest('a[data-fb]'); if (a) a.href = url(a.dataset.fb); return a; };
+    document.addEventListener('pointerdown', fresh, true);
+    document.addEventListener('click', (e) => { if (fresh(e)) snooze(); }, true);
     onLang();
   }
-  function onLang() {
-    const m = el('fbMsg'), e = el('fbEmail'); if (m) m.placeholder = t('fbMsgPh'); if (e) e.placeholder = t('fbEmailPh');
-  }
-  return { init, onLang };
+  function onLang() { const a = $('fbLink'); if (a) a.href = url('footer'); }
+  return { init, onLang, url, ready, countResult, snooze };
 })();
 
 /* =================== TABS =================== */

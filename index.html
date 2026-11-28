@@ -30,7 +30,7 @@
   };
 </script>
 <!-- ASSET VERSION: when you upload new files, change v= on these 4 lines (same value everywhere) so tablets do not mix old and new files. -->
-<link rel="stylesheet" href="style.css?v=20261120j">
+<link rel="stylesheet" href="style.css?v=20261120k">
 </head>
 <body>
 <!-- ============ BRAND MARK (isotipo) ============ -->
@@ -177,29 +177,11 @@
       <button type="button" class="copy-btn" id="copyMail" data-i18n="copy">Copy</button>
     </p>
     <section class="fb" id="fbBox" aria-label="Feedback">
-      <button type="button" class="fb-toggle" id="fbToggle" aria-expanded="false" aria-controls="fbForm" data-i18n="fbOpen">Send feedback / suggestion / report a bug</button>
-      <form class="fb-form" id="fbForm" hidden novalidate autocomplete="off">
-        <p class="fb-status" style="color:var(--ink-soft)" data-i18n="fbIntro"></p>
-        <div class="fb-row"><label class="eyebrow" for="fbType" data-i18n="fbType">Type</label>
-          <select class="fb-field" id="fbType"><option value="suggestion" data-i18n="fbTypeSug">Suggestion</option><option value="bug" data-i18n="fbTypeBug">Error / Bug</option><option value="opinion" data-i18n="fbTypeOpi">Opinion</option></select></div>
-        <div class="fb-row"><label class="eyebrow" for="fbCtx" data-i18n="fbCtx">Where</label>
-          <select class="fb-field" id="fbCtx"><option value="general" data-i18n="fbCtxGen">General</option><option value="sprint" data-i18n="fbCtxM1">Typing Sprint</option><option value="improv" data-i18n="fbCtxM2">Improvisation</option><option value="reading" data-i18n="fbCtxM3">Speed Reading</option><option value="results" data-i18n="fbCtxRes">Results</option></select></div>
-        <div class="fb-row"><label class="eyebrow" for="fbMsg" data-i18n="fbMsg">Message</label>
-          <textarea class="fb-field" id="fbMsg" maxlength="600" rows="4"></textarea>
-          <div class="fb-meta"><span data-i18n="fbAttach"></span><span id="fbCount">0/600</span></div></div>
-        <div class="fb-row"><label class="eyebrow" for="fbEmail" data-i18n="fbEmail">Email (optional)</label>
-          <input class="fb-field" id="fbEmail" type="email" inputmode="email" maxlength="120" autocomplete="off">
-          <div class="fb-meta"><span data-i18n="fbEmailNote"></span></div></div>
-        <input class="fb-hp" id="fbWeb" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="fb-actions">
-          <button type="submit" class="btn quill" id="fbSend" data-i18n="fbSend">Send</button>
-          <button type="button" class="btn alt" id="fbCopy" data-i18n="fbCopy">Copy report</button>
-          <button type="button" class="btn alt" id="fbClose" data-i18n="fbClose">Close</button>
-        </div>
-        <textarea class="fb-field" id="fbManual" readonly hidden rows="6" aria-label="Report"></textarea>
-        <p class="fb-status" id="fbStatus" role="status" aria-live="polite"></p>
-      </form>
+      <p class="fb-status" data-i18n="fbIntro">Tell us what to improve or report a bug. It takes 1 minute.</p>
+      <div class="fb-actions"><a class="btn alt fb-open" id="fbLink" data-fb="footer" href="https://tally.so/r/jePzJa" target="_blank" rel="noopener" data-i18n="fbOpen">Give my feedback</a></div>
+      <p class="fb-meta" data-i18n="fbNote">Opens a short form in a new tab. Email is optional.</p>
     </section>
+    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a></p>
   </div>
 </footer>
 
@@ -222,8 +204,8 @@
 </div>
 
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
-<script src="exercises.js?v=20261120j"></script>
-<script src="audio.js?v=20261120j"></script>
-<script src="app.js?v=20261120j"></script>
+<script src="exercises.js?v=20261120k"></script>
+<script src="audio.js?v=20261120k"></script>
+<script src="app.js?v=20261120k"></script>
 </body>
 </html>
