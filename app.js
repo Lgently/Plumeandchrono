@@ -34,26 +34,26 @@ const I18N = {
     audioOn: 'Exam Audio: ON', audioOff: 'Exam Audio: OFF', audioShortOn: 'Audio on', audioShortOff: 'Audio off',
     boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisation', tab3s: 'Reading', langLabel: 'Interface language', tabsLabel: 'Training modes',
     m1eyebrow: 'Module I · 2 minutes', m1title: 'Typing Sprint & Accents',
-    m1intro: 'Copy the French text exactly as written: accents and capitals count; a missing space before ? ! : ; is only a typography notice. The clock starts with your first letter. Paste is disabled.',
+    m1intro: 'Train speed and accuracy at the keyboard: copy the French text in 2 minutes. Accents and capitals count, and the clock starts on your first letter.',
     time: 'Time', wpm: 'WPM', acc: 'Accuracy', score: 'Score',
     eAccent: 'Accents', eSpace: 'Notice · space before ? ! : ;', eSpaceQc: 'Space before ? ! : ; optional', eOther: 'Other',
     m1formulaNote: 'Accuracy weighs more than speed.',
     qcLabel: 'Quebec typography', qcHint: 'Quebec typography: the space before ? ! : ; is optional. Tap to switch.', qcOffHint: 'France typography: a missing space before ? ! : ; is only a notice. Tap for Quebec typography.',
     keysLabel: 'French keys', keysHint: 'Inserts at the cursor', fieldLabel: 'Your copy', placeholder: 'Tap here and start typing…',
-    start: 'Start', restart: 'Restart', next: 'New text', again: 'Try again', myBests: 'My best scores',
+    start: 'Start', restart: 'Restart', finishRun: 'Finish', next: 'New text', again: 'Try again', myBests: 'My best scores',
     resultsTitle: 'Sprint result', progress: 'Text done',
     backSprint: 'Back to the Typing Sprint', close: 'Close', copy: 'Copy', copied: 'Copied',
     contact: 'Contact:',
     lvlLabel: 'Level', lvlAll: 'All', lvlC1: 'Advanced', rvLevel: 'Level',
-    plangLabel: 'Practice', plangAria: 'Practice language', plangBusy: 'Finish or restart the current run to change the practice language.',
-    lvlFallback: (l) => `There are no ${l} exercises in this mode yet. Showing all levels for now.`,
-    lvlNoBank: 'No exercises are loaded for this mode yet. Please try another mode or come back soon.',
+    plangLabel: 'Practice', plangAria: 'Practice language', fbAria: 'Feedback', fbReportAria: 'Report', shiftAria: 'Shift', m2sbHint: 'Tap to see the whole situation', plangBusy: 'Finish or restart the current run to change the practice language.',
+    lvlFallback: (l) => `No ${l} exercises here yet. Showing all levels.`,
+    lvlNoBank: 'No exercises in this mode yet.',
     lvlBusy: 'Finish or restart the current run to change level.',
-    fbOpen: 'Send feedback / suggestion / report a bug', fbIntro: 'Tell us what to improve. Nothing is sent until you press Send.',
+    fbOpen: 'Send feedback / suggestion / report a bug', fbIntro: 'Tell us what to improve.',
     fbType: 'Type', fbTypeSug: 'Suggestion', fbTypeBug: 'Error / Bug', fbTypeOpi: 'Opinion',
     fbCtx: 'Where', fbCtxGen: 'General', fbCtxM1: 'Typing Sprint', fbCtxM2: 'Improvisation', fbCtxM3: 'Speed Reading', fbCtxRes: 'Results',
     fbMsg: 'Message', fbMsgPh: 'What happened, or what would you like to see?', fbAttach: 'Mode, language and device type are attached.',
-    fbEmail: 'Email (optional)', fbEmailPh: 'Only if you want a reply', fbEmailNote: 'Used only to answer you. Never required.',
+    fbEmail: 'Email (optional)', fbEmailPh: 'Only if you want a reply', fbEmailNote: 'Only to reply to you.',
     fbSend: 'Send', fbCopy: 'Copy report', fbClose: 'Close',
     fbErrEmpty: 'Write a short message first (at least 5 characters).', fbErrEmail: 'That email does not look right. Fix it or leave it empty.',
     fbErrWait: 'Please wait a few seconds before sending again.', fbErrNet: 'We could not send it. Use Copy report and email it to us.',
@@ -64,11 +64,11 @@ const I18N = {
     rvEyebrow: 'Results',
     rvReason: { time: 'Time is up.', complete: 'You finished the whole text.', manual: 'Submitted before the clock ended.' },
     rvFormula: (w, a, s) => `${w} WPM × (${a} / 100)² = ${s}`,
-    rvAccNote: 'Accuracy = correct characters ÷ (correct characters + errors). Missing accents count as errors. A missing space before ? ! : ; is shown as a typography notice and does not lower accuracy.',
-    rvAccNoteQc: 'Accuracy = correct characters ÷ (correct characters + errors). Missing accents count as errors. Quebec typography is on: the space before ? ! : ; is optional and never marked.',
-    rvScoreExplain: 'How it works: your speed (WPM) is multiplied by your accuracy squared, so accuracy weighs more than speed. Slowing down a little and getting more right usually scores higher.',
-    rvPracticeNote: 'This score is a practice indicator inside Plume & Chrono. It does not predict or equal the grade of an official exam.',
-    rvNo_acc: (a) => `Accuracy ${a}%: the weekly ranking needs at least ${LB.MIN_ACC}% accuracy. This run is saved in your best scores, but not in the ranking.`,
+    rvAccNote: 'Accuracy = correct ÷ (correct + errors). Missing accents count as errors.',
+    rvAccNoteQc: 'Accuracy = correct ÷ (correct + errors). Quebec typography: the space before ? ! : ; is optional.',
+    rvScoreExplain: 'Speed × accuracy²: accuracy weighs more than speed.',
+    rvPracticeNote: 'Practice score only, not an official exam grade.',
+    rvNo_acc: (a) => `Accuracy ${a}%: the ranking needs ${LB.MIN_ACC}%. Saved in your best scores only.`,
     rvZero: 'Nothing was typed this time, so there is no score.',
     rvNew: 'New exercise', rvSwitch: 'Switch mode',
     rvDetail: 'correction', rvYours: 'Your answer', rvRight: 'Right answer', rvNoAns: 'No answer',
@@ -77,12 +77,12 @@ const I18N = {
     rvNo_short: 'Runs under 30 seconds or 60 characters do not count for the ranking.',
     rvNo_suspect: 'This run included a very large single input, so it is not ranked.',
     lbEyebrow: 'Weekly Top 20', lbSample: 'example', lbLevelPick: 'Ranking level', lbEmptyLvl: 'No scores at this level yet this week.',
-    lbNoPrize: 'Practice ranking: there are no prizes for now. Rows tagged “example” are samples, not real people.', lbLocal: 'For now your scores are saved only on this device.',
-    lbRulesMin: (a) => `To enter the ranking: at least ${a}% accuracy, 30 seconds and 60 characters. Each practice language and each level has its own ranking.`, lbYou: 'you', lbNick: 'Nickname',
+    lbNoPrize: 'Practice ranking, no prizes. “Example” rows are samples.', lbLocal: 'Saved on this device only.',
+    lbRulesMin: (a) => `To enter: ${a}% accuracy, 30 s and 60 characters. One ranking per practice language and level.`, lbYou: 'you', lbNick: 'Nickname',
     lbReset: (d, h) => `Resets Monday 00:00 Eastern Time · in ${d} d ${h} h`,
     lbPrize1: '#1 of the week receives the Plume Writing Kit for free.',
     lbPrize10: '#2 to #10 receive a 30% discount code.',
-    lbDemo: 'Demo mode: sample entries are shown and prizes activate when the live ranking is connected. Your email stays on this device.',
+    lbDemo: 'Demo mode: sample entries. Your email stays on this device.',
     lbSeeAll: 'See the full Top 20',
     lbQualify10: (k) => `You are #${k} this week: Top 10!`, lbQualify20: (k) => `You are #${k} this week: you can publish your score.`,
     lbOut: 'Not in the weekly Top 20 yet. Keep practising.',
@@ -92,20 +92,24 @@ const I18N = {
     lbErr: { acc: 'This run cannot enter the ranking.', 'nick-len': 'The nickname needs 3 to 16 characters.', 'nick-chars': 'Use only letters, numbers, spaces and . _ -', 'nick-bad': 'Please choose another nickname.',
              email: 'That email does not look right.', speed: 'This run cannot be ranked.', short: 'This run cannot be ranked.', suspect: 'This run cannot be ranked.', empty: 'This run cannot be ranked.', other: 'Something went wrong. Try again.' },
     kitEyebrow: 'Writing kit · Life and Gently', kitTitle: 'Plume Writing Kit',
-    kitText: 'A calm, step-by-step method to write better in French: put your ideas in order, link your sentences with meaning and develop a topic clearly. Useful at work and when preparing an exam. It does not promise any official score.',
+    kitText: 'A calm, step-by-step method to write better in French: order your ideas, link your sentences, develop a topic.',
     kitShort: 'Write more clearly in French: order your ideas, link your sentences and develop a topic.',
     kitLead: 'To keep building on what you just wrote:',
     kitPoints: ['Put your ideas in order before you write', 'Link sentences with connectors that make sense', 'Develop a topic in clear, well-built paragraphs'],
-    kitCta: 'See the Plume Writing Kit', kitPrep: 'In preparation', kitPrepNote: 'The link will appear here when the kit is ready.', kitFine: 'PDF for tablet and print',
+    kitCta: 'See the Plume Writing Kit', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
     adLabel: 'Advertisement', adReserved: 'Space reserved for Google AdSense',
     boardBusy: 'Finish or stop the exercise to open the ranking.',
     m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Improvisation',
-    m2intro: 'Read the exam situation and jot down three key ideas in 60 seconds. Then your notes lock and you have 4 minutes to write the introduction and first argument, using both required connectors.',
-    m2preNote: 'The situation and your two connectors appear when you start.',
+    m2intro: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the introduction and first argument using your two connectors.',
+    m2preNote: 'The situation and connectors appear when you start.',
     m2start: 'Start planning', m2skip: 'Go to writing now', m2finish: 'Finish',
     m2phasePlan: 'Planning · 60 s', m2phaseWrite: 'Writing · 4 min', m2phaseDone: 'Done',
     m2phasePlanShort: 'Planning', m2phaseWriteShort: 'Writing',
     m2scenarioLabel: 'Situation', m2connLabel: 'Required connectors (use both)',
+    m2connWhy: 'One to develop your idea, one to contrast or close it. Tap each one for an example.',
+    m2connModeLabel: 'Connectors', m2modeRandom: 'Surprise', m2modePick: 'Choose',
+    m2modeHintRandom: 'Two connectors for your level, drawn like in the exam.', m2modeHintPick: 'Pick the two you want to master. They stay picked for next time.',
+    m2pickDev: 'To develop', m2pickTurn: 'To contrast or close',
     m2notesLabel: 'Quick notes: 3 key ideas', m2notesLocked: 'Your notes (locked)',
     m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorPh: 'Start writing here…',
     m2resWords: 'Words', m2resConn: 'Connectors', m2resReact: 'Reaction time', m2resTime: 'Writing time',
@@ -121,9 +125,9 @@ const I18N = {
     m2obsCap: (pairs) => `A new sentence starts with a capital letter: ${pairs}.`,
     m2obsCtx: (list) => `${list} counts as a connector only at the start of a sentence, after a comma or right after “et”.`,
     m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example',
-    m2reactNote: (s) => `Time to first key: ${s} s. Just for reference: thinking first beats starting fast.`,
+    m2reactNote: (s) => `Time to first key: ${s} s.`,
     say2: {
-      ready: 'Pick your moment. The situation and your connectors appear when you start.',
+      ready: 'Ready when you are.',
       plan: 'Sketch three ideas. The notes lock at 0:00.',
       locked: 'Notes locked. Now write.',
       write: 'Writing time. Introduction first, then your first argument.',
@@ -136,12 +140,12 @@ const I18N = {
       empty: 'Nothing written this time. Try again?'
     },
     m3eyebrow: 'Module III · 3 minutes', m3title: 'Speed Reading',
-    m3intro: 'Read the French text and answer three multiple-choice questions before the clock runs out. Text and questions appear when you start.',
+    m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why.',
     m3preNote: '3 questions · strict 3-minute clock',
     m3start: 'Start reading', m3submit: 'Submit answers', m3answered: (n) => `${n}/3 answered`, m3again: 'Read another text', m3againSame: 'Try again (options reshuffled)',
     m3resScore: 'Correct answers', m3resTime: 'Time used', m3resBlank: 'Unanswered',
     say3: {
-      ready: 'Take a breath. Text and questions appear when you start.',
+      ready: 'Take a breath. Ready when you are.',
       read: 'Read first, then tap your answers.',
       critical: 'Last 20 seconds! Tap your answers.',
       timeup: 'Time! Your answers were submitted.',
@@ -149,14 +153,16 @@ const I18N = {
       low: 'Tough one. Read the corrections and try another text.'
     },
     say: {
-      ready: 'Ready when you are. Tap the box and type: the clock starts on your first letter.',
+      ready: 'Tap the box and type. The clock starts on your first letter.',
       typing: 'Steady ink. Watch the accents.',
       critical: 'Last 20 seconds! Keep going.',
-      paste: 'No copy and paste here. Type it, it is the whole point.',
+      paste: 'No pasting here. Type it.',
       accent: 'An accent is missing there. Try the French keys below.',
       space: 'French needs a space before ? ! : and ;',
       timeup: 'Time! The page is locked.',
       done: 'Text finished before the bell. Bravo.',
+      atEnd: 'You reached the end. Fix what is red, or tap Finish.',
+      nearMax: 'Too many extra letters: delete some before going on.',
       victory: 'Into your personal top 10. Excellent!',
       record: 'New personal record! Excellent!',
       flagged: 'Over 130 WPM looks automated, so this run is not saved.',
@@ -164,7 +170,7 @@ const I18N = {
       empty: 'Nothing typed this time. Shall we try again?'
     },
     noteTop: (rank) => `This run is #${rank} in your best scores on this device.`,
-    noteOut: 'Not in your top 10 yet. Accents are what raise accuracy fastest.',
+    noteOut: 'Not in your top 10 yet.',
     flagMsg: 'Speed above 130 WPM. Scores this fast are discarded by the anti-cheat rule.',
     formula: (w, a) => `${w} WPM × (${a} / 100)²`,
     emptyBoard: 'No runs saved yet. Finish a sprint to see it here.',
@@ -190,26 +196,26 @@ const I18N = {
     audioOn: 'Audio de examen: activado', audioOff: 'Audio de examen: desactivado', audioShortOn: 'Audio: sí', audioShortOff: 'Audio: no',
     boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisación', tab3s: 'Lectura', langLabel: 'Idioma de la interfaz', tabsLabel: 'Modos de práctica',
     m1eyebrow: 'Módulo I · 2 minutos', m1title: 'Sprint de tipeo y acentos',
-    m1intro: 'Copia el texto en francés tal cual: cuentan las tildes y las mayúsculas; si falta el espacio antes de ? ! : ; solo se muestra un aviso tipográfico. El reloj empieza con tu primera letra. La función de pegar está desactivada.',
+    m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en francés en 2 minutos. Cuentan las tildes y las mayúsculas, y el reloj empieza con tu primera letra.',
     time: 'Tiempo', wpm: 'PPM', acc: 'Precisión', score: 'Puntaje',
     eAccent: 'Tildes', eSpace: 'Aviso · espacio antes de ? ! : ;', eSpaceQc: 'Espacio antes de ? ! : ; opcional', eOther: 'Otros',
     m1formulaNote: 'La precisión pesa más que la velocidad.',
     qcLabel: 'Tipografía de Quebec', qcHint: 'Tipografía de Quebec: el espacio antes de ? ! : ; es opcional. Toca para cambiar.', qcOffHint: 'Tipografía de Francia: si falta el espacio antes de ? ! : ; solo se muestra un aviso. Toca para usar la tipografía de Quebec.',
     keysLabel: 'Teclas francesas', keysHint: 'Se insertan en el cursor', fieldLabel: 'Tu copia', placeholder: 'Toca aquí y empieza a escribir…',
-    start: 'Empezar', restart: 'Reiniciar', next: 'Otro texto', again: 'Intentar de nuevo', myBests: 'Mis mejores puntajes',
+    start: 'Empezar', restart: 'Reiniciar', finishRun: 'Terminar', next: 'Otro texto', again: 'Intentar de nuevo', myBests: 'Mis mejores puntajes',
     resultsTitle: 'Resultado del sprint', progress: 'Texto completado',
     backSprint: 'Volver al Sprint de tipeo', close: 'Cerrar', copy: 'Copiar', copied: 'Copiado',
     contact: 'Contacto:',
     lvlLabel: 'Nivel', lvlAll: 'Todos', lvlC1: 'Avanzado', rvLevel: 'Nivel',
-    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
-    lvlFallback: (l) => `Todavía no hay ejercicios de nivel ${l} en este modo. Mientras tanto, te mostramos todos los niveles.`,
-    lvlNoBank: 'Todavía no hay ejercicios cargados para este modo. Prueba otro modo o vuelve pronto.',
+    plangLabel: 'Practicar', plangAria: 'Idioma de práctica', fbAria: 'Opinión', fbReportAria: 'Reporte', shiftAria: 'Mayúsculas', m2sbHint: 'Toca para ver la situación completa', plangBusy: 'Termina o reinicia la prueba actual para cambiar el idioma de práctica.',
+    lvlFallback: (l) => `Aún no hay ejercicios ${l} aquí. Se muestran todos los niveles.`,
+    lvlNoBank: 'Aún no hay ejercicios en este modo.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
-    fbOpen: 'Enviar comentarios o sugerencias, o reportar un error', fbIntro: 'Cuéntanos qué mejorar. No se envía nada hasta que toques Enviar.',
+    fbOpen: 'Enviar comentarios o sugerencias, o reportar un error', fbIntro: 'Cuéntanos qué mejorar.',
     fbType: 'Tipo', fbTypeSug: 'Sugerencia', fbTypeBug: 'Error técnico', fbTypeOpi: 'Opinión',
     fbCtx: 'Dónde', fbCtxGen: 'General', fbCtxM1: 'Sprint de tipeo', fbCtxM2: 'Improvisación', fbCtxM3: 'Lectura exprés', fbCtxRes: 'Resultados',
     fbMsg: 'Mensaje', fbMsgPh: '¿Qué pasó, o qué te gustaría ver?', fbAttach: 'Se adjuntan modo, idioma y tipo de dispositivo.',
-    fbEmail: 'Email (opcional)', fbEmailPh: 'Solo si quieres respuesta', fbEmailNote: 'Se usa solo para responderte. Nunca es obligatorio.',
+    fbEmail: 'Email (opcional)', fbEmailPh: 'Solo si quieres respuesta', fbEmailNote: 'Solo para responderte.',
     fbSend: 'Enviar', fbCopy: 'Copiar reporte', fbClose: 'Cerrar',
     fbErrEmpty: 'Primero escribe un mensaje breve (mínimo 5 caracteres).', fbErrEmail: 'Ese email no parece correcto. Corrígelo o déjalo vacío.',
     fbErrWait: 'Espera unos segundos antes de enviar de nuevo.', fbErrNet: 'No pudimos enviarlo. Usa Copiar reporte y envíanoslo por email.',
@@ -220,11 +226,11 @@ const I18N = {
     rvEyebrow: 'Resultados',
     rvReason: { time: 'Se acabó el tiempo.', complete: 'Terminaste todo el texto.', manual: 'Enviado antes de que terminara el reloj.' },
     rvFormula: (w, a, s) => `${w} PPM × (${a} / 100)² = ${s}`,
-    rvAccNote: 'Precisión = caracteres correctos ÷ (caracteres correctos + errores). Las tildes que faltan cuentan como error. Si falta el espacio antes de ? ! : ; se muestra un aviso tipográfico que no baja la precisión.',
-    rvAccNoteQc: 'Precisión = caracteres correctos ÷ (caracteres correctos + errores). Las tildes que faltan cuentan como error. La tipografía de Quebec está activada: el espacio antes de ? ! : ; es opcional y no se marca.',
-    rvScoreExplain: 'Cómo se calcula: la velocidad (PPM) se multiplica por la precisión al cuadrado, así que la precisión pesa más que la velocidad. Ir un poco más despacio y acertar más suele dar un puntaje mejor.',
-    rvPracticeNote: 'Este puntaje es un indicador de práctica dentro de Plume & Chrono. No predice ni equivale a la calificación de un examen oficial.',
-    rvNo_acc: (a) => `Precisión ${a} %: el ranking semanal pide al menos ${LB.MIN_ACC} % de precisión. Este intento queda en tus mejores puntajes, pero no entra al ranking.`,
+    rvAccNote: 'Precisión = correctos ÷ (correctos + errores). Las tildes que faltan cuentan como error.',
+    rvAccNoteQc: 'Precisión = correctos ÷ (correctos + errores). Tipografía de Quebec: el espacio antes de ? ! : ; es opcional.',
+    rvScoreExplain: 'Velocidad × precisión²: la precisión pesa más que la velocidad.',
+    rvPracticeNote: 'Puntaje de práctica, no una nota de examen oficial.',
+    rvNo_acc: (a) => `Precisión ${a} %: el ranking pide ${LB.MIN_ACC} %. Se guarda solo en tus mejores puntajes.`,
     rvZero: 'No escribiste nada esta vez, así que no hay puntaje.',
     rvNew: 'Otro ejercicio', rvSwitch: 'Cambiar de modo',
     rvDetail: 'corrección', rvYours: 'Tu respuesta', rvRight: 'Respuesta correcta', rvNoAns: 'Sin respuesta',
@@ -233,12 +239,12 @@ const I18N = {
     rvNo_short: 'Los intentos de menos de 30 segundos o 60 caracteres no cuentan para el ranking.',
     rvNo_suspect: 'Este intento tuvo una entrada muy grande de una sola vez, así que no entra al ranking.',
     lbEyebrow: 'Top 20 semanal', lbSample: 'ejemplo', lbLevelPick: 'Nivel del ranking', lbEmptyLvl: 'Todavía no hay puntajes en este nivel esta semana.',
-    lbNoPrize: 'Ranking de práctica: por ahora no hay premios. Las filas marcadas «ejemplo» son de muestra y no son personas reales.', lbLocal: 'Por ahora tus puntajes se guardan solo en este dispositivo.',
-    lbRulesMin: (a) => `Para entrar al ranking: al menos ${a} % de precisión, 30 segundos y 60 caracteres. Cada idioma de práctica y cada nivel tiene su propio ranking.`, lbYou: 'tú', lbNick: 'Apodo',
+    lbNoPrize: 'Ranking de práctica, sin premios. Las filas «ejemplo» son de muestra.', lbLocal: 'Se guarda solo en este dispositivo.',
+    lbRulesMin: (a) => `Para entrar: ${a} % de precisión, 30 s y 60 caracteres. Un ranking por idioma de práctica y nivel.`, lbYou: 'tú', lbNick: 'Apodo',
     lbReset: (d, h) => `Se reinicia el lunes a las 00:00 hora del Este · en ${d} d ${h} h`,
     lbPrize1: 'El puesto #1 de la semana recibe gratis el Plume Writing Kit.',
     lbPrize10: 'Del #2 al #10 reciben un código de descuento del 30%.',
-    lbDemo: 'Modo demo: se muestran entradas de muestra y los premios se activan cuando se conecte el ranking en vivo. Tu email queda en este dispositivo.',
+    lbDemo: 'Modo demo: entradas de muestra. Tu email queda en este dispositivo.',
     lbSeeAll: 'Ver el Top 20 completo',
     lbQualify10: (k) => `Estás en el puesto #${k} de la semana: ¡Top 10!`, lbQualify20: (k) => `Estás en el puesto #${k} de la semana: puedes publicar tu puntaje.`,
     lbOut: 'Todavía no entras al Top 20 semanal de este nivel. Sigue practicando.',
@@ -248,20 +254,24 @@ const I18N = {
     lbErr: { acc: 'Este intento no puede entrar al ranking.', 'nick-len': 'El apodo necesita entre 3 y 16 caracteres.', 'nick-chars': 'Usa solo letras, números, espacios y . _ -', 'nick-bad': 'Elige otro apodo, por favor.',
              email: 'Ese email no parece correcto.', speed: 'Este intento no puede entrar al ranking.', short: 'Este intento no puede entrar al ranking.', suspect: 'Este intento no puede entrar al ranking.', empty: 'Este intento no puede entrar al ranking.', other: 'Algo salió mal. Inténtalo de nuevo.' },
     kitEyebrow: 'Kit de escritura · Life and Gently', kitTitle: 'Plume Writing Kit',
-    kitText: 'Un método sereno y paso a paso para escribir mejor en francés: ordenar tus ideas, conectar las frases con sentido y desarrollar un tema con claridad. Sirve para el trabajo y para preparar un examen. No promete ninguna calificación oficial.',
+    kitText: 'Un método sereno, paso a paso, para escribir mejor en francés: ordena tus ideas, conecta tus frases, desarrolla un tema.',
     kitShort: 'Escribe con más claridad en francés: ordena tus ideas, conecta tus frases y desarrolla un tema.',
     kitLead: 'Para seguir trabajando sobre lo que acabas de escribir:',
     kitPoints: ['Ordenar tus ideas antes de escribir', 'Conectar frases con conectores que tengan sentido', 'Desarrollar un tema en párrafos claros y bien armados'],
-    kitCta: 'Ver el Plume Writing Kit', kitPrep: 'En preparación', kitPrepNote: 'El enlace aparecerá aquí cuando el kit esté listo.', kitFine: 'PDF para tablet e impresión',
+    kitCta: 'Ver el Plume Writing Kit', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
     adLabel: 'Publicidad', adReserved: 'Espacio reservado para Google AdSense',
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
     m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Improvisación',
-    m2intro: 'Lee la situación de examen y anota tres ideas clave en 60 segundos. Después las notas se bloquean y tienes 4 minutos para escribir la introducción y el primer argumento con los dos conectores obligatorios.',
-    m2preNote: 'La situación y tus dos conectores aparecen cuando empiezas.',
+    m2intro: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar la introducción y el primer argumento con tus dos conectores.',
+    m2preNote: 'La situación y los conectores aparecen al empezar.',
     m2start: 'Empezar planificación', m2skip: 'Pasar a redactar ya', m2finish: 'Terminar',
     m2phasePlan: 'Planificación · 60 s', m2phaseWrite: 'Redacción · 4 min', m2phaseDone: 'Terminado',
     m2phasePlanShort: 'Planificación', m2phaseWriteShort: 'Redacción',
     m2scenarioLabel: 'Situación', m2connLabel: 'Conectores obligatorios (usa los dos)',
+    m2connWhy: 'Uno para desarrollar tu idea y otro para contrastarla o cerrarla. Toca cada uno para ver un ejemplo.',
+    m2connModeLabel: 'Conectores', m2modeRandom: 'Sorpresa', m2modePick: 'Elegir',
+    m2modeHintRandom: 'Dos conectores de tu nivel, sorteados como en el examen.', m2modeHintPick: 'Elige los dos que quieres dominar. Quedan elegidos para la próxima vez.',
+    m2pickDev: 'Para desarrollar', m2pickTurn: 'Para contrastar o cerrar',
     m2notesLabel: 'Bloc rápido: 3 ideas clave', m2notesLocked: 'Tus notas (bloqueadas)',
     m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorPh: 'Empieza a escribir aquí…',
     m2resWords: 'Palabras', m2resConn: 'Conectores', m2resReact: 'Tiempo de reacción', m2resTime: 'Tiempo de redacción',
@@ -277,9 +287,9 @@ const I18N = {
     m2obsCap: (pairs) => `Una oración nueva empieza con mayúscula: ${pairs}.`,
     m2obsCtx: (list) => `${list} cuenta como conector solo al inicio de una oración, después de una coma o justo después de «et».`,
     m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea',
-    m2reactNote: (s) => `Tiempo hasta la primera tecla: ${s} s. Es un dato orientativo: conviene pensar antes que empezar rápido.`,
+    m2reactNote: (s) => `Tiempo hasta la primera tecla: ${s} s.`,
     say2: {
-      ready: 'Cuando quieras. La situación y tus conectores aparecen al empezar.',
+      ready: 'Cuando quieras.',
       plan: 'Esboza tres ideas. Las notas se bloquean en 0:00.',
       locked: 'Notas bloqueadas. Ahora redacta.',
       write: 'A redactar. Primero la introducción, después tu primer argumento.',
@@ -292,12 +302,12 @@ const I18N = {
       empty: 'No escribiste nada esta vez. ¿Probamos de nuevo?'
     },
     m3eyebrow: 'Módulo III · 3 minutos', m3title: 'Lectura exprés',
-    m3intro: 'Lee el texto en francés y responde tres preguntas de opción múltiple antes de que termine el reloj. El texto y las preguntas aparecen al empezar.',
+    m3intro: 'Entrena la comprensión rápida: lee un texto breve y responde 3 preguntas en 3 minutos. Al final ves las respuestas correctas y por qué.',
     m3preNote: '3 preguntas · reloj estricto de 3 minutos',
     m3start: 'Empezar a leer', m3submit: 'Enviar respuestas', m3answered: (n) => `${n}/3 respondidas`, m3again: 'Leer otro texto', m3againSame: 'Intentar de nuevo (opciones mezcladas)',
     m3resScore: 'Respuestas correctas', m3resTime: 'Tiempo usado', m3resBlank: 'Sin responder',
     say3: {
-      ready: 'Respira hondo. El texto y las preguntas aparecen al empezar.',
+      ready: 'Respira hondo. Cuando quieras.',
       read: 'Primero lee, después toca tus respuestas.',
       critical: '¡Últimos 20 segundos! Toca tus respuestas.',
       timeup: '¡Tiempo! Se enviaron tus respuestas.',
@@ -305,14 +315,16 @@ const I18N = {
       low: 'Difícil. Revisa las correcciones y prueba otro texto.'
     },
     say: {
-      ready: 'Cuando quieras. Toca el cuadro y escribe: el reloj empieza con tu primera letra.',
+      ready: 'Toca el cuadro y escribe. El reloj empieza con tu primera letra.',
       typing: 'Pulso firme. Ojo con las tildes.',
       critical: '¡Últimos 20 segundos! Sigue.',
-      paste: 'Aquí no se puede pegar texto. Escríbelo: ese es el entrenamiento.',
+      paste: 'Aquí no se puede pegar. Escríbelo.',
       accent: 'Ahí falta una tilde. Usa las teclas francesas de abajo.',
       space: 'Aviso: en la tipografía de Francia va un espacio antes de ? ! : y ;',
       timeup: '¡Tiempo! La hoja quedó bloqueada.',
       done: 'Terminaste el texto antes de la campana. Bravo.',
+      atEnd: 'Llegaste al final. Corrige lo que está en rojo o toca Terminar.',
+      nearMax: 'Sobran letras: borra algunas antes de seguir.',
       victory: 'Entraste en tu top 10 personal. ¡Excelente!',
       record: '¡Nuevo récord personal! ¡Excelente!',
       flagged: 'Más de 130 PPM parece automático: este intento no se guarda.',
@@ -320,7 +332,7 @@ const I18N = {
       empty: 'No escribiste nada esta vez. ¿Probamos de nuevo?'
     },
     noteTop: (rank) => `Este intento es el #${rank} de tus mejores puntajes en este dispositivo.`,
-    noteOut: 'Todavía no entra en tu top 10. Las tildes son lo que más sube la precisión.',
+    noteOut: 'Todavía no entra en tu top 10.',
     flagMsg: 'Velocidad mayor a 130 PPM. La regla anti-trampas descarta puntajes así de rápidos.',
     formula: (w, a) => `${w} PPM × (${a} / 100)²`,
     emptyBoard: 'Todavía no hay intentos guardados. Termina un sprint para verlo aquí.',
@@ -418,13 +430,13 @@ const PRACTICE_SHEETS = {
     ambiguous: ['also', 'then', 'so', 'still', 'yet', 'thus'],   // only count as connectors at the start of a sentence, after , ; : or after « and »
     accentWords: {},
     ui: {                                             // only wording that names the practice language (existing keys only)
-      en: { m1intro: 'Copy the English text exactly as written: capitals and punctuation count, and a curly ’ or a straight \' is the same apostrophe. The clock starts with your first letter. Paste is disabled.',
-            m3intro: 'Read the English text and answer three multiple-choice questions before the clock runs out. Text and questions appear when you start.',
+      en: { m1intro: 'Train speed and accuracy at the keyboard: copy the English text in 2 minutes. Capitals and punctuation count, and the clock starts on your first letter.',
+            m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why.',
             keysLabel: 'Special keys',
             soonText2: '60 seconds to plan three ideas, then 4 minutes to write an introduction using two English connectors drawn at random.',
             soonText3: 'An English text beside three multiple-choice questions, against a strict 3-minute clock.' },
-      es: { m1intro: 'Copia el texto en inglés tal cual: cuentan las mayúsculas y la puntuación, y el apóstrofo curvo ’ y el recto \' se consideran el mismo. El reloj empieza con tu primera letra. La función de pegar está desactivada.',
-            m3intro: 'Lee el texto en inglés y responde tres preguntas de opción múltiple antes de que termine el reloj. El texto y las preguntas aparecen al empezar.',
+      es: { m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en inglés en 2 minutos. Cuentan las mayúsculas y la puntuación, y el reloj empieza con tu primera letra.',
+            m3intro: 'Entrena la comprensión rápida: lee un texto breve y responde 3 preguntas en 3 minutos. Al final ves las respuestas correctas y por qué.',
             keysLabel: 'Teclas especiales',
             soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores en inglés sorteados.',
             soonText3: 'Un texto en inglés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.' }
@@ -447,14 +459,14 @@ const PRACTICE_SHEETS = {
                    ingles: 'inglés', frances: 'francés', sabado: 'sábado', miercoles: 'miércoles', quizas: 'quizás', jamas: 'jamás', adios: 'adiós', detras: 'detrás',
                    exito: 'éxito', rapidamente: 'rápidamente', facilmente: 'fácilmente' },   // only words whose unaccented spelling is not itself a Spanish word
     ui: {
-      en: { m1intro: 'Copy the Spanish text exactly as written: accents (á é í ó ú ü ñ) and capitals count, and ¿ ¡ are part of the text. The clock starts with your first letter. Paste is disabled.',
-            m3intro: 'Read the Spanish text and answer three multiple-choice questions before the clock runs out. Text and questions appear when you start.',
+      en: { m1intro: 'Train speed and accuracy at the keyboard: copy the Spanish text in 2 minutes. Accents, capitals, ¿ and ¡ count, and the clock starts on your first letter.',
+            m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why.',
             keysLabel: 'Spanish keys',
             soonText2: '60 seconds to plan three ideas, then 4 minutes to write an introduction using two Spanish connectors drawn at random.',
             soonText3: 'A Spanish text beside three multiple-choice questions, against a strict 3-minute clock.',
             say: { accent: 'An accent is missing there. Try the Spanish keys below.' } },
-      es: { m1intro: 'Copia el texto en español tal cual: cuentan las tildes (á é í ó ú ü ñ) y las mayúsculas, y ¿ ¡ forman parte del texto. El reloj empieza con tu primera letra. La función de pegar está desactivada.',
-            m3intro: 'Lee el texto en español y responde tres preguntas de opción múltiple antes de que termine el reloj. El texto y las preguntas aparecen al empezar.',
+      es: { m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en español en 2 minutos. Cuentan las tildes, las mayúsculas, ¿ y ¡, y el reloj empieza con tu primera letra.',
+            m3intro: 'Entrena la comprensión rápida: lee un texto breve y responde 3 preguntas en 3 minutos. Al final ves las respuestas correctas y por qué.',
             keysLabel: 'Teclas del español',
             soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores en español sorteados.',
             soonText3: 'Un texto en español junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.',
@@ -513,7 +525,7 @@ const PRACTICE = practiceSheet(window.PC_BANK && window.PC_BANK.active);
 
 /* Accents(): the French key bar. Inserts at the real cursor of whichever field getField() returns,
    keeps the tablet keyboard open (buttons cancel pointerdown/touchstart), respects maxLength. */
-function Accents(box, getField, canInsert) {
+function Accents(box, getField, canInsert, onFull) {
   let shiftOn = false;
   const UPPER = PRACTICE.upper, KEYS = PRACTICE.keys;   // from the practice-language sheet
   if (!KEYS.length) {                                   // this language has no special keys (English): hide the bar and its label row
@@ -531,7 +543,7 @@ function Accents(box, getField, canInsert) {
     if (!field || field.readOnly || field.disabled || (canInsert && !canInsert())) return;
     if (document.activeElement !== field) field.focus({ preventScroll: true });
     const val = field.value;
-    if (val.length + ch.length > (field.maxLength > 0 ? field.maxLength : Infinity)) return;
+    if (val.length + ch.length > (field.maxLength > 0 ? field.maxLength : Infinity)) { if (onFull) onFull(); return; }   // at the cap: say why nothing happened
     let s = field.selectionStart, e = field.selectionEnd;
     if (typeof s !== 'number' || typeof e !== 'number') { s = e = val.length; }
     if (s > e) { const x = s; s = e; e = x; }
@@ -542,7 +554,7 @@ function Accents(box, getField, canInsert) {
   }
   box.innerHTML = '';
   const sh = document.createElement('button');
-  sh.type = 'button'; sh.className = 'key shift'; sh.tabIndex = -1; sh.textContent = '⇧ Aa'; sh.setAttribute('aria-pressed', 'false'); sh.setAttribute('aria-label', 'Shift');
+  sh.type = 'button'; sh.className = 'key shift'; sh.tabIndex = -1; sh.textContent = '⇧ Aa'; sh.setAttribute('aria-pressed', 'false'); sh.setAttribute('aria-label', t('shiftAria'));
   guard(sh); sh.addEventListener('click', () => { shiftOn = !shiftOn; sh.setAttribute('aria-pressed', shiftOn); paint(); });
   box.appendChild(sh);
   KEYS.forEach(ch => {
@@ -728,14 +740,21 @@ const Board = {
       runs.map((r, i) => `<tr class="${Board.lastAt && r.at === Board.lastAt ? 'mine' : ''}"><td>${i + 1}</td><td class="r">${Math.round(fin(r.score))}</td><td class="r">${fin(r.wpm)}</td><td class="r">${fin(r.acc)}%</td><td>${new Date(r.at).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}</td></tr>`).join('') +
       `</tbody></table>`;
   },
-  open() { if (busy) return; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
+  opener: null,
+  open() { if (busy) return; Board.opener = document.activeElement; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
+  close() {   // hide the sheet and give the focus back to whatever opened it (the Ranking button)
+    if ($('boardSheet').hidden) return;
+    $('boardSheet').hidden = true;
+    const o = Board.opener; Board.opener = null;
+    quiet(() => (o && document.contains(o) ? o : $('boardBtn')).focus({ preventScroll: true }));
+  },
   paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName()); },   // "Spanish ranking" / "Ranking de español": which practice language this ranking and list belong to
   refresh() { Board.paintLang(); Board.render(); LBView.sheet(); }
 };
 $('boardBtn').addEventListener('click', Board.open);
-$('closeBoard').addEventListener('click', () => { $('boardSheet').hidden = true; });
-$('boardSheet').addEventListener('click', (e) => { if (e.target.id === 'boardSheet') $('boardSheet').hidden = true; });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('boardSheet').hidden = true; });
+$('closeBoard').addEventListener('click', () => Board.close());
+$('boardSheet').addEventListener('click', (e) => { if (e.target.id === 'boardSheet') Board.close(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Board.close(); });
 
 /* =================== SITE CONFIG (edit when going live) =================== */
 /* kit: product page of the PDF Kit per language. ads: AdSense publisher and slot ids.
@@ -1267,7 +1286,9 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('langEN').setAttribute('aria-pressed', lang === 'en');
   $('langES').setAttribute('aria-pressed', lang === 'es');
-  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board')); });
+  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
+    $('fbBox').setAttribute('aria-label', t('fbAria')); $('fbManual').setAttribute('aria-label', t('fbReportAria'));
+    document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
   safe(() => PLANG.paint());
   $('rulesList').innerHTML = t('rules').concat(LB.prizes() ? [t('lbPrize1'), t('lbPrize10')] : []).map(r => `<li>${esc(r)}</li>`).join('');
@@ -1377,15 +1398,21 @@ const Levels = {
     opinion: [['addition', 'reinforce', 'explain', 'cause', 'topic'], ['contrast', 'concession', 'consequence', 'conclusion']],
     letter: [['sequence', 'addition', 'cause', 'explain', 'reinforce'], ['consequence', 'conclusion', 'purpose', 'contrast']]
   },
-  connectors(level, kind) {
+  /* The two pools a pair is drawn from: [develop, contrast/close] for this prompt kind, closest level first
+     (exact level, then ±1, then any). null when the bank has no such types (old banks). */
+  pools(level, kind) {
     const all = Bank.list('connectors'), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
-    const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const li = LEVELS.indexOf(level), lvIn = (c, f) => Array.isArray(c.lv) && c.lv.some(f);
     const tiers = [(c) => lvIn(c, (v) => v === level), (c) => li !== -1 && lvIn(c, (v) => Math.abs(LEVELS.indexOf(v) - li) <= 1 && LEVELS.indexOf(v) !== -1), () => true];
     for (const inTier of tiers) {
       const pool = all.filter(inTier), a = pool.filter(c => DEV.indexOf(c.type) !== -1), b = pool.filter(c => TURN.indexOf(c.type) !== -1);
-      if (a.length && b.length) return [pick(a), pick(b)];
+      if (a.length && b.length) return [a, b];
     }
+    return null;
+  },
+  connectors(level, kind) {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.pools(level, kind);
+    if (P) return [pick(P[0]), pick(P[1])];
     return Levels.anyPair(level);                  // old banks without these types: any two of different type
   },
   anyPair(level) {
@@ -1453,7 +1480,7 @@ Modules[1] = (function TypingSprint() {
   let prev = '';
   let errors = new Map();        // mistakes: current aligned edits (key: target index * 2, +1 = extra char) + corrected ones ('f'+n) -> 'accent' | 'space' | 'other'
   let fixed = [], eraseCounted = false;   // kinds of mistakes the learner erased: one per erase streak, like before
-  let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false;
+  let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false, atEndSaid = false;
   const field = $('field');
 
   /* ----- coach mime (the only mime that reacts) ----- */
@@ -1647,7 +1674,8 @@ Modules[1] = (function TypingSprint() {
     alKey = null; alVal = null; $('lsClock').textContent = fmt(DURATION); $('lsClock').classList.remove('critical');
     strip.classList.remove('active'); $('mod1').classList.remove('kb');
     field.value = ''; field.readOnly = false; field.disabled = false;
-    field.maxLength = [...target].length + 15;
+    field.maxLength = [...target].length + 60;   // room for a few slips; a hint warns before the cap (see onInput)
+    atEndSaid = false; $('finishBtn').hidden = true;
     if (!target) { field.readOnly = true; field.placeholder = ''; }
     $('clock').textContent = fmt(DURATION); $('timefill').style.transform = 'scaleX(1)';
     setCritical(false); setMime('calm'); say('ready');
@@ -1667,7 +1695,7 @@ Modules[1] = (function TypingSprint() {
     if (timerId !== null) { Timers.stop(timerId); timerId = null; }
     const r = compute(prev);
     phase = 'done';
-    field.readOnly = true; field.blur();
+    field.readOnly = true; field.blur(); $('finishBtn').hidden = true;
     accents.setDisabled(true);
     setCritical(false);
     if (reason === 'time') { $('clock').textContent = '0:00'; $('lsClock').textContent = '0:00'; $('timefill').style.transform = 'scaleX(0)'; Sound.alarm(); }
@@ -1725,8 +1753,14 @@ Modules[1] = (function TypingSprint() {
     const now = performance.now();
     if (hint && mimeState !== 'critical' && now > hintCooldown) { say(hint, true); hintCooldown = now + 2500; }
     else if (!hint && mimeState === 'typing' && $('bubble').classList.contains('warn') && now > hintCooldown) say('typing');
-    // Done when the text is exact, or when the last model character has been reached with a match (even after a slip earlier).
-    if (v === target || (tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1)) finish('complete');
+    // Done on its own only when the text is exact. Reaching the last model character with mistakes earlier shows a
+    // Finish button instead, so the learner can still go back and correct until the clock runs out.
+    if (v === target) { finish('complete'); return; }
+    const atEnd = !!tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1;
+    $('finishBtn').hidden = !atEnd;
+    if (atEnd && !atEndSaid && mimeState !== 'critical') { say('atEnd'); atEndSaid = true; }
+    else if (!atEnd) atEndSaid = false;
+    if (field.maxLength > 0 && field.value.length >= field.maxLength - 5 && now > hintCooldown) { say('nearMax', true); hintCooldown = now + 2500; }
   }
   field.addEventListener('input', onInput);
   const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
@@ -1745,7 +1779,7 @@ Modules[1] = (function TypingSprint() {
   }));
 
   /* ----- French accent bar (shared service) ----- */
-  const accents = Accents($('accents'), () => field, () => phase !== 'done');
+  const accents = Accents($('accents'), () => field, () => phase !== 'done', () => say('nearMax', true));
 
   /* ----- buttons ----- */
   function paintQc() {
@@ -1764,6 +1798,7 @@ Modules[1] = (function TypingSprint() {
   }));
   $('startBtn').addEventListener('click', () => { Sound.unlock(); field.focus(); });
   $('restartBtn').addEventListener('click', () => { reset(); field.focus(); });
+  $('finishBtn').addEventListener('click', () => finish('complete'));
   $('nextBtn').addEventListener('click', () => loadExercise(Levels.next('sprint', exIndex)));
 
   loadExercise(exIndex);
@@ -1793,14 +1828,26 @@ Modules[2] = (function Improv() {
     <h1 class="h-serif" style="font-size:1.55rem;margin:2px 0 0" data-i18n="m2title"></h1>
     <p class="intro work" data-i18n="m2intro"></p>
     <div class="stickybar">${coachHTML('m2')}
-      <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div></div>
-    <div id="m2pre" class="work flex flex-wrap items-center gap-3 mt-4">
-      <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
-      <span class="pre-note" data-i18n="m2preNote"></span></div>
+      <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div>
+      <button type="button" class="sb-prompt" id="m2sbPrompt" aria-expanded="false" aria-controls="m2prompt" hidden><span class="sbp-text" id="m2sbText" lang="${PL}"></span><span class="sbp-conns" id="m2sbConns"></span></button></div>
+    <div id="m2pre" class="work mt-4">
+      <div class="conn-mode">
+        <span class="eyebrow" data-i18n="m2connModeLabel"></span>
+        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button></div>
+      </div>
+      <p class="pre-note mt-2" id="m2modeHint"></p>
+      <div class="conn-pick mt-2" id="m2pick" hidden>
+        <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
+        <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickTurn"></span><select class="conn-select" id="m2pickTurn" lang="${PL}"></select></label>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
+        <span class="pre-note" data-i18n="m2preNote"></span></div></div>
     <div id="m2body" class="work" hidden>
       <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
       <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
+      <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
       <p class="conn-ex" id="m2connEx" aria-live="polite" hidden></p>
       <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow><div class="eyebrow" data-i18n="keysLabel"></div><div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint"></div></div>
@@ -1819,9 +1866,24 @@ Modules[2] = (function Improv() {
     </div>`;
   const coach = Coach('m2', 'say2', 'mod2');
   const notes = $('m2notes'), editor = $('m2editor');
+  /* Touch keyboard open: a one-line copy of the situation and its connectors rides in the sticky bar, so the prompt stays
+     visible while writing (same rule and same idea as the Sprint #liveStrip). Tapping it unfolds the whole text. */
+  const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
+  const sbp = $('m2sbPrompt');
+  ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => sbp.addEventListener(ev, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }));   // keep the keyboard open
+  sbp.addEventListener('touchend', (e) => { if (e.cancelable) { e.preventDefault(); sbp.click(); } }, { passive: false });
+  sbp.addEventListener('click', () => { const o = !sbp.classList.contains('open'); sbp.classList.toggle('open', o); sbp.setAttribute('aria-expanded', String(o)); });
+  function setKb(on) { root.classList.toggle('kb', !!on); if (!on) { sbp.classList.remove('open'); sbp.setAttribute('aria-expanded', 'false'); } }
+  [notes, editor].forEach(f => f.addEventListener('focus', () => { if (phase === 'plan' || phase === 'write') setKb(kbMode()); }));
   const accents = Accents($('m2accents'), () => (phase === 'plan' ? notes : editor), () => phase === 'plan' || phase === 'write');
 
   let phase = 'ready';            // ready | plan | write | done
+  /* Connector mode: 'random' (drawn, like the exam) or 'pick' (the learner chooses one to develop, one to contrast/close).
+     pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
+  let cmode = store.get('pc_conn_mode', 'random') === 'pick' ? 'pick' : 'random', pools = null;
+  const PKEY = practiceCode(PC_BANK.active);
+  const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
+  function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
   let scenario = null, conns = [], seen = [], lastId = store.get('pc_imp_last', null), exOpen = -1;   // lastId: stable id of the last scenario (not repeated next)   // exOpen: chip whose one-line example is shown
   let phaseT0 = 0, dur = PLAN, timerId = null, lastSec = PLAN, firstKeyAt = null, lastRes = null;
 
@@ -1838,11 +1900,43 @@ Modules[2] = (function Improv() {
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
+    pools = Levels.pools(lvlOf(scenario), scenario.kind);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
-    $('m2prompt').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
+    renderPick();
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
     renderConns(editor.value);
     Levels.note('improv');
   }
+  /* ----- connector mode (Surprise / Choose) ----- */
+  function fillSelect(sel, list, want) {
+    sel.innerHTML = '';
+    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${c[lang] || ''}`; sel.appendChild(o); });
+    const k = Math.max(0, list.findIndex(c => c.fr === want)); sel.value = String(k); return list[k];
+  }
+  function renderPick() {
+    const canPick = !!pools && !!scenario;
+    if (cmode === 'pick' && !canPick) cmode = 'random';
+    document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
+    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : 'm2modeHintRandom');
+    $('m2pick').hidden = cmode !== 'pick';
+    if (cmode !== 'pick') return;
+    const p = picks(), a = fillSelect($('m2pickDev'), pools[0], p.dev), b = fillSelect($('m2pickTurn'), pools[1], p.turn);
+    conns = [a, b]; seen = [false, false]; exOpen = -1;
+  }
+  function onPick() {
+    if (!pools) return;
+    const a = pools[0][+$('m2pickDev').value] || pools[0][0], b = pools[1][+$('m2pickTurn').value] || pools[1][0];
+    savePick(a.fr, b.fr); conns = [a, b]; seen = [false, false]; exOpen = -1; renderConns(editor.value);
+  }
+  $('m2pickDev').addEventListener('change', onPick);
+  $('m2pickTurn').addEventListener('change', onPick);
+  document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => b.addEventListener('click', () => {
+    if (phase !== 'ready' || b.disabled) return;
+    const m = b.dataset.cmode; if (m === cmode) return;
+    cmode = m; store.set('pc_conn_mode', cmode);
+    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1; }
+    renderPick(); renderConns(editor.value);
+  }));
   function renderConns(v) {
     const box = $('m2conns'); box.innerHTML = '';
     conns.forEach((c, i) => {
@@ -1859,6 +1953,7 @@ Modules[2] = (function Improv() {
       chip.addEventListener('click', () => { exOpen = exOpen === i ? -1 : i; renderConns(editor.value); });
       box.appendChild(chip);
     });
+    $('m2sbConns').textContent = conns.map(c => `${detect(v, c).found ? '✓' : '○'} ${c.fr}`).join('  ·  ');
     const ex = $('m2connEx'), c = conns[exOpen];
     if (c && c.ex) {
       ex.innerHTML = `<span class="k"></span> <span class="s" lang="${PL}"></span>`;
@@ -1870,6 +1965,7 @@ Modules[2] = (function Improv() {
     $('m2notesLabel').textContent = t(phase === 'plan' || phase === 'ready' ? 'm2notesLabel' : 'm2notesLocked');
     $('m2skipBtn').hidden = phase !== 'plan'; $('m2finishBtn').hidden = phase !== 'write';
     $('m2restartBtn').hidden = phase === 'done';
+    sbp.hidden = !(phase === 'plan' || phase === 'write') || !scenario; sbp.title = t('m2sbHint');
     $('m2ph1').classList.toggle('on', phase === 'plan'); $('m2ph2').classList.toggle('on', phase === 'write'); $('m2ph3').classList.toggle('on', phase === 'done');
     coach.label(t(phase === 'write' ? 'm2phaseWriteShort' : phase === 'done' ? 'm2phaseDone' : 'm2phasePlanShort'));
     notes.placeholder = t('m2notesPh'); editor.placeholder = t('m2editorPh');
@@ -1901,7 +1997,7 @@ Modules[2] = (function Improv() {
     notes.value = ''; editor.value = ''; notes.readOnly = false; editor.readOnly = false;
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
-    accents.setDisabled(true); renderConns(''); setLabels();
+    accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
     $('m2startBtn').disabled = !scenario || conns.length < 2;
   }
   function start() {
@@ -1929,7 +2025,7 @@ Modules[2] = (function Improv() {
     if (phase !== 'write') return;
     stopTimer();
     const now = performance.now(), v = editor.value;
-    phase = 'done'; editor.readOnly = true; notes.readOnly = true; editor.blur(); accents.setDisabled(true);
+    phase = 'done'; editor.readOnly = true; notes.readOnly = true; editor.blur(); accents.setDisabled(true); setKb(false);
     coach.critical(false);
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
@@ -1974,7 +2070,7 @@ Modules[2] = (function Improv() {
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); }
+    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); }
   };
 })();
 
