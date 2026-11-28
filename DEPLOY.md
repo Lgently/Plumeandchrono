@@ -21,7 +21,7 @@
 - [ ] Sonido real (volumen subido, no en silencio): ding al empezar, tic-tac en los últimos 20 s y alarma en 0:00; el botón de audio lo apaga.
 - [ ] Resultados: aparece el chip de nivel, el kit y el espacio de AdSense; en el Sprint, el ranking muestra el nivel.
 - [ ] Ranking: nickname (sin email) y mensaje de modo demo (si Supabase no está configurado).
-- [ ] Opiniones: «Dar mi opinión» del pie abre el formulario de Tally en otra pestaña; desde el 2.º resultado aparece «¿Cómo te fue?» y «Ahora no» lo oculta.
+- [ ] Opiniones: «Dar mi opinión» del pie abre el formulario de Tally en otra pestaña; en resultados aparece «¿Seguimos practicando?»: «Sí, vamos» abre y arranca el modo sugerido; «No, por hoy está bien» muestra, desde el 2.º resultado, «¿Cómo te fue?», y «Ahora no» lo oculta.
 - [ ] Privacidad y Términos: los enlaces del pie abren `privacy.html` y `terms.html`, sin 404.
 - [ ] Girar la tablet (vertical y horizontal) y probar en el celular: sin desplazamiento horizontal.
 - [ ] Cambiar de pestaña a mitad de una prueba no deja relojes corriendo.

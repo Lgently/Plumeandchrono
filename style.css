@@ -146,6 +146,12 @@
   .fb-nudge p { margin: 0 0 8px; font-family: var(--serif); }
   .fb-nudge .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .fb-later { border: 0; background: transparent; min-height: 44px; padding: 8px 6px; font: inherit; font-size: .86rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
+  /* Results: "Shall we keep practising?" (continuity) before the closing line */
+  .go-box { border: 1px solid var(--pencil); border-radius: 12px; padding: 12px 14px; background: var(--card); max-width: 560px; }
+  .go-q { margin: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; }
+  .go-next { margin: 0 0 10px; font-size: .86rem; color: var(--ink-soft); }
+  .go-bye { margin: 0; font-family: var(--serif); color: var(--ink-soft); }
+  .fb-nudge .go-kit { margin: 6px 0 0; font-family: var(--sans); font-size: .82rem; }
   .kit-notify { font-size: .86rem; font-weight: 600; color: var(--quill); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 
   .colophon { border-top: 1px solid var(--pencil); color: var(--ink-soft); font-size: .8rem; }

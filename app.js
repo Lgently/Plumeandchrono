@@ -52,6 +52,7 @@ const I18N = {
     fbOpen: 'Give my feedback', fbIntro: 'Tell us what to improve or report a bug. It takes 1 minute.', fbNote: 'Opens a short form in a new tab. Email is optional.',
     privacyLink: 'Privacy', termsLink: 'Terms',
     nudgeQ: 'How did it go? Tell us in 1 minute.', nudgeYes: 'Give my feedback', nudgeNo: 'Not now',
+    goQ: 'Shall we keep practising?', goYes: 'Yes, let’s go', goNo: 'No, that’s enough for today', goNext: 'Next up:', goBye: 'Good work. See you next time.',
     legal: 'Plume & Chrono is an independent training tool. It is not affiliated with or endorsed by CCIP (Paris Île-de-France Chamber of Commerce), France Éducation international or IRCC. Scores are indicative only and do not predict official exam results.',
     words: 'words',
     rvEyebrow: 'Results',
@@ -207,6 +208,7 @@ const I18N = {
     fbOpen: 'Dar mi opinión', fbIntro: 'Cuéntanos qué mejorar o reporta un error. Toma 1 minuto.', fbNote: 'Abre un formulario breve en otra pestaña. El email es opcional.',
     privacyLink: 'Privacidad', termsLink: 'Términos',
     nudgeQ: '¿Cómo te fue? Cuéntanos en 1 minuto.', nudgeYes: 'Dar mi opinión', nudgeNo: 'Ahora no',
+    goQ: '¿Seguimos practicando?', goYes: 'Sí, vamos', goNo: 'No, por hoy está bien', goNext: 'Sigue:', goBye: 'Buen trabajo. Hasta la próxima.',
     legal: 'Plume & Chrono es una herramienta de entrenamiento independiente. No está afiliada ni avalada por la CCIP (Cámara de Comercio de París Île-de-France), France Éducation international ni IRCC. Los puntajes son orientativos y no predicen resultados de exámenes oficiales.',
     words: 'palabras',
     rvEyebrow: 'Resultados',
@@ -1044,7 +1046,7 @@ const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
     setBusy(false);
-    Results.cur = { n, p: payload, nudge: Feedback.countResult() };
+    Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
     $('resultsView').hidden = false;
@@ -1171,22 +1173,56 @@ const Results = {
         ${n === 3 ? '' : `<button type="button" class="btn alt" id="rvNew">${esc(t('rvNew'))}</button>`}
         <span class="rv-switch"><span class="eyebrow">${esc(t('rvSwitch'))}</span>${others.map(m => `<button type="button" class="btn alt" data-go="${m}">${esc(t('tab' + m))}</button>`).join('')}</span>
       </div>
-      ${c.nudge ? `<div class="fb-nudge mt-5" id="rvNudge"><p>${esc(t('nudgeQ'))}</p>
-        <div class="flex flex-wrap items-center gap-3"><a class="btn alt" id="rvNudgeYes" href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeYes'))}</a>
-        <button type="button" class="fb-later" id="rvNudgeNo">${esc(t('nudgeNo'))}</button></div></div>` : ''}
+      <div id="rvGo" class="mt-5">${Results.goBox(n, c, ready)}</div>
       ${n === 2 ? '' : kit}
       <div class="ad-wrap mt-6${adsOn ? '' : ' ads-off'}" id="adWrap" ${adsOn ? '' : 'hidden aria-hidden="true"'}><div class="ad-label">${esc(t('adLabel'))}</div>
         <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div>`;
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
-    if ($('rvNudge')) {
-      const off = () => { Feedback.snooze(); if (Results.cur) Results.cur.nudge = false; const b = $('rvNudge'); if (b) b.remove(); };
-      $('rvNudgeNo').onclick = off; $('rvNudgeYes').addEventListener('click', () => Timers.after(off, 0));
-    }
+    Results.bindGo(n);
     Results.ads();
     if (n === 1) Results.board(p);
     if (n === 2) Results.copyDraft(p);
+  },
+  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Improvisation → Reading → Sprint,
+     same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
+     (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
+  goMode(n) { return n % 3 + 1; },
+  goBox(n, c, kitReady) {
+    if (c.stage === 'ask') {
+      const m = Results.goMode(n), lv = LEVELS.indexOf(Levels.cur) !== -1 ? ` · ${esc(Levels.full(Levels.cur))}` : '';
+      return `<div class="go-box" role="group" aria-labelledby="rvGoQ"><p id="rvGoQ" class="go-q">${esc(t('goQ'))}</p>
+        <p class="go-next">${esc(t('goNext'))} <b>${esc(t('tab' + m))}</b>${lv}</p>
+        <div class="flex flex-wrap items-center gap-3"><button type="button" class="btn quill" id="rvGoYes">${esc(t('goYes'))}</button>
+        <button type="button" class="fb-later" id="rvGoNo">${esc(t('goNo'))}</button></div></div>`;
+    }
+    if (c.stage === 'closed' && c.nudge) {
+      return `<div class="fb-nudge" id="rvNudge"><p>${esc(t('nudgeQ'))}</p>
+        <div class="flex flex-wrap items-center gap-3"><a class="btn alt" id="rvNudgeYes" href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeYes'))}</a>
+        <button type="button" class="fb-later" id="rvNudgeNo">${esc(t('nudgeNo'))}</button></div>
+        ${kitReady ? '' : `<p class="go-kit"><a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a> <span class="kit-fine">· ${esc(t('kitTitle'))}</span></p>`}</div>`;
+    }
+    if (c.stage === 'closed') return `<p class="go-bye" role="status">${esc(t('goBye'))}</p>`;
+    return '';
+  },
+  bindGo(n) {
+    const box = $('rvGo'), c = Results.cur; if (!box || !c) return;
+    const paint = () => { box.innerHTML = Results.goBox(n, c, /^https:\/\//.test(SITE.kit[lang] || '')); Results.bindGo(n); };
+    if ($('rvGoYes')) $('rvGoYes').onclick = () => {
+      const m = Results.goMode(n);
+      if (m === currentMod) Results.hide(); else showMod(m);
+      safe(() => Modules[m].next());
+      $('mod' + m).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // start right away: Improvisation and Reading have a start button; the Sprint clock starts on the first letter
+      safe(() => { if (m === 2) $('m2startBtn').click(); else if (m === 3) $('m3startBtn').click(); else $('field').focus({ preventScroll: true }); });
+    };
+    if ($('rvGoNo')) $('rvGoNo').onclick = () => { c.stage = 'closed'; paint(); const f = box.querySelector('a, button, .go-bye'); if (f && f.focus) quiet(() => f.focus({ preventScroll: true })); };
+    if ($('rvNudge')) {
+      const off = () => { Feedback.snooze(); c.nudge = false; paint(); };
+      $('rvNudgeNo').onclick = off;
+      box.querySelectorAll('a[data-fb]').forEach(a => a.addEventListener('click', () => Timers.after(off, 0)));
+    }
   },
   ads() {                                  // AdSense: empty placeholder until SITE.ads is filled and the page loads the AdSense script
     const slot = $('adSlot'); if (!slot || !SITE.ads.client || !SITE.ads.slot) return;
