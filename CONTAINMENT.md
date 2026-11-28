@@ -340,3 +340,8 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Lecturas:** 3 preguntas, 4 opciones distintas, respuestas repartidas entre las 4 posiciones (la app además las mezcla) y un `why` citado del texto.
 - **Comprobado:** `tests/ml_test.js` (169) y `tests/ranking_test.js` (21) en verde, ningún aviso del banco en la consola, y los 120 Sprints A1/A2 de los tres idiomas cargan por ID y terminan solos al escribirlos exactos.
 - **Revisión:** los textos para revisar están en la carpeta del proyecto `banco-tanda1/` (`tanda1_fr.md`, `tanda1_en.md`, `tanda1_es.md`), con `PROMPT_AUDITORIA.md` para auditarlos con otras IA.
+
+## Banco: correcciones finales de la tanda 1 en francés (`?v=20261120n`)
+**Archivos modificados:** `exercises.js` (13 lecturas FR, por ID), `app.js` (solo el texto `m2intro` en EN y ES), `index.html` (`?v=`) y este archivo. Ningún ID cambia y no se elimina ningún ejercicio; inglés y español no cambian.
+- **Expresión escrita:** la explicación aclara que los 4 minutos son la primera etapa de un texto más largo y que no hace falta completar toda la consigna. Tiempos, objetivos de palabras y consignas individuales sin cambios.
+- **Sprint:** sin cambios de motor. Comprobado que el reloj arranca con la primera letra, que ’ y ' valen lo mismo (la entrada pasa por `norm()` y los textos FR usan solo '), que una tilde faltante se marca y que no hay caracteres invisibles ni errores de codificación.
