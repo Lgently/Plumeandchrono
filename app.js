@@ -95,6 +95,7 @@ const I18N = {
     boardBusy: 'Finish or stop the exercise to open the ranking.',
     m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Written Expression',
     m2intro: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the introduction and first argument using your two connectors. This is the first stage of a longer text: you don’t need to finish the whole task.',
+    m2introLetter: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the message, email or letter in the prompt: include what it asks for and use your two connectors where they fit.',
     m2preNote: 'The situation and connectors appear when you start.',
     m2start: 'Start planning', m2skip: 'Go to writing now', m2finish: 'Finish',
     m2phasePlan: 'Planning · 60 s', m2phaseWrite: 'Writing · 4 min', m2phaseDone: 'Done',
@@ -105,7 +106,7 @@ const I18N = {
     m2modeHintRandom: 'Two connectors for your level, drawn like in the exam.', m2modeHintPick: 'Pick the two you want to master. They stay picked for next time.',
     m2pickDev: 'To develop', m2pickTurn: 'To contrast or close',
     m2notesLabel: 'Quick notes: 3 key ideas', m2notesLocked: 'Your notes (locked)',
-    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorPh: 'Start writing here…',
+    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorLabelLetter: 'Your message', m2editorPh: 'Start writing here…',
     m2resWords: 'Words', m2resConn: 'Connectors', m2resReact: 'Reaction time', m2resTime: 'Writing time',
     m2used: 'used', m2missing: 'missing', m2noAccent: 'accent missing', m2next: 'New situation',
     m2goalMet: 'Word goal reached', m2goalShort: (n) => `${n} words short of the goal`,
@@ -125,6 +126,7 @@ const I18N = {
       plan: 'Sketch three ideas. The notes lock at 0:00.',
       locked: 'Notes locked. Now write.',
       write: 'Writing time. Introduction first, then your first argument.',
+      writeLetter: 'Writing time. Include everything the prompt asks for.',
       critical: 'Last 20 seconds! Wrap up your sentence.',
       found: 'Connector spotted. Nice.',
       paste: 'No copy and paste here. Type it.',
@@ -251,6 +253,7 @@ const I18N = {
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
     m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Expresión escrita',
     m2intro: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar la introducción y el primer argumento con tus dos conectores. Es la primera etapa de un texto más largo: no hace falta completar toda la tarea.',
+    m2introLetter: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar el mensaje, correo o carta que pide la consigna: incluye lo que te pide y usa tus dos conectores donde encajen.',
     m2preNote: 'La situación y los conectores aparecen al empezar.',
     m2start: 'Empezar planificación', m2skip: 'Pasar a redactar ya', m2finish: 'Terminar',
     m2phasePlan: 'Planificación · 60 s', m2phaseWrite: 'Redacción · 4 min', m2phaseDone: 'Terminado',
@@ -261,7 +264,7 @@ const I18N = {
     m2modeHintRandom: 'Dos conectores de tu nivel, sorteados como en el examen.', m2modeHintPick: 'Elige los dos que quieres dominar. Quedan elegidos para la próxima vez.',
     m2pickDev: 'Para desarrollar', m2pickTurn: 'Para contrastar o cerrar',
     m2notesLabel: 'Bloc rápido: 3 ideas clave', m2notesLocked: 'Tus notas (bloqueadas)',
-    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorPh: 'Empieza a escribir aquí…',
+    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorLabelLetter: 'Tu mensaje', m2editorPh: 'Empieza a escribir aquí…',
     m2resWords: 'Palabras', m2resConn: 'Conectores', m2resReact: 'Tiempo de reacción', m2resTime: 'Tiempo de redacción',
     m2used: 'usado', m2missing: 'falta', m2noAccent: 'falta la tilde', m2next: 'Otra situación',
     m2goalMet: 'Meta de palabras alcanzada', m2goalShort: (n) => `Faltaron ${n} palabras para la meta`,
@@ -281,6 +284,7 @@ const I18N = {
       plan: 'Esboza tres ideas. Las notas se bloquean en 0:00.',
       locked: 'Notas bloqueadas. Ahora redacta.',
       write: 'A redactar. Primero la introducción, después tu primer argumento.',
+      writeLetter: 'A redactar. Incluye todo lo que pide la consigna.',
       critical: '¡Últimos 20 segundos! Cierra la frase.',
       found: 'Conector detectado. Muy bien.',
       paste: 'Aquí no se puede pegar texto. Escríbelo.',
@@ -1859,7 +1863,7 @@ Modules[2] = (function Improv() {
   root.innerHTML = `
     <div class="eyebrow" data-i18n="m2eyebrow"></div>
     <h1 class="h-serif" style="font-size:1.55rem;margin:2px 0 0" data-i18n="m2title"></h1>
-    <p class="intro work" data-i18n="m2intro"></p>
+    <p class="intro work" id="m2intro"></p>
     <div class="stickybar">${coachHTML('m2')}
       <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div>
       <button type="button" class="sb-prompt" id="m2sbPrompt" aria-expanded="false" aria-controls="m2prompt" hidden><span class="sbp-text" id="m2sbText" lang="${PL}"></span><span class="sbp-conns" id="m2sbConns"></span></button></div>
@@ -1888,7 +1892,7 @@ Modules[2] = (function Improv() {
       <div class="eyebrow mt-4" id="m2notesLabel"></div>
       <textarea id="m2notes" class="field mt-2" lang="${PL}" rows="3" maxlength="600" ${NOASSIST}></textarea>
       <div id="m2writeBox" hidden>
-        <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" data-i18n="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
+        <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" id="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
         <textarea id="m2editor" class="field mt-2" lang="${PL}" rows="8" maxlength="3000" style="min-height:200px" ${NOASSIST}></textarea>
       </div>
       <div class="flex flex-wrap gap-2 mt-3">
@@ -1937,7 +1941,7 @@ Modules[2] = (function Improv() {
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
-    renderConns(editor.value);
+    renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
   /* ----- connector mode (Surprise / Choose) ----- */
@@ -1994,7 +1998,15 @@ Modules[2] = (function Improv() {
       ex.hidden = false;
     } else { ex.hidden = true; ex.textContent = ''; }
   }
+  /* The intro, editor label and writing cue follow the prompt kind: an opinion asks for an introduction and a first
+     argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
+  const isLetter = () => !!scenario && scenario.kind === 'letter';
+  function kindLabels() {
+    $('m2intro').textContent = t(isLetter() ? 'm2introLetter' : 'm2intro');
+    $('m2editorLabel').textContent = t(isLetter() ? 'm2editorLabelLetter' : 'm2editorLabel');
+  }
   function setLabels() {
+    kindLabels();
     $('m2notesLabel').textContent = t(phase === 'plan' || phase === 'ready' ? 'm2notesLabel' : 'm2notesLocked');
     $('m2skipBtn').hidden = phase !== 'plan'; $('m2finishBtn').hidden = phase !== 'write';
     $('m2restartBtn').hidden = phase === 'done';
@@ -2048,7 +2060,7 @@ Modules[2] = (function Improv() {
     phase = 'write'; dur = WRITE; phaseT0 = performance.now(); lastSec = WRITE + 1; firstKeyAt = null;
     notes.readOnly = true; $('m2writeBox').hidden = false;
     Sound.ding();
-    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : 'write');
+    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : isLetter() ? 'writeLetter' : 'write');
     coach.clock(WRITE); coach.bar(1); setLabels();
     timerId = Timers.every(tick, 150);
     editor.focus({ preventScroll: true });
