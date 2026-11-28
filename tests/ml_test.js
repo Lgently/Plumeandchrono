@@ -15,13 +15,18 @@ const url = 'file://' + dir + '/index.html';
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /\[P&C\]/.test(m.text())) p.errs.push(m.text()); });
     await p.goto(url); await p.waitForTimeout(350); p.ctx = ctx; return p;
   };
-  // ---------- header height: 230 px at 360/412 px (selector on its own line), 165 px from 601 px ----------
-  for (const pl of ['fr', 'en', 'es']) for (const lang of ['en', 'es']) for (const [w, h] of [[360, 230], [412, 230], [601, 165], [800, 165], [1280, 165]]) {
+  // ---------- header height (Change B, v=20261120l): 135 px at 360/412 px (no tagline, levels as a native list),
+  //            163 px at 601/800 px (visible "Practice" label, tighter chips), 165 px at 1280 px ----------
+  for (const pl of ['fr', 'en', 'es']) for (const lang of ['en', 'es']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600, reducedMotion: 'reduce' });
     await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
     const q = await ctx.newPage(); await q.goto(url); await q.waitForTimeout(350);
     const got = await q.evaluate(() => Math.round(document.querySelector('header.masthead').getBoundingClientRect().height));
     ok(`header ${w} px ${pl}/ui-${lang} = ${h} px`, got === h, got);
+    const lay = await q.evaluate(() => { const sel = document.getElementById('lvlSelect'), chips = document.querySelector('.lvl-opts');
+      return { sel: getComputedStyle(sel).display !== 'none', chips: getComputedStyle(chips).display !== 'none', sw: document.documentElement.scrollWidth, tag: getComputedStyle(document.querySelector('.brand-tag')).display !== 'none' }; });
+    ok(`levels at ${w} px: ${w <= 600 ? 'list' : 'chips'}, tagline ${w <= 600 ? 'hidden' : 'shown'}, no side scroll (${pl}/ui-${lang})`,
+      (w <= 600 ? lay.sel && !lay.chips && !lay.tag : !lay.sel && lay.chips && lay.tag) && lay.sw <= w, JSON.stringify(lay));
     await ctx.close();
   }
   // ---------- default: fr ----------
@@ -84,6 +89,16 @@ const url = 'file://' + dir + '/index.html';
     ok(T + 'no errors', p.errs.length === 0, JSON.stringify(p.errs));
     await p.ctx.close();
   }
+
+  // Phone: the level list changes the level like the chips, and is locked while a run is in progress
+  p = await open('fr', 'es', 360);
+  await p.selectOption('#lvlSelect', 'A2');
+  ok('phone list: level A2 chosen and saved', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_level')) === 'A2'
+    && document.querySelector('#levelBar [data-level=A2]').getAttribute('aria-pressed') === 'true'));
+  ok('phone list: options in the interface language', await p.evaluate(() => document.getElementById('lvlSelect').options[0].textContent === 'Nivel: Todos'));
+  await p.click('#field'); await p.keyboard.type('Le', { delay: 0 });
+  ok('phone list: locked during a run', await p.evaluate(() => document.getElementById('lvlSelect').disabled));
+  await p.ctx.close();
 
   // Sprint, en: switch to A1 where the text carries a curly apostrophe
   p = await open('en', 'en');

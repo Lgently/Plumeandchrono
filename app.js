@@ -897,7 +897,7 @@ let busy = false;                        // true while any module has a run in p
 function setBusy(b) {
   busy = !!b; const btn = $('boardBtn');
   btn.disabled = busy; btn.title = busy ? t('boardBusy') : '';
-  document.querySelectorAll('#levelBar .lvl').forEach(b => { b.disabled = busy; b.title = busy ? t('lvlBusy') : ''; });
+  document.querySelectorAll('#levelBar .lvl, #lvlSelect').forEach(b => { b.disabled = busy; b.title = busy ? t('lvlBusy') : ''; });
   document.querySelectorAll('#plangBar [data-pcode]').forEach(b => { b.disabled = busy; b.title = busy ? t('plangBusy') : ''; });
 }
 function lbTable(rows, limit, mine) {
@@ -1319,6 +1319,7 @@ function applyLang() {
     document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
   safe(() => PLANG.paint());
+  safe(() => Levels.paint());
   $('rulesList').innerHTML = t('rules').concat(LB.prizes() ? [t('lbPrize1'), t('lbPrize10')] : []).map(r => `<li>${esc(r)}</li>`).join('');
   new Set(Object.values(Modules)).forEach(m => safe(() => m.onLang && m.onLang()));
   Results.onLang();
@@ -1462,6 +1463,8 @@ const Levels = {
   },
   paint() {
     document.querySelectorAll('#levelBar .lvl').forEach(b => { const on = b.dataset.level === Levels.cur; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
+    const sel = $('lvlSelect');                    // phone list: same levels, labels in the interface language
+    if (sel) { [...sel.options].forEach(o => { o.textContent = t('lvlLabel') + ': ' + Levels.label(o.value); }); sel.value = Levels.cur; }   // "Level: B1": the visible label is hidden on phones
   }
 };
 
@@ -2286,13 +2289,15 @@ function showMod(n) {
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => showMod(+tb.dataset.mod)));
 
 /* =================== LEVEL BAR (shell): changes the filter, then asks the open module to re-pick =================== */
-document.querySelectorAll('#levelBar .lvl').forEach(b => b.addEventListener('click', () => {
-  if (busy || b.dataset.level === Levels.cur) return;                       // locked while a run is in progress
-  Levels.set(b.dataset.level); Levels.paint();
+function pickLevel(level) {
+  if (busy || level === Levels.cur) { Levels.paint(); return; }             // locked while a run is in progress
+  Levels.set(level); Levels.paint();
   Results.hide();
   safe(() => Sound.soft && Sound.soft());
   safe(() => { const m = Modules[currentMod]; if (m && m.onLevel) m.onLevel(); });
-}));
+}
+document.querySelectorAll('#levelBar .lvl').forEach(b => b.addEventListener('click', () => pickLevel(b.dataset.level)));
+quiet(() => $('lvlSelect').addEventListener('change', (e) => pickLevel(e.target.value)));
 
 /* =================== BOOT =================== */
 quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = PL; }));   // practice-language texts in index.html

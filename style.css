@@ -419,3 +419,45 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .lvl-opts { overflow-x: auto; scrollbar-width: none; max-width: 100%; }
   .lvl-opts::-webkit-scrollbar { display: none; }
 }
+
+/* ===== Compact phone header, Change B of Stage 1 (?v=20261120l): about 140 px at 360 and 412 px =====
+   Row 1: mark + name (no tagline) and the tools; row 2: the three tabs; row 3: "Practice" FR · EN · ES, then "Level" as a native list.
+   From 601 px nothing changes: tagline, level chips, same 165 px header. */
+.plang-lbl { margin-right: 6px; white-space: nowrap; }
+.lvl-select { display: none; }
+@media (max-width: 600px) {
+  .masthead > .wrap { padding-top: 6px !important; }
+  .masthead > .wrap > .flex { flex-wrap: nowrap; gap: 8px; }
+  .masthead > .wrap > .flex > .flex { flex-wrap: nowrap; min-width: 0; }
+  .masthead #brandMark { width: 30px !important; height: 30px !important; top: 0; }
+  .masthead .brand-name { font-size: 1.1rem; white-space: nowrap; }
+  .masthead .brand-tag { display: none; }
+  .mast-tools { width: auto; gap: 4px; }
+  .masthead .pill-group { padding: 1px; }
+  .masthead .pill-group button { padding: 2px 7px; min-height: 28px; font-size: .7rem; }   /* interface EN | ES: smaller and quieter */
+  .masthead .pill-group button[aria-pressed="true"] { background: var(--quill-wash); color: var(--ink); }
+  .masthead #boardBtn { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; }   /* icon only; aria-label carries "Weekly Leaderboard" */
+  .masthead #boardBtn .lbl-short { display: none; }
+  .masthead .gap-3 { gap: 8px; }
+  .tabs { margin-top: 4px; }
+  .levelbar { flex-wrap: nowrap; overflow: visible; gap: 5px; padding: 4px 0 6px; }
+  .plang { flex: none; border-right: 1px solid var(--pencil); padding-right: 6px; margin-right: 0; }
+  .plang-lbl { margin-right: 2px; font-size: .64rem; letter-spacing: .06em; }
+  .plang-btns { gap: 2px; }
+  .masthead .plang-btn { width: 30px; height: 30px; }
+  .masthead > .wrap > .flex > .flex.gap-3 { gap: 6px; }
+  .masthead .brand-name { margin-right: 4px; }
+  .lvl-opts { display: none !important; }
+  .lvl-select { display: block; min-height: 36px; min-width: 0; flex: 1 1 auto; max-width: 170px; padding: 4px 2px 4px 8px; font: 600 .78rem/1.2 var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--pencil); border-radius: 999px; }
+  .lvl-select:focus-visible { outline: 2px solid var(--quill); outline-offset: 2px; }
+  .lvl-select:disabled { opacity: .55; }
+}
+@media (max-width: 340px) { .masthead #brandMark { display: none; } .plang-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+/* 601 to 820 px: the level chips and the visible "Practice" label share one line, so the chips get tighter */
+@media (min-width: 601px) and (max-width: 820px) {
+  .levelbar { gap: 6px; }
+  .plang { padding-right: 6px; }
+  .plang-btn { width: 32px; height: 32px; font-size: .7rem; }
+  .lvl-opts { gap: 4px; }
+  .levelbar .lvl { padding: 3px 8px; font-size: .78rem; min-height: 34px; }
+}

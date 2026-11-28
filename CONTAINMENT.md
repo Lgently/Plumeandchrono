@@ -320,3 +320,13 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Privacidad y Términos:** enlaces «Privacidad · Términos» en el pie (`privacyLink`, `termsLink`). La política explica qué queda en el dispositivo, el formulario de Tally, las dos casillas, la baja (enlace en cada email o escribiendo a lifeandgently@gmail.com, en 10 días hábiles, CASL) y los servicios que cargan la página. Conviene una revisión legal antes de activar plume.lifeandgently.com.
 - **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado, puntaje, `LB.check`, `Timers.clearAll()` e IDs de `exercises.js`.
 - **Qué revisar en la tablet:** el botón del pie abre Tally en otra pestaña; en el 2.º resultado aparece el aviso y «Ahora no» lo oculta; los enlaces de Privacidad y Términos abren y vuelven a la app.
+
+## Encabezado compacto, Cambio B de la Etapa 1 (`?v=20261120l`)
+**Archivos modificados:** `index.html` (lista `#lvlSelect`, etiqueta «Practicar» visible y `?v=`), `app.js`, `style.css`, `tests/ml_test.js` y este archivo. No cambian `exercises.js` ni `audio.js`.
+- **Celular (hasta 600 px): 135 px** (antes 230). Fila 1: isotipo de 30 px, nombre sin eslogan, EN | ES más chico y discreto (el idioma activo con fondo azul claro), audio y Ranking como botones redondos de 36 px (Ranking solo con el ícono; su `aria-label` dice «Ranking semanal»). Fila 2: las tres pestañas. Fila 3: «Practicar» FR · EN · ES y el nivel como lista nativa `#lvlSelect` («Nivel: Todos», «Nivel: B1»…).
+- **Desde 601 px:** eslogan y chips de nivel como antes. «Practicar» ahora se ve también aquí; para que todo entre en una línea, entre 601 y 820 px los chips y los botones FR · EN · ES son un poco más chicos. Alturas: 163 px a 601 y 800 px, 165 px a 1280 px.
+- **Hasta 340 px:** se ocultan el isotipo y la palabra «Practicar» (sigue para lectores de pantalla), para que no haya scroll lateral.
+- **Lógica:** `pickLevel(level)` es el único camino para cambiar de nivel, desde los chips o desde la lista. `Levels.paint()` sincroniza los dos y traduce las opciones de la lista; `applyLang()` lo llama. `setBusy()` bloquea también la lista durante una prueba.
+- **Pruebas:** `tests/ml_test.js` comprueba las alturas nuevas, que en celular se vea la lista y no los chips ni el eslogan (y al revés desde 601), que no haya scroll lateral y que la lista cambie el nivel, lo guarde y se bloquee durante una prueba.
+- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, `Timers.clearAll()`, puntaje e IDs de `exercises.js`.
+- **Qué revisar en la tablet y el celular:** vertical y horizontal, EN y ES, los tres idiomas de práctica: que el nombre no choque con EN | ES, que la lista de nivel cambie el ejercicio y que no haya scroll lateral.
