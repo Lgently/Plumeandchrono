@@ -106,6 +106,10 @@ const I18N = {
     m2phasePlan: 'Planning · 60 s', m2phaseWrite: 'Writing · 4 min', m2phaseDone: 'Done',
     m2phasePlanShort: 'Planning', m2phaseWriteShort: 'Writing',
     m2scenarioLabel: 'Situation', m2connLabel: 'Required connectors (use both)',
+    m2connWhy: 'One to develop your idea, one to contrast or close it. Tap each one for an example.',
+    m2connModeLabel: 'Connectors', m2modeRandom: 'Surprise', m2modePick: 'Choose',
+    m2modeHintRandom: 'Two connectors for your level, drawn like in the exam.', m2modeHintPick: 'Pick the two you want to master. They stay picked for next time.',
+    m2pickDev: 'To develop', m2pickTurn: 'To contrast or close',
     m2notesLabel: 'Quick notes: 3 key ideas', m2notesLocked: 'Your notes (locked)',
     m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorPh: 'Start writing here…',
     m2resWords: 'Words', m2resConn: 'Connectors', m2resReact: 'Reaction time', m2resTime: 'Writing time',
@@ -264,6 +268,10 @@ const I18N = {
     m2phasePlan: 'Planificación · 60 s', m2phaseWrite: 'Redacción · 4 min', m2phaseDone: 'Terminado',
     m2phasePlanShort: 'Planificación', m2phaseWriteShort: 'Redacción',
     m2scenarioLabel: 'Situación', m2connLabel: 'Conectores obligatorios (usa los dos)',
+    m2connWhy: 'Uno para desarrollar tu idea y otro para contrastarla o cerrarla. Toca cada uno para ver un ejemplo.',
+    m2connModeLabel: 'Conectores', m2modeRandom: 'Sorpresa', m2modePick: 'Elegir',
+    m2modeHintRandom: 'Dos conectores de tu nivel, sorteados como en el examen.', m2modeHintPick: 'Elige los dos que quieres dominar. Quedan elegidos para la próxima vez.',
+    m2pickDev: 'Para desarrollar', m2pickTurn: 'Para contrastar o cerrar',
     m2notesLabel: 'Bloc rápido: 3 ideas clave', m2notesLocked: 'Tus notas (bloqueadas)',
     m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorPh: 'Empieza a escribir aquí…',
     m2resWords: 'Palabras', m2resConn: 'Conectores', m2resReact: 'Tiempo de reacción', m2resTime: 'Tiempo de redacción',
@@ -1390,15 +1398,21 @@ const Levels = {
     opinion: [['addition', 'reinforce', 'explain', 'cause', 'topic'], ['contrast', 'concession', 'consequence', 'conclusion']],
     letter: [['sequence', 'addition', 'cause', 'explain', 'reinforce'], ['consequence', 'conclusion', 'purpose', 'contrast']]
   },
-  connectors(level, kind) {
+  /* The two pools a pair is drawn from: [develop, contrast/close] for this prompt kind, closest level first
+     (exact level, then ±1, then any). null when the bank has no such types (old banks). */
+  pools(level, kind) {
     const all = Bank.list('connectors'), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
-    const pick = (a) => a[Math.floor(Math.random() * a.length)];
     const li = LEVELS.indexOf(level), lvIn = (c, f) => Array.isArray(c.lv) && c.lv.some(f);
     const tiers = [(c) => lvIn(c, (v) => v === level), (c) => li !== -1 && lvIn(c, (v) => Math.abs(LEVELS.indexOf(v) - li) <= 1 && LEVELS.indexOf(v) !== -1), () => true];
     for (const inTier of tiers) {
       const pool = all.filter(inTier), a = pool.filter(c => DEV.indexOf(c.type) !== -1), b = pool.filter(c => TURN.indexOf(c.type) !== -1);
-      if (a.length && b.length) return [pick(a), pick(b)];
+      if (a.length && b.length) return [a, b];
     }
+    return null;
+  },
+  connectors(level, kind) {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.pools(level, kind);
+    if (P) return [pick(P[0]), pick(P[1])];
     return Levels.anyPair(level);                  // old banks without these types: any two of different type
   },
   anyPair(level) {
@@ -1816,13 +1830,24 @@ Modules[2] = (function Improv() {
     <div class="stickybar">${coachHTML('m2')}
       <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div>
       <button type="button" class="sb-prompt" id="m2sbPrompt" aria-expanded="false" aria-controls="m2prompt" hidden><span class="sbp-text" id="m2sbText" lang="${PL}"></span><span class="sbp-conns" id="m2sbConns"></span></button></div>
-    <div id="m2pre" class="work flex flex-wrap items-center gap-3 mt-4">
-      <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
-      <span class="pre-note" data-i18n="m2preNote"></span></div>
+    <div id="m2pre" class="work mt-4">
+      <div class="conn-mode">
+        <span class="eyebrow" data-i18n="m2connModeLabel"></span>
+        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button></div>
+      </div>
+      <p class="pre-note mt-2" id="m2modeHint"></p>
+      <div class="conn-pick mt-2" id="m2pick" hidden>
+        <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
+        <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickTurn"></span><select class="conn-select" id="m2pickTurn" lang="${PL}"></select></label>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-4">
+        <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
+        <span class="pre-note" data-i18n="m2preNote"></span></div></div>
     <div id="m2body" class="work" hidden>
       <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
       <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
+      <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
       <p class="conn-ex" id="m2connEx" aria-live="polite" hidden></p>
       <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow><div class="eyebrow" data-i18n="keysLabel"></div><div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint"></div></div>
@@ -1853,6 +1878,12 @@ Modules[2] = (function Improv() {
   const accents = Accents($('m2accents'), () => (phase === 'plan' ? notes : editor), () => phase === 'plan' || phase === 'write');
 
   let phase = 'ready';            // ready | plan | write | done
+  /* Connector mode: 'random' (drawn, like the exam) or 'pick' (the learner chooses one to develop, one to contrast/close).
+     pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
+  let cmode = store.get('pc_conn_mode', 'random') === 'pick' ? 'pick' : 'random', pools = null;
+  const PKEY = practiceCode(PC_BANK.active);
+  const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
+  function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
   let scenario = null, conns = [], seen = [], lastId = store.get('pc_imp_last', null), exOpen = -1;   // lastId: stable id of the last scenario (not repeated next)   // exOpen: chip whose one-line example is shown
   let phaseT0 = 0, dur = PLAN, timerId = null, lastSec = PLAN, firstKeyAt = null, lastRes = null;
 
@@ -1869,11 +1900,43 @@ Modules[2] = (function Improv() {
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
+    pools = Levels.pools(lvlOf(scenario), scenario.kind);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
+    renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
     renderConns(editor.value);
     Levels.note('improv');
   }
+  /* ----- connector mode (Surprise / Choose) ----- */
+  function fillSelect(sel, list, want) {
+    sel.innerHTML = '';
+    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${c[lang] || ''}`; sel.appendChild(o); });
+    const k = Math.max(0, list.findIndex(c => c.fr === want)); sel.value = String(k); return list[k];
+  }
+  function renderPick() {
+    const canPick = !!pools && !!scenario;
+    if (cmode === 'pick' && !canPick) cmode = 'random';
+    document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
+    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : 'm2modeHintRandom');
+    $('m2pick').hidden = cmode !== 'pick';
+    if (cmode !== 'pick') return;
+    const p = picks(), a = fillSelect($('m2pickDev'), pools[0], p.dev), b = fillSelect($('m2pickTurn'), pools[1], p.turn);
+    conns = [a, b]; seen = [false, false]; exOpen = -1;
+  }
+  function onPick() {
+    if (!pools) return;
+    const a = pools[0][+$('m2pickDev').value] || pools[0][0], b = pools[1][+$('m2pickTurn').value] || pools[1][0];
+    savePick(a.fr, b.fr); conns = [a, b]; seen = [false, false]; exOpen = -1; renderConns(editor.value);
+  }
+  $('m2pickDev').addEventListener('change', onPick);
+  $('m2pickTurn').addEventListener('change', onPick);
+  document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => b.addEventListener('click', () => {
+    if (phase !== 'ready' || b.disabled) return;
+    const m = b.dataset.cmode; if (m === cmode) return;
+    cmode = m; store.set('pc_conn_mode', cmode);
+    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1; }
+    renderPick(); renderConns(editor.value);
+  }));
   function renderConns(v) {
     const box = $('m2conns'); box.innerHTML = '';
     conns.forEach((c, i) => {
@@ -2007,7 +2070,7 @@ Modules[2] = (function Improv() {
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); }
+    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); }
   };
 })();
 
