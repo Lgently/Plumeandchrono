@@ -106,6 +106,14 @@ const url = 'file://' + dir + '/index.html';
   ok('phone list: locked during a run', await p.evaluate(() => document.getElementById('lvlSelect').disabled));
   await p.ctx.close();
 
+  // Sprint, en: a text with a curly apostrophe typed with the straight one is exact, so the run ends on its own
+  p = await open('en', 'en');
+  await p.click('#levelBar [data-level=A1]');
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join('').replace(/’/g, "'"); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await p.waitForTimeout(300);
+  ok('en: exact text with straight apostrophes ends the Sprint', await p.evaluate(() => !document.getElementById('resultsView').hidden));
+  await p.ctx.close();
+
   // Sprint, en: switch to A1 where the text carries a curly apostrophe
   p = await open('en', 'en');
   await p.click('#levelBar [data-level=A1]');

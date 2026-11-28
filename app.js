@@ -1786,7 +1786,9 @@ Modules[1] = (function TypingSprint() {
     else if (!hint && mimeState === 'typing' && $('bubble').classList.contains('warn') && now > hintCooldown) say('typing');
     // Done on its own only when the text is exact. Reaching the last model character with mistakes earlier shows a
     // Finish button instead, so the learner can still go back and correct until the clock runs out.
-    if (v === target) { finish('complete'); return; }
+    // "Exact" means what the learner sees: no mark left in the text. Same rules as the colors: every apostrophe form counts
+    // as the same (English), and in Quebec mode the optional space before ? ! : ; may be skipped.
+    if (v === target || (!!tchars.length && al.end === tchars.length && !al.edits.length)) { finish('complete'); return; }
     const atEnd = !!tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1;
     $('finishBtn').hidden = !atEnd;
     if (atEnd && !atEndSaid && mimeState !== 'critical') { say('atEnd'); atEndSaid = true; }
