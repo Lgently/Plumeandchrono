@@ -84,6 +84,14 @@ const server = http.createServer((req, res) => {
   ok('no card when pc_onboarding_done = "1"', !(await shown(p)));
   await p.ctx.close();
 
+  // ---------- the whole card is visible without scrolling inside it (v=20261120p, Seba): phones from 320 x 568 to tablets ----------
+  for (const [w, h] of [[320, 568], [360, 640], [412, 780], [800, 1280], [1280, 800], [1280, 620], [1024, 600]]) for (const ui of ['en', 'es', 'fr']) {
+    p = await open(w, { pc_lang: JSON.stringify(ui) }, { viewport: { width: w, height: h } }); await p.waitForTimeout(500);
+    const m = await p.evaluate(() => { const c = document.querySelector('#welcomeSheet .sheet'), r = c.getBoundingClientRect(); return { sh: c.scrollHeight, ch: c.clientHeight, top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight }; });
+    ok(`${w} x ${h} ui-${ui}: whole card visible, no scroll inside`, m.sh <= m.ch + 1 && m.top >= 0 && m.bottom <= m.vh, JSON.stringify(m));
+    await p.ctx.close();
+  }
+
   // ---------- phones and tablets: no side scroll, nothing cut, CTA reachable ----------
   for (const w of [320, 360, 412, 601, 800, 1280]) for (const ui of ['en', 'es', 'fr']) {
     p = await open(w, { pc_lang: JSON.stringify(ui) });
