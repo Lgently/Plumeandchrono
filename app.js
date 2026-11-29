@@ -62,6 +62,8 @@ const I18N = {
     rvEyebrow: 'Results',
     rvReason: { time: 'Time is up.', complete: 'You finished the whole text.', manual: 'Submitted before the clock ended.' },
     rvFormula: (w, a, s) => `${w} WPM × (${a} / 100)² = ${s}`,
+    rvFixTitle: 'Keep in mind', rvFixLead: 'Pay attention to these words next time.', fixMissing: 'word left out', fixCase: 'capital or small letter', fixPunct: 'punctuation or spacing', fixSpell: 'check the spelling',
+    fixAccent: (c) => `needs the accent: ${c}`,
     rvAccNote: 'Accuracy = correct ÷ (correct + errors). Missing accents count as errors.',
     rvAccNoteQc: 'Accuracy = correct ÷ (correct + errors). Quebec typography: the space before ? ! : ; is optional.',
     rvScoreExplain: 'Speed × accuracy²: accuracy weighs more than speed.',
@@ -225,6 +227,8 @@ const I18N = {
     rvEyebrow: 'Resultados',
     rvReason: { time: 'Se acabó el tiempo.', complete: 'Terminaste todo el texto.', manual: 'Enviado antes de que terminara el reloj.' },
     rvFormula: (w, a, s) => `${w} PPM × (${a} / 100)² = ${s}`,
+    rvFixTitle: 'A tener en cuenta', rvFixLead: 'Presta atención a estas palabras la próxima vez.', fixMissing: 'palabra omitida', fixCase: 'mayúscula o minúscula', fixPunct: 'puntuación o espacios', fixSpell: 'revisa la ortografía',
+    fixAccent: (c) => `lleva acento: ${c}`,
     rvAccNote: 'Precisión = correctos ÷ (correctos + errores). Las tildes que faltan cuentan como error.',
     rvAccNoteQc: 'Precisión = correctos ÷ (correctos + errores). Tipografía de Quebec: el espacio antes de ? ! : ; es opcional.',
     rvScoreExplain: 'Velocidad × precisión²: la precisión pesa más que la velocidad.',
@@ -388,6 +392,8 @@ const I18N = {
     rvEyebrow: 'Résultats',
     rvReason: { time: 'Le temps est écoulé.', complete: 'Vous avez terminé tout le texte.', manual: 'Envoyé avant la fin du chrono.' },
     rvFormula: (w, a, s) => `${w} MPM × (${a} / 100)² = ${s}`,
+    rvFixTitle: 'À garder en tête', rvFixLead: 'Faites attention à ces mots la prochaine fois.', fixMissing: 'mot oublié', fixCase: 'majuscule ou minuscule', fixPunct: 'ponctuation ou espaces', fixSpell: 'vérifiez l’orthographe',
+    fixAccent: (c) => `accent à mettre : ${c}`,
     rvAccNote: 'Précision = correct ÷ (correct + erreurs). Les accents manquants comptent comme des erreurs.',
     rvAccNoteQc: 'Précision = correct ÷ (correct + erreurs). Typographie québécoise : l’espace avant ? ! : ; est facultative.',
     rvScoreExplain: 'Vitesse × précision² : la précision compte plus que la vitesse.',
@@ -1277,6 +1283,7 @@ const Results = {
           <span class="chip ${p.nSpace ? 'soft' : ''}">${esc(t(p.qc ? 'eSpaceQc' : 'eSpace'))} · <b>${p.nSpace}</b></span>
           <span class="chip">${esc(t('eOther'))} · <b>${p.nOther}</b></span></div>
         <p class="rv-note">${esc(t(p.qc ? 'rvAccNoteQc' : 'rvAccNote'))}</p>
+        ${Array.isArray(p.fixes) && p.fixes.length ? `<section class="fixes mt-4" aria-labelledby="rvFixT"><h3 class="fix-h" id="rvFixT">${esc(t('rvFixTitle'))}</h3><p class="fix-lead">${esc(t('rvFixLead'))}</p><ul class="fix-list">${p.fixes.map(f => `<li><span class="fix-pair"><span class="fix-got" lang="${PL}">${f.got ? esc(f.got) : '—'}</span> <span aria-hidden="true">→</span> <b class="fix-want" lang="${PL}">${esc(f.want)}</b></span><span class="fix-why">${esc(f.why)}</span></li>`).join('')}</ul></section>` : ''}
         ${p.typed === 0 ? `<div class="flag mt-3">${esc(t('rvZero'))}</div>` : ''}`;
     }
     if (n === 2) {
@@ -1819,7 +1826,10 @@ Modules[1] = (function TypingSprint() {
       }
       if (end >= 0 && cost < INF) {
         const st = new Uint8Array(m), ins = new Set(), edits = []; let correct = 0, i = n, j = end, guard = n + m + 2, k;
+        const pmin = new Int32Array(m + 1).fill(-1), pmax = new Int32Array(m + 1).fill(-1);   // typed positions the path visits at each model boundary (for the word list in results)
+        const mark = () => { if (pmin[j] === -1 || i < pmin[j]) pmin[j] = i; if (i > pmax[j]) pmax[j] = i; };
         while ((i > 0 || j > 0) && guard-- > 0) {
+          mark();
           const cur = D[at(i, j)];
           if (i > 0 && j > 0 && (k = at(i - 1, j - 1)) >= 0 && D[k] + (eqc(V[i - 1], T[j - 1]) ? 0 : 1) === cur) {
             if (eqc(V[i - 1], T[j - 1])) { st[j - 1] = 1; correct++; } else { st[j - 1] = 2; edits.push({ ti: j - 1, ins: false, kind: classify(j - 1, V[i - 1], T) }); }
@@ -1829,11 +1839,41 @@ Modules[1] = (function TypingSprint() {
           else if (j > 0 && (k = at(i, j - 1)) >= 0 && D[k] + 1 === cur) { st[j - 1] = 2; edits.push({ ti: j - 1, ins: false, kind: omissionKind(j - 1, T) }); j--; }
           else break;
         }
-        out = { end, correct, edits, st, ins };
+        mark();
+        out = { end, correct, edits, st, ins, pmin, pmax };
       }
     } catch (e) { out = null; }
     alKey = v; alVal = out || positional(V, T);
     return alVal;
+  }
+  /* Results, "Keep in mind": up to 5 words of the model that are still wrong in the final copy, in text order, each with
+     what was typed, the right form and one short reason (accent, capital letter, punctuation, missing word, spelling). */
+  const bare = (x) => x.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const lettersOf = (x) => x.replace(/[^\p{L}\p{N}]/gu, '');
+  function wordFixes(v) {
+    const al = align(v || ''); if (!al || !al.pmin) return [];
+    const T = [...target], V = [...(v || '')], out = [], seen = new Set();
+    for (let a = 0; a < Math.min(al.end, T.length) && out.length < 5;) {
+      if (/\s/.test(T[a])) { a++; continue; }
+      let b = a; while (b < T.length && !/\s/.test(T[b])) b++;
+      const bad = (() => { for (let j = a; j < b; j++) if (al.st[j] === 2) return true; for (let j = a + 1; j < b; j++) if (al.ins.has(j)) return true; return false; })();
+      if (bad && b <= al.end) {
+        const want = T.slice(a, b).join(''), lo = al.pmin[a], hi = al.pmax[b];
+        const got = lo >= 0 && hi >= lo ? V.slice(lo, hi).join('').trim() : '';
+        if (got !== want && !seen.has(want + '|' + got)) {
+          seen.add(want + '|' + got);
+          let why;
+          if (!got) why = t('fixMissing');
+          else if (bare(got) === bare(want)) { const c = [...want].find((ch, x) => ch !== [...got][x] && bare(ch) !== ch) || [...want].find(ch => bare(ch) !== ch); why = c ? t('fixAccent')(c) : t('fixSpell'); }
+          else if (got.toLowerCase() === want.toLowerCase() || bare(got).toLowerCase() === bare(want).toLowerCase()) why = t('fixCase');
+          else if (lettersOf(got) === lettersOf(want)) why = t('fixPunct');
+          else why = t('fixSpell');
+          out.push({ got, want, why });
+        }
+      }
+      a = b;
+    }
+    return out;
   }
   function clsFor(j, al) {
     let cls = j < al.end ? (al.st[j] === 1 || al.st[j] === 3 ? 'o' : 'x') : 'p';
@@ -1956,6 +1996,7 @@ Modules[1] = (function TypingSprint() {
     else if (r.rank > 0) { setMime('victory'); say('victory'); }
     else { setMime('calm'); say(reason === 'time' ? 'plain' : 'done'); }
     r.at = new Date().toISOString(); r.title = SP()[exIndex].title; r.level = lvlOf(SP()[exIndex]);
+    r.fixes = quiet(() => wordFixes(prev), []) || [];
     setBusy(false); Results.show(1, r);
   }
 
@@ -2471,7 +2512,7 @@ Modules[3] = (function Reading() {
    (Tally only keeps them if the form has hidden fields with those names). pc_results counts results shown; pc_fb_last is the last
    time the learner opened the form or said "Not now". Never touches clocks, Accents, Coach or Results state. */
 const Feedback = (function () {
-  const CTX_BY_MOD = { 1: 'sprint', 2: 'improv', 3: 'reading' }, GAP = 5 * 864e5, FROM = 2;
+  const CTX_BY_MOD = { 1: 'sprint', 2: 'improv', 3: 'reading' }, GAP = 5 * 864e5, FROM = 1;   // public beta: ask from the 1st result (was 2), still at most every 5 days
   const ver = () => { const sc = document.querySelector('script[src*="app.js"]'), m = sc && /[?&]v=([\w.-]+)/.exec(sc.getAttribute('src') || ''); return m ? m[1] : ''; };
   const ready = () => /^https:\/\//.test(SITE.feedbackForm || '');
   function url(where) {

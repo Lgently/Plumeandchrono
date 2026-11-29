@@ -555,3 +555,15 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .masthead > .wrap > .tabs { grid-area: tabs; margin-top: 0 !important; justify-self: center; }
   .masthead > .wrap > .levelbar { grid-area: lvl; }
 }
+
+/* Sprint results: "Keep in mind" (up to 5 words still wrong in the final copy, with the right form and a short reason) */
+.fixes { border: 1px solid var(--pencil); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
+.fix-h { margin: 0; font-family: var(--serif); font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+.fix-lead { margin: 2px 0 8px; font-size: .86rem; color: var(--ink-soft); }
+.fix-list { list-style: none; margin: 0; padding: 0; }
+.fix-list li { display: flex; flex-direction: column; gap: 1px; padding: 7px 0; border-top: 1px dashed var(--pencil); }
+.fix-list li:first-child { border-top: 0; }
+.fix-pair { font-family: var(--serif); font-size: 1.05rem; overflow-wrap: anywhere; min-width: 0; }
+.fix-got { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--seal); text-decoration-thickness: 1px; }
+.fix-want { color: var(--quill); font-weight: 600; }
+.fix-why { font-size: .82rem; color: var(--ink-soft); }

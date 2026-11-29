@@ -407,3 +407,13 @@ Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_on
 **Acción primero (`?v=20261120p`).** En el Sprint, las cifras (PPM, precisión, puntaje) y los chips de errores pasaron debajo de los botones: antes de empezar están en 0, así el texto a copiar y la caja quedan arriba; durante la prueba no se mueven. En pantallas bajas (alto ≤ 800 px, ancho ≥ 601 px) el personaje, el texto modelo y la caja del Sprint son más compactos. En Expresión escrita la nota «La situación y los conectores aparecen al empezar» se une a la línea del modo de conectores. En Lectura, el chip «0/3 respondidas» se oculta hasta empezar. La introducción de cada modo usa hasta 92ch de ancho (2 líneas en tablet).
 
 **Encabezado bajo en horizontal (`?v=20261120p`).** Con ancho ≥ 601 px, alto ≤ 760 px y orientación horizontal (tablet acostada), el encabezado esconde el eslogan y achica logo y pestañas; desde 1100 px de ancho, logo, pestañas y herramientas comparten una fila (grilla con `display: contents`, sin tocar el HTML). A 1280 × 700 pasa de 173 a 101 px. Con 800 px de alto o más (lo que miden las pruebas de altura) el encabezado no cambia.
+
+## Resultados del Sprint: «A tener en cuenta» y opinión desde el 1.er resultado (`?v=20261120q`)
+
+| Responsabilidad | Dueño en el código | Qué previene |
+|---|---|---|
+| Lista de palabras | `wordFixes()` dentro de `TypingSprint`, con el camino de `align()` (`pmin` / `pmax`: posición escrita en cada borde del texto modelo) | Hasta 5 palabras del texto modelo que siguen mal en la copia final, en orden, sin repetir: lo escrito tachado, la forma correcta y un motivo corto (acento con la letra, mayúscula, puntuación o espacios, palabra omitida, ortografía). Solo cuenta hasta donde llegó la copia; los errores ya borrados no aparecen. Si `align()` usa el plan B posicional, no hay lista |
+| Dibujo | `Results` (rama del Sprint), `.fixes` en `style.css` | Título «Keep in mind» / «A tener en cuenta» / «À garder en tête» y una línea de ánimo; sin lista cuando la copia está perfecta |
+| Pedido de opinión | `Feedback` (`FROM = 1`) | Durante la beta abierta aparece desde el 1.er resultado; sigue con «Ahora no» y como mucho cada 5 días |
+
+Prueba: `tests/fixes_test.js` (14).
