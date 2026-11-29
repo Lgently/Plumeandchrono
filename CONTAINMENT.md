@@ -377,3 +377,17 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 110 palabras en los nuevos (los FR B2 anteriores conservan 90).
 - **Lectura:** de 750 a 900 caracteres, 3 preguntas (incluye una de deducción o postura), 4 opciones distintas y respuestas repartidas. Sin estudios ni datos científicos atribuidos; las opiniones se atribuyen a personas o grupos ficticios.
 - **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 742 IDs sin duplicados; ningún aviso del banco en la consola.
+
+## Banco: tanda 2, nivel C1 en FR, EN y ES (`?v=20261120o`)
+**Archivos modificados:** `exercises.js` (158 ejercicios nuevos) y este archivo. Ningún ID existente cambia; `app.js` no cambia.
+- **Cantidades:** cada idioma queda con 20 ejercicios C1 por modo. FR suma 18 Sprint (`fr_sp_c1_03`–`_20`), 14 Expresión escrita (`fr_c1_07`–`_20`) y 18 Lectura (`fr_rd_c1_03`–`_20`). EN y ES suman 18 Sprint (`_sp_c1_03`–`_20`), 18 Expresión escrita (`_c1_03`–`_20`) y 18 Lectura (`_rd_c1_03`–`_20`).
+- **Sprint:** de 520 a 620 caracteres, con las mismas reglas de caracteres que B1 y B2.
+- **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 120 palabras.
+- **Lectura:** de 900 a 1050 caracteres, 3 preguntas de 4 opciones distintas y respuestas repartidas. Escenarios ficticios situados en ciudades canadienses reales.
+- **Auditoría:** los nueve bloques de la tanda 2 (B1, B2 y C1 en FR, EN y ES) fueron auditados. Las correcciones de C1 están en `exercises.js` (EN `en_sp_c1_20`; ES 6 ejercicios; FR 3 ejercicios); no cambió ningún índice de respuesta.
+- **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 900 IDs sin duplicados.
+
+## Aviso de escenarios ficticios (`?v=20261120o`)
+**Archivos modificados:** `app.js` (solo el texto `m3intro`) y `terms.html`.
+- **Inicio de Lectura exprés:** `m3intro` suma una frase en EN, ES y FR que dice que los textos son situaciones ficticias creadas para practicar. Se cambió en el diccionario base y en los textos propios de las hojas EN y ES de `PRACTICE_SHEETS`, para que la frase aparezca con cualquier idioma de práctica.
+- **terms.html:** un párrafo nuevo en «Content / Contenido» (EN y ES): los hechos, las personas, las organizaciones y las cifras son inventados, aunque algunos textos transcurren en ciudades reales de Canadá. Fecha de actualización: 29 de noviembre de 2026. La página todavía no tiene versión en francés.
