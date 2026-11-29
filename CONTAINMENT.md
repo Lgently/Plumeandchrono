@@ -360,3 +360,34 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Resultados del Sprint en modo demo:** sin formulario de seudónimo ni tabla; solo el aviso y el botón «Ver mis mejores puntajes», que abre la hoja. Como no se llama a `LB.rows()`, ya no se crea `pc_week` con filas de muestra.
 - **Con `LB.live`** todo sigue igual que antes (Top 20 por nivel, seudónimo, reglas). Los datos guardados (`pc_week`, `pc_mine`, `pc_nick`) no se borran; solo dejan de mostrarse en modo demo.
 - **Textos nuevos en EN, ES y FR:** `lbSoon`, `lbSeeMine`, `lbMineLocal`.
+
+## Banco: tanda 2, nivel B1 en FR, EN y ES (`?v=20261120o`)
+**Archivos modificados:** `exercises.js` (148 ejercicios nuevos), `index.html` (`?v=`) y este archivo. Ningún ID existente cambia y no se elimina ni se corrige ningún ejercicio; `app.js` no cambia.
+- **Cantidades:** cada idioma queda con 20 ejercicios B1 por modo. FR suma 16 Sprint (`fr_sp_b1_05`–`_20`), 15 Expresión escrita (`fr_b1_06`–`_20`) y 17 Lectura (`fr_rd_b1_04`–`_20`). EN y ES suman 16 Sprint (`_sp_b1_05`–`_20`), 17 Expresión escrita (`_b1_04`–`_20`) y 17 Lectura (`_rd_b1_04`–`_20`).
+- **Sprint:** de 420 a 480 caracteres. EN usa solo ASCII más ’; FR usa solo ' y « »; ningún idioma usa comillas curvas.
+- **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 90 palabras en los nuevos (los FR anteriores conservan 80).
+- **Lectura:** de 600 a 750 caracteres, 3 preguntas de 4 opciones distintas, respuestas repartidas entre las 4 posiciones y un `why` tomado del texto. Precios y datos ficticios situados en una ciudad.
+- **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 590 IDs sin duplicados; ningún aviso del banco en la consola en FR, EN ni ES.
+- **Revisión:** exportación en la carpeta del proyecto `banco-tanda2/exportacion/`.
+
+## Banco: tanda 2, nivel B2 en FR, EN y ES (`?v=20261120o`)
+**Archivos modificados:** `exercises.js` (152 ejercicios nuevos) y este archivo. Ningún ID existente cambia; `app.js` no cambia.
+- **Cantidades:** cada idioma queda con 20 ejercicios B2 por modo. FR suma 18 Sprint (`fr_sp_b2_03`–`_20`), 15 Expresión escrita (`fr_b2_06`–`_20`) y 17 Lectura (`fr_rd_b2_04`–`_20`). EN y ES suman 17 Sprint (`_sp_b2_04`–`_20`), 17 Expresión escrita (`_b2_04`–`_20`) y 17 Lectura (`_rd_b2_04`–`_20`).
+- **Sprint:** de 480 a 560 caracteres, con las mismas reglas de caracteres que B1.
+- **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 110 palabras en los nuevos (los FR B2 anteriores conservan 90).
+- **Lectura:** de 750 a 900 caracteres, 3 preguntas (incluye una de deducción o postura), 4 opciones distintas y respuestas repartidas. Sin estudios ni datos científicos atribuidos; las opiniones se atribuyen a personas o grupos ficticios.
+- **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 742 IDs sin duplicados; ningún aviso del banco en la consola.
+
+## Banco: tanda 2, nivel C1 en FR, EN y ES (`?v=20261120o`)
+**Archivos modificados:** `exercises.js` (158 ejercicios nuevos) y este archivo. Ningún ID existente cambia; `app.js` no cambia.
+- **Cantidades:** cada idioma queda con 20 ejercicios C1 por modo. FR suma 18 Sprint (`fr_sp_c1_03`–`_20`), 14 Expresión escrita (`fr_c1_07`–`_20`) y 18 Lectura (`fr_rd_c1_03`–`_20`). EN y ES suman 18 Sprint (`_sp_c1_03`–`_20`), 18 Expresión escrita (`_c1_03`–`_20`) y 18 Lectura (`_rd_c1_03`–`_20`).
+- **Sprint:** de 520 a 620 caracteres, con las mismas reglas de caracteres que B1 y B2.
+- **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 120 palabras.
+- **Lectura:** de 900 a 1050 caracteres, 3 preguntas de 4 opciones distintas y respuestas repartidas. Escenarios ficticios situados en ciudades canadienses reales.
+- **Auditoría:** los nueve bloques de la tanda 2 (B1, B2 y C1 en FR, EN y ES) fueron auditados. Las correcciones de C1 están en `exercises.js` (EN `en_sp_c1_20`; ES 6 ejercicios; FR 3 ejercicios); no cambió ningún índice de respuesta.
+- **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 900 IDs sin duplicados.
+
+## Aviso de escenarios ficticios (`?v=20261120o`)
+**Archivos modificados:** `app.js` (solo el texto `m3intro`) y `terms.html`.
+- **Inicio de Lectura exprés:** `m3intro` suma una frase en EN, ES y FR que dice que los textos son situaciones ficticias creadas para practicar. Se cambió en el diccionario base y en los textos propios de las hojas EN y ES de `PRACTICE_SHEETS`, para que la frase aparezca con cualquier idioma de práctica.
+- **terms.html:** un párrafo nuevo en «Content / Contenido» (EN y ES): los hechos, las personas, las organizaciones y las cifras son inventados, aunque algunos textos transcurren en ciudades reales de Canadá. Fecha de actualización: 29 de noviembre de 2026. La página todavía no tiene versión en francés.
