@@ -460,4 +460,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .plang-btn { width: 32px; height: 32px; font-size: .7rem; }
   .lvl-opts { gap: 4px; }
   .levelbar .lvl { padding: 3px 8px; font-size: .78rem; min-height: 34px; }
+  .masthead .pill-group button { padding: 4px 6px; min-height: 32px; font-size: .72rem; }   /* EN | ES | FR interface buttons fit beside the tagline */
+  .masthead > .wrap > .flex { gap: 8px; }
+  .masthead #boardBtn { padding-left: 10px; padding-right: 10px; }
 }
