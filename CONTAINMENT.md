@@ -417,3 +417,5 @@ Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_on
 | Pedido de opinión | `Feedback` (`FROM = 1`) | Durante la beta abierta aparece desde el 1.er resultado; sigue con «Ahora no» y como mucho cada 5 días |
 
 Prueba: `tests/fixes_test.js` (14).
+
+**Tono amable en los resultados (`?v=20261120r`).** Los tres modos usan el mismo título: «Keep in mind» / «A tener en cuenta» / «À garder en tête» (Sprint: lista de palabras; Expresión escrita: antes «Devolución»; Lectura: antes «corrección»). En Lectura, una respuesta no acertada se marca con → en vez de ✗ y la línea dice «La respuesta era». Las observaciones de Expresión escrita dicen qué lleva tilde en vez de qué falta, y el mensaje para un resultado bajo invita a leer las explicaciones.
