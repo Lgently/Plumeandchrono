@@ -49,7 +49,7 @@ const I18N = {
     lvlFallback: (l) => `No ${l} exercises here yet. Showing all levels.`,
     lvlNoBank: 'No exercises in this mode yet.',
     lvlBusy: 'Finish or restart the current run to change level.',
-    wAria: 'Welcome', wBeta: 'Public Beta · Testing Version', wGuide: 'Guide', wGuideAria: 'Open the welcome guide',
+    wAria: 'Welcome', wHello: 'Welcome to', wBeta: 'Public Beta · Testing Version', wGuide: 'Guide', wGuideAria: 'Open the welcome guide',
     wIntro: 'Train your typing speed with real accents, timed written expression and speed reading in English, French and Spanish. No account, no subscription.',
     wStep1: '1. Choose the language you want to practice', wStep2: '2. Choose your current level', wStart: 'Start practicing →',
     wTest: (fb) => `This is an open testing phase. After a few minutes of practice, please share your opinion with the ${fb} button at the bottom of the page so we can keep improving the experience.`,
@@ -212,7 +212,7 @@ const I18N = {
     lvlFallback: (l) => `Aún no hay ejercicios ${l} aquí. Se muestran todos los niveles.`,
     lvlNoBank: 'Aún no hay ejercicios en este modo.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
-    wAria: 'Bienvenida', wBeta: 'Beta pública · Versión de prueba', wGuide: 'Guía', wGuideAria: 'Abrir la guía de bienvenida',
+    wAria: 'Bienvenida', wHello: 'Te damos la bienvenida a', wBeta: 'Beta pública · Versión de prueba', wGuide: 'Guía', wGuideAria: 'Abrir la guía de bienvenida',
     wIntro: 'Entrena tu velocidad de tipeo con acentos reales, la expresión escrita cronometrada y la lectura rápida en inglés, francés y español. Sin cuentas ni suscripciones.',
     wStep1: '1. Elige el idioma que quieres practicar', wStep2: '2. Elige tu nivel actual', wStart: 'Empezar a practicar →',
     wTest: (fb) => `Estamos en una fase de prueba abierta. Después de practicar unos minutos, cuéntanos tu opinión con el botón ${fb} al pie de la página para seguir mejorando la experiencia.`,
@@ -375,7 +375,7 @@ const I18N = {
     lvlFallback: (l) => `Pas encore d’exercices ${l} ici. Tous les niveaux sont affichés.`,
     lvlNoBank: 'Pas encore d’exercices dans ce mode.',
     lvlBusy: 'Terminez ou recommencez l’exercice en cours pour changer de niveau.',
-    wAria: 'Bienvenue', wBeta: 'Bêta publique · Version de test', wGuide: 'Guide', wGuideAria: 'Ouvrir le guide de bienvenue',
+    wAria: 'Bienvenue', wHello: 'Bienvenue sur', wBeta: 'Bêta publique · Version de test', wGuide: 'Guide', wGuideAria: 'Ouvrir le guide de bienvenue',
     wIntro: 'Entraînez votre vitesse de frappe avec de vrais accents, l’expression écrite chronométrée et la lecture rapide en anglais, en français et en espagnol. Sans compte ni abonnement.',
     wStep1: '1. Choisissez la langue que vous voulez pratiquer', wStep2: '2. Choisissez votre niveau actuel', wStart: 'Commencer à pratiquer →',
     wTest: (fb) => `Nous sommes en phase de test ouverte. Après quelques minutes de pratique, donnez-nous votre avis avec le bouton ${fb} en bas de la page pour nous aider à améliorer l’expérience.`,
@@ -2519,7 +2519,7 @@ const Welcome = (function () {
     const lv = ['all'].concat(LEVELS).map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
     b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
       <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
-      <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="brand-name" id="wTitle">Plume <em>&amp;</em> Chrono</h2></div>
+      <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
       <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
       <div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>
       <div class="w-step"><h3 class="w-h">${esc(t('wStep2'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>

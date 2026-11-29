@@ -473,7 +473,14 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-beta { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--pencil); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
 .w-ui button { min-height: 34px; padding: 4px 10px; font-size: .76rem; }
 .w-brand { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--ink); }
-.w-brand .brand-name { margin: 0; font-size: 1.6rem; }
+.w-title { margin: 0; font-weight: inherit; display: flex; flex-direction: column; }
+.w-hello { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--ink-soft); line-height: 1.2; }
+.w-brand .brand-name { margin: 0; font-size: 1.6rem; line-height: 1.15; }
+/* Soft entrance: the veil fades in, the card rises a few pixels (no motion when the device asks for reduced motion). */
+@keyframes w-veil { from { opacity: 0; } to { opacity: 1; } }
+@keyframes w-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.welcome-scrim:not([hidden]) { animation: w-veil .32s ease-out both; }
+.welcome-scrim:not([hidden]) .sheet.welcome { animation: w-rise .42s cubic-bezier(.2,.7,.2,1) .06s both; }
 .w-intro { margin: 8px 0 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
 .w-step { margin-top: 16px; }
 .w-h { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 1rem; color: var(--ink); }
