@@ -107,7 +107,7 @@
       </div>
       <div class="formula-box"><div class="formula-note" data-i18n="m1formulaNote">Accuracy weighs more than speed.</div></div>
     </div>
-    <p class="work" style="margin:8px 0 14px;color:var(--ink-soft);font-size:.93rem;max-width:68ch;" data-i18n="m1intro">Copy the French text exactly.</p>
+    <p class="work intro" data-i18n="m1intro">Copy the French text exactly.</p>
 
     <!-- Coach: reactive mime + bubble + clock (the header mime stays calm) -->
     <div class="coach">
@@ -121,18 +121,6 @@
     <div class="timebar mt-3" id="timebar"><i id="timefill"></i></div>
 
     <div class="work" id="m1work">
-    <div class="stats mt-3">
-      <div class="stat"><div class="k" data-i18n="wpm">WPM</div><div class="v" id="sWpm">0</div></div>
-      <div class="stat"><div class="k" data-i18n="acc">Accuracy</div><div class="v"><span id="sAcc">100</span><small>%</small></div></div>
-      <div class="stat"><div class="k" data-i18n="score">Score</div><div class="v" id="sScore" style="color:var(--quill)">0</div></div>
-    </div>
-    <div class="chips mt-2">
-      <span class="chip" id="cAccent"><span data-i18n="eAccent">Accents</span> · <b id="nAccent">0</b></span>
-      <span class="chip" id="cSpace"><span data-i18n="eSpace">Space before ? ! : ;</span> · <b id="nSpace">0</b></span>
-      <span class="chip" id="cOther"><span data-i18n="eOther">Other</span> · <b id="nOther">0</b></span>
-      <button type="button" class="chip qc-btn" id="qcBtn" aria-pressed="false"><span class="qc-dot" aria-hidden="true"></span><span id="qcLabel">Quebec typography</span></button>
-    </div>
-
     <!-- Source text -->
     <div class="flex items-center justify-between gap-2 mt-4 mb-2">
       <div class="source-title" id="srcTitle">—</div>
@@ -162,6 +150,19 @@
       <button type="button" class="btn alt" id="restartBtn" data-i18n="restart">Restart</button>
       <button type="button" class="btn alt" id="nextBtn" data-i18n="next">New text</button>
     </div>
+    <!-- Live numbers and error chips sit under the field (v=20261120p): before a run they are all 0, so the text to copy and the field come first. -->
+    <div class="stats mt-4">
+      <div class="stat"><div class="k" data-i18n="wpm">WPM</div><div class="v" id="sWpm">0</div></div>
+      <div class="stat"><div class="k" data-i18n="acc">Accuracy</div><div class="v"><span id="sAcc">100</span><small>%</small></div></div>
+      <div class="stat"><div class="k" data-i18n="score">Score</div><div class="v" id="sScore" style="color:var(--quill)">0</div></div>
+    </div>
+    <div class="chips mt-2">
+      <span class="chip" id="cAccent"><span data-i18n="eAccent">Accents</span> · <b id="nAccent">0</b></span>
+      <span class="chip" id="cSpace"><span data-i18n="eSpace">Space before ? ! : ;</span> · <b id="nSpace">0</b></span>
+      <span class="chip" id="cOther"><span data-i18n="eOther">Other</span> · <b id="nOther">0</b></span>
+      <button type="button" class="chip qc-btn" id="qcBtn" aria-pressed="false"><span class="qc-dot" aria-hidden="true"></span><span id="qcLabel">Quebec typography</span></button>
+    </div>
+
 
     </div>
   </section>

@@ -2081,14 +2081,13 @@ Modules[2] = (function Improv() {
         <span class="eyebrow" data-i18n="m2connModeLabel"></span>
         <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button></div>
       </div>
-      <p class="pre-note mt-2" id="m2modeHint"></p>
+      <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickTurn"></span><select class="conn-select" id="m2pickTurn" lang="${PL}"></select></label>
       </div>
-      <div class="flex flex-wrap items-center gap-3 mt-4">
-        <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button>
-        <span class="pre-note" data-i18n="m2preNote"></span></div></div>
+      <div class="flex flex-wrap items-center gap-3 mt-3">
+        <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button></div></div>
     <div id="m2body" class="work" hidden>
       <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>

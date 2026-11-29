@@ -403,3 +403,5 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 | Foco y desplazamiento | `Welcome` | El foco queda dentro de la tarjeta (Tab cicla), vuelve al botón Empezar del Sprint o a la pestaña abierta al cerrar; la página no se desplaza detrás (`.w-lock`) |
 
 Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_onboarding_done = "1"` para que la tarjeta no tape la app; `ml_test.js` ahora espera inglés como práctica por defecto y prueba el cambio EN → FR con el botón real.
+
+**Acción primero (`?v=20261120p`).** En el Sprint, las cifras (PPM, precisión, puntaje) y los chips de errores pasaron debajo de los botones: antes de empezar están en 0, así el texto a copiar y la caja quedan arriba; durante la prueba no se mueven. En pantallas bajas (alto ≤ 800 px, ancho ≥ 601 px) el personaje, el texto modelo y la caja del Sprint son más compactos. En Expresión escrita la nota «La situación y los conectores aparecen al empezar» se une a la línea del modo de conectores. En Lectura, el chip «0/3 respondidas» se oculta hasta empezar. La introducción de cada modo usa hasta 92ch de ancho (2 líneas en tablet).
