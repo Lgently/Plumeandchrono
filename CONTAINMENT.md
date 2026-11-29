@@ -356,7 +356,7 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 
 ## Ranking en modo demo: sin filas de ejemplo (`?v=20261120n`)
 **Archivos modificados:** `app.js` (solo la vista del ranking), `tests/ranking_test.js` y este archivo. `LB`, `LocalStore`, `SupabaseStore`, `Board` y las reglas de `LB.check` no cambian.
-- **Mientras `LB.live` es falso** (sin Supabase): la hoja del ranking ya no muestra el Top 20, las pastillas de nivel ni las filas de ejemplo; muestra «Ranking público: próximamente.» y debajo la lista existente de los 10 mejores puntajes propios (`pc_runs`). El rótulo «Top 20 semanal» de la hoja se oculta.
+- **Mientras `LB.live` es falso** (sin Supabase): la hoja del ranking ya no muestra el Top 20, las pastillas de nivel ni las filas de ejemplo; muestra «Ranking público: próximamente.» y debajo la lista existente de los 10 mejores puntajes propios (`pc_runs`). El rótulo «Top 20 semanal» y las «Reglas del ranking» de la hoja (que hablan del Top 20 y de las filas «ejemplo») se ocultan.
 - **Resultados del Sprint en modo demo:** sin formulario de seudónimo ni tabla; solo el aviso y el botón «Ver mis mejores puntajes», que abre la hoja. Como no se llama a `LB.rows()`, ya no se crea `pc_week` con filas de muestra.
 - **Con `LB.live`** todo sigue igual que antes (Top 20 por nivel, seudónimo, reglas). Los datos guardados (`pc_week`, `pc_mine`, `pc_nick`) no se borran; solo dejan de mostrarse en modo demo.
 - **Textos nuevos en EN, ES y FR:** `lbSoon`, `lbSeeMine`, `lbMineLocal`.

@@ -920,7 +920,7 @@ const Board = {
     quiet(() => (o && document.contains(o) ? o : $('boardBtn')).focus({ preventScroll: true }));
   },
   paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName());
-    const eb = document.querySelector('#boardSheet [data-i18n="boardEyebrow"]'); if (eb) eb.hidden = !LB.live; },   // "Spanish ranking" / "Ranking de español"; no "Weekly Top 20" eyebrow while the public ranking is not live
+    document.querySelectorAll('#boardSheet [data-i18n="boardEyebrow"], #boardSheet [data-i18n="rulesTitle"], #rulesList').forEach(el => { el.hidden = !LB.live; }); },   // the public-ranking eyebrow and rules (Top 20, "example" rows) only when the ranking is live   // "Spanish ranking" / "Ranking de español"
   refresh() { Board.paintLang(); Board.render(); LBView.sheet(); }
 };
 $('boardBtn').addEventListener('click', Board.open);
