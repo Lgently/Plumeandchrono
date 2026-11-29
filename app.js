@@ -801,22 +801,24 @@ const CHAR_PARTS = {
       <path d="M31.6 12.7 l.6 -3.1" stroke-width="1.4"/>
       <path d="M18.4 23.9 C26 25.4 39 24.7 45.4 22.2" stroke="${PAPER_FILL}" stroke-width=".6" stroke-dasharray="1 1.4"/>
     </g>`,
-    marks: `<path d="M26.6 39.6 v2.4 M37.4 39.6 v2.4" stroke-width=".9"/>
-    <circle cx="39.6" cy="45.2" r=".55" fill="currentColor" stroke="none"/>`
+    marks: `<circle cx="24.4" cy="41.2" r="2.7" fill="currentColor" fill-opacity=".2" stroke="none"/>
+    <circle cx="39.6" cy="41.2" r="2.7" fill="currentColor" fill-opacity=".2" stroke="none"/>
+    <path d="M25 39.2 q-1.5 2.7 0 4.5 q1.5 -1.8 0 -4.5 Z M39 39.2 q-1.5 2.7 0 4.5 q1.5 -1.8 0 -4.5 Z" fill="currentColor" stroke-width=".5"/>`
   },
   en: {
     label: 'Statesman',
-    back: `<path d="M17.6 40 C14.6 27 18.4 13.4 32 13.4 C45.6 13.4 49.4 27 46.4 40" fill="${PAPER_FILL}" stroke-width="1.1"/>
-    <path d="M46.4 40 q2.6 3.4 .4 6.8 M47.2 46.8 l2.4 1.6 M47.2 46.8 l1 2.6" stroke-width=".9"/>`,
+    back: `<path d="M17.4 40 C14.4 27 18.4 13 32 13 C45.6 13 49.6 27 46.6 40" fill="${PAPER_FILL}" stroke-width="1.1"/>
+    <path d="M45.4 40 C49.2 43 50 48 48.2 52.4 C47 55 45.4 55.6 44.2 54.6 C45.2 51.4 45 46.4 43 43.4 Z" fill="currentColor" stroke-width=".8"/>
+    <path d="M41.6 49.6 C44.6 47.6 47.8 47.4 49.6 49.6 C47.6 51.8 44.6 52 42.4 50.6 Z M49.6 49.6 C52.2 48.2 54 49.6 54.2 52.2 C51.6 52.4 50 51.4 49.6 49.6 Z" fill="currentColor" stroke-width=".6"/>`,
     collar: `<path d="M17 62 L25.4 54 M47 62 L38.6 54" stroke-width="1"/>
-    <path d="M27.6 54.6 q4.4 2.6 8.8 0" stroke-width="1"/>
-    <path d="M32 56 q-2.6 1.8 0 3.4 q2.6 1.6 0 3.4 M32 56 q2.6 1.8 0 3.4" stroke-width=".8"/>`,
-    top: `<path d="M19.6 30 C18.8 19.4 24.4 14.4 32 14.4 C39.6 14.4 45.2 19.4 44.4 30 C42.6 24.8 37.8 22.4 32 23.2 C26.2 22.4 21.4 24.8 19.6 30 Z" fill="${PAPER_FILL}" stroke-width="1.15"/>
-    <path d="M24.6 18.6 q1.8 -1.4 3.6 0 q1.9 -1.4 3.8 0 q1.9 -1.4 3.8 0 q1.8 -1.4 3.6 0" stroke-width=".7"/>
-    <ellipse cx="17.6" cy="31.2" rx="3.1" ry="2.1" fill="${PAPER_FILL}" stroke-width="1"/>
-    <ellipse cx="17.6" cy="36.4" rx="3.1" ry="2.1" fill="${PAPER_FILL}" stroke-width="1"/>
-    <ellipse cx="46.4" cy="31.2" rx="3.1" ry="2.1" fill="${PAPER_FILL}" stroke-width="1"/>
-    <ellipse cx="46.4" cy="36.4" rx="3.1" ry="2.1" fill="${PAPER_FILL}" stroke-width="1"/>`,
+    <path d="M27.6 54.6 q4.4 2.6 8.8 0" stroke-width="1"/>`,
+    top: `<path d="M18.8 33 C17.6 19.4 24.2 13.6 32 13.6 C39.8 13.6 46.4 19.4 45.2 33 C43.8 25.6 38.6 22.6 32 23.4 C25.4 22.6 20.2 25.6 18.8 33 Z" fill="currentColor" stroke-width="1"/>
+    <path d="M25.4 16.6 C23.4 19.2 22.6 22 22.6 25 M30 15.2 C27.8 18 27 21.4 27.2 24 M35 15.2 C36.6 18 37.2 21 37 23.6 M39.4 16.6 C41 19 41.6 21.6 41.4 24.6" stroke="${PAPER_FILL}" stroke-width=".6"/>
+    <circle cx="17.2" cy="33.6" r="4.1" fill="currentColor" stroke-width=".9"/>
+    <circle cx="16.8" cy="40.6" r="3.3" fill="currentColor" stroke-width=".9"/>
+    <circle cx="46.8" cy="33.6" r="4.1" fill="currentColor" stroke-width=".9"/>
+    <circle cx="47.2" cy="40.6" r="3.3" fill="currentColor" stroke-width=".9"/>
+    <path d="M18.4 32.4 q-2.2 .6 -1.6 2.6 q1.8 .8 2.4 -.8 M18 39.8 q-1.8 .4 -1.2 2 q1.4 .4 1.8 -.8 M45.6 32.4 q2.2 .6 1.6 2.6 q-1.8 .8 -2.4 -.8 M46 39.8 q1.8 .4 1.2 2 q-1.4 .4 -1.8 -.8" stroke="${PAPER_FILL}" stroke-width=".5"/>`,
     marks: ''
   },
   es: {
@@ -826,8 +828,9 @@ const CHAR_PARTS = {
     <path d="M27.6 53.2 L32 57.4 L36.4 53.2" stroke-width=".9"/>
     <rect x="37.8" y="56" width="5.2" height="5" rx=".6" stroke-width=".9"/>
     <path d="M37.8 57.6 h5.2" stroke-width=".7"/>`,
-    top: `<path d="M19.4 31 C18.4 19.6 24.6 14.8 32.4 14.9 C40.2 15 45.6 19.8 44.6 31 C43.8 26.4 41.6 23.2 38 21.6 C33.6 24.2 26.4 24.4 21.8 25.6 C20.6 27.2 19.8 29 19.4 31 Z" fill="currentColor" stroke-width="1"/>
-    <path d="M38 21.6 C36.4 19.2 34.2 17 31.4 15.6" stroke="${PAPER_FILL}" stroke-width=".6"/>`,
+    top: `<path d="M18.6 33 C17.2 19.8 24 13.8 33 14 C41.6 14.2 47 19.6 45.4 33 C44.6 28 42.6 24.6 39.6 22.8 C34.6 25.8 26.6 25.6 21.6 27.4 C20 28.8 19 30.8 18.6 33 Z" fill="currentColor" stroke-width="1"/>
+    <path d="M18.8 22 C20.6 17.8 25 15.6 29.4 15.2 C26.4 15.8 23.2 17.8 21.4 20.8 C18.8 21 17.6 21.6 18.8 22 Z" fill="currentColor" stroke-width=".8"/>
+    <path d="M39.6 22.8 C38 20 35.4 17.6 32.2 16.2 M44 19.4 C42.2 17.2 39.8 15.8 37.4 15.2" stroke="${PAPER_FILL}" stroke-width=".6"/>`,
     marks: ''
   }
 };
@@ -853,7 +856,8 @@ function charSVG(uid, who) {
     <!-- 1 · calm -->
     <g class="st st-calm" stroke-width="1.1">
       <path d="M23.4 30.6 q3 -1.6 6.2 -.2 M34.4 30.4 q3.2 -1.4 6.2 .2"/>
-      <path d="M24.6 35 q2 1.4 4 0 M35.4 35 q2 1.4 4 0"/>
+      <circle cx="26.7" cy="35" r="1.2" fill="currentColor" stroke="none"/>
+      <circle cx="37.3" cy="35" r="1.2" fill="currentColor" stroke="none"/>
       <path d="M28.4 45.2 q3.6 2.2 7.2 0"/>
     </g>
     <!-- 2 · typing (focused, eyes down) -->
