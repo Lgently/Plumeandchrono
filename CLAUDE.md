@@ -14,12 +14,14 @@ App web de calentamiento diario para exámenes de francés en computadora (estil
 ## Documentación de referencia
 
 - `CONTAINMENT.md`: mapa de responsabilidades por módulo. Léelo antes de cambiar la lógica.
-- `DEPLOY.md`: proceso de subida a Hostinger y checklist de prueba en tablet Android.
+- `DEPLOY.md`: cómo se publica (GitHub Pages desde `main`) y checklist de prueba en tablet Android.
 
 ## Despliegue
 
-- La publicación es **manual** en Hostinger (`public_html`). No hay pipeline automático.
-- Antes de subir archivos nuevos, cambia el valor de `?v=` en las 4 líneas de `index.html`. Así la tablet no mezcla archivos viejos y nuevos.
+- La app se publica con **GitHub Pages desde la rama `main`**. No hay build ni subida manual de archivos: lo que entra en `main` queda publicado.
+- Por eso, **fusionar un PR en `main` equivale a publicar** y necesita mi OK explícito. El trabajo se hace en ramas y PR.
+- Hostinger solo tiene registrado el dominio (DNS). No se suben archivos a Hostinger.
+- Antes de fusionar archivos nuevos en `main`, el valor de `?v=` en las 4 líneas de `index.html` debe ser nuevo (distinto del publicado). Así la tablet no mezcla archivos viejos y nuevos.
 - No ejecutes ni sugieras comandos de despliegue sin que yo lo pida explícitamente.
 
 ## Secretos y configuración

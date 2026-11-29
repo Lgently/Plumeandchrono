@@ -320,3 +320,43 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Privacidad y Términos:** enlaces «Privacidad · Términos» en el pie (`privacyLink`, `termsLink`). La política explica qué queda en el dispositivo, el formulario de Tally, las dos casillas, la baja (enlace en cada email o escribiendo a lifeandgently@gmail.com, en 10 días hábiles, CASL) y los servicios que cargan la página. Conviene una revisión legal antes de activar plume.lifeandgently.com.
 - **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado, puntaje, `LB.check`, `Timers.clearAll()` e IDs de `exercises.js`.
 - **Qué revisar en la tablet:** el botón del pie abre Tally en otra pestaña; en el 2.º resultado aparece el aviso y «Ahora no» lo oculta; los enlaces de Privacidad y Términos abren y vuelven a la app.
+
+## Encabezado compacto, Cambio B de la Etapa 1 (`?v=20261120l`)
+**Archivos modificados:** `index.html` (lista `#lvlSelect`, etiqueta «Practicar» visible y `?v=`), `app.js`, `style.css`, `tests/ml_test.js` y este archivo. No cambian `exercises.js` ni `audio.js`.
+- **Celular (hasta 600 px): 135 px** (antes 230). Fila 1: isotipo de 30 px, nombre sin eslogan, EN | ES más chico y discreto (el idioma activo con fondo azul claro), audio y Ranking como botones redondos de 36 px (Ranking solo con el ícono; su `aria-label` dice «Ranking semanal»). Fila 2: las tres pestañas. Fila 3: «Practicar» FR · EN · ES y el nivel como lista nativa `#lvlSelect` («Nivel: Todos», «Nivel: B1»…).
+- **Desde 601 px:** eslogan y chips de nivel como antes. «Practicar» ahora se ve también aquí; para que todo entre en una línea, entre 601 y 820 px los chips y los botones FR · EN · ES son un poco más chicos. Alturas: 163 px a 601 y 800 px, 165 px a 1280 px.
+- **Hasta 340 px:** se ocultan el isotipo y la palabra «Practicar» (sigue para lectores de pantalla), para que no haya scroll lateral.
+- **Lógica:** `pickLevel(level)` es el único camino para cambiar de nivel, desde los chips o desde la lista. `Levels.paint()` sincroniza los dos y traduce las opciones de la lista; `applyLang()` lo llama. `setBusy()` bloquea también la lista durante una prueba.
+- **Modo II renombrado:** «Improvisación» pasa a **«Expresión escrita»** (EN «Written Expression») en la pestaña larga, el título del módulo, el aviso de módulo próximo y la sugerencia de «¿Seguimos practicando?». En celular la pestaña corta dice «Expresión» (EN «Writing»), para que las tres entren en una línea a 320–412 px. La clave interna sigue siendo `improv` (código, `pc_*`, parámetros de Tally como `mode=improv`). El eslogan «Improvisa con soltura» no cambia.
+- **Pruebas:** `tests/ml_test.js` comprueba las alturas nuevas, que en celular se vea la lista y no los chips ni el eslogan (y al revés desde 601), que no haya scroll lateral, que las tres pestañas tengan la misma altura en una línea y que la lista cambie el nivel, lo guarde y se bloquee durante una prueba.
+- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, `Timers.clearAll()`, puntaje e IDs de `exercises.js`.
+- **Qué revisar en la tablet y el celular:** vertical y horizontal, EN y ES, los tres idiomas de práctica: que el nombre no choque con EN | ES, que la lista de nivel cambie el ejercicio y que no haya scroll lateral.
+- **Corrección (auditoría de lanzamiento):** el Sprint en inglés no terminaba solo aunque el texto estuviera perfecto. Dos textos EN (A1) usan el apóstrofo curvo ’, y lo que se escribe pasa por `norm()`, que lo convierte en '. Por eso `v === target` nunca se cumplía y aparecía «Corrige lo que está en rojo» sin nada en rojo. Ahora también termina cuando la alineación llega al final sin marcas (`al.edits` vacío), con las mismas reglas que los colores: apóstrofos equivalentes en inglés y espacio opcional antes de ? ! : ; en modo Quebec. Prueba nueva en `tests/ml_test.js`.
+
+## Banco: tanda 1 en francés, inglés y español (`?v=20261120m`)
+**Archivos modificados:** `exercises.js` (solo datos), `index.html` (`?v=`) y este archivo. El motor (`app.js`) no cambia.
+- **A1 y A2 llegan a 20 ejercicios por modo en los tres idiomas de práctica** (Sprint, Expresión escrita y Lectura). Son 310 ítems nuevos: FR 102, EN 104 y ES 104. Los IDs siguen la numeración existente (`fr_sp_a1_03…`, `en_rd_a2_04…`, `es_a1_03…`) y no se renombró ninguno.
+- **Reglas de escritura de los Sprints:** en inglés, solo ASCII más el apóstrofo curvo ’ (no hay barra de acentos, por eso «cafe» y «resume»); en ningún idioma se usan comillas curvas “ ”, que `norm()` no convierte. El español usa las teclas de su barra (á é í ó ú ü ñ ¿ ¡).
+- **Lecturas:** 3 preguntas, 4 opciones distintas, respuestas repartidas entre las 4 posiciones (la app además las mezcla) y un `why` citado del texto.
+- **Comprobado:** `tests/ml_test.js` (169) y `tests/ranking_test.js` (21) en verde, ningún aviso del banco en la consola, y los 120 Sprints A1/A2 de los tres idiomas cargan por ID y terminan solos al escribirlos exactos.
+- **Revisión:** los textos para revisar están en la carpeta del proyecto `banco-tanda1/` (`tanda1_fr.md`, `tanda1_en.md`, `tanda1_es.md`), con `PROMPT_AUDITORIA.md` para auditarlos con otras IA.
+
+## Banco: correcciones finales de la tanda 1 en francés (`?v=20261120n`)
+**Archivos modificados:** `exercises.js` (13 lecturas FR, por ID), `app.js` (solo el texto `m2intro` en EN y ES), `index.html` (`?v=`) y este archivo. Ningún ID cambia y no se elimina ningún ejercicio; inglés y español no cambian.
+- **Expresión escrita:** la explicación aclara que los 4 minutos son la primera etapa de un texto más largo y que no hace falta completar toda la consigna. Tiempos, objetivos de palabras y consignas individuales sin cambios.
+- **Sprint:** sin cambios de motor. Comprobado que el reloj arranca con la primera letra, que ’ y ' valen lo mismo (la entrada pasa por `norm()` y los textos FR usan solo '), que una tilde faltante se marca y que no hay caracteres invisibles ni errores de codificación.
+
+## Interfaz en francés: tercer idioma de interfaz (`?v=20261120n`)
+**Archivos modificados:** `app.js`, `index.html` (botón FR), `style.css` (solo el encabezado de 601 a 820 px), `tests/i18n_test.js` (nuevo) y este archivo. Ningún ejercicio, ID, algoritmo, temporizador ni objetivo cambia.
+- **Idioma de interfaz (`pc_lang` = `en` | `es` | `fr`)**, independiente del idioma de práctica (`pc_plang`). `I18N.fr` tiene las 263 claves de `en`/`es`, incluidas las funciones, las listas y los grupos `say`, `say2`, `say3`, `rvReason` y `lbErr`. Cualquier otro valor guardado sigue cayendo en inglés.
+- **Textos que nombran el idioma de práctica:** cada hoja de `PRACTICE_SHEETS` tiene `name.fr`, y las hojas `en` y `es` tienen `ui.fr` (intro del Sprint, intro de Lectura, etiqueta de teclas, aviso de tilde).
+- **Detalles por idioma:** fechas en `fr-CA`, coma decimal en `es` y `fr`, «et» para unir conectores. El papel de cada conector se muestra con `connGloss()`: el banco solo trae `en` y `es`, así que la interfaz francesa traduce la glosa inglesa con `CONN_GLOSS_FR`, sin tocar el banco.
+- **Encabezado:** los tres botones EN | ES | FR caben sin cambiar las alturas (135 px a 360 y 412, 163 px a 601 y 800, 165 px a 1280). De 601 a 820 px los botones de idioma y el botón del ranking son un poco más compactos.
+- **Prueba:** `node tests/i18n_test.js` cubre los diccionarios, las cinco combinaciones de interfaz y práctica, todas las pantallas (sin claves crudas ni textos de otro idioma de interfaz), la persistencia, la independencia del idioma de práctica, los papeles de los conectores y la altura del encabezado.
+
+## Ranking en modo demo: sin filas de ejemplo (`?v=20261120n`)
+**Archivos modificados:** `app.js` (solo la vista del ranking), `tests/ranking_test.js` y este archivo. `LB`, `LocalStore`, `SupabaseStore`, `Board` y las reglas de `LB.check` no cambian.
+- **Mientras `LB.live` es falso** (sin Supabase): la hoja del ranking ya no muestra el Top 20, las pastillas de nivel ni las filas de ejemplo; muestra «Ranking público: próximamente.» y debajo la lista existente de los 10 mejores puntajes propios (`pc_runs`). El rótulo «Top 20 semanal» y las «Reglas del ranking» de la hoja (que hablan del Top 20 y de las filas «ejemplo») se ocultan.
+- **Resultados del Sprint en modo demo:** sin formulario de seudónimo ni tabla; solo el aviso y el botón «Ver mis mejores puntajes», que abre la hoja. Como no se llama a `LB.rows()`, ya no se crea `pc_week` con filas de muestra.
+- **Con `LB.live`** todo sigue igual que antes (Top 20 por nivel, seudónimo, reglas). Los datos guardados (`pc_week`, `pc_mine`, `pc_nick`) no se borran; solo dejan de mostrarse en modo demo.
+- **Textos nuevos en EN, ES y FR:** `lbSoon`, `lbSeeMine`, `lbMineLocal`.

@@ -30,9 +30,9 @@ const store = {
 /* =================== I18N =================== */
 const I18N = {
   en: {
-    board: 'Weekly Leaderboard', tab1: 'Typing Sprint', tab2: 'Improvisation', tab3: 'Speed Reading', soon: 'Soon',
+    board: 'Weekly Leaderboard', tab1: 'Typing Sprint', tab2: 'Written Expression', tab3: 'Speed Reading', soon: 'Soon',
     audioOn: 'Exam Audio: ON', audioOff: 'Exam Audio: OFF', audioShortOn: 'Audio on', audioShortOff: 'Audio off',
-    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisation', tab3s: 'Reading', langLabel: 'Interface language', tabsLabel: 'Training modes',
+    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Writing', tab3s: 'Reading', langLabel: 'Interface language', tabsLabel: 'Training modes',
     m1eyebrow: 'Module I · 2 minutes', m1title: 'Typing Sprint & Accents',
     m1intro: 'Train speed and accuracy at the keyboard: copy the French text in 2 minutes. Accents and capitals count, and the clock starts on your first letter.',
     time: 'Time', wpm: 'WPM', acc: 'Accuracy', score: 'Score',
@@ -78,6 +78,7 @@ const I18N = {
     lbPrize10: '#2 to #10 receive a 30% discount code.',
     lbDemo: 'Demo mode: sample entries. Your email stays on this device.',
     lbSeeAll: 'See the full Top 20',
+    lbSoon: 'Public ranking: coming soon.', lbSeeMine: 'See my best scores', lbMineLocal: 'Your best scores are saved on this device only.',
     lbQualify10: (k) => `You are #${k} this week: Top 10!`, lbQualify20: (k) => `You are #${k} this week: you can publish your score.`,
     lbOut: 'Not in the weekly Top 20 yet. Keep practising.',
     lbNickLabel: 'Public nickname', lbNickHint: '3 to 16 characters: letters, numbers, spaces, . _ -',
@@ -93,8 +94,9 @@ const I18N = {
     kitCta: 'See the Plume Training Kit', kitNotify: 'Notify me when it is out', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
     adLabel: 'Advertisement', adReserved: 'Space reserved for Google AdSense',
     boardBusy: 'Finish or stop the exercise to open the ranking.',
-    m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Improvisation',
-    m2intro: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the introduction and first argument using your two connectors.',
+    m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Written Expression',
+    m2intro: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the introduction and first argument using your two connectors. This is the first stage of a longer text: you don’t need to finish the whole task.',
+    m2introLetter: 'Train to write without freezing up. You get 60 s to note 3 ideas, then 4 min to write the message, email or letter in the prompt: include what it asks for and use your two connectors where they fit.',
     m2preNote: 'The situation and connectors appear when you start.',
     m2start: 'Start planning', m2skip: 'Go to writing now', m2finish: 'Finish',
     m2phasePlan: 'Planning · 60 s', m2phaseWrite: 'Writing · 4 min', m2phaseDone: 'Done',
@@ -105,7 +107,7 @@ const I18N = {
     m2modeHintRandom: 'Two connectors for your level, drawn like in the exam.', m2modeHintPick: 'Pick the two you want to master. They stay picked for next time.',
     m2pickDev: 'To develop', m2pickTurn: 'To contrast or close',
     m2notesLabel: 'Quick notes: 3 key ideas', m2notesLocked: 'Your notes (locked)',
-    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorPh: 'Start writing here…',
+    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction and first argument', m2editorLabelLetter: 'Your message', m2editorPh: 'Start writing here…',
     m2resWords: 'Words', m2resConn: 'Connectors', m2resReact: 'Reaction time', m2resTime: 'Writing time',
     m2used: 'used', m2missing: 'missing', m2noAccent: 'accent missing', m2next: 'New situation',
     m2goalMet: 'Word goal reached', m2goalShort: (n) => `${n} words short of the goal`,
@@ -125,6 +127,7 @@ const I18N = {
       plan: 'Sketch three ideas. The notes lock at 0:00.',
       locked: 'Notes locked. Now write.',
       write: 'Writing time. Introduction first, then your first argument.',
+      writeLetter: 'Writing time. Include everything the prompt asks for.',
       critical: 'Last 20 seconds! Wrap up your sentence.',
       found: 'Connector spotted. Nice.',
       paste: 'No copy and paste here. Type it.',
@@ -180,15 +183,15 @@ const I18N = {
       'For now this is a practice ranking with no prizes. Rows tagged “example” are samples, not real people.',
       'Paste is blocked in every exercise box. Runs above 130 WPM or with a very large single input are discarded.'
     ],
-    soonEyebrow2: 'Module II · coming in Iteration 2', soonTitle2: 'Improvisation',
+    soonEyebrow2: 'Module II · coming in Iteration 2', soonTitle2: 'Written Expression',
     soonText2: '60 seconds to plan three ideas, then 4 minutes to write an introduction using two French connectors drawn at random.',
     soonEyebrow3: 'Module III · coming in Iteration 2', soonTitle3: 'Speed Reading',
     soonText3: 'A French text beside three multiple-choice questions, against a strict 3-minute clock.'
   },
   es: {
-    board: 'Ranking semanal', tab1: 'Sprint de tipeo', tab2: 'Improvisación', tab3: 'Lectura exprés', soon: 'Pronto',
+    board: 'Ranking semanal', tab1: 'Sprint de tipeo', tab2: 'Expresión escrita', tab3: 'Lectura exprés', soon: 'Pronto',
     audioOn: 'Audio de examen: activado', audioOff: 'Audio de examen: desactivado', audioShortOn: 'Audio: sí', audioShortOff: 'Audio: no',
-    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Improvisación', tab3s: 'Lectura', langLabel: 'Idioma de la interfaz', tabsLabel: 'Modos de práctica',
+    boardShort: 'Ranking', tab1s: 'Sprint', tab2s: 'Expresión', tab3s: 'Lectura', langLabel: 'Idioma de la interfaz', tabsLabel: 'Modos de práctica',
     m1eyebrow: 'Módulo I · 2 minutos', m1title: 'Sprint de tipeo y acentos',
     m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en francés en 2 minutos. Cuentan las tildes y las mayúsculas, y el reloj empieza con tu primera letra.',
     time: 'Tiempo', wpm: 'PPM', acc: 'Precisión', score: 'Puntaje',
@@ -234,6 +237,7 @@ const I18N = {
     lbPrize10: 'Del #2 al #10 reciben un código de descuento del 30%.',
     lbDemo: 'Modo demo: entradas de muestra. Tu email queda en este dispositivo.',
     lbSeeAll: 'Ver el Top 20 completo',
+    lbSoon: 'Ranking público: próximamente.', lbSeeMine: 'Ver mis mejores puntajes', lbMineLocal: 'Tus mejores puntajes se guardan solo en este dispositivo.',
     lbQualify10: (k) => `Estás en el puesto #${k} de la semana: ¡Top 10!`, lbQualify20: (k) => `Estás en el puesto #${k} de la semana: puedes publicar tu puntaje.`,
     lbOut: 'Todavía no entras al Top 20 semanal de este nivel. Sigue practicando.',
     lbNickLabel: 'Apodo público', lbNickHint: 'De 3 a 16 caracteres: letras, números, espacios, . _ -',
@@ -249,8 +253,9 @@ const I18N = {
     kitCta: 'Ver el Plume Training Kit', kitNotify: 'Avisarme cuando salga', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
     adLabel: 'Publicidad', adReserved: 'Espacio reservado para Google AdSense',
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
-    m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Improvisación',
-    m2intro: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar la introducción y el primer argumento con tus dos conectores.',
+    m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Expresión escrita',
+    m2intro: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar la introducción y el primer argumento con tus dos conectores. Es la primera etapa de un texto más largo: no hace falta completar toda la tarea.',
+    m2introLetter: 'Entrena a escribir sin bloquearte. Tienes 60 s para anotar 3 ideas y 4 min para redactar el mensaje, correo o carta que pide la consigna: incluye lo que te pide y usa tus dos conectores donde encajen.',
     m2preNote: 'La situación y los conectores aparecen al empezar.',
     m2start: 'Empezar planificación', m2skip: 'Pasar a redactar ya', m2finish: 'Terminar',
     m2phasePlan: 'Planificación · 60 s', m2phaseWrite: 'Redacción · 4 min', m2phaseDone: 'Terminado',
@@ -261,7 +266,7 @@ const I18N = {
     m2modeHintRandom: 'Dos conectores de tu nivel, sorteados como en el examen.', m2modeHintPick: 'Elige los dos que quieres dominar. Quedan elegidos para la próxima vez.',
     m2pickDev: 'Para desarrollar', m2pickTurn: 'Para contrastar o cerrar',
     m2notesLabel: 'Bloc rápido: 3 ideas clave', m2notesLocked: 'Tus notas (bloqueadas)',
-    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorPh: 'Empieza a escribir aquí…',
+    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introducción y primer argumento', m2editorLabelLetter: 'Tu mensaje', m2editorPh: 'Empieza a escribir aquí…',
     m2resWords: 'Palabras', m2resConn: 'Conectores', m2resReact: 'Tiempo de reacción', m2resTime: 'Tiempo de redacción',
     m2used: 'usado', m2missing: 'falta', m2noAccent: 'falta la tilde', m2next: 'Otra situación',
     m2goalMet: 'Meta de palabras alcanzada', m2goalShort: (n) => `Faltaron ${n} palabras para la meta`,
@@ -281,6 +286,7 @@ const I18N = {
       plan: 'Esboza tres ideas. Las notas se bloquean en 0:00.',
       locked: 'Notas bloqueadas. Ahora redacta.',
       write: 'A redactar. Primero la introducción, después tu primer argumento.',
+      writeLetter: 'A redactar. Incluye todo lo que pide la consigna.',
       critical: '¡Últimos 20 segundos! Cierra la frase.',
       found: 'Conector detectado. Muy bien.',
       paste: 'Aquí no se puede pegar texto. Escríbelo.',
@@ -336,10 +342,169 @@ const I18N = {
       'Por ahora es un ranking de práctica, sin premios. Las filas marcadas «ejemplo» son de muestra y no son personas reales.',
       'La función de pegar está bloqueada en todos los campos de ejercicio. Se descartan los intentos de más de 130 PPM o con una entrada muy grande de una sola vez.'
     ],
-    soonEyebrow2: 'Módulo II · llega en la Iteración 2', soonTitle2: 'Improvisación',
+    soonEyebrow2: 'Módulo II · llega en la Iteración 2', soonTitle2: 'Expresión escrita',
     soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores franceses sorteados.',
     soonEyebrow3: 'Módulo III · llega en la Iteración 2', soonTitle3: 'Lectura exprés',
     soonText3: 'Un texto en francés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.'
+  },
+  fr: {
+    board: 'Classement de la semaine', tab1: 'Sprint de frappe', tab2: 'Expression écrite', tab3: 'Lecture express', soon: 'Bientôt',
+    audioOn: 'Son d’examen : activé', audioOff: 'Son d’examen : désactivé', audioShortOn: 'Son activé', audioShortOff: 'Son désactivé',
+    boardShort: 'Classement', tab1s: 'Sprint', tab2s: 'Écriture', tab3s: 'Lecture', langLabel: 'Langue de l’interface', tabsLabel: 'Modes d’entraînement',
+    m1eyebrow: 'Module I · 2 minutes', m1title: 'Sprint de frappe et accents',
+    m1intro: 'Entraînez votre vitesse et votre précision au clavier : recopiez le texte en français en 2 minutes. Les accents et les majuscules comptent, et le chrono démarre à la première lettre.',
+    time: 'Temps', wpm: 'MPM', acc: 'Précision', score: 'Score',
+    eAccent: 'Accents', eSpace: 'Avis · espace avant ? ! : ;', eSpaceQc: 'Espace avant ? ! : ; facultative', eOther: 'Autres',
+    m1formulaNote: 'La précision compte plus que la vitesse.',
+    qcLabel: 'Typographie québécoise', qcHint: 'Typographie québécoise : l’espace avant ? ! : ; est facultative. Touchez pour changer.', qcOffHint: 'Typographie de France : une espace manquante avant ? ! : ; donne seulement un avis. Touchez pour passer à la typographie québécoise.',
+    keysLabel: 'Touches françaises', keysHint: 'S’insèrent au curseur', fieldLabel: 'Votre copie', placeholder: 'Touchez ici et commencez à taper…',
+    start: 'Commencer', restart: 'Recommencer', finishRun: 'Terminer', next: 'Nouveau texte', again: 'Réessayer', myBests: 'Mes meilleurs scores',
+    resultsTitle: 'Résultat du sprint', progress: 'Texte fait',
+    backSprint: 'Retour au Sprint de frappe', close: 'Fermer', copy: 'Copier', copied: 'Copié',
+    contact: 'Contact :',
+    lvlLabel: 'Niveau', lvlAll: 'Tous', lvlC1: 'Avancé', rvLevel: 'Niveau',
+    plangLabel: 'Pratique', plangAria: 'Langue de pratique', fbAria: 'Commentaires', shiftAria: 'Majuscule', m2sbHint: 'Touchez pour voir toute la situation', plangBusy: 'Terminez ou recommencez l’exercice en cours pour changer de langue de pratique.',
+    lvlFallback: (l) => `Pas encore d’exercices ${l} ici. Tous les niveaux sont affichés.`,
+    lvlNoBank: 'Pas encore d’exercices dans ce mode.',
+    lvlBusy: 'Terminez ou recommencez l’exercice en cours pour changer de niveau.',
+    fbOpen: 'Donner mon avis', fbIntro: 'Dites-nous quoi améliorer ou signalez un problème. Ça prend 1 minute.', fbNote: 'Ouvre un court formulaire dans un nouvel onglet. Le courriel est facultatif.',
+    privacyLink: 'Confidentialité', termsLink: 'Conditions',
+    nudgeQ: 'Comment ça s’est passé ? Dites-le-nous en 1 minute.', nudgeYes: 'Donner mon avis', nudgeNo: 'Pas maintenant',
+    goQ: 'On continue à pratiquer ?', goYes: 'Oui, allons-y', goNo: 'Non, c’est assez pour aujourd’hui', goNext: 'Ensuite :', goBye: 'Beau travail. À la prochaine !',
+    legal: 'Plume & Chrono est un outil d’entraînement indépendant. Il n’est ni affilié à la CCIP (Chambre de commerce et d’industrie de Paris Île-de-France), à France Éducation international ou à IRCC, ni approuvé par ces organismes. Les scores sont indicatifs et ne prédisent pas les résultats aux examens officiels.',
+    words: 'mots',
+    rvEyebrow: 'Résultats',
+    rvReason: { time: 'Le temps est écoulé.', complete: 'Vous avez terminé tout le texte.', manual: 'Envoyé avant la fin du chrono.' },
+    rvFormula: (w, a, s) => `${w} MPM × (${a} / 100)² = ${s}`,
+    rvAccNote: 'Précision = correct ÷ (correct + erreurs). Les accents manquants comptent comme des erreurs.',
+    rvAccNoteQc: 'Précision = correct ÷ (correct + erreurs). Typographie québécoise : l’espace avant ? ! : ; est facultative.',
+    rvScoreExplain: 'Vitesse × précision² : la précision compte plus que la vitesse.',
+    rvPracticeNote: 'Score de pratique seulement, pas une note d’examen officielle.',
+    rvNo_acc: (a) => `Précision de ${a} % : le classement exige ${LB.MIN_ACC} %. Enregistré seulement dans vos meilleurs scores.`,
+    rvZero: 'Rien n’a été tapé cette fois, donc il n’y a pas de score.',
+    rvNew: 'Nouvel exercice', rvSwitch: 'Changer de mode',
+    rvDetail: 'correction', rvYours: 'Votre réponse', rvRight: 'Bonne réponse', rvNoAns: 'Pas de réponse',
+    rvNo_empty: 'Rien n’a été tapé, donc cet essai n’est pas classé.',
+    rvNo_speed: 'Plus de 130 MPM semble automatisé : cet essai est rejeté et n’est pas classé.',
+    rvNo_short: 'Les essais de moins de 30 secondes ou de 60 caractères ne comptent pas pour le classement.',
+    rvNo_suspect: 'Cet essai contenait une très longue saisie d’un seul coup, donc il n’est pas classé.',
+    lbEyebrow: 'Top 20 de la semaine', lbSample: 'exemple', lbLevelPick: 'Niveau du classement', lbEmptyLvl: 'Pas encore de scores à ce niveau cette semaine.',
+    lbNoPrize: 'Classement de pratique, sans prix. Les lignes « exemple » sont des échantillons.', lbLocal: 'Enregistré sur cet appareil seulement.',
+    lbRulesMin: (a) => `Pour y entrer : ${a} % de précision, 30 s et 60 caractères. Un classement par langue de pratique et par niveau.`, lbYou: 'vous', lbNick: 'Pseudo',
+    lbReset: (d, h) => `Remise à zéro le lundi à 0 h, heure de l’Est · dans ${d} j ${h} h`,
+    lbPrize1: 'Le n° 1 de la semaine reçoit gratuitement le Plume Training Kit.',
+    lbPrize10: 'Les n° 2 à 10 reçoivent un code de réduction de 30 %.',
+    lbDemo: 'Mode démo : entrées d’exemple. Votre courriel reste sur cet appareil.',
+    lbSeeAll: 'Voir tout le Top 20',
+    lbSoon: 'Classement public : bientôt.', lbSeeMine: 'Voir mes meilleurs scores', lbMineLocal: 'Vos meilleurs scores sont enregistrés sur cet appareil seulement.',
+    lbQualify10: (k) => `Vous êtes n° ${k} cette semaine : Top 10 !`, lbQualify20: (k) => `Vous êtes n° ${k} cette semaine : vous pouvez publier votre score.`,
+    lbOut: 'Pas encore dans le Top 20 de la semaine. Continuez à pratiquer.',
+    lbNickLabel: 'Pseudo public', lbNickHint: '3 à 16 caractères : lettres, chiffres, espaces, . _ -',
+
+    lbSubmit: 'Publier mon score', lbDone: (k) => `Publié ! Vous êtes n° ${k} cette semaine.`,
+    lbErr: { acc: 'Cet essai ne peut pas entrer au classement.', 'nick-len': 'Le pseudo doit avoir de 3 à 16 caractères.', 'nick-chars': 'Utilisez seulement des lettres, des chiffres, des espaces et . _ -', 'nick-bad': 'Veuillez choisir un autre pseudo.',
+             email: 'Ce courriel ne semble pas valide.', speed: 'Cet essai ne peut pas être classé.', short: 'Cet essai ne peut pas être classé.', suspect: 'Cet essai ne peut pas être classé.', empty: 'Cet essai ne peut pas être classé.', other: 'Une erreur s’est produite. Réessayez.' },
+    kitEyebrow: 'Trousse d’entraînement · Life and Gently', kitTitle: 'Plume Training Kit',
+    kitText: 'Une méthode calme, étape par étape, pour mieux écrire en français : ordonner vos idées, relier vos phrases, développer un sujet.',
+    kitShort: 'Écrivez plus clairement en français : ordonnez vos idées, reliez vos phrases et développez un sujet.',
+    kitLead: 'Pour continuer à partir de ce que vous venez d’écrire :',
+    kitPoints: ['Mettre vos idées en ordre avant d’écrire', 'Relier vos phrases avec des connecteurs qui ont du sens', 'Développer un sujet en paragraphes clairs et bien construits'],
+    kitCta: 'Voir le Plume Training Kit', kitNotify: 'M’avertir à sa sortie', kitPrep: 'En préparation', kitPrepNote: 'Lien bientôt disponible.', kitFine: 'PDF pour tablette et impression',
+    adLabel: 'Publicité', adReserved: 'Espace réservé à Google AdSense',
+    boardBusy: 'Terminez ou arrêtez l’exercice pour ouvrir le classement.',
+    m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Expression écrite',
+    m2intro: 'Entraînez-vous à écrire sans bloquer. Vous avez 60 s pour noter 3 idées, puis 4 min pour rédiger l’introduction et le premier argument avec vos deux connecteurs. C’est la première étape d’un texte plus long : vous n’avez pas à terminer toute la tâche.',
+    m2introLetter: 'Entraînez-vous à écrire sans bloquer. Vous avez 60 s pour noter 3 idées, puis 4 min pour rédiger le message, le courriel ou la lettre demandés : incluez ce que la consigne demande et utilisez vos deux connecteurs là où ils conviennent.',
+    m2preNote: 'La situation et les connecteurs s’affichent quand vous commencez.',
+    m2start: 'Commencer à planifier', m2skip: 'Passer à la rédaction', m2finish: 'Terminer',
+    m2phasePlan: 'Planification · 60 s', m2phaseWrite: 'Rédaction · 4 min', m2phaseDone: 'Terminé',
+    m2phasePlanShort: 'Planification', m2phaseWriteShort: 'Rédaction',
+    m2scenarioLabel: 'Situation', m2connLabel: 'Connecteurs obligatoires (utilisez les deux)',
+    m2connWhy: 'Un pour développer votre idée, un pour nuancer ou conclure. Touchez chacun pour voir un exemple.',
+    m2connModeLabel: 'Connecteurs', m2modeRandom: 'Surprise', m2modePick: 'Choisir',
+    m2modeHintRandom: 'Deux connecteurs de votre niveau, tirés au hasard comme à l’examen.', m2modeHintPick: 'Choisissez les deux que vous voulez maîtriser. Ils restent choisis pour la prochaine fois.',
+    m2pickDev: 'Pour développer', m2pickTurn: 'Pour nuancer ou conclure',
+    m2notesLabel: 'Notes rapides : 3 idées clés', m2notesLocked: 'Vos notes (verrouillées)',
+    m2notesPh: '1. …   2. …   3. …', m2editorLabel: 'Introduction et premier argument', m2editorLabelLetter: 'Votre message', m2editorPh: 'Commencez à écrire ici…',
+    m2resWords: 'Mots', m2resConn: 'Connecteurs', m2resReact: 'Temps de réaction', m2resTime: 'Temps de rédaction',
+    m2used: 'utilisé', m2missing: 'manquant', m2noAccent: 'accent manquant', m2next: 'Nouvelle situation',
+    m2goalMet: 'Objectif de mots atteint', m2goalShort: (n) => `Il manque ${n} mots pour atteindre l’objectif`,
+    m2draftLabel: 'Votre texte', m2draftEmpty: 'Vous n’avez rien écrit cette fois.',
+    m2copy: 'Copier le texte', m2copied: 'Copié', m2copyFail: 'La copie est bloquée ici : le texte est maintenant sélectionné, copiez-le avec le menu de votre appareil.',
+    m2legend: 'Surligné : les connecteurs utilisés. Souligné en pointillé : à revoir.',
+    m2reviewLabel: 'Commentaires', m2reviewNone: 'Aucune remarque sur les accents, les majuscules ou les connecteurs. Bravo !',
+    m2obsConn: (pairs) => `Vérifiez l’accent du connecteur : ${pairs}.`,
+    m2obsConnOk: (list) => `Bonne utilisation de ${list} dans votre texte.`,
+    m2obsAccent: (pairs) => `Mots courants sans leur accent : ${pairs}.`,
+    m2obsCap: (pairs) => `Une nouvelle phrase commence par une majuscule : ${pairs}.`,
+    m2obsCtx: (list) => `${list} compte comme connecteur seulement en début de phrase, après une virgule ou juste après « et ».`,
+    m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne',
+    m2reactNote: (s) => `Temps avant la première touche : ${s} s.`,
+    say2: {
+      ready: 'Prêt quand vous l’êtes.',
+      plan: 'Notez trois idées. Les notes se verrouillent à 0:00.',
+      locked: 'Notes verrouillées. Maintenant, rédigez.',
+      write: 'À vous d’écrire. D’abord l’introduction, puis votre premier argument.',
+      writeLetter: 'À vous d’écrire. Incluez tout ce que la consigne demande.',
+      critical: 'Dernières 20 secondes ! Terminez votre phrase.',
+      found: 'Connecteur repéré. Bien joué.',
+      paste: 'Pas de copier-coller ici. Tapez-le.',
+      timeup: 'Temps écoulé ! La page est verrouillée.',
+      win: 'Objectif atteint avec les deux connecteurs. Excellent !',
+      close: 'Bon brouillon. Vérifiez l’objectif et les connecteurs ci-dessous.',
+      empty: 'Rien d’écrit cette fois. On réessaie ?'
+    },
+    m3eyebrow: 'Module III · 3 minutes', m3title: 'Lecture express',
+    m3intro: 'Entraînez la compréhension rapide : lisez un court texte et répondez à 3 questions en 3 minutes. À la fin, vous voyez les bonnes réponses et pourquoi.',
+    m3preNote: '3 questions · chrono strict de 3 minutes',
+    m3start: 'Commencer la lecture', m3submit: 'Envoyer les réponses', m3answered: (n) => `${n}/3 répondues`, m3again: 'Lire un autre texte', m3againSame: 'Réessayer (options mélangées)',
+    m3resScore: 'Bonnes réponses', m3resTime: 'Temps utilisé', m3resBlank: 'Sans réponse',
+    say3: {
+      ready: 'Respirez. Prêt quand vous l’êtes.',
+      read: 'Lisez d’abord, puis touchez vos réponses.',
+      critical: 'Dernières 20 secondes ! Touchez vos réponses.',
+      timeup: 'Temps écoulé ! Vos réponses ont été envoyées.',
+      win: 'Excellente lecture. Bravo !',
+      low: 'Pas facile. Lisez les corrections et essayez un autre texte.'
+    },
+    say: {
+      ready: 'Touchez la zone et tapez. Le chrono démarre à la première lettre.',
+      typing: 'Bon rythme. Attention aux accents.',
+      critical: 'Dernières 20 secondes ! Continuez.',
+      paste: 'Pas de collage ici. Tapez-le.',
+      accent: 'Il manque un accent ici. Essayez les touches françaises ci-dessous.',
+      space: 'Le français demande une espace avant ? ! : et ;',
+      timeup: 'Temps écoulé ! La page est verrouillée.',
+      done: 'Texte terminé avant la cloche. Bravo.',
+      atEnd: 'Vous êtes à la fin. Corrigez ce qui est en rouge ou touchez Terminer.',
+      nearMax: 'Trop de lettres en trop : effacez-en avant de continuer.',
+      victory: 'Dans votre top 10 personnel. Excellent !',
+      record: 'Nouveau record personnel ! Excellent !',
+      flagged: 'Plus de 130 MPM semble automatisé : cet essai n’est pas enregistré.',
+      plain: 'Bel effort. Une autre ronde ?',
+      empty: 'Rien de tapé cette fois. On réessaie ?'
+    },
+    noteTop: (rank) => `Cet essai est n° ${rank} dans vos meilleurs scores sur cet appareil.`,
+    noteOut: 'Pas encore dans votre top 10.',
+    flagMsg: 'Vitesse de plus de 130 MPM. Les scores aussi rapides sont rejetés par la règle anti-triche.',
+    formula: (w, a) => `${w} MPM × (${a} / 100)²`,
+    emptyBoard: 'Aucun essai enregistré pour l’instant. Terminez un sprint pour le voir ici.',
+    thRank: 'N°', thScore: 'Score', thWpm: 'MPM', thAcc: 'Préc.', thDate: 'Date',
+    tagline: 'Écrire en rythme. Improviser sans peine.',
+    boardEyebrow: 'Top 20 de la semaine',
+    boardTitleLang: (n) => `Classement en ${n.toLowerCase()}`,
+    boardSoon: 'Le classement public de la semaine arrive à l’itération 3. Pour l’instant, voici vos meilleurs scores enregistrés sur cet appareil.',
+    rulesTitle: 'Règles du classement',
+    rules: [
+      'Top 20 de la semaine pour chaque niveau (de A1 à Avancé), remis à zéro chaque lundi à 0 h, heure de l’Est. Aucune inscription nécessaire. Seul le Sprint de frappe est classé.',
+      'Pour entrer au classement, un essai doit avoir au moins 90 % de précision, 30 secondes et 60 caractères.',
+      'Pour l’instant, c’est un classement de pratique, sans prix. Les lignes marquées « exemple » sont des échantillons, pas de vraies personnes.',
+      'Le collage est bloqué dans toutes les zones d’exercice. Les essais de plus de 130 MPM ou avec une très longue saisie d’un seul coup sont rejetés.'
+    ],
+    soonEyebrow2: 'Module II · arrive à l’itération 2', soonTitle2: 'Expression écrite',
+    soonText2: '60 secondes pour planifier trois idées, puis 4 minutes pour écrire une introduction avec deux connecteurs français tirés au hasard.',
+    soonEyebrow3: 'Module III · arrive à l’itération 2', soonTitle3: 'Lecture express',
+    soonText3: 'Un texte en français à côté de trois questions à choix multiples, avec un chrono strict de 3 minutes.'
   }
 };
 
@@ -381,7 +546,7 @@ const PRACTICE_SHEETS = {
     ready: true,
     htmlLang: 'fr',                        // lang attribute of the French text, prompts, editors and options
     char: 'fr',                            // character in the header and next to the clocks: the mime
-    name: { en: 'French', es: 'Francés' },
+    name: { en: 'French', es: 'Francés', fr: 'Français' },
     keys: ['é','è','ê','ë','à','â','ç','ù','û','ô','î','œ','«','»'],                      // touch key bar
     upper: { 'é':'É','è':'È','ê':'Ê','ë':'Ë','à':'À','â':'Â','ç':'Ç','ù':'Ù','û':'Û','ô':'Ô','î':'Î','œ':'Œ' },   // shift on the key bar
     base: { 'é':'e','è':'e','ê':'e','ë':'e','à':'a','â':'a','ç':'c','ù':'u','û':'u','ô':'o','î':'i','ï':'i','œ':'o',
@@ -409,7 +574,7 @@ const PRACTICE_SHEETS = {
                                          electrique: 'électrique', tele: 'télé', television: 'télévision', desole: 'désolé', desolee: 'désolée', peut_etre: 'peut-être', voisinage: null }                   // Improv feedback: frequent words written without their accent
   },
   en: {
-    ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English', es: 'Inglés' },   // Canadian English
+    ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English', es: 'Inglés', fr: 'Anglais' },   // Canadian English
     keys: [], upper: {}, base: {},                    // no special-key bar: the English text has no accents
     doublePunct: '', regionalTypo: null,              // no French spacing before ? ! : ; and no Quebec toggle
     apos: true,                                       // ' and ’ are the same apostrophe
@@ -427,11 +592,16 @@ const PRACTICE_SHEETS = {
             m3intro: 'Entrena la comprensión rápida: lee un texto breve y responde 3 preguntas en 3 minutos. Al final ves las respuestas correctas y por qué.',
             keysLabel: 'Teclas especiales',
             soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores en inglés sorteados.',
-            soonText3: 'Un texto en inglés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.' }
+            soonText3: 'Un texto en inglés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.' },
+      fr: { m1intro: 'Entraînez votre vitesse et votre précision au clavier : recopiez le texte en anglais en 2 minutes. Les majuscules et la ponctuation comptent, et le chrono démarre à la première lettre.',
+            m3intro: 'Entraînez la compréhension rapide : lisez un court texte et répondez à 3 questions en 3 minutes. À la fin, vous voyez les bonnes réponses et pourquoi.',
+            keysLabel: 'Touches spéciales',
+            soonText2: '60 secondes pour planifier trois idées, puis 4 minutes pour écrire une introduction avec deux connecteurs anglais tirés au hasard.',
+            soonText3: 'Un texte en anglais à côté de trois questions à choix multiples, avec un chrono strict de 3 minutes.' }
     }
   },
   es: {
-    ready: true, htmlLang: 'es', char: 'es', name: { en: 'Spanish', es: 'Español' },   // neutral Spanish
+    ready: true, htmlLang: 'es', char: 'es', name: { en: 'Spanish', es: 'Español', fr: 'Espagnol' },   // neutral Spanish
     keys: ['á','é','í','ó','ú','ü','ñ','¿','¡'],
     upper: { 'á':'Á','é':'É','í':'Í','ó':'Ó','ú':'Ú','ü':'Ü','ñ':'Ñ' },
     base: { 'á':'a','é':'e','í':'i','ó':'o','ú':'u','ü':'u','ñ':'n','Á':'A','É':'E','Í':'I','Ó':'O','Ú':'U','Ü':'U','Ñ':'N' },
@@ -458,7 +628,13 @@ const PRACTICE_SHEETS = {
             keysLabel: 'Teclas del español',
             soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores en español sorteados.',
             soonText3: 'Un texto en español junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.',
-            say: { accent: 'Ahí falta una tilde. Usa las teclas del español de abajo.' } }
+            say: { accent: 'Ahí falta una tilde. Usa las teclas del español de abajo.' } },
+      fr: { m1intro: 'Entraînez votre vitesse et votre précision au clavier : recopiez le texte en espagnol en 2 minutes. Les accents, les majuscules, ¿ et ¡ comptent, et le chrono démarre à la première lettre.',
+            m3intro: 'Entraînez la compréhension rapide : lisez un court texte et répondez à 3 questions en 3 minutes. À la fin, vous voyez les bonnes réponses et pourquoi.',
+            keysLabel: 'Touches de l’espagnol',
+            soonText2: '60 secondes pour planifier trois idées, puis 4 minutes pour écrire une introduction avec deux connecteurs espagnols tirés au hasard.',
+            soonText3: 'Un texte en espagnol à côté de trois questions à choix multiples, avec un chrono strict de 3 minutes.',
+            say: { accent: 'Il manque un accent ici. Utilisez les touches de l’espagnol ci-dessous.' } }
     }
   }
 };
@@ -502,7 +678,7 @@ const practiceReady = (c) => { const s = PRACTICE_SHEETS[c], b = window.PC_BANK 
 const PRACTICE = practiceSheet(window.PC_BANK && window.PC_BANK.active);
 /* Wording that names the practice language (copy intro, key bar label, hints) overrides EXISTING interface texts only, so EN/ES keys stay in parity. fr has no overrides. */
 (function () {
-  ['en', 'es'].forEach(l => {
+  ['en', 'es', 'fr'].forEach(l => {
     const o = PRACTICE.ui[l]; if (!o || typeof o !== 'object') return;
     Object.keys(o).forEach(k => {
       if (!(k in I18N[l])) return;
@@ -691,8 +867,15 @@ const ACCENT_KEYS = PRACTICE.keys, UPPER = PRACTICE.upper, BASE = PRACTICE.base;
 const DOUBLE_PUNCT = PRACTICE.doublePunct;
 const PL = PRACTICE.htmlLang;               // lang attribute for every practice-language text
 
-let lang = (() => { const v = store.get('pc_lang', null); return v === 'es' || v === 'en' ? v : 'en'; })();   // English by default; Spanish only when chosen
+let lang = (() => { const v = store.get('pc_lang', null); return v === 'es' || v === 'fr' || v === 'en' ? v : 'en'; })();   // English by default; Spanish or French only when chosen
 const t = (k) => I18N[lang][k];
+/* Connector role shown next to each connector, in the interface language. The bank carries en / es glosses; the French
+   interface maps the English gloss (fr is the connector word itself in the French bank, so it is never read here). */
+const CONN_GLOSS_FR = { 'addition': 'ajout', 'cause': 'cause', 'concession': 'concession', 'concession (+ subjunctive)': 'concession (+ subjonctif)',
+  'conclusion': 'conclusion', 'consequence': 'conséquence', 'consequence or example': 'conséquence ou exemple', 'contrast': 'opposition',
+  'confirming or explaining': 'confirmer ou expliquer', 'give an example': 'donner un exemple', 'purpose': 'but', 'purpose (+ subjunctive)': 'but (+ subjonctif)',
+  'reinforce': 'renforcement', 'reinforcing an argument': 'renforcer un argument', 'sequence': 'enchaînement', 'changing the topic': 'changer de sujet', 'introduce a topic': 'introduire un sujet' };
+const connGloss = (c) => !c ? '' : lang === 'fr' ? (CONN_GLOSS_FR[c.en] || c.en || '') : (c[lang] || '');
 
 /* Header: the brand mark (#brandMark, static SVG in index.html) is the logo. No character is drawn in the header;
    characters appear only next to the clocks (Sprint coach and Coach() in II and III) and follow practiceChar(). */
@@ -723,7 +906,7 @@ const Board = {
   render() {
     const runs = Board.load().filter(x => rowLang(x) === practiceCode(PRACTICE.code)).sort((x, y) => fin(y.score) - fin(x.score)), box = $('boardTable');
     if (!runs.length) { box.innerHTML = `<p style="color:var(--ink-soft);font-size:.9rem;margin:4px 0">${t('emptyBoard')}</p>`; return; }
-    const loc = lang === 'es' ? 'es' : 'en';
+    const loc = lang === 'es' ? 'es' : lang === 'fr' ? 'fr-CA' : 'en';
     box.innerHTML = `<table class="board"><thead><tr><th>${t('thRank')}</th><th class="r">${t('thScore')}</th><th class="r">${t('thWpm')}</th><th class="r">${t('thAcc')}</th><th>${t('thDate')}</th></tr></thead><tbody>` +
       runs.map((r, i) => `<tr class="${Board.lastAt && r.at === Board.lastAt ? 'mine' : ''}"><td>${i + 1}</td><td class="r">${Math.round(fin(r.score))}</td><td class="r">${fin(r.wpm)}</td><td class="r">${fin(r.acc)}%</td><td>${new Date(r.at).toLocaleDateString(loc, { day: 'numeric', month: 'short' })}</td></tr>`).join('') +
       `</tbody></table>`;
@@ -736,7 +919,8 @@ const Board = {
     const o = Board.opener; Board.opener = null;
     quiet(() => (o && document.contains(o) ? o : $('boardBtn')).focus({ preventScroll: true }));
   },
-  paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName()); },   // "Spanish ranking" / "Ranking de español": which practice language this ranking and list belong to
+  paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName());
+    document.querySelectorAll('#boardSheet [data-i18n="boardEyebrow"], #boardSheet [data-i18n="rulesTitle"], #rulesList').forEach(el => { el.hidden = !LB.live; }); },   // the public-ranking eyebrow and rules (Top 20, "example" rows) only when the ranking is live   // "Spanish ranking" / "Ranking de español"
   refresh() { Board.paintLang(); Board.render(); LBView.sheet(); }
 };
 $('boardBtn').addEventListener('click', Board.open);
@@ -748,7 +932,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Board.clos
 /* kit: product page of the PDF Kit per language. ads: AdSense publisher and slot ids.
    supabase: fill url + anonKey to move the weekly ranking from localStorage to a Supabase table (schema below). */
 const SITE = {
-  kit: { en: '', es: '' },
+  kit: { en: '', es: '', fr: '' },
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
@@ -897,7 +1081,7 @@ let busy = false;                        // true while any module has a run in p
 function setBusy(b) {
   busy = !!b; const btn = $('boardBtn');
   btn.disabled = busy; btn.title = busy ? t('boardBusy') : '';
-  document.querySelectorAll('#levelBar .lvl').forEach(b => { b.disabled = busy; b.title = busy ? t('lvlBusy') : ''; });
+  document.querySelectorAll('#levelBar .lvl, #lvlSelect').forEach(b => { b.disabled = busy; b.title = busy ? t('lvlBusy') : ''; });
   document.querySelectorAll('#plangBar [data-pcode]').forEach(b => { b.disabled = busy; b.title = busy ? t('plangBusy') : ''; });
 }
 function lbTable(rows, limit, mine) {
@@ -1033,7 +1217,7 @@ const ImprovReview = (function () {
         if (c.loose.length) obs.push({ kind: 'ctx', text: t('m2obsCtx')(c.loose.join(', ')) });
         if (a.pairs.length) obs.push({ kind: 'acc', text: t('m2obsAccent')(a.pairs.join(', ')) });
         if (k.pairs.length) obs.push({ kind: 'cap', text: t('m2obsCap')(k.pairs.join(', ')) });
-        if (obs.length < MAX_OBS && !c.miss.length && c.used.length) obs.push({ kind: 'ok', text: t('m2obsConnOk')(c.used.join(lang === 'es' ? ' y ' : ' and ')) });
+        if (obs.length < MAX_OBS && !c.miss.length && c.used.length) obs.push({ kind: 'ok', text: t('m2obsConnOk')(c.used.join(lang === 'es' ? ' y ' : lang === 'fr' ? ' et ' : ' and ')) });
         return { html: paint(text, c.marks.concat(a.marks, k.marks)), obs: obs.slice(0, MAX_OBS) };
       } catch (e) { return { html: esc(text), obs: [] }; }
     }
@@ -1041,7 +1225,7 @@ const ImprovReview = (function () {
 })();
 
 /* formula line: one decimal when rounding would hide a small error (99.7 instead of 100), so the shown formula adds up */
-const accShown = (acc) => { const x = fin(acc), r = Math.round(x * 10) / 10; const v = Number.isInteger(r) ? r : r.toFixed(1); return lang === 'es' ? String(v).replace('.', ',') : String(v); };
+const accShown = (acc) => { const x = fin(acc), r = Math.round(x * 10) / 10; const v = Number.isInteger(r) ? r : r.toFixed(1); return lang === 'en' ? String(v) : String(v).replace('.', ','); };
 const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
@@ -1092,7 +1276,7 @@ const Results = {
         <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
         ${Results.draft(p)}
-        ${p.react === null ? '' : `<p class="react-note">${esc(t('m2reactNote')(lang === 'es' ? p.react.toFixed(1).replace('.', ',') : p.react.toFixed(1)))}</p>`}`;
+        ${p.react === null ? '' : `<p class="react-note">${esc(t('m2reactNote')(lang === 'en' ? p.react.toFixed(1) : p.react.toFixed(1).replace('.', ',')))}</p>`}`;
     }
     const letters = ['A', 'B', 'C', 'D'];
     return `<div class="rv-hero"><div class="result-score">${p.score}/3</div><div class="formula">${esc(t('m3resScore'))}</div></div>
@@ -1185,7 +1369,7 @@ const Results = {
     if (n === 1) Results.board(p);
     if (n === 2) Results.copyDraft(p);
   },
-  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Improvisation → Reading → Sprint,
+  /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Written Expression → Reading → Sprint,
      same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
      (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
   goMode(n) { return n % 3 + 1; },
@@ -1235,6 +1419,13 @@ const Results = {
     const tok = ++Results.tok, box = $('rvBoard'); if (!box) return;
     const lvl = LEVELS.indexOf(p.level) !== -1 ? p.level : '';
     if (lvl) store.set('pc_lb_lvl', lvl);
+    if (!LB.live) {                        // demo (no server): no sample rows, no nickname form, only the player's own runs
+      box.innerHTML = `<div class="eyebrow">${esc(t('myBests'))}${lvl ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(lvl))}</span>` : ''} <span class="chip lvl">${esc(plangName())}</span></div>
+      <p class="rv-note lb-soon" style="margin:2px 0 8px">${esc(t('lbSoon'))} ${esc(t('lbMineLocal'))}</p>
+      <div class="flex flex-wrap items-center gap-3 mt-2"><button type="button" class="btn alt" id="lbMine">${esc(t('lbSeeMine'))}</button></div>`;
+      $('lbMine').onclick = () => Board.open();
+      return;
+    }
     const rows = await LB.rows(lvl); if (tok !== Results.tok) return;
     const mine = LB.mine();
     let qual = '';
@@ -1293,6 +1484,7 @@ const LBView = {
   async sheet() {
     const box = $('lbBox'); if (!box) return;
     const lvl = LBView.level(), tok = ++LBView.tok;
+    if (!LB.live) { box.innerHTML = `<p class="rv-note lb-soon">${esc(t('lbSoon'))} ${esc(t('lbMineLocal'))}</p>`; return; }   // demo: the personal top 10 (#boardTable) is the whole sheet
     const rows = await LB.rows(lvl), mine = LB.mine(); if (tok !== LBView.tok) return;
     const pills = LEVELS.map(c => `<button type="button" class="chip lb-lvl${c === lvl ? ' on' : ''}" data-lv="${esc(c)}" aria-pressed="${c === lvl}">${esc(Levels.label(c))}</button>`).join('');
     box.innerHTML = `<div class="lb-lvls" role="group" aria-label="${esc(t('lbLevelPick'))}">${pills}</div>
@@ -1314,11 +1506,13 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
   $('langEN').setAttribute('aria-pressed', lang === 'en');
   $('langES').setAttribute('aria-pressed', lang === 'es');
+  $('langFR').setAttribute('aria-pressed', lang === 'fr');
   quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
     $('fbBox').setAttribute('aria-label', t('fbAria'));
     document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
   safe(() => PLANG.paint());
+  safe(() => Levels.paint());
   $('rulesList').innerHTML = t('rules').concat(LB.prizes() ? [t('lbPrize1'), t('lbPrize10')] : []).map(r => `<li>${esc(r)}</li>`).join('');
   new Set(Object.values(Modules)).forEach(m => safe(() => m.onLang && m.onLang()));
   Results.onLang();
@@ -1329,6 +1523,7 @@ function applyLang() {
 function setLang(l) { lang = l; store.set('pc_lang', l); applyLang(); }
 $('langEN').addEventListener('click', () => setLang('en'));
 $('langES').addEventListener('click', () => setLang('es'));
+$('langFR').addEventListener('click', () => setLang('fr'));
 
 $('audioBtn').setAttribute('aria-pressed', Sound.enabled);
 $('audioBtn').addEventListener('click', () => {
@@ -1462,6 +1657,8 @@ const Levels = {
   },
   paint() {
     document.querySelectorAll('#levelBar .lvl').forEach(b => { const on = b.dataset.level === Levels.cur; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('on', on); });
+    const sel = $('lvlSelect');                    // phone list: same levels, labels in the interface language
+    if (sel) { [...sel.options].forEach(o => { o.textContent = t('lvlLabel') + ': ' + Levels.label(o.value); }); sel.value = Levels.cur; }   // "Level: B1": the visible label is hidden on phones
   }
 };
 
@@ -1783,7 +1980,9 @@ Modules[1] = (function TypingSprint() {
     else if (!hint && mimeState === 'typing' && $('bubble').classList.contains('warn') && now > hintCooldown) say('typing');
     // Done on its own only when the text is exact. Reaching the last model character with mistakes earlier shows a
     // Finish button instead, so the learner can still go back and correct until the clock runs out.
-    if (v === target) { finish('complete'); return; }
+    // "Exact" means what the learner sees: no mark left in the text. Same rules as the colors: every apostrophe form counts
+    // as the same (English), and in Quebec mode the optional space before ? ! : ; may be skipped.
+    if (v === target || (!!tchars.length && al.end === tchars.length && !al.edits.length)) { finish('complete'); return; }
     const atEnd = !!tchars.length && al.end === tchars.length && al.st[tchars.length - 1] === 1;
     $('finishBtn').hidden = !atEnd;
     if (atEnd && !atEndSaid && mimeState !== 'critical') { say('atEnd'); atEndSaid = true; }
@@ -1854,7 +2053,7 @@ Modules[2] = (function Improv() {
   root.innerHTML = `
     <div class="eyebrow" data-i18n="m2eyebrow"></div>
     <h1 class="h-serif" style="font-size:1.55rem;margin:2px 0 0" data-i18n="m2title"></h1>
-    <p class="intro work" data-i18n="m2intro"></p>
+    <p class="intro work" id="m2intro"></p>
     <div class="stickybar">${coachHTML('m2')}
       <div class="chips mt-3"><span class="chip" id="m2ph1" data-i18n="m2phasePlan"></span><span class="chip" id="m2ph2" data-i18n="m2phaseWrite"></span><span class="chip" id="m2ph3" data-i18n="m2phaseDone"></span></div>
       <button type="button" class="sb-prompt" id="m2sbPrompt" aria-expanded="false" aria-controls="m2prompt" hidden><span class="sbp-text" id="m2sbText" lang="${PL}"></span><span class="sbp-conns" id="m2sbConns"></span></button></div>
@@ -1883,7 +2082,7 @@ Modules[2] = (function Improv() {
       <div class="eyebrow mt-4" id="m2notesLabel"></div>
       <textarea id="m2notes" class="field mt-2" lang="${PL}" rows="3" maxlength="600" ${NOASSIST}></textarea>
       <div id="m2writeBox" hidden>
-        <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" data-i18n="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
+        <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" id="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
         <textarea id="m2editor" class="field mt-2" lang="${PL}" rows="8" maxlength="3000" style="min-height:200px" ${NOASSIST}></textarea>
       </div>
       <div class="flex flex-wrap gap-2 mt-3">
@@ -1932,13 +2131,13 @@ Modules[2] = (function Improv() {
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
-    renderConns(editor.value);
+    renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
   /* ----- connector mode (Surprise / Choose) ----- */
   function fillSelect(sel, list, want) {
     sel.innerHTML = '';
-    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${c[lang] || ''}`; sel.appendChild(o); });
+    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`; sel.appendChild(o); });
     const k = Math.max(0, list.findIndex(c => c.fr === want)); sel.value = String(k); return list[k];
   }
   function renderPick() {
@@ -1974,7 +2173,7 @@ Modules[2] = (function Improv() {
       chip.setAttribute('aria-expanded', String(exOpen === i)); chip.setAttribute('aria-controls', 'm2connEx');
       chip.title = t('m2exHint');
       chip.innerHTML = `<span class="tick">${d.found ? '✓' : '○'}</span> <b lang="${PL}"></b> <small></small>`;
-      chip.querySelector('b').textContent = c.fr; chip.querySelector('small').textContent = '· ' + c[lang];
+      chip.querySelector('b').textContent = c.fr; chip.querySelector('small').textContent = '· ' + connGloss(c);
       // keep the tablet keyboard open while writing (same guard as the French keys)
       ['pointerdown', 'mousedown', 'touchstart'].forEach(ev => chip.addEventListener(ev, (e) => { if (e.cancelable) e.preventDefault(); }, { passive: false }));
       chip.addEventListener('touchend', (e) => { if (e.cancelable) { e.preventDefault(); chip.click(); } }, { passive: false });
@@ -1989,7 +2188,15 @@ Modules[2] = (function Improv() {
       ex.hidden = false;
     } else { ex.hidden = true; ex.textContent = ''; }
   }
+  /* The intro, editor label and writing cue follow the prompt kind: an opinion asks for an introduction and a first
+     argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
+  const isLetter = () => !!scenario && scenario.kind === 'letter';
+  function kindLabels() {
+    $('m2intro').textContent = t(isLetter() ? 'm2introLetter' : 'm2intro');
+    $('m2editorLabel').textContent = t(isLetter() ? 'm2editorLabelLetter' : 'm2editorLabel');
+  }
   function setLabels() {
+    kindLabels();
     $('m2notesLabel').textContent = t(phase === 'plan' || phase === 'ready' ? 'm2notesLabel' : 'm2notesLocked');
     $('m2skipBtn').hidden = phase !== 'plan'; $('m2finishBtn').hidden = phase !== 'write';
     $('m2restartBtn').hidden = phase === 'done';
@@ -2043,7 +2250,7 @@ Modules[2] = (function Improv() {
     phase = 'write'; dur = WRITE; phaseT0 = performance.now(); lastSec = WRITE + 1; firstKeyAt = null;
     notes.readOnly = true; $('m2writeBox').hidden = false;
     Sound.ding();
-    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : 'write');
+    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : isLetter() ? 'writeLetter' : 'write');
     coach.clock(WRITE); coach.bar(1); setLabels();
     timerId = Timers.every(tick, 150);
     editor.focus({ preventScroll: true });
@@ -2286,13 +2493,15 @@ function showMod(n) {
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => showMod(+tb.dataset.mod)));
 
 /* =================== LEVEL BAR (shell): changes the filter, then asks the open module to re-pick =================== */
-document.querySelectorAll('#levelBar .lvl').forEach(b => b.addEventListener('click', () => {
-  if (busy || b.dataset.level === Levels.cur) return;                       // locked while a run is in progress
-  Levels.set(b.dataset.level); Levels.paint();
+function pickLevel(level) {
+  if (busy || level === Levels.cur) { Levels.paint(); return; }             // locked while a run is in progress
+  Levels.set(level); Levels.paint();
   Results.hide();
   safe(() => Sound.soft && Sound.soft());
   safe(() => { const m = Modules[currentMod]; if (m && m.onLevel) m.onLevel(); });
-}));
+}
+document.querySelectorAll('#levelBar .lvl').forEach(b => b.addEventListener('click', () => pickLevel(b.dataset.level)));
+quiet(() => $('lvlSelect').addEventListener('change', (e) => pickLevel(e.target.value)));
 
 /* =================== BOOT =================== */
 quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = PL; }));   // practice-language texts in index.html
