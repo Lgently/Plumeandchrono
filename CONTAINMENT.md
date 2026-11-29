@@ -369,3 +369,11 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Lectura:** de 600 a 750 caracteres, 3 preguntas de 4 opciones distintas, respuestas repartidas entre las 4 posiciones y un `why` tomado del texto. Precios y datos ficticios situados en una ciudad.
 - **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 590 IDs sin duplicados; ningún aviso del banco en la consola en FR, EN ni ES.
 - **Revisión:** exportación en la carpeta del proyecto `banco-tanda2/exportacion/`.
+
+## Banco: tanda 2, nivel B2 en FR, EN y ES (`?v=20261120o`)
+**Archivos modificados:** `exercises.js` (152 ejercicios nuevos) y este archivo. Ningún ID existente cambia; `app.js` no cambia.
+- **Cantidades:** cada idioma queda con 20 ejercicios B2 por modo. FR suma 18 Sprint (`fr_sp_b2_03`–`_20`), 15 Expresión escrita (`fr_b2_06`–`_20`) y 17 Lectura (`fr_rd_b2_04`–`_20`). EN y ES suman 17 Sprint (`_sp_b2_04`–`_20`), 17 Expresión escrita (`_b2_04`–`_20`) y 17 Lectura (`_rd_b2_04`–`_20`).
+- **Sprint:** de 480 a 560 caracteres, con las mismas reglas de caracteres que B1.
+- **Expresión escrita:** 10 cartas y 10 opiniones por idioma contando las existentes; meta de 110 palabras en los nuevos (los FR B2 anteriores conservan 90).
+- **Lectura:** de 750 a 900 caracteres, 3 preguntas (incluye una de deducción o postura), 4 opciones distintas y respuestas repartidas. Sin estudios ni datos científicos atribuidos; las opiniones se atribuyen a personas o grupos ficticios.
+- **Comprobado:** `tests/ml_test.js` (169), `tests/ranking_test.js` (29) y `tests/i18n_test.js` (183) en verde; 742 IDs sin duplicados; ningún aviso del banco en la consola.
