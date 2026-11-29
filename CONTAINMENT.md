@@ -426,3 +426,11 @@ Prueba: `tests/fixes_test.js` (14).
 - Mismo contrato: `viewBox 64`, `.ring`, capas `.st-calm/.st-typing/.st-critical/.st-victory`; la cara de calma es la calcada, las otras 3 expresiones están redibujadas con las mismas medidas de cara. Cero `@keyframes`; solo reaccionan los personajes junto a los relojes; el encabezado sigue con el isotipo; anillo ámbar en crítico.
 - El recorte circular sube de 28,6 a 29,9 para que la peluca y el lazo no se corten.
 - Qué revisar en la tablet: los 3 personajes junto al reloj de los 3 módulos (cambiando el idioma de práctica FR · EN · ES) y las 4 expresiones.
+
+## Bienvenida más lenta y resultados en ventana (`?v=20261120u`)
+
+| Responsabilidad | Dueño en el código | Qué previene |
+|---|---|---|
+| Pausa de la bienvenida | `Welcome` (`DELAY = 1500`, con `Timers.after`) | En la primera visita la página se ve 1,5 s antes de que entre la tarjeta; «Guide» la abre al instante. Si un cambio de pestaña limpia los relojes antes de tiempo, la tarjeta sale en la próxima visita |
+| Entrada y fondo | `.welcome-scrim`, `.sheet.welcome`, `#resultsView`, `.rv-card` en `style.css` | Fondo más oscuro con un leve desenfoque, fundido de 0,9 s y subida de 1,1 s, sombra suave difuminada. Sin movimiento con «reducir movimiento» |
+| Resultados como ventana | `Results.show()` / `Results.close()` / `Results.hide()` | La vista de resultados (`#resultsView`, mismo id) es una ventana fija sobre el modo, con scroll interno y la página de fondo bloqueada (`.rv-lock`). Se cierra con ×, Escape (solo la ventana de arriba: se escucha en captura antes que el ranking) o tocando el fondo oscuro; volver equivale a tocar la pestaña abierta. Capas: resultados 35 < ranking 40 (se abre desde los resultados) < bienvenida 45 |
