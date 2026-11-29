@@ -30,7 +30,7 @@
   };
 </script>
 <!-- ASSET VERSION: when you upload new files, change v= on these 4 lines (same value everywhere) so tablets do not mix old and new files. -->
-<link rel="stylesheet" href="style.css?v=20261120o">
+<link rel="stylesheet" href="style.css?v=20261120p">
 </head>
 <body>
 <!-- ============ BRAND MARK (isotipo) ============ -->
@@ -186,7 +186,7 @@
       <div class="fb-actions"><a class="btn alt fb-open" id="fbLink" data-fb="footer" href="https://tally.so/r/jePzJa" target="_blank" rel="noopener" data-i18n="fbOpen">Give my feedback</a></div>
       <p class="fb-meta" data-i18n="fbNote">Opens a short form in a new tab. Email is optional.</p>
     </section>
-    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a></p>
+    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button></p>
   </div>
 </footer>
 
@@ -208,9 +208,13 @@
   </div>
 </div>
 
+<!-- ============ WELCOME GUIDE (first visit, and the Guide button in the footer) ============ -->
+<!-- app.js (Welcome) writes the card in the interface language; hidden until then. -->
+<div class="scrim welcome-scrim" id="welcomeSheet" hidden></div>
+
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
-<script src="exercises.js?v=20261120o"></script>
-<script src="audio.js?v=20261120o"></script>
-<script src="app.js?v=20261120o"></script>
+<script src="exercises.js?v=20261120p"></script>
+<script src="audio.js?v=20261120p"></script>
+<script src="app.js?v=20261120p"></script>
 </body>
 </html>

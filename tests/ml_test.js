@@ -11,7 +11,7 @@ const url = 'file://' + dir + '/index.html';
   const b = await chromium.launch();
   const open = async (pl, lang = 'en', w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
+    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /\[P&C\]/.test(m.text())) p.errs.push(m.text()); });
     await p.goto(url); await p.waitForTimeout(350); p.ctx = ctx; return p;
   };
@@ -19,7 +19,7 @@ const url = 'file://' + dir + '/index.html';
   //            163 px at 601/800 px (visible "Practice" label, tighter chips), 165 px at 1280 px ----------
   for (const pl of ['fr', 'en', 'es']) for (const lang of ['en', 'es']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600, reducedMotion: 'reduce' });
-    await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
+    await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
     const q = await ctx.newPage(); await q.goto(url); await q.waitForTimeout(350);
     const got = await q.evaluate(() => Math.round(document.querySelector('header.masthead').getBoundingClientRect().height));
     ok(`header ${w} px ${pl}/ui-${lang} = ${h} px`, got === h, got);
@@ -31,9 +31,9 @@ const url = 'file://' + dir + '/index.html';
     ok(`tabs at ${w} px: same top and height, one line (${pl}/ui-${lang})`, tabs.every(x => x[0] === tabs[0][0] && x[1] === tabs[0][1]) && tabs[0][1] <= 46, JSON.stringify(tabs));
     await ctx.close();
   }
-  // ---------- default: fr ----------
+  // ---------- default (v=20261120p): en for a new visitor, stored as pc_plang on the first load ----------
   let p = await open(null);
-  ok('default practice = fr', await p.evaluate(() => PC_BANK.active) === 'fr');
+  ok('default practice = en', await p.evaluate(() => PC_BANK.active === 'en' && JSON.parse(localStorage.getItem('pc_plang')) === 'en'));
   ok('selector visible with 3 options', await p.evaluate(() => { const bar = document.getElementById('plangBar'); return !bar.hidden && [...bar.querySelectorAll('[data-pcode]')].filter(x => !x.hidden).length === 3; }));
   // Layout since PR #3: the practice selector (FR · EN · ES) sits inside the header, in the level bar, before "Level".
   // The interface selector (EN | ES, top right) stays a separate group.
@@ -46,14 +46,15 @@ const url = 'file://' + dir + '/index.html';
     const bar = document.getElementById('plangBar'), ui = document.getElementById('langGroup');
     return !!ui && !ui.contains(bar) && !bar.contains(ui) && !bar.querySelector('[data-lang]') && !ui.querySelector('[data-pcode]');
   }));
-  ok('fr pressed', await p.evaluate(() => document.querySelector('[data-pcode=fr]').getAttribute('aria-pressed') === 'true'));
-  ok('fr keys 14 + shift', await p.$$eval('#accents .key', e => e.length) === 15);
-  ok('no errors fr', p.errs.length === 0, JSON.stringify(p.errs));
-  // switch through the real button: fr -> en
-  await p.click('[data-pcode=en]'); await p.waitForFunction(() => window.PC_BANK && PC_BANK.active === 'en', null, { timeout: 8000 }); await p.waitForTimeout(500);
-  ok('click EN reloads with en bank', await p.evaluate(() => PC_BANK.active) === 'en' && await p.evaluate(() => JSON.parse(localStorage.getItem('pc_plang'))) === 'en');
+  ok('en pressed by default', await p.evaluate(() => document.querySelector('[data-pcode=en]').getAttribute('aria-pressed') === 'true'));
+  ok('en: no special-key bar', await p.$$eval('#accents .key', e => e.length) === 0);
+  ok('no errors en', p.errs.length === 0, JSON.stringify(p.errs));
+  // switch through the real button: en -> fr
+  await p.click('[data-pcode=fr]'); await p.waitForFunction(() => window.PC_BANK && PC_BANK.active === 'fr', null, { timeout: 8000 }); await p.waitForTimeout(500);
+  ok('click FR reloads with fr bank', await p.evaluate(() => PC_BANK.active) === 'fr' && await p.evaluate(() => JSON.parse(localStorage.getItem('pc_plang'))) === 'fr');
   ok('pc_lang untouched by the selector', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_lang'))) === 'en');
-  ok('en pressed', await p.evaluate(() => document.querySelector('[data-pcode=en]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-pcode=fr]').getAttribute('aria-pressed') === 'false'));
+  ok('fr pressed', await p.evaluate(() => document.querySelector('[data-pcode=fr]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-pcode=en]').getAttribute('aria-pressed') === 'false'));
+  ok('fr keys 14 + shift', await p.$$eval('#accents .key', e => e.length) === 15);
   await p.ctx.close();
 
   for (const [code, lang] of [['en', 'en'], ['en', 'es'], ['es', 'en'], ['es', 'es']]) {

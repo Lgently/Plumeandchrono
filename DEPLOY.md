@@ -25,6 +25,7 @@ La app se sirve con **GitHub Pages desde la rama `main`**. No hay build ni subid
 - [ ] Resultados: aparece el chip de nivel, el kit y el espacio de AdSense; en el Sprint, el ranking muestra el nivel.
 - [ ] Ranking en modo demo (Supabase sin configurar): sin filas de ejemplo ni pedido de seudónimo; se ve «Ranking público: próximamente» y la lista de mejores puntajes propios. Con Supabase configurado: Top 20 por nivel y seudónimo (sin email).
 - [ ] Opiniones: «Dar mi opinión» del pie abre el formulario de Tally en otra pestaña; en resultados aparece «¿Seguimos practicando?»: «Sí, vamos» abre y arranca el modo sugerido; «No, por hoy está bien» muestra, desde el 2.º resultado, «¿Cómo te fue?», y «Ahora no» lo oculta.
+- [ ] Bienvenida: en una pestaña de incógnito (sin datos guardados) la app abre en inglés (interfaz y práctica) con la tarjeta de bienvenida; los botones EN / ES / FR de la tarjeta cambian todo el texto; elegir idioma de práctica y nivel y tocar «Start practicing →» los aplica y la tarjeta no vuelve a aparecer al recargar. «Guide» en el pie la reabre.
 - [ ] Privacidad y Términos: los enlaces del pie abren `privacy.html` y `terms.html`, sin 404.
 - [ ] Girar la tablet (vertical y horizontal) y probar en el celular: sin desplazamiento horizontal.
 - [ ] Cambiar de pestaña a mitad de una prueba no deja relojes corriendo.

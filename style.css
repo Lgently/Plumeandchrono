@@ -464,3 +464,34 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .masthead > .wrap > .flex { gap: 8px; }
   .masthead #boardBtn { padding-left: 10px; padding-right: 10px; }
 }
+
+/* ===== Welcome guide (first visit; reopened from the footer "Guide" button) ===== */
+.welcome-scrim { z-index: 45; }
+.w-lock, .w-lock body { overflow: hidden; }
+.sheet.welcome { max-width: 520px; padding: 18px 20px 20px; overscroll-behavior: contain; }
+.w-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.w-beta { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--pencil); border-radius: 999px; padding: 3px 10px; background: var(--paper); }
+.w-ui button { min-height: 34px; padding: 4px 10px; font-size: .76rem; }
+.w-brand { display: flex; align-items: center; gap: 10px; margin-top: 12px; color: var(--ink); }
+.w-brand .brand-name { margin: 0; font-size: 1.6rem; }
+.w-intro { margin: 8px 0 0; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.w-step { margin-top: 16px; }
+.w-h { margin: 0 0 8px; font-family: var(--serif); font-weight: 600; font-size: 1rem; color: var(--ink); }
+.w-pls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.w-lvs { display: flex; flex-wrap: wrap; gap: 6px; }
+.w-opt { border: 1px solid var(--pencil); background: var(--paper); color: var(--ink); border-radius: 10px; min-height: 44px; font: inherit; font-size: .86rem; font-weight: 600; padding: 6px 12px; min-width: 0; }
+.w-opt[aria-pressed="true"] { border-color: var(--quill); background: var(--quill-wash); color: var(--quill); }
+.w-pl { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 8px 6px; }
+.w-pl b { font-size: .95rem; letter-spacing: .04em; }
+.w-pl span { font-size: .76rem; font-weight: 500; color: var(--ink-soft); overflow-wrap: anywhere; }
+.w-pl[aria-pressed="true"] span { color: var(--quill); }
+.w-lv { flex: 0 0 auto; }
+.w-test { margin: 16px 0 0; padding: 10px 12px; border: 1px dashed var(--pencil); border-radius: 10px; font-family: var(--serif); font-size: .9rem; line-height: 1.5; color: var(--ink); }
+.w-go { width: 100%; margin-top: 16px; }
+.guide-link { border: 0; background: transparent; font: inherit; color: var(--quill); padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.guide-q { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; text-decoration: none; }
+@media (max-width: 400px) {
+  .sheet.welcome { padding: 16px 14px 16px; }
+  .w-brand .brand-name { font-size: 1.4rem; }
+  .w-opt { padding: 6px 10px; }
+}

@@ -49,6 +49,10 @@ const I18N = {
     lvlFallback: (l) => `No ${l} exercises here yet. Showing all levels.`,
     lvlNoBank: 'No exercises in this mode yet.',
     lvlBusy: 'Finish or restart the current run to change level.',
+    wAria: 'Welcome', wBeta: 'Public Beta · Testing Version', wGuide: 'Guide', wGuideAria: 'Open the welcome guide',
+    wIntro: 'Train your typing speed with real accents, timed written expression and speed reading in English, French and Spanish. No account, no subscription.',
+    wStep1: '1. Choose the language you want to practice', wStep2: '2. Choose your current level', wStart: 'Start practicing →',
+    wTest: (fb) => `This is an open testing phase. After a few minutes of practice, please share your opinion with the ${fb} button at the bottom of the page so we can keep improving the experience.`,
     fbOpen: 'Give my feedback', fbIntro: 'Tell us what to improve or report a bug. It takes 1 minute.', fbNote: 'Opens a short form in a new tab. Email is optional.',
     privacyLink: 'Privacy', termsLink: 'Terms',
     nudgeQ: 'How did it go? Tell us in 1 minute.', nudgeYes: 'Give my feedback', nudgeNo: 'Not now',
@@ -208,6 +212,10 @@ const I18N = {
     lvlFallback: (l) => `Aún no hay ejercicios ${l} aquí. Se muestran todos los niveles.`,
     lvlNoBank: 'Aún no hay ejercicios en este modo.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
+    wAria: 'Bienvenida', wBeta: 'Beta pública · Versión de prueba', wGuide: 'Guía', wGuideAria: 'Abrir la guía de bienvenida',
+    wIntro: 'Entrena tu velocidad de tipeo con acentos reales, la expresión escrita cronometrada y la lectura rápida en inglés, francés y español. Sin cuentas ni suscripciones.',
+    wStep1: '1. Elige el idioma que quieres practicar', wStep2: '2. Elige tu nivel actual', wStart: 'Empezar a practicar →',
+    wTest: (fb) => `Estamos en una fase de prueba abierta. Después de practicar unos minutos, cuéntanos tu opinión con el botón ${fb} al pie de la página para seguir mejorando la experiencia.`,
     fbOpen: 'Dar mi opinión', fbIntro: 'Cuéntanos qué mejorar o reporta un error. Toma 1 minuto.', fbNote: 'Abre un formulario breve en otra pestaña. El email es opcional.',
     privacyLink: 'Privacidad', termsLink: 'Términos',
     nudgeQ: '¿Cómo te fue? Cuéntanos en 1 minuto.', nudgeYes: 'Dar mi opinión', nudgeNo: 'Ahora no',
@@ -367,6 +375,10 @@ const I18N = {
     lvlFallback: (l) => `Pas encore d’exercices ${l} ici. Tous les niveaux sont affichés.`,
     lvlNoBank: 'Pas encore d’exercices dans ce mode.',
     lvlBusy: 'Terminez ou recommencez l’exercice en cours pour changer de niveau.',
+    wAria: 'Bienvenue', wBeta: 'Bêta publique · Version de test', wGuide: 'Guide', wGuideAria: 'Ouvrir le guide de bienvenue',
+    wIntro: 'Entraînez votre vitesse de frappe avec de vrais accents, l’expression écrite chronométrée et la lecture rapide en anglais, en français et en espagnol. Sans compte ni abonnement.',
+    wStep1: '1. Choisissez la langue que vous voulez pratiquer', wStep2: '2. Choisissez votre niveau actuel', wStart: 'Commencer à pratiquer →',
+    wTest: (fb) => `Nous sommes en phase de test ouverte. Après quelques minutes de pratique, donnez-nous votre avis avec le bouton ${fb} en bas de la page pour nous aider à améliorer l’expérience.`,
     fbOpen: 'Donner mon avis', fbIntro: 'Dites-nous quoi améliorer ou signalez un problème. Ça prend 1 minute.', fbNote: 'Ouvre un court formulaire dans un nouvel onglet. Le courriel est facultatif.',
     privacyLink: 'Confidentialité', termsLink: 'Conditions',
     nudgeQ: 'Comment ça s’est passé ? Dites-le-nous en 1 minute.', nudgeYes: 'Donner mon avis', nudgeNo: 'Pas maintenant',
@@ -671,9 +683,15 @@ function practiceSheet(v) {
 /* Practice language chosen with the FR · EN · ES selector (pc_plang, independent of pc_lang). It is read once, here, before
    anything else needs the sheet: a sheet that is ready AND has a sprint bank wins, anything else keeps the bank's own `active`. */
 const practiceReady = (c) => { const s = PRACTICE_SHEETS[c], b = window.PC_BANK && window.PC_BANK.langs && window.PC_BANK.langs[c]; return !!(s && s.ready === true && b && Array.isArray(b.sprint) && b.sprint.length > 0); };
+/* No saved choice: English for a new visitor. A learner who already practised before the selector default changed
+   (stored progress, no pc_plang) keeps the bank's own `active` (French), so their saved text and scores stay where they were.
+   The result is stored as pc_plang right away, so this check runs only on the first load. */
 (function () {
   const saved = store.get('pc_plang', null);
-  if (window.PC_BANK && typeof window.PC_BANK === 'object' && typeof saved === 'string') { const c = practiceCode(saved); if (practiceReady(c)) window.PC_BANK.active = c; }
+  const before = ['pc_ex_id', 'pc_ex', 'pc_runs', 'pc_results'].some(k => store.get(k, null) !== null);
+  const want = typeof saved === 'string' ? saved : before ? null : 'en';
+  if (window.PC_BANK && typeof window.PC_BANK === 'object' && typeof want === 'string') { const c = practiceCode(want); if (practiceReady(c)) window.PC_BANK.active = c; }
+  if (typeof saved !== 'string' && window.PC_BANK && practiceReady(practiceCode(window.PC_BANK.active))) store.set('pc_plang', practiceCode(window.PC_BANK.active));   // decided once, then kept
 })();
 const PRACTICE = practiceSheet(window.PC_BANK && window.PC_BANK.active);
 /* Wording that names the practice language (copy intro, key bar label, hints) overrides EXISTING interface texts only, so EN/ES keys stay in parity. fr has no overrides. */
@@ -1517,6 +1535,7 @@ function applyLang() {
   new Set(Object.values(Modules)).forEach(m => safe(() => m.onLang && m.onLang()));
   Results.onLang();
   safe(() => Feedback.onLang());
+  safe(() => Welcome.onLang());
   safe(() => Levels.note());
   if (!$('boardSheet').hidden) Board.refresh();
 }
@@ -2478,6 +2497,88 @@ const Feedback = (function () {
   return { init, onLang, url, ready, countResult, snooze };
 })();
 
+/* =================== WELCOME GUIDE (isolated: one card, no timers, no sound) ===================
+   Owns: #welcomeSheet and #guideBtn (footer). Opens by itself once, while localStorage has no pc_onboarding_done = "1";
+   the Guide button opens it again. Every text comes from I18N in the interface language only. Its EN | ES | FR buttons call
+   setLang() (same as the header). The practice and level buttons are only a draft until "Start practicing" or Escape:
+   then the level goes through Levels / pickLevel() and a new practice language through PLANG.set() (same reload as the
+   header selector). Never opens while a run is in progress. */
+const Welcome = (function () {
+  const KEY = 'pc_onboarding_done';
+  const done = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } };   // storage blocked: never nag
+  const markDone = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  let pick = null, opener = null;
+  const box = () => $('welcomeSheet');
+  const isOpen = () => { const b = box(); return !!b && !b.hidden; };
+  function render() {
+    const b = box(); if (!b || !pick) return;
+    const fb = t('fbOpen'), test = esc(t('wTest')(fb)).replace(esc(fb), `<b>${esc(fb)}</b>`);
+    const ui = ['en', 'es', 'fr'].map(l => `<button type="button" data-wlang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
+    const pl = ['en', 'fr', 'es'].filter(c => PLANG.codes.indexOf(c) !== -1).map(c => { const nm = (PRACTICE_SHEETS[c].name || {})[lang] || c;
+      return `<button type="button" class="w-opt w-pl" data-wpl="${c}" aria-pressed="${c === pick.pl}"><b>${c.toUpperCase()}</b><span>${esc(nm)}</span></button>`; }).join('');
+    const lv = ['all'].concat(LEVELS).map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
+    b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
+      <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
+      <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="brand-name" id="wTitle">Plume <em>&amp;</em> Chrono</h2></div>
+      <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
+      <div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>
+      <div class="w-step"><h3 class="w-h">${esc(t('wStep2'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>
+      <p class="w-test">${test}</p>
+      <button type="button" class="btn quill w-go" id="wStart">${esc(t('wStart'))}</button>
+    </div>`;
+  }
+  function open() {
+    const b = box(); if (!b || busy || isOpen()) return;
+    safe(() => Board.close());
+    pick = { pl: PRACTICE.code, lv: Levels.cur };
+    opener = document.activeElement;
+    render(); b.hidden = false;
+    document.documentElement.classList.add('w-lock');
+    quiet(() => $('wStart').focus({ preventScroll: true }));
+  }
+  function apply() {                               // "Start practicing" and Escape: keep the current choices
+    if (!isOpen()) return;
+    markDone();
+    const b = box(), p = pick; b.hidden = true; b.innerHTML = ''; pick = null;
+    document.documentElement.classList.remove('w-lock');
+    if (p.pl !== PRACTICE.code && PLANG.codes.indexOf(p.pl) !== -1) { Levels.set(p.lv); PLANG.set(p.pl); return; }   // reloads with the new bank and level
+    if (p.lv !== Levels.cur) pickLevel(p.lv);      // the open module loads an exercise of that level
+    const o = opener; opener = null;
+    quiet(() => { const target = (o && document.contains(o) && o.id === 'guideBtn') ? o : (currentMod === 1 ? $('startBtn') : document.querySelector('.tab[aria-selected="true"]'));
+      if (target) target.focus({ preventScroll: true }); window.scrollTo(0, 0); });
+  }
+  function init() {
+    const b = box(); if (!b) return;
+    b.addEventListener('click', (e) => {
+      const el = e.target && e.target.closest && e.target.closest('button'); if (!el) return;
+      if (el.dataset.wlang) { setLang(el.dataset.wlang); quiet(() => b.querySelector(`[data-wlang="${el.dataset.wlang}"]`).focus()); return; }
+      if (el.dataset.wpl) { pick.pl = el.dataset.wpl; render(); quiet(() => b.querySelector(`[data-wpl="${pick.pl}"]`).focus()); return; }
+      if (el.dataset.wlv) { pick.lv = el.dataset.wlv; render(); quiet(() => b.querySelector(`[data-wlv="${pick.lv}"]`).focus()); return; }
+      if (el.id === 'wStart') apply();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { e.preventDefault(); apply(); return; }
+      if (e.key === 'Tab') {                       // keep the focus inside the card
+        const f = [...b.querySelectorAll('button')].filter(x => !x.disabled); if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+    const g = $('guideBtn'); if (g) g.addEventListener('click', open);
+    onLang();
+    if (!done()) open();
+  }
+  function onLang() {
+    const g = $('guideBtn'); if (g) g.setAttribute('aria-label', t('wGuideAria'));
+    if (!isOpen()) return;
+    const a = document.activeElement, b = box(), keep = a && b.contains(a) ? (a.id ? '#' + a.id : ['wlang', 'wpl', 'wlv'].map(k => a.dataset[k] ? `[data-${k}="${a.dataset[k]}"]` : '').join('')) : '#wStart';
+    render(); quiet(() => (b.querySelector(keep || '#wStart') || $('wStart')).focus({ preventScroll: true }));   // the redraw keeps the focus where it was
+  }
+  return { init, open, apply, onLang, isOpen };
+})();
+
 /* =================== TABS =================== */
 function showMod(n) {
   const leaving = Modules[currentMod];
@@ -2514,5 +2615,6 @@ quiet(() => {
   const sb = document.querySelector('#mod3 .stickybar'); if (!sb || !window.ResizeObserver) return;
   new ResizeObserver(() => quiet(() => document.documentElement.style.setProperty('--m3-sticky', (sb.offsetHeight + 12) + 'px'))).observe(sb);
 });
+safe(() => Welcome.init());   // first visit: opens the welcome guide (texts follow the applyLang() below)
 applyLang();
 })();
