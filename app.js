@@ -71,7 +71,7 @@ const I18N = {
     rvNo_acc: (a) => `Accuracy ${a}%: the ranking needs ${LB.MIN_ACC}%. Saved in your best scores only.`,
     rvZero: 'Nothing was typed this time, so there is no score.',
     rvNew: 'New exercise', rvSwitch: 'Switch mode',
-    rvDetail: 'correction', rvYours: 'Your answer', rvRight: 'Right answer', rvNoAns: 'No answer',
+    rvDetail: 'keep in mind', rvYours: 'Your answer', rvRight: 'The answer was', rvNoAns: 'No answer',
     rvNo_empty: 'Nothing typed, so this run is not ranked.',
     rvNo_speed: 'Over 130 WPM looks automated, so this run is discarded and not ranked.',
     rvNo_short: 'Runs under 30 seconds or 60 characters do not count for the ranking.',
@@ -120,10 +120,10 @@ const I18N = {
     m2draftLabel: 'Your text', m2draftEmpty: 'You did not write anything this time.',
     m2copy: 'Copy text', m2copied: 'Copied', m2copyFail: 'Copying is blocked here: the text is now selected, copy it from your device menu.',
     m2legend: 'Highlighted: connectors you used. Dotted underline: worth a second look.',
-    m2reviewLabel: 'Feedback', m2reviewNone: 'No remarks on accents, capitals or connectors. Well done!',
-    m2obsConn: (pairs) => `Check the accent in the connector: ${pairs}.`,
+    m2reviewLabel: 'Keep in mind', m2reviewNone: 'No remarks on accents, capitals or connectors. Well done!',
+    m2obsConn: (pairs) => `This connector takes an accent: ${pairs}.`,
     m2obsConnOk: (list) => `Good use of ${list} in your text.`,
-    m2obsAccent: (pairs) => `Common words missing their accent: ${pairs}.`,
+    m2obsAccent: (pairs) => `These common words take an accent: ${pairs}.`,
     m2obsCap: (pairs) => `A new sentence starts with a capital letter: ${pairs}.`,
     m2obsCtx: (list) => `${list} counts as a connector only at the start of a sentence, after a comma or right after “et”.`,
     m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example',
@@ -153,7 +153,7 @@ const I18N = {
       critical: 'Last 20 seconds! Tap your answers.',
       timeup: 'Time! Your answers were submitted.',
       win: 'Excellent reading. Well done!',
-      low: 'Tough one. Read the corrections and try another text.'
+      low: 'A demanding text. Read the explanations and try another one.'
     },
     say: {
       ready: 'Tap the box and type. The clock starts on your first letter.',
@@ -236,7 +236,7 @@ const I18N = {
     rvNo_acc: (a) => `Precisión ${a} %: el ranking pide ${LB.MIN_ACC} %. Se guarda solo en tus mejores puntajes.`,
     rvZero: 'No escribiste nada esta vez, así que no hay puntaje.',
     rvNew: 'Otro ejercicio', rvSwitch: 'Cambiar de modo',
-    rvDetail: 'corrección', rvYours: 'Tu respuesta', rvRight: 'Respuesta correcta', rvNoAns: 'Sin respuesta',
+    rvDetail: 'a tener en cuenta', rvYours: 'Tu respuesta', rvRight: 'La respuesta era', rvNoAns: 'Sin respuesta',
     rvNo_empty: 'No escribiste nada, así que este intento no entra al ranking.',
     rvNo_speed: 'Más de 130 PPM parece automático: este intento se descarta y no entra al ranking.',
     rvNo_short: 'Los intentos de menos de 30 segundos o 60 caracteres no cuentan para el ranking.',
@@ -285,10 +285,10 @@ const I18N = {
     m2draftLabel: 'Tu texto', m2draftEmpty: 'Esta vez no escribiste nada.',
     m2copy: 'Copiar texto', m2copied: 'Copiado', m2copyFail: 'El portapapeles está bloqueado: el texto quedó seleccionado para que lo copies desde el menú del dispositivo.',
     m2legend: 'Resaltado: conectores usados. Subrayado punteado: para revisar.',
-    m2reviewLabel: 'Devolución', m2reviewNone: 'Sin observaciones sobre tildes, mayúsculas ni conectores. ¡Bien hecho!',
-    m2obsConn: (pairs) => `Revisa la tilde en el conector: ${pairs}.`,
+    m2reviewLabel: 'A tener en cuenta', m2reviewNone: 'Sin observaciones sobre tildes, mayúsculas ni conectores. ¡Bien hecho!',
+    m2obsConn: (pairs) => `Este conector lleva tilde: ${pairs}.`,
     m2obsConnOk: (list) => `Buen uso de ${list} en tu texto.`,
-    m2obsAccent: (pairs) => `Palabras frecuentes sin tilde: ${pairs}.`,
+    m2obsAccent: (pairs) => `Estas palabras frecuentes llevan tilde: ${pairs}.`,
     m2obsCap: (pairs) => `Una oración nueva empieza con mayúscula: ${pairs}.`,
     m2obsCtx: (list) => `${list} cuenta como conector solo al inicio de una oración, después de una coma o justo después de «et».`,
     m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea',
@@ -318,7 +318,7 @@ const I18N = {
       critical: '¡Últimos 20 segundos! Toca tus respuestas.',
       timeup: '¡Tiempo! Se enviaron tus respuestas.',
       win: 'Excelente lectura. ¡Muy bien!',
-      low: 'Difícil. Revisa las correcciones y prueba otro texto.'
+      low: 'Un texto exigente. Mira las explicaciones y prueba otro.'
     },
     say: {
       ready: 'Toca el cuadro y escribe. El reloj empieza con tu primera letra.',
@@ -401,7 +401,7 @@ const I18N = {
     rvNo_acc: (a) => `Précision de ${a} % : le classement exige ${LB.MIN_ACC} %. Enregistré seulement dans vos meilleurs scores.`,
     rvZero: 'Rien n’a été tapé cette fois, donc il n’y a pas de score.',
     rvNew: 'Nouvel exercice', rvSwitch: 'Changer de mode',
-    rvDetail: 'correction', rvYours: 'Votre réponse', rvRight: 'Bonne réponse', rvNoAns: 'Pas de réponse',
+    rvDetail: 'à garder en tête', rvYours: 'Votre réponse', rvRight: 'La réponse était', rvNoAns: 'Pas de réponse',
     rvNo_empty: 'Rien n’a été tapé, donc cet essai n’est pas classé.',
     rvNo_speed: 'Plus de 130 MPM semble automatisé : cet essai est rejeté et n’est pas classé.',
     rvNo_short: 'Les essais de moins de 30 secondes ou de 60 caractères ne comptent pas pour le classement.',
@@ -450,10 +450,10 @@ const I18N = {
     m2draftLabel: 'Votre texte', m2draftEmpty: 'Vous n’avez rien écrit cette fois.',
     m2copy: 'Copier le texte', m2copied: 'Copié', m2copyFail: 'La copie est bloquée ici : le texte est maintenant sélectionné, copiez-le avec le menu de votre appareil.',
     m2legend: 'Surligné : les connecteurs utilisés. Souligné en pointillé : à revoir.',
-    m2reviewLabel: 'Commentaires', m2reviewNone: 'Aucune remarque sur les accents, les majuscules ou les connecteurs. Bravo !',
-    m2obsConn: (pairs) => `Vérifiez l’accent du connecteur : ${pairs}.`,
+    m2reviewLabel: 'À garder en tête', m2reviewNone: 'Aucune remarque sur les accents, les majuscules ou les connecteurs. Bravo !',
+    m2obsConn: (pairs) => `Ce connecteur prend un accent : ${pairs}.`,
     m2obsConnOk: (list) => `Bonne utilisation de ${list} dans votre texte.`,
-    m2obsAccent: (pairs) => `Mots courants sans leur accent : ${pairs}.`,
+    m2obsAccent: (pairs) => `Ces mots courants prennent un accent : ${pairs}.`,
     m2obsCap: (pairs) => `Une nouvelle phrase commence par une majuscule : ${pairs}.`,
     m2obsCtx: (list) => `${list} compte comme connecteur seulement en début de phrase, après une virgule ou juste après « et ».`,
     m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne',
@@ -483,7 +483,7 @@ const I18N = {
       critical: 'Dernières 20 secondes ! Touchez vos réponses.',
       timeup: 'Temps écoulé ! Vos réponses ont été envoyées.',
       win: 'Excellente lecture. Bravo !',
-      low: 'Pas facile. Lisez les corrections et essayez un autre texte.'
+      low: 'Un texte exigeant. Lisez les explications et essayez-en un autre.'
     },
     say: {
       ready: 'Touchez la zone et tapez. Le chrono démarre à la première lettre.',
@@ -1299,7 +1299,7 @@ const Results = {
       </div>
       <div class="eyebrow mt-4">${esc(p.title)} · ${esc(t('rvDetail'))}</div>
       ${p.items.map((it, i) => `<div class="corr ${it.chosen === it.correct ? 'good' : 'bad'}"><div class="q-text" lang="${PL}">${i + 1}. ${esc(it.q)}</div>
-        <div class="corr-line">${it.chosen === it.correct ? '✓' : '✗'} ${esc(t('rvYours'))}: <span lang="${PL}">${it.chosen === null ? esc(t('rvNoAns')) : letters[it.chosen] + '. ' + esc(it.o[it.chosen])}</span></div>
+        <div class="corr-line">${it.chosen === it.correct ? '✓' : '→'} ${esc(t('rvYours'))}: <span lang="${PL}">${it.chosen === null ? esc(t('rvNoAns')) : letters[it.chosen] + '. ' + esc(it.o[it.chosen])}</span></div>
         ${it.chosen === it.correct ? '' : `<div class="corr-line">${esc(t('rvRight'))}: <span lang="${PL}"><b>${letters[it.correct]}. ${esc(it.o[it.correct])}</b></span></div>`}
         <div class="why" lang="${PL}">${esc(it.why)}</div></div>`).join('')}`;
   },

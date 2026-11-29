@@ -418,7 +418,9 @@ Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_on
 
 Prueba: `tests/fixes_test.js` (14).
 
-## Caras de los personajes calcadas de la imagen de referencia (`?v=20261120r`)
+**Tono amable en los resultados (`?v=20261120s`).** Los tres modos usan el mismo título: «Keep in mind» / «A tener en cuenta» / «À garder en tête» (Sprint: lista de palabras; Expresión escrita: antes «Devolución»; Lectura: antes «corrección»). En Lectura, una respuesta no acertada se marca con → en vez de ✗ y la línea dice «La respuesta era». Las observaciones de Expresión escrita dicen qué lleva tilde en vez de qué falta, y el mensaje para un resultado bajo invita a leer las explicaciones.
+
+## Caras de los personajes calcadas de la imagen de referencia (`?v=20261120t`)
 **Archivos modificados:** `app.js` (solo el bloque de personajes: `CHAR_PARTS`, `charSVG`), `index.html` (versión en las 4 líneas) y este archivo.
 - Los 3 personajes se **reemplazan** por el dibujo que Seba definió (2026-11-29). Se calcaron los contornos de la imagen a rutas SVG: cabeza redonda común (centro 32,35, radio 17,5), la cara (cejas, ojos con brillo, nariz, sonrisa, mentón) y el vestuario: boina con mejillas grises y lágrimas (FR), peluca con rizos y coleta con lazo (EN), pelo peinado de lado (ES).
 - Mismo contrato: `viewBox 64`, `.ring`, capas `.st-calm/.st-typing/.st-critical/.st-victory`; la cara de calma es la calcada, las otras 3 expresiones están redibujadas con las mismas medidas de cara. Cero `@keyframes`; solo reaccionan los personajes junto a los relojes; el encabezado sigue con el isotipo; anillo ámbar en crítico.
