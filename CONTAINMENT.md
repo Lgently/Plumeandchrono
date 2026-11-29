@@ -434,3 +434,10 @@ Prueba: `tests/fixes_test.js` (14).
 | Pausa de la bienvenida | `Welcome` (`DELAY = 1500`, con `Timers.after`) | En la primera visita la página se ve 1,5 s antes de que entre la tarjeta; «Guide» la abre al instante. Si un cambio de pestaña limpia los relojes antes de tiempo, la tarjeta sale en la próxima visita |
 | Entrada y fondo | `.welcome-scrim`, `.sheet.welcome`, `#resultsView`, `.rv-card` en `style.css` | Fondo más oscuro con un leve desenfoque, fundido de 0,9 s y subida de 1,1 s, sombra suave difuminada. Sin movimiento con «reducir movimiento» |
 | Resultados como ventana | `Results.show()` / `Results.close()` / `Results.hide()` | La vista de resultados (`#resultsView`, mismo id) es una ventana fija sobre el modo, con scroll interno y la página de fondo bloqueada (`.rv-lock`). Se cierra con ×, Escape (solo la ventana de arriba: se escucha en captura antes que el ranking) o tocando el fondo oscuro; volver equivale a tocar la pestaña abierta. Capas: resultados 35 < ranking 40 (se abre desde los resultados) < bienvenida 45 |
+
+## Textos definitivos de bienvenida y de compartir (`?v=20261120w`)
+
+- `app.js`, claves `wIntro` (EN, ES, FR): descripción breve de la bienvenida con los tres idiomas de práctica, A1–C1, Typing Sprint, Improvisación y Lectura exprés, y la interfaz EN/ES. Las claves siguen con la misma aridad y paridad que exige `i18n_test`.
+- `index.html`, `meta name="description"` y `meta property="og:description"`: texto breve para compartir el enlace (WhatsApp, Telegram, redes). `og:title` sigue siendo «Plume & Chrono».
+- No se tocaron: encabezado y selectores, isotipo, relojes, `Timers`, `#adSlot`, `Results.ads()`, Plume Writing Kit «En preparación», IDs de `exercises.js`, `translate="no"` y el meta `notranslate`. No se agregaron `@keyframes`.
+- Las 4 líneas de `index.html` pasan a `?v=20261120w`.
