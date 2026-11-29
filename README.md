@@ -10,10 +10,10 @@ Five plain files (see below) with:
 
 - Kindle "paper and ink" look (Lora + Inter)
 - Mime-face SVG mascot with 4 states: calm, typing, critical (last 20 s), victory
-- EN | ES interface switch (auto-detected, saved in `localStorage`); exercises stay in French
+- EN | ES | FR interface switch (auto-detected, saved in `localStorage`); the practice language of the exercises (French, English or Spanish) is chosen separately and does not depend on the interface language
 - Exam audio made with Web Audio (ding, last-20-seconds tick-tock, alarm at 00:00), with an ON/OFF switch
 - Touch-friendly French accent bar that inserts at the cursor without closing the tablet keyboard
-- Module 1, Typing Sprint: 6 French B1–B2 texts, 2-minute timer, paste blocked, live WPM and accuracy, `Score = WPM × (Accuracy/100)²`, separate counts for missing accents and the missing space before `? ! : ;`
+- Module 1, Typing Sprint: short texts at every level (A1 to C1) in each practice language (French, English and Spanish), 2-minute timer, paste blocked, live WPM and accuracy, `Score = WPM × (Accuracy/100)²`, separate counts for missing accents and the missing space before `? ! : ;`
 - Personal top 10 saved on the device; runs above 130 WPM are not saved
 - Every exercise has a stable `id` in `exercises.js`; malformed items are skipped with a `console.warn`. Asset links carry `?v=` (change it on every upload)
 
