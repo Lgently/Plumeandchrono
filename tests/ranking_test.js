@@ -65,9 +65,12 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   ok('personal best saved with plang en, rank 1 in EN', pb.rank === 1 && pb.plangs.every(c => c === 'en'));
   // ranking sheet shows only the active language
   await p.click('#boardBtn'); await p.waitForTimeout(300);
-  const head = await p.evaluate(() => { const h = document.getElementById('boardTitle'), r = h.getBoundingClientRect(); return { title: h.textContent, eyebrow: document.querySelector('#boardSheet .eyebrow').textContent, visible: r.width > 0 && r.height > 0, open: !document.getElementById('boardSheet').hidden, chip: !!document.getElementById('boardPlang') }; });
-  ok('ranking sheet title is "English ranking", "Weekly Top 20" stays above', head.title === 'English ranking' && head.eyebrow === 'Weekly Top 20' && head.visible && head.open && !head.chip, JSON.stringify(head));
-  ok('sheet (level B1 pre-selected by the run) lists TestEN', await p.evaluate(async () => { LBView.pick('B1'); await LBView.sheet(); return /TestEN/.test(document.getElementById('lbBox').textContent); }));
+  const head = await p.evaluate(() => { const h = document.getElementById('boardTitle'), r = h.getBoundingClientRect(), eb = document.querySelector('#boardSheet [data-i18n="boardEyebrow"]'); return { title: h.textContent, eyebrowHidden: eb.hidden && eb.getBoundingClientRect().height === 0, visible: r.width > 0 && r.height > 0, open: !document.getElementById('boardSheet').hidden, chip: !!document.getElementById('boardPlang') }; });
+  ok('demo sheet: title "English ranking", no "Weekly Top 20" eyebrow', head.title === 'English ranking' && head.eyebrowHidden && head.visible && head.open && !head.chip, JSON.stringify(head));
+  const demo = await p.evaluate(async () => { LBView.pick('B1'); await LBView.sheet(); const b = document.getElementById('lbBox'); return { text: b.textContent.trim(), rows: b.querySelectorAll('tr').length, ex: b.querySelectorAll('.tag.ex, tr.sample').length, pills: b.querySelectorAll('.lb-lvl').length }; });
+  ok('demo sheet: only the "coming soon" notice, no table, no sample rows, no level pills', demo.text === 'Public ranking: coming soon. Your best scores are saved on this device only.' && demo.rows === 0 && demo.ex === 0 && demo.pills === 0, JSON.stringify(demo));
+  ok('demo sheet: no nickname from other players anywhere in the sheet', await p.evaluate(() => !/Marie_QC|Camila\.T|LucasBXL|Ana-Lyon|Diego_MTL|Sofi92|Pierre\.G|Valen_TO|Nadia_Ott|Mateo\.fr|Lola_Gat|Jo_Laval|Inès_Que|Tomás\.CA|TestEN/.test(document.getElementById('boardSheet').textContent)));
+  ok('live view unchanged: with LB.live the sheet lists TestEN and the eyebrow returns', await p.evaluate(async () => { LB.live = true; Board.refresh(); await LBView.sheet(); const r = /TestEN/.test(document.getElementById('lbBox').textContent) && document.querySelectorAll('#lbBox .lb-lvl').length > 0 && !document.querySelector('#boardSheet [data-i18n="boardEyebrow"]').hidden && document.querySelector('#boardSheet .eyebrow').textContent === 'Weekly Top 20'; LB.live = false; Board.refresh(); return r; }));
   const bt = await p.$$eval('#boardTable tbody tr td:nth-child(2)', e => e.map(x => x.textContent).join()); ok('personal list shows exactly the EN run (30)', bt === '30', bt);
   ok('no errors (en)', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
@@ -85,7 +88,21 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   p = await open('es', {}, 'es');
   await p.click('#boardBtn'); await p.waitForTimeout(300);
   ok('ES sheet title reads "Ranking de español" under "Top 20 semanal"', await p.textContent('#boardTitle') === 'Ranking de español' && await p.textContent('#boardSheet .eyebrow') === 'Top 20 semanal');
-  ok('rules text mentions the practice language', /idioma de práctica/.test(await p.textContent('#lbBox')));
+  ok('ES demo sheet: «Ranking público: próximamente.»', /^Ranking público: próximamente\. Tus mejores puntajes se guardan solo en este dispositivo\.$/.test((await p.textContent('#lbBox')).trim()));
+  ok('ES live sheet: rules text mentions the practice language', await p.evaluate(async () => { LB.live = true; await LBView.sheet(); const r = /idioma de práctica/.test(document.getElementById('lbBox').textContent); LB.live = false; await LBView.sheet(); return r; }));
+  await p.ctx.close();
+
+  // 5) Results screen in demo mode (FR interface): no nickname form, no sample rows, own scores one tap away
+  p = await open('fr', { pc_runs: [{ mod: 'sprint', at: '2026-11-04T10:00:00Z', score: 37, wpm: 40, acc: 96, lvl: 'A1', plang: 'fr' }] }, 'fr');
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await p.waitForTimeout(500);
+  const rv = await p.evaluate(() => { const b = document.getElementById('rvBoard'); return b ? { text: b.textContent.replace(/\s+/g, ' ').trim(), form: !!b.querySelector('#lbForm, input'), rows: b.querySelectorAll('tr').length, btn: !!document.getElementById('lbMine') } : null; });
+  ok('FR results: «Classement public : bientôt.», no nickname form, no table', !!rv && /Classement public : bientôt\./.test(rv.text) && !rv.form && rv.rows === 0 && rv.btn, JSON.stringify(rv));
+  ok('FR results: no stored week of sample rows is created in demo', await p.evaluate(() => localStorage.getItem('pc_week') === null));
+  await p.click('#lbMine'); await p.waitForTimeout(300);
+  const sh = await p.evaluate(() => ({ open: !document.getElementById('boardSheet').hidden, rows: document.querySelectorAll('#boardTable tbody tr').length, runs: JSON.parse(localStorage.getItem('pc_runs') || '[]').length }));
+  ok('FR results: «Voir mes meilleurs scores» opens the sheet with the personal list', sh.open && sh.rows === 1 && sh.runs >= 1, JSON.stringify(sh));
+  ok('no errors (fr results)', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
   console.log('DONE'); await b.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true });
 })();

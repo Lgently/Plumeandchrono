@@ -78,6 +78,7 @@ const I18N = {
     lbPrize10: '#2 to #10 receive a 30% discount code.',
     lbDemo: 'Demo mode: sample entries. Your email stays on this device.',
     lbSeeAll: 'See the full Top 20',
+    lbSoon: 'Public ranking: coming soon.', lbSeeMine: 'See my best scores', lbMineLocal: 'Your best scores are saved on this device only.',
     lbQualify10: (k) => `You are #${k} this week: Top 10!`, lbQualify20: (k) => `You are #${k} this week: you can publish your score.`,
     lbOut: 'Not in the weekly Top 20 yet. Keep practising.',
     lbNickLabel: 'Public nickname', lbNickHint: '3 to 16 characters: letters, numbers, spaces, . _ -',
@@ -236,6 +237,7 @@ const I18N = {
     lbPrize10: 'Del #2 al #10 reciben un código de descuento del 30%.',
     lbDemo: 'Modo demo: entradas de muestra. Tu email queda en este dispositivo.',
     lbSeeAll: 'Ver el Top 20 completo',
+    lbSoon: 'Ranking público: próximamente.', lbSeeMine: 'Ver mis mejores puntajes', lbMineLocal: 'Tus mejores puntajes se guardan solo en este dispositivo.',
     lbQualify10: (k) => `Estás en el puesto #${k} de la semana: ¡Top 10!`, lbQualify20: (k) => `Estás en el puesto #${k} de la semana: puedes publicar tu puntaje.`,
     lbOut: 'Todavía no entras al Top 20 semanal de este nivel. Sigue practicando.',
     lbNickLabel: 'Apodo público', lbNickHint: 'De 3 a 16 caracteres: letras, números, espacios, . _ -',
@@ -394,6 +396,7 @@ const I18N = {
     lbPrize10: 'Les n° 2 à 10 reçoivent un code de réduction de 30 %.',
     lbDemo: 'Mode démo : entrées d’exemple. Votre courriel reste sur cet appareil.',
     lbSeeAll: 'Voir tout le Top 20',
+    lbSoon: 'Classement public : bientôt.', lbSeeMine: 'Voir mes meilleurs scores', lbMineLocal: 'Vos meilleurs scores sont enregistrés sur cet appareil seulement.',
     lbQualify10: (k) => `Vous êtes n° ${k} cette semaine : Top 10 !`, lbQualify20: (k) => `Vous êtes n° ${k} cette semaine : vous pouvez publier votre score.`,
     lbOut: 'Pas encore dans le Top 20 de la semaine. Continuez à pratiquer.',
     lbNickLabel: 'Pseudo public', lbNickHint: '3 à 16 caractères : lettres, chiffres, espaces, . _ -',
@@ -916,7 +919,8 @@ const Board = {
     const o = Board.opener; Board.opener = null;
     quiet(() => (o && document.contains(o) ? o : $('boardBtn')).focus({ preventScroll: true }));
   },
-  paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName()); },   // "Spanish ranking" / "Ranking de español": which practice language this ranking and list belong to
+  paintLang() { const h = $('boardTitle'); if (h) h.textContent = t('boardTitleLang')(plangName());
+    const eb = document.querySelector('#boardSheet [data-i18n="boardEyebrow"]'); if (eb) eb.hidden = !LB.live; },   // "Spanish ranking" / "Ranking de español"; no "Weekly Top 20" eyebrow while the public ranking is not live
   refresh() { Board.paintLang(); Board.render(); LBView.sheet(); }
 };
 $('boardBtn').addEventListener('click', Board.open);
@@ -1415,6 +1419,13 @@ const Results = {
     const tok = ++Results.tok, box = $('rvBoard'); if (!box) return;
     const lvl = LEVELS.indexOf(p.level) !== -1 ? p.level : '';
     if (lvl) store.set('pc_lb_lvl', lvl);
+    if (!LB.live) {                        // demo (no server): no sample rows, no nickname form, only the player's own runs
+      box.innerHTML = `<div class="eyebrow">${esc(t('myBests'))}${lvl ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(lvl))}</span>` : ''} <span class="chip lvl">${esc(plangName())}</span></div>
+      <p class="rv-note lb-soon" style="margin:2px 0 8px">${esc(t('lbSoon'))} ${esc(t('lbMineLocal'))}</p>
+      <div class="flex flex-wrap items-center gap-3 mt-2"><button type="button" class="btn alt" id="lbMine">${esc(t('lbSeeMine'))}</button></div>`;
+      $('lbMine').onclick = () => Board.open();
+      return;
+    }
     const rows = await LB.rows(lvl); if (tok !== Results.tok) return;
     const mine = LB.mine();
     let qual = '';
@@ -1473,6 +1484,7 @@ const LBView = {
   async sheet() {
     const box = $('lbBox'); if (!box) return;
     const lvl = LBView.level(), tok = ++LBView.tok;
+    if (!LB.live) { box.innerHTML = `<p class="rv-note lb-soon">${esc(t('lbSoon'))} ${esc(t('lbMineLocal'))}</p>`; return; }   // demo: the personal top 10 (#boardTable) is the whole sheet
     const rows = await LB.rows(lvl), mine = LB.mine(); if (tok !== LBView.tok) return;
     const pills = LEVELS.map(c => `<button type="button" class="chip lb-lvl${c === lvl ? ' on' : ''}" data-lv="${esc(c)}" aria-pressed="${c === lvl}">${esc(Levels.label(c))}</button>`).join('');
     box.innerHTML = `<div class="lb-lvls" role="group" aria-label="${esc(t('lbLevelPick'))}">${pills}</div>

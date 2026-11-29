@@ -353,3 +353,10 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Detalles por idioma:** fechas en `fr-CA`, coma decimal en `es` y `fr`, «et» para unir conectores. El papel de cada conector se muestra con `connGloss()`: el banco solo trae `en` y `es`, así que la interfaz francesa traduce la glosa inglesa con `CONN_GLOSS_FR`, sin tocar el banco.
 - **Encabezado:** los tres botones EN | ES | FR caben sin cambiar las alturas (135 px a 360 y 412, 163 px a 601 y 800, 165 px a 1280). De 601 a 820 px los botones de idioma y el botón del ranking son un poco más compactos.
 - **Prueba:** `node tests/i18n_test.js` cubre los diccionarios, las cinco combinaciones de interfaz y práctica, todas las pantallas (sin claves crudas ni textos de otro idioma de interfaz), la persistencia, la independencia del idioma de práctica, los papeles de los conectores y la altura del encabezado.
+
+## Ranking en modo demo: sin filas de ejemplo (`?v=20261120n`)
+**Archivos modificados:** `app.js` (solo la vista del ranking), `tests/ranking_test.js` y este archivo. `LB`, `LocalStore`, `SupabaseStore`, `Board` y las reglas de `LB.check` no cambian.
+- **Mientras `LB.live` es falso** (sin Supabase): la hoja del ranking ya no muestra el Top 20, las pastillas de nivel ni las filas de ejemplo; muestra «Ranking público: próximamente.» y debajo la lista existente de los 10 mejores puntajes propios (`pc_runs`). El rótulo «Top 20 semanal» de la hoja se oculta.
+- **Resultados del Sprint en modo demo:** sin formulario de seudónimo ni tabla; solo el aviso y el botón «Ver mis mejores puntajes», que abre la hoja. Como no se llama a `LB.rows()`, ya no se crea `pc_week` con filas de muestra.
+- **Con `LB.live`** todo sigue igual que antes (Top 20 por nivel, seudónimo, reglas). Los datos guardados (`pc_week`, `pc_mine`, `pc_nick`) no se borran; solo dejan de mostrarse en modo demo.
+- **Textos nuevos en EN, ES y FR:** `lbSoon`, `lbSeeMine`, `lbMineLocal`.
