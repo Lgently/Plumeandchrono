@@ -215,7 +215,7 @@ const I18N = {
     lvlNoBank: 'Aún no hay ejercicios en este modo.',
     lvlBusy: 'Termina o reinicia la prueba actual para cambiar de nivel.',
     wAria: 'Bienvenida', wHello: 'Te damos la bienvenida a', wBeta: 'Beta pública · Versión de prueba', wGuide: 'Guía', wGuideAria: 'Abrir la guía de bienvenida',
-    wIntro: 'Práctica ágil de escritura y expresión en francés, inglés y español (A1–C1), pensada para ganar ritmo y soltura en exámenes, trabajo y vida cotidiana. Entrená con Typing Sprint, Expresión escrita con apoyos y Lectura exprés, y elegí la interfaz en español o inglés.',
+    wIntro: 'Práctica ágil de escritura y expresión en francés, inglés y español (A1–C1), pensada para ganar ritmo y soltura en exámenes, trabajo y vida cotidiana. Entrena con Typing Sprint, Expresión escrita con apoyos y Lectura exprés, y elige la interfaz en español o inglés.',
     wStep1: '1. Elige el idioma que quieres practicar', wStep2: '2. Elige tu nivel actual', wStart: 'Empezar a practicar →',
     wTest: (fb) => `Beta abierta: después de practicar unos minutos, cuéntanos tu opinión con el botón ${fb} al pie de la página. Nos ayuda a mejorar.`,
     fbOpen: 'Dar mi opinión', fbIntro: 'Cuéntanos qué mejorar o reporta un error. Toma 1 minuto.', fbNote: 'Abre un formulario breve en otra pestaña. El email es opcional.',
