@@ -418,9 +418,9 @@ Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_on
 
 Prueba: `tests/fixes_test.js` (14).
 
-## Caras de los personajes según la imagen de referencia (`?v=20261120r`)
-**Archivos modificados:** `app.js` (solo `CHAR_PARTS` y el ojo del estado calma), `index.html` (versión en las 4 líneas) y este archivo.
-- Se ajustan las capas de vestuario a la imagen que Seba definió: mimo con boina y mejillas grises con lágrimas negras (FR), prócer con peluca llena, rizos laterales y coleta con lazo (EN), cronista con pelo oscuro peinado de lado (ES).
-- En calma los ojos pasan a puntos, como en la imagen. Los otros 3 estados (escribiendo, crítico, victoria) no cambian.
-- Mismo esqueleto: `viewBox 64`, `.ring`, cara y capas `.st-*`; sin `@keyframes`, solo reaccionan los personajes junto a los relojes, el encabezado sigue con el isotipo.
-- Qué revisar en la tablet: los 3 personajes a tamaño real junto al reloj de los 3 módulos (cambiando el idioma de práctica FR · EN · ES) y que las lágrimas y la coleta se vean sin ensuciar el dibujo.
+## Caras de los personajes calcadas de la imagen de referencia (`?v=20261120r`)
+**Archivos modificados:** `app.js` (solo el bloque de personajes: `CHAR_PARTS`, `charSVG`), `index.html` (versión en las 4 líneas) y este archivo.
+- Los 3 personajes se **reemplazan** por el dibujo que Seba definió (2026-11-29). Se calcaron los contornos de la imagen a rutas SVG: cabeza redonda común (centro 32,35, radio 17,5), la cara (cejas, ojos con brillo, nariz, sonrisa, mentón) y el vestuario: boina con mejillas grises y lágrimas (FR), peluca con rizos y coleta con lazo (EN), pelo peinado de lado (ES).
+- Mismo contrato: `viewBox 64`, `.ring`, capas `.st-calm/.st-typing/.st-critical/.st-victory`; la cara de calma es la calcada, las otras 3 expresiones están redibujadas con las mismas medidas de cara. Cero `@keyframes`; solo reaccionan los personajes junto a los relojes; el encabezado sigue con el isotipo; anillo ámbar en crítico.
+- El recorte circular sube de 28,6 a 29,9 para que la peluca y el lazo no se corten.
+- Qué revisar en la tablet: los 3 personajes junto al reloj de los 3 módulos (cambiando el idioma de práctica FR · EN · ES) y las 4 expresiones.
