@@ -534,27 +534,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   #mod1 .source { font-size: 1.1rem; line-height: 1.7; padding: 12px 16px; }
   #mod1 .field { min-height: 78px; }
 }
-/* Short landscape screens (tablet held sideways, about 700 px visible): a lower header so each mode starts higher.
-   Heights of 800 px and more keep the regular header. */
-@media (min-width: 601px) and (max-height: 760px) and (orientation: landscape) {
-  .masthead > .wrap { padding-top: 6px !important; }
-  .masthead .brand-tag { display: none; }
-  .masthead #brandMark { width: 34px !important; height: 34px !important; top: 0; }
-  .masthead .brand-name { font-size: 1.45rem; }
-  .tabs { margin-top: 2px !important; }
-  .tab { min-height: 40px; padding-top: 8px; padding-bottom: 8px; }
-  .levelbar { padding: 2px 0 6px; }
-  main.wrap { padding-top: 12px !important; }
-}
-/* Wide enough: brand, modes and tools share one row. */
-@media (min-width: 1100px) and (max-height: 760px) and (orientation: landscape) {
-  .masthead > .wrap { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "brand tabs tools" "lvl lvl lvl"; align-items: center; column-gap: 20px; }
-  .masthead > .wrap > .flex { display: contents; }
-  .masthead > .wrap > .flex > :first-child { grid-area: brand; }
-  .masthead > .wrap > .flex > :last-child { grid-area: tools; }
-  .masthead > .wrap > .tabs { grid-area: tabs; margin-top: 0 !important; justify-self: center; }
-  .masthead > .wrap > .levelbar { grid-area: lvl; }
-}
 
 /* Sprint results: "Keep in mind" (up to 5 words still wrong in the final copy, with the right form and a short reason) */
 .fixes { border: 1px solid var(--pencil); border-radius: 12px; padding: 12px 14px; background: var(--paper); }
