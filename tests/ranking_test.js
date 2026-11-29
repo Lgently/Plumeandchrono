@@ -24,6 +24,7 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   const open = async (pl, seed, lang = 'en') => {
     const ctx = await b.newContext({ viewport: { width: 1024, height: 900 } });
     await ctx.addInitScript(([pl, seed, lang]) => {
+      localStorage.setItem('pc_onboarding_done', '1');   // the welcome guide (v=20261120p) is tested in welcome_test.js
       if (!localStorage.getItem('__seeded')) { localStorage.setItem('__seeded', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); localStorage.setItem('pc_plang', JSON.stringify(pl));
         for (const k in seed) localStorage.setItem(k, JSON.stringify(seed[k])); }
     }, [pl, seed, lang]);

@@ -391,3 +391,19 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 **Archivos modificados:** `app.js` (solo el texto `m3intro`) y `terms.html`.
 - **Inicio de Lectura exprés:** `m3intro` suma una frase en EN, ES y FR que dice que los textos son situaciones ficticias creadas para practicar. Se cambió en el diccionario base y en los textos propios de las hojas EN y ES de `PRACTICE_SHEETS`, para que la frase aparezca con cualquier idioma de práctica.
 - **terms.html:** un párrafo nuevo en «Content / Contenido» (EN y ES): los hechos, las personas, las organizaciones y las cifras son inventados, aunque algunos textos transcurren en ciudades reales de Canadá. Fecha de actualización: 29 de noviembre de 2026. La página todavía no tiene versión en francés.
+
+## Bienvenida e inglés por defecto (`?v=20261120p`)
+
+| Responsabilidad | Dueño en el código | Qué previene |
+|---|---|---|
+| Idioma de interfaz por defecto | `lang` (shell): inglés si no hay `pc_lang` | Sin cambios de comportamiento: ya era inglés |
+| Idioma de práctica por defecto | IIFE antes de `PRACTICE` en `app.js` | Visitante nuevo sin `pc_plang`: inglés. Quien ya practicó antes de esta versión (tiene `pc_ex_id`, `pc_ex`, `pc_runs` o `pc_results` pero no `pc_plang`) sigue en francés, para no mover su texto ni su ranking. El resultado se guarda como `pc_plang` en la primera carga, así la regla corre una sola vez |
+| Tarjeta de bienvenida | `Welcome` (módulo aislado, sin relojes ni sonido) + `#welcomeSheet` en `index.html` | Se abre sola mientras `localStorage.pc_onboarding_done` no sea `"1"`; el botón «Guide / Guía» del pie (`#guideBtn`) la reabre. Todo el texto sale de `I18N` en el idioma de interfaz (claves `w*`). Sus botones EN / ES / FR llaman `setLang()`, igual que el encabezado |
+| Aplicar la elección | `Welcome.apply()` («Start practicing» o Escape) | El nivel va por `pickLevel()` (el módulo abierto carga un ejercicio de ese nivel). Un idioma de práctica nuevo va por `PLANG.set()` (la misma recarga del selector del encabezado), con el nivel ya guardado. No se abre durante una prueba (`busy`) |
+| Foco y desplazamiento | `Welcome` | El foco queda dentro de la tarjeta (Tab cicla), vuelve al botón Empezar del Sprint o a la pestaña abierta al cerrar; la página no se desplaza detrás (`.w-lock`) |
+
+Pruebas: `tests/welcome_test.js` (nueva). Las otras tres pruebas siembran `pc_onboarding_done = "1"` para que la tarjeta no tape la app; `ml_test.js` ahora espera inglés como práctica por defecto y prueba el cambio EN → FR con el botón real.
+
+**Acción primero (`?v=20261120p`).** En el Sprint, las cifras (PPM, precisión, puntaje) y los chips de errores pasaron debajo de los botones: antes de empezar están en 0, así el texto a copiar y la caja quedan arriba; durante la prueba no se mueven. En pantallas bajas (alto ≤ 800 px, ancho ≥ 601 px) el personaje, el texto modelo y la caja del Sprint son más compactos. En Expresión escrita la nota «La situación y los conectores aparecen al empezar» se une a la línea del modo de conectores. En Lectura, el chip «0/3 respondidas» se oculta hasta empezar. La introducción de cada modo usa hasta 92ch de ancho (2 líneas en tablet).
+
+**Encabezado bajo en horizontal (`?v=20261120p`).** Con ancho ≥ 601 px, alto ≤ 760 px y orientación horizontal (tablet acostada), el encabezado esconde el eslogan y achica logo y pestañas; desde 1100 px de ancho, logo, pestañas y herramientas comparten una fila (grilla con `display: contents`, sin tocar el HTML). A 1280 × 700 pasa de 173 a 101 px. Con 800 px de alto o más (lo que miden las pruebas de altura) el encabezado no cambia.

@@ -30,7 +30,7 @@
   };
 </script>
 <!-- ASSET VERSION: when you upload new files, change v= on these 4 lines (same value everywhere) so tablets do not mix old and new files. -->
-<link rel="stylesheet" href="style.css?v=20261120o">
+<link rel="stylesheet" href="style.css?v=20261120p">
 </head>
 <body>
 <!-- ============ BRAND MARK (isotipo) ============ -->
@@ -107,7 +107,7 @@
       </div>
       <div class="formula-box"><div class="formula-note" data-i18n="m1formulaNote">Accuracy weighs more than speed.</div></div>
     </div>
-    <p class="work" style="margin:8px 0 14px;color:var(--ink-soft);font-size:.93rem;max-width:68ch;" data-i18n="m1intro">Copy the French text exactly.</p>
+    <p class="work intro" data-i18n="m1intro">Copy the French text exactly.</p>
 
     <!-- Coach: reactive mime + bubble + clock (the header mime stays calm) -->
     <div class="coach">
@@ -121,18 +121,6 @@
     <div class="timebar mt-3" id="timebar"><i id="timefill"></i></div>
 
     <div class="work" id="m1work">
-    <div class="stats mt-3">
-      <div class="stat"><div class="k" data-i18n="wpm">WPM</div><div class="v" id="sWpm">0</div></div>
-      <div class="stat"><div class="k" data-i18n="acc">Accuracy</div><div class="v"><span id="sAcc">100</span><small>%</small></div></div>
-      <div class="stat"><div class="k" data-i18n="score">Score</div><div class="v" id="sScore" style="color:var(--quill)">0</div></div>
-    </div>
-    <div class="chips mt-2">
-      <span class="chip" id="cAccent"><span data-i18n="eAccent">Accents</span> · <b id="nAccent">0</b></span>
-      <span class="chip" id="cSpace"><span data-i18n="eSpace">Space before ? ! : ;</span> · <b id="nSpace">0</b></span>
-      <span class="chip" id="cOther"><span data-i18n="eOther">Other</span> · <b id="nOther">0</b></span>
-      <button type="button" class="chip qc-btn" id="qcBtn" aria-pressed="false"><span class="qc-dot" aria-hidden="true"></span><span id="qcLabel">Quebec typography</span></button>
-    </div>
-
     <!-- Source text -->
     <div class="flex items-center justify-between gap-2 mt-4 mb-2">
       <div class="source-title" id="srcTitle">—</div>
@@ -162,6 +150,19 @@
       <button type="button" class="btn alt" id="restartBtn" data-i18n="restart">Restart</button>
       <button type="button" class="btn alt" id="nextBtn" data-i18n="next">New text</button>
     </div>
+    <!-- Live numbers and error chips sit under the field (v=20261120p): before a run they are all 0, so the text to copy and the field come first. -->
+    <div class="stats mt-4">
+      <div class="stat"><div class="k" data-i18n="wpm">WPM</div><div class="v" id="sWpm">0</div></div>
+      <div class="stat"><div class="k" data-i18n="acc">Accuracy</div><div class="v"><span id="sAcc">100</span><small>%</small></div></div>
+      <div class="stat"><div class="k" data-i18n="score">Score</div><div class="v" id="sScore" style="color:var(--quill)">0</div></div>
+    </div>
+    <div class="chips mt-2">
+      <span class="chip" id="cAccent"><span data-i18n="eAccent">Accents</span> · <b id="nAccent">0</b></span>
+      <span class="chip" id="cSpace"><span data-i18n="eSpace">Space before ? ! : ;</span> · <b id="nSpace">0</b></span>
+      <span class="chip" id="cOther"><span data-i18n="eOther">Other</span> · <b id="nOther">0</b></span>
+      <button type="button" class="chip qc-btn" id="qcBtn" aria-pressed="false"><span class="qc-dot" aria-hidden="true"></span><span id="qcLabel">Quebec typography</span></button>
+    </div>
+
 
     </div>
   </section>
@@ -186,7 +187,7 @@
       <div class="fb-actions"><a class="btn alt fb-open" id="fbLink" data-fb="footer" href="https://tally.so/r/jePzJa" target="_blank" rel="noopener" data-i18n="fbOpen">Give my feedback</a></div>
       <p class="fb-meta" data-i18n="fbNote">Opens a short form in a new tab. Email is optional.</p>
     </section>
-    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a></p>
+    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button></p>
   </div>
 </footer>
 
@@ -208,9 +209,13 @@
   </div>
 </div>
 
+<!-- ============ WELCOME GUIDE (first visit, and the Guide button in the footer) ============ -->
+<!-- app.js (Welcome) writes the card in the interface language; hidden until then. -->
+<div class="scrim welcome-scrim" id="welcomeSheet" hidden></div>
+
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
-<script src="exercises.js?v=20261120o"></script>
-<script src="audio.js?v=20261120o"></script>
-<script src="app.js?v=20261120o"></script>
+<script src="exercises.js?v=20261120p"></script>
+<script src="audio.js?v=20261120p"></script>
+<script src="app.js?v=20261120p"></script>
 </body>
 </html>
