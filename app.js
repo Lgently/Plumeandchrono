@@ -939,6 +939,9 @@ $('boardBtn').addEventListener('click', Board.open);
 $('closeBoard').addEventListener('click', () => Board.close());
 $('boardSheet').addEventListener('click', (e) => { if (e.target.id === 'boardSheet') Board.close(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') Board.close(); });
+/* Results window: Escape (when no other sheet is open) and a tap on the dark backdrop close it. */
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('boardSheet').hidden && !(typeof Welcome !== 'undefined' && Welcome.isOpen()) && Results.visible()) Results.close(); }, true);   // capture: runs before the sheet's own Escape, so one Escape closes only the top window
+$('resultsView').addEventListener('click', (e) => { if (e.target.id === 'resultsView') Results.close(); });
 
 /* =================== SITE CONFIG (edit when going live) =================== */
 /* kit: product page of the PDF Kit per language. ads: AdSense publisher and slot ids.
@@ -1246,11 +1249,18 @@ const Results = {
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
     $('resultsView').hidden = false;
+    document.documentElement.classList.add('rv-lock');   // results are a window over the app: the page behind does not scroll
     Results.render();
-    Timers.after(() => $('resultsView').scrollIntoView({ behavior: 'smooth', block: 'start' }), 120);
+    quiet(() => { const card = $('resultsView').querySelector('.rv-card'); if (card) { card.scrollTop = 0; card.focus({ preventScroll: true }); } });
+  },
+  close() {                                 // × button, Escape or a tap on the dark backdrop: back to the same exercise (same as tapping its tab)
+    if (!Results.visible() || !Results.cur) return;
+    const n = Results.cur.n; Results.hide(); safe(() => Modules[n] && Modules[n].mount());
+    quiet(() => { const tb = document.querySelector('.tab[aria-selected="true"]'); if (tb) tb.focus({ preventScroll: true }); });
   },
   hide() {
     $('resultsView').hidden = true; Results.cur = null; Results.tok++;
+    document.documentElement.classList.remove('rv-lock');
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
   },
   visible() { return !$('resultsView').hidden; },
@@ -1358,9 +1368,10 @@ const Results = {
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
     const others = [1, 2, 3].filter(m => m !== n);
-    view.innerHTML = `
+    view.innerHTML = `<div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
+      <button type="button" class="rv-close" id="rvClose" aria-label="${esc(t('close'))}" title="${esc(t('close'))}"><span aria-hidden="true">×</span></button>
       <div class="eyebrow">${esc(t('rvEyebrow'))}${p.level ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(p.level))}</span>` : ''}</div>
-      <h2 class="h-serif" style="font-size:1.45rem;margin:2px 0 2px">${esc(t('tab' + n))}${p.title && n === 1 ? ` <span class="rv-sub">· ${esc(p.title)}</span>` : ''}</h2>
+      <h2 class="h-serif" id="rvTitle" style="font-size:1.45rem;margin:2px 0 2px">${esc(t('tab' + n))}${p.title && n === 1 ? ` <span class="rv-sub">· ${esc(p.title)}</span>` : ''}</h2>
       <p class="rv-note" style="margin:0 0 4px">${esc((t('rvReason') || {})[p.reason] || '')}</p>
       <div id="rvBody">${Results.body(n, p)}</div>
       ${n === 1 ? '<div id="rvBoard" class="mt-5"></div>' : ''}
@@ -1373,7 +1384,8 @@ const Results = {
       <div id="rvGo" class="mt-5">${Results.goBox(n, c, ready)}</div>
       ${n === 2 ? '' : kit}
       <div class="ad-wrap mt-6${adsOn ? '' : ' ads-off'}" id="adWrap" ${adsOn ? '' : 'hidden aria-hidden="true"'}><div class="ad-label">${esc(t('adLabel'))}</div>
-        <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div>`;
+        <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div></div>`;
+    $('rvClose').onclick = () => Results.close();
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
@@ -2532,7 +2544,7 @@ const Feedback = (function () {
    then the level goes through Levels / pickLevel() and a new practice language through PLANG.set() (same reload as the
    header selector). Never opens while a run is in progress. */
 const Welcome = (function () {
-  const KEY = 'pc_onboarding_done';
+  const KEY = 'pc_onboarding_done', DELAY = 1500;   // ms before the card opens by itself on the first visit (the Guide button opens it at once)
   const done = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } };   // storage blocked: never nag
   const markDone = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
   let pick = null, opener = null;
@@ -2596,7 +2608,7 @@ const Welcome = (function () {
     });
     const g = $('guideBtn'); if (g) g.addEventListener('click', open);
     onLang();
-    if (!done()) open();
+    if (!done()) Timers.after(() => { if (!done()) open(); }, DELAY);   // first visit: the page shows for a moment, then the card comes in
   }
   function onLang() {
     const g = $('guideBtn'); if (g) g.setAttribute('aria-label', t('wGuideAria'));

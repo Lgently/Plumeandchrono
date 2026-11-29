@@ -467,7 +467,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 
 /* ===== Welcome guide (first visit; reopened from the footer "Guide" button) ===== */
 /* Sized to fit the screen without scrolling inside the card: phones from 360 x 640, tablets in both orientations. */
-.welcome-scrim { z-index: 45; padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
+.welcome-scrim { z-index: 45; background: rgba(28,26,25,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); padding: 8px; padding-bottom: max(8px, env(safe-area-inset-bottom, 0px)); }
 .w-lock, .w-lock body { overflow: hidden; }
 .sheet.welcome { max-width: 580px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); padding: 14px 18px 16px; overscroll-behavior: contain; }
 .w-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -519,9 +519,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .w-step, .w-test, .w-go { margin-top: 8px; }
 }
 @keyframes w-veil { from { opacity: 0; } to { opacity: 1; } }
-@keyframes w-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
-.welcome-scrim:not([hidden]) { animation: w-veil .32s ease-out both; }
-.welcome-scrim:not([hidden]) .sheet.welcome { animation: w-rise .42s cubic-bezier(.2,.7,.2,1) .06s both; }
+@keyframes w-rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+.welcome-scrim:not([hidden]) { animation: w-veil .9s ease-in-out both; }
+.welcome-scrim:not([hidden]) .sheet.welcome { animation: w-rise 1.1s cubic-bezier(.22,.61,.36,1) .2s both; }
 
 /* Action first (v=20261120p): before a run, the Reading "0/3 answered" chip is hidden, so the start button sits higher. */
 #mod3:has(#m3pre:not([hidden])) .stickybar .chips { display: none; }
@@ -546,3 +546,18 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .fix-got { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--seal); text-decoration-thickness: 1px; }
 .fix-want { color: var(--quill); font-weight: 600; }
 .fix-why { font-size: .82rem; color: var(--ink-soft); }
+/* Results come in with the same slow fade and small rise as the welcome card (no motion with reduced motion). */
+/* Results as a window over the app (v=20261120u, Seba): same dark backdrop and slow entrance as the welcome card.
+   Below the ranking sheet (z 40, it can open from the results) and the welcome card (z 45). The card scrolls inside. */
+.rv-lock, .rv-lock body { overflow: hidden; }
+#resultsView:not([hidden]) { position: fixed; inset: 0; z-index: 35; margin: 0; padding: 12px; border-top: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(28,26,25,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: w-veil .9s ease-in-out both; }
+.rv-card { position: relative; background: var(--card); border: 1px solid var(--pencil); border-radius: 16px; width: 100%; max-width: 760px;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px 22px;
+  animation: w-rise 1.1s cubic-bezier(.22,.61,.36,1) .2s both; outline: none; }
+.rv-close { position: sticky; top: 0; float: right; margin: -6px -8px 0 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--pencil); background: var(--card);
+  font-size: 1.4rem; line-height: 1; color: var(--ink-soft); display: inline-grid; place-items: center; z-index: 2; }
+@media (max-width: 560px) { #resultsView:not([hidden]) { padding: 8px; } .rv-card { padding: 16px 14px 18px; border-radius: 14px; } }
+.rv-card:focus, .rv-card:focus-visible { outline: none; }
+/* Floating windows: a soft, wide shadow so the card seems to hover over the page. */
+.sheet.welcome, .rv-card { box-shadow: 0 2px 6px rgba(20,18,17,.10), 0 18px 48px -8px rgba(20,18,17,.35), 0 40px 90px -20px rgba(20,18,17,.30); }
