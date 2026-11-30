@@ -126,6 +126,21 @@ const I18N = {
     m2obsAccent: (pairs) => `These common words take an accent: ${pairs}.`,
     m2obsCap: (pairs) => `A new sentence starts with a capital letter: ${pairs}.`,
     m2obsCtx: (list) => `${list} counts as a connector only at the start of a sentence, after a comma or right after “et”.`,
+    m2coLabel: 'Feedback on your text', m2coGood: 'What went well:', m2coNext: 'Next time:',
+    m2coGoodAll: (n) => `You reached the ${n}-word goal and used both connectors: that is the whole task.`,
+    m2coGoodGoal: (n) => `You reached the ${n}-word goal.`,
+    m2coGoodConn: 'You used both connectors in your text.',
+    m2coGoodOne: (w) => `You used ${w} in your text.`,
+    m2coGoodSent: 'Your sentences are clear and have a good length.',
+    m2coGoodTry: 'You put your ideas into words against the clock, and that is the hardest part.',
+    m2coShort: (n) => `You were ${n} words short. Add an example or a detail to develop one of your ideas.`,
+    m2coConn: (w) => `Include ${w}: it was one of your two connectors. Before writing, tap its chip to see an example.`,
+    m2coNoPunct: 'Your text has no period. Split your ideas into sentences that end with a period.',
+    m2coLong: (n) => `Your longest sentence has ${n} words. Split it in two with a period so it is easier to follow.`,
+    m2coGreet: (ex) => `A message usually opens with a greeting, such as ${ex}.`,
+    m2coClose: (ex) => `End your message with a closing, such as ${ex}.`,
+    m2coRepeat: (w, n) => `You used ${w} ${n} times. Try a synonym or a pronoun to vary it.`,
+    m2coNone: 'Nothing to fix on these points. Next time, try a new situation or the next level.',
     m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example',
     m2reactNote: (s) => `Time to first key: ${s} s.`,
     say2: {
@@ -291,6 +306,21 @@ const I18N = {
     m2obsAccent: (pairs) => `Estas palabras frecuentes llevan tilde: ${pairs}.`,
     m2obsCap: (pairs) => `Una oración nueva empieza con mayúscula: ${pairs}.`,
     m2obsCtx: (list) => `${list} cuenta como conector solo al inicio de una oración, después de una coma o justo después de «et».`,
+    m2coLabel: 'Devolución sobre tu texto', m2coGood: 'Lo que salió bien:', m2coNext: 'Para la próxima:',
+    m2coGoodAll: (n) => `Llegaste a la meta de ${n} palabras y usaste los dos conectores: es la tarea completa.`,
+    m2coGoodGoal: (n) => `Llegaste a la meta de ${n} palabras.`,
+    m2coGoodConn: 'Usaste los dos conectores en tu texto.',
+    m2coGoodOne: (w) => `Usaste ${w} en tu texto.`,
+    m2coGoodSent: 'Tus oraciones son claras y tienen buen largo.',
+    m2coGoodTry: 'Pusiste tus ideas en palabras contra el reloj, y eso es lo más difícil.',
+    m2coShort: (n) => `Te faltaron ${n} palabras. Agrega un ejemplo o un detalle para desarrollar una de tus ideas.`,
+    m2coConn: (w) => `Incluye ${w}: era uno de tus dos conectores. Antes de escribir, toca su etiqueta para ver un ejemplo.`,
+    m2coNoPunct: 'Tu texto no tiene ningún punto. Separa tus ideas en oraciones que terminen con punto.',
+    m2coLong: (n) => `Tu oración más larga tiene ${n} palabras. Divídela en dos con un punto para que se lea mejor.`,
+    m2coGreet: (ex) => `Un mensaje suele empezar con un saludo, como ${ex}.`,
+    m2coClose: (ex) => `Termina tu mensaje con una despedida, como ${ex}.`,
+    m2coRepeat: (w, n) => `Usaste ${w} ${n} veces. Prueba con un sinónimo o un pronombre para variar.`,
+    m2coNone: 'Nada que corregir en estos puntos. La próxima vez, prueba una situación nueva o el nivel siguiente.',
     m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea',
     m2reactNote: (s) => `Tiempo hasta la primera tecla: ${s} s.`,
     say2: {
@@ -456,6 +486,21 @@ const I18N = {
     m2obsAccent: (pairs) => `Ces mots courants prennent un accent : ${pairs}.`,
     m2obsCap: (pairs) => `Une nouvelle phrase commence par une majuscule : ${pairs}.`,
     m2obsCtx: (list) => `${list} compte comme connecteur seulement en début de phrase, après une virgule ou juste après « et ».`,
+    m2coLabel: 'Retour sur votre texte', m2coGood: 'Ce qui a bien marché :', m2coNext: 'Pour la prochaine fois :',
+    m2coGoodAll: (n) => `Vous avez atteint l’objectif de ${n} mots et utilisé les deux connecteurs : c’est la tâche complète.`,
+    m2coGoodGoal: (n) => `Vous avez atteint l’objectif de ${n} mots.`,
+    m2coGoodConn: 'Vous avez utilisé les deux connecteurs dans votre texte.',
+    m2coGoodOne: (w) => `Vous avez utilisé ${w} dans votre texte.`,
+    m2coGoodSent: 'Vos phrases sont claires et d’une bonne longueur.',
+    m2coGoodTry: 'Vous avez mis vos idées en mots contre la montre, et c’est le plus difficile.',
+    m2coShort: (n) => `Il manquait ${n} mots. Ajoutez un exemple ou un détail pour développer une de vos idées.`,
+    m2coConn: (w) => `Pensez à ${w} : c’était l’un de vos deux connecteurs. Avant d’écrire, touchez son étiquette pour voir un exemple.`,
+    m2coNoPunct: 'Votre texte n’a aucun point. Séparez vos idées en phrases qui se terminent par un point.',
+    m2coLong: (n) => `Votre phrase la plus longue compte ${n} mots. Coupez-la en deux avec un point pour la rendre plus claire.`,
+    m2coGreet: (ex) => `Un message commence en général par une salutation, comme ${ex}.`,
+    m2coClose: (ex) => `Terminez votre message par une formule de fin, comme ${ex}.`,
+    m2coRepeat: (w, n) => `Vous avez utilisé ${w} ${n} fois. Essayez un synonyme ou un pronom pour varier.`,
+    m2coNone: 'Rien à corriger sur ces points. La prochaine fois, essayez une nouvelle situation ou le niveau suivant.',
     m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne',
     m2reactNote: (s) => `Temps avant la première touche : ${s} s.`,
     say2: {
@@ -589,7 +634,14 @@ const PRACTICE_SHEETS = {
                                          enorme: 'énorme', epoque: 'époque', etat: 'état', etranger: 'étranger', etrangers: 'étrangers', evenement: 'événement', reunion: 'réunion',
                                          region: 'région', annee: 'année', annees: 'années', journee: 'journée', soiree: 'soirée', mere: 'mère', pere: 'père', frere: 'frère',
                                          regle: 'règle', regles: 'règles', deuxieme: 'deuxième', troisieme: 'troisième', bibliotheque: 'bibliothèque', ecologique: 'écologique',
-                                         electrique: 'électrique', tele: 'télé', television: 'télévision', desole: 'désolé', desolee: 'désolée', peut_etre: 'peut-être', voisinage: null }                   // Improv feedback: frequent words written without their accent
+                                         electrique: 'électrique', tele: 'télé', television: 'télévision', desole: 'désolé', desolee: 'désolée', peut_etre: 'peut-être', voisinage: null },                   // Improv feedback: frequent words written without their accent
+    // Written Expression feedback (WritingCoach): a message opens with one of letterOpen (first 6 words) and ends with one of letterClose
+    // (last 15 words), compared without accents; common = frequent words of 5+ letters never named as "repeated"
+    letterOpen: ['bonjour', 'bonsoir', 'salut', 'coucou', 'cher', 'chère', 'chers', 'madame', 'monsieur'], openEx: 'Bonjour',
+    letterClose: ['cordialement', 'amicalement', 'bisous', 'bises', 'à bientôt', 'à plus', 'bien à vous', 'salutations', 'merci', 'bonne journée', 'bonne soirée', 'je t’embrasse', 'je vous embrasse'], closeEx: 'À bientôt',
+    common: ['cette', 'comme', 'leurs', 'aussi', 'alors', 'ainsi', 'parce', 'quand', 'toute', 'toutes', 'votre', 'notre', 'elles', 'entre', 'avoir', 'faire', 'beaucoup', 'depuis',
+             'pendant', 'encore', 'toujours', 'enfin', 'après', 'avant', 'chaque', 'autre', 'autres', 'peuvent', 'aussi', 'celle', 'celui', 'ceux', 'quelque', 'quelques', 'plusieurs',
+             'puisque', 'lorsque', 'pourquoi', 'comment', 'jamais', 'souvent', 'parfois', 'vraiment', 'surtout', 'pense', 'crois', 'c’est', 'qu’il', 'qu’elle']
   },
   en: {
     ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English', es: 'Inglés', fr: 'Anglais' },   // Canadian English
@@ -600,6 +652,10 @@ const PRACTICE_SHEETS = {
     srcAria: 'Text to copy',
     ambiguous: ['also', 'then', 'so', 'still', 'yet', 'thus'],   // only count as connectors at the start of a sentence, after , ; : or after « and »
     accentWords: {},
+    letterOpen: ['hi', 'hello', 'hey', 'dear', 'good morning', 'good afternoon', 'good evening'], openEx: 'Hi',
+    letterClose: ['regards', 'best', 'thanks', 'thank you', 'cheers', 'sincerely', 'see you', 'love', 'take care', 'yours', 'talk soon', 'all the best'], closeEx: 'Best regards',
+    common: ['their', 'there', 'which', 'about', 'would', 'could', 'should', 'these', 'those', 'other', 'others', 'because', 'where', 'being', 'after', 'before', 'again',
+             'every', 'really', 'think', 'while', 'since', 'still', 'also', 'maybe', 'always', 'never', 'often', 'something', 'someone', 'people', 'things', 'thing'],
     ui: {                                             // only wording that names the practice language (existing keys only)
       en: { m1intro: 'Train speed and accuracy at the keyboard: copy the English text in 2 minutes. Capitals and punctuation count, and the clock starts on your first letter.',
             m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why. The texts describe fictional situations created for practice.',
@@ -634,6 +690,11 @@ const PRACTICE_SHEETS = {
                    relacion: 'relación', organizacion: 'organización', economia: 'economía', energia: 'energía', tecnologia: 'tecnología', biologia: 'biología',
                    ingles: 'inglés', frances: 'francés', sabado: 'sábado', miercoles: 'miércoles', quizas: 'quizás', jamas: 'jamás', adios: 'adiós', detras: 'detrás',
                    exito: 'éxito', rapidamente: 'rápidamente', facilmente: 'fácilmente' },   // only words whose unaccented spelling is not itself a Spanish word
+    letterOpen: ['hola', 'querido', 'querida', 'queridos', 'estimado', 'estimada', 'estimados', 'buenos días', 'buenas tardes', 'buenas noches', 'buenas'], openEx: 'Hola',
+    letterClose: ['saludos', 'un saludo', 'un abrazo', 'abrazos', 'besos', 'atentamente', 'cordialmente', 'gracias', 'hasta pronto', 'hasta luego', 'nos vemos', 'cariños'], closeEx: 'Un saludo',
+    common: ['porque', 'cuando', 'donde', 'también', 'entre', 'desde', 'hasta', 'sobre', 'todos', 'todas', 'nuestro', 'nuestra', 'nuestros', 'nuestras', 'mucho', 'mucha',
+             'muchos', 'muchas', 'puede', 'pueden', 'tiene', 'tienen', 'estar', 'hacer', 'mientras', 'aunque', 'entonces', 'después', 'antes', 'otros', 'otras', 'siempre',
+             'nunca', 'algunos', 'algunas', 'cosas', 'personas', 'creo', 'pienso', 'además', 'sobre', 'según', 'durante', 'mismo', 'misma'],
     ui: {
       en: { m1intro: 'Train speed and accuracy at the keyboard: copy the Spanish text in 2 minutes. Accents, capitals, ¿ and ¡ count, and the clock starts on your first letter.',
             m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why. The texts describe fictional situations created for practice.',
@@ -683,6 +744,11 @@ function practiceSheet(v) {
     andWords: pick('andWords', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
     noQue: pick('noQue', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
     srcAria: pick('srcAria', (x) => typeof x === 'string', ''),
+    letterOpen: pick('letterOpen', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
+    letterClose: pick('letterClose', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
+    openEx: pick('openEx', (x) => typeof x === 'string', ''),
+    closeEx: pick('closeEx', (x) => typeof x === 'string', ''),
+    common: pick('common', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
     ui: pick('ui', isObj, {})
   });
 }
@@ -1239,6 +1305,69 @@ const ImprovReview = (function () {
   };
 })();
 
+/* =================== WRITING COACH (pure, post-test only; never runs while writing) ===================
+   Written Expression feedback: one thing that went well and at most 2 next steps, from what can be measured in the
+   browser without a server: the word goal, the two connectors, sentence ends and length, a letter's greeting and closing,
+   one repeated word. It never judges grammar or ideas. The words it names come from the practice-language sheet
+   (letterOpen, letterClose, openEx, closeEx, common); the sentences follow the interface language. Any failure = no block. */
+const WritingCoach = (function () {
+  const MAX_NEXT = 2;
+  const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;
+  const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, "'");
+  const q = (s) => lang === 'en' ? `"${s}"` : `« ${s} »`;
+  const words = (s) => String(s || '').match(WORD) || [];
+  const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const has = (hay, list) => list.some(w => { const k = norm(w).trim(); return !!k && new RegExp(`(^|[^\\p{L}'])${reEsc(k)}(?![\\p{L}])`, 'u').test(hay); });
+  const sentences = (text) => String(text).split(/[.!?…]+|\n+/).map(s => words(s).length).filter(n => n > 0);
+  const bare = (w) => w.replace(/^\p{L}{1,2}['’]/u, '');                   // l'école -> école, qu'il -> il
+  function repeated(text, conns) {
+    const skip = new Set(PRACTICE.common.map(norm));
+    (conns || []).forEach(c => { if (c && c.fr) words(c.fr).forEach(w => skip.add(norm(w))); });
+    const n = {}, shown = {};
+    words(text).forEach(w0 => {
+      const w = bare(w0), k = norm(w);
+      if (k.length < 5 || skip.has(k) || /^\p{N}/u.test(k)) return;
+      n[k] = (n[k] || 0) + 1;
+      if (!(k in shown) || (shown[k] !== shown[k].toLowerCase() && w === w.toLowerCase())) shown[k] = w;   // prefer a lower-case occurrence
+    });
+    let best = null; Object.keys(n).forEach(k => { if (best === null || n[k] > n[best]) best = k; });
+    return best === null ? null : { word: shown[best], n: n[best] };
+  }
+  return {
+    analyze(p) {
+      try {
+        const text = String((p && p.text) || ''), all = words(text);
+        if (!all.length) return null;
+        const conns = Array.isArray(p.conns) ? p.conns : [], det = Array.isArray(p.det) ? p.det : [];
+        const found = conns.filter((c, i) => c && det[i] && det[i].found), missing = conns.filter((c, i) => c && !(det[i] && det[i].found));
+        const goal = fin(p.goal), count = fin(p.words), goalMet = goal > 0 && count >= goal;
+        const sent = sentences(text), longest = sent.length ? Math.max.apply(null, sent) : 0;
+        const LONG = (p.level === 'A1' || p.level === 'A2') ? 25 : 35;
+        const noPunct = all.length >= 20 && !/[.!?…]/.test(text), longOne = !noPunct && longest >= LONG;
+        const next = [];
+        if (goal > 0 && !goalMet) next.push(t('m2coShort')(goal - count));
+        if (missing.length) next.push(t('m2coConn')(q(missing[0].fr)));
+        if (noPunct) next.push(t('m2coNoPunct'));
+        if (longOne) next.push(t('m2coLong')(longest));
+        if (p.kind === 'letter' && all.length >= 8) {
+          if (PRACTICE.letterOpen.length && PRACTICE.openEx && !has(norm(all.slice(0, 6).join(' ')), PRACTICE.letterOpen)) next.push(t('m2coGreet')(q(PRACTICE.openEx)));
+          if (PRACTICE.letterClose.length && PRACTICE.closeEx && !has(norm(all.slice(-15).join(' ')), PRACTICE.letterClose)) next.push(t('m2coClose')(q(PRACTICE.closeEx)));
+        }
+        const rep = repeated(text, conns);
+        if (rep && rep.n >= Math.max(3, Math.ceil(all.length / 25))) next.push(t('m2coRepeat')(q(rep.word), rep.n));
+        let good;
+        if (goalMet && conns.length && !missing.length) good = t('m2coGoodAll')(goal);
+        else if (goalMet) good = t('m2coGoodGoal')(goal);
+        else if (conns.length && !missing.length) good = t('m2coGoodConn');
+        else if (found.length) good = t('m2coGoodOne')(q(found[0].fr));
+        else if (sent.length >= 3 && !noPunct && !longOne) good = t('m2coGoodSent');
+        else good = t('m2coGoodTry');
+        return { good, next: next.slice(0, MAX_NEXT) };
+      } catch (e) { return null; }
+    }
+  };
+})();
+
 /* formula line: one decimal when rounding would hide a small error (99.7 instead of 100), so the shown formula adds up */
 const accShown = (acc) => { const x = fin(acc), r = Math.round(x * 10) / 10; const v = Number.isInteger(r) ? r : r.toFixed(1); return lang === 'en' ? String(v) : String(v).replace('.', ','); };
 const Results = {
@@ -1298,6 +1427,7 @@ const Results = {
         <div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
         <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
+        ${Results.coach(p)}
         ${Results.draft(p)}
         ${p.react === null ? '' : `<p class="react-note">${esc(t('m2reactNote')(lang === 'en' ? p.react.toFixed(1) : p.react.toFixed(1).replace('.', ',')))}</p>`}`;
     }
@@ -1312,6 +1442,12 @@ const Results = {
         <div class="corr-line">${it.chosen === it.correct ? '✓' : '→'} ${esc(t('rvYours'))}: <span lang="${PL}">${it.chosen === null ? esc(t('rvNoAns')) : letters[it.chosen] + '. ' + esc(it.o[it.chosen])}</span></div>
         ${it.chosen === it.correct ? '' : `<div class="corr-line">${esc(t('rvRight'))}: <span lang="${PL}"><b>${letters[it.correct]}. ${esc(it.o[it.correct])}</b></span></div>`}
         <div class="why" lang="${PL}">${esc(it.why)}</div></div>`).join('')}`;
+  },
+  coach(p) {                               // Written Expression only: one thing that went well + at most 2 next steps (WritingCoach)
+    const fb = WritingCoach.analyze(p); if (!fb) return '';
+    return `<section class="fixes coach mt-4" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
+      <p class="coach-row"><b>${esc(t('m2coGood'))}</b> ${esc(fb.good)}</p>
+      <div class="coach-row"><b>${esc(t('m2coNext'))}</b>${fb.next.length ? `<ul class="obs mt-1">${fb.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ` ${esc(t('m2coNone'))}`}</div></section>`;
   },
   draft(p) {                               // Improv only: the learner's own text, softly marked, plus up to 3 remarks
     const text = String(p.text || ''), rv = ImprovReview.analyze(text, p.conns, p.det);
@@ -2323,7 +2459,7 @@ Modules[2] = (function Improv() {
     coach.critical(false);
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
-    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), reason, level: lvlOf(scenario), text: String(v || '').slice(0, 3000),
+    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
                 react: firstKeyAt === null ? null : Math.max(0, (firstKeyAt - phaseT0) / 1000),
                 secs: Math.min(WRITE, Math.max(0, fin((now - phaseT0) / 1000))) };
     const win = words >= scenario.goal && det.every(d => d.found);
