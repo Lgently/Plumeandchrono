@@ -441,3 +441,9 @@ Prueba: `tests/fixes_test.js` (14).
 - `index.html`, `meta name="description"` y `meta property="og:description"`: texto breve para compartir el enlace (WhatsApp, Telegram, redes). `og:title` sigue siendo «Plume & Chrono».
 - No se tocaron: encabezado y selectores, isotipo, relojes, `Timers`, `#adSlot`, `Results.ads()`, Plume Writing Kit «En preparación», IDs de `exercises.js`, `translate="no"` y el meta `notranslate`. No se agregaron `@keyframes`.
 - Las 4 líneas de `index.html` pasan a `?v=20261120w`.
+
+## Bienvenida: nombres de los modos e idiomas de la interfaz (`?v=20261120x`)
+
+- `app.js`, claves `wIntro`: en inglés y español la bienvenida ya nombra las tres interfaces (inglés, español y francés) en vez de «EN/ES». En español y francés los modos usan los mismos nombres que las pestañas (Sprint de tipeo, Lectura exprés; Sprint de frappe, Lecture express) en vez de «Typing Sprint» y «Lecture rapide». En inglés el texto sigue en ASCII salvo el guion de «A1–C1», que ya estaba.
+- No se tocaron otras claves, el HTML de la bienvenida ni los estilos.
+- Las 4 líneas de `index.html` pasan a `?v=20261120x`.
