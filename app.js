@@ -1360,7 +1360,7 @@ const WritingCoach = (function () {
         else if (goalMet) good = t('m2coGoodGoal')(goal);
         else if (conns.length && !missing.length) good = t('m2coGoodConn');
         else if (found.length) good = t('m2coGoodOne')(q(found[0].fr));
-        else if (sent.length >= 3 && !noPunct && !longOne) good = t('m2coGoodSent');
+        else if (sent.length >= 3 && all.length / sent.length >= 5 && !noPunct && !longOne) good = t('m2coGoodSent');   // 3+ sentences of 5+ words on average
         else good = t('m2coGoodTry');
         return { good, next: next.slice(0, MAX_NEXT) };
       } catch (e) { return null; }
@@ -1445,9 +1445,9 @@ const Results = {
   },
   coach(p) {                               // Written Expression only: one thing that went well + at most 2 next steps (WritingCoach)
     const fb = WritingCoach.analyze(p); if (!fb) return '';
-    return `<section class="fixes coach mt-4" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
-      <p class="coach-row"><b>${esc(t('m2coGood'))}</b> ${esc(fb.good)}</p>
-      <div class="coach-row"><b>${esc(t('m2coNext'))}</b>${fb.next.length ? `<ul class="obs mt-1">${fb.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ` ${esc(t('m2coNone'))}`}</div></section>`;
+    return `<section class="fixes wfb mt-4" id="rvCoach" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
+      <p class="wfb-row"><b>${esc(t('m2coGood'))}</b> ${esc(fb.good)}</p>
+      <div class="wfb-row"><b>${esc(t('m2coNext'))}</b>${fb.next.length ? `<ul class="obs mt-1">${fb.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ` ${esc(t('m2coNone'))}`}</div></section>`;
   },
   draft(p) {                               // Improv only: the learner's own text, softly marked, plus up to 3 remarks
     const text = String(p.text || ''), rv = ImprovReview.analyze(text, p.conns, p.det);
