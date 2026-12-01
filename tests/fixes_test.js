@@ -4,9 +4,11 @@ const { chromium } = require('playwright');
 // Needs Playwright with Chromium. Prints PASS / FAIL per check, then DONE.
 const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-const url = 'file://' + dir + '/index.html';
+const serve = require('./serve');   // http://127.0.0.1, not file:// (see serve.js)
+let url, srv;
 const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined ? ' ' + x : ''));
 (async () => {
+  srv = await serve(dir); url = srv.url;
   const b = await chromium.launch();
   const open = async (pl, ui, w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
@@ -68,6 +70,6 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   const lay = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, n: document.querySelectorAll('.fix-list li').length }));
   ok('360 px: list shown, no side scroll', lay.n >= 1 && lay.n <= 5 && lay.sw <= 360, JSON.stringify(lay));
   await p.ctx.close();
-  await b.close();
+  await b.close(); srv.close();
   console.log('DONE');
 })();

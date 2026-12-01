@@ -6,8 +6,10 @@ const { chromium } = require('playwright');
 const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined ? ' ' + x : ''));
-const url = 'file://' + dir + '/index.html';
+const serve = require('./serve');   // http://127.0.0.1, not file:// (see serve.js)
+let url, srv;
 (async () => {
+  srv = await serve(dir); url = srv.url;
   const b = await chromium.launch();
   const open = async (pl, lang = 'en', w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
@@ -50,7 +52,10 @@ const url = 'file://' + dir + '/index.html';
   ok('en: no special-key bar', await p.$$eval('#accents .key', e => e.length) === 0);
   ok('no errors en', p.errs.length === 0, JSON.stringify(p.errs));
   // switch through the real button: en -> fr
-  await p.click('[data-pcode=fr]'); await p.waitForFunction(() => window.PC_BANK && PC_BANK.active === 'fr', null, { timeout: 8000 }); await p.waitForTimeout(500);
+  // The click reloads the page at once (PLANG.set -> location.reload). Wait for that reload to finish before polling,
+  // so the check never races the navigation (it used to time out now and then on a busy machine).
+  await Promise.all([p.waitForEvent('load', { timeout: 20000 }), p.click('[data-pcode=fr]')]);
+  await p.waitForFunction(() => window.PC_BANK && PC_BANK.active === 'fr', null, { timeout: 20000 }); await p.waitForTimeout(500);
   ok('click FR reloads with fr bank', await p.evaluate(() => PC_BANK.active) === 'fr' && await p.evaluate(() => JSON.parse(localStorage.getItem('pc_plang'))) === 'fr');
   ok('pc_lang untouched by the selector', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_lang'))) === 'en');
   ok('fr pressed', await p.evaluate(() => document.querySelector('[data-pcode=fr]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-pcode=en]').getAttribute('aria-pressed') === 'false'));
@@ -147,5 +152,5 @@ const url = 'file://' + dir + '/index.html';
   p = await open('en', 'en');
   await p.close();
   console.log('DONE');
-  await b.close();
+  await b.close(); srv.close();
 })();

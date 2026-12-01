@@ -439,7 +439,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .masthead #boardBtn { width: 36px; height: 36px; min-height: 36px; padding: 0; border-radius: 50%; }   /* icon only; aria-label carries "Weekly Leaderboard" */
   .masthead #boardBtn .lbl-short { display: none; }
   .masthead .gap-3 { gap: 8px; }
-  .tabs { margin-top: 4px; }
+  .tabs, .tabs.mt-2 { margin-top: 4px; }   /* .mt-2 too: Tailwind CDN loads after this file and would put 8 px back */
   .levelbar { flex-wrap: nowrap; overflow: visible; gap: 5px; padding: 4px 0 6px; }
   .plang { flex: none; border-right: 1px solid var(--pencil); padding-right: 6px; margin-right: 0; }
   .plang-lbl { margin-right: 2px; font-size: .64rem; letter-spacing: .06em; }
@@ -516,7 +516,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .w-intro { font-size: .78rem; }
   .w-test { font-size: .76rem; }
   .w-opt { min-height: 36px; }
-  .w-step, .w-test, .w-go { margin-top: 8px; }
+  .w-step, .w-test, .w-go { margin-top: 6px; }
+  .w-lvs { flex-wrap: nowrap; gap: 4px; }   /* the 6 levels stay on one line ("Todos" / "Avanzado" wrapped to 2 lines at 320 px) */
+  .w-lvs .w-opt { padding: 3px 4px; font-size: .78rem; }
 }
 @keyframes w-veil { from { opacity: 0; } to { opacity: 1; } }
 @keyframes w-rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }

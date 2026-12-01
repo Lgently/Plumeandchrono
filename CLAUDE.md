@@ -32,7 +32,10 @@ App web de calentamiento diario para exámenes de francés en computadora (estil
 
 ## Pruebas
 
-- No hay suite automática. Verifica los cambios en Chromium con perfil de tablet táctil cuando sea posible.
+- Suite automática: `node tests/run_all.js` corre las 5 pruebas de navegador (necesita Playwright con Chromium) y termina con error si alguna comprobación falla.
+- GitHub Actions la corre sola en cada push a cualquier rama (y por lo tanto en cada PR): `.github/workflows/tests.yml`. Solo lee el código; no publica nada.
+- Las pruebas sirven la app por `http://127.0.0.1` (`tests/serve.js`), no por `file://`: en `file://` Chromium puede perder el localStorage al recargar.
+- Además, verifica los cambios en Chromium con perfil de tablet táctil cuando sea posible.
 - Antes de dar algo por terminado, revisa el checklist de `DEPLOY.md`.
 
 ## Idioma
