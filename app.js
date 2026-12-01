@@ -141,6 +141,26 @@ const I18N = {
     m2coClose: (ex) => `End your message with a closing, such as ${ex}.`,
     m2coRepeat: (w, n) => `You used ${w} ${n} times. Try a synonym or a pronoun to vary it.`,
     m2coNone: 'Nothing to fix on these points. Next time, try a new situation or the next level.',
+    m2grLabel: 'Grammar to check:',
+    m2grNote: 'Automatic suggestions based on common mistakes. They can be wrong: take them as hints, not as a full correction.',
+    m2gr_enI: (f) => `Check ${f}. In English, the pronoun I is always a capital letter: I think, I’m.`,
+    m2gr_en3s: (f) => `Check ${f}. With he, she or it, the present verb usually takes -s: she works, he has, it doesn’t.`,
+    m2gr_enAn: (f) => `Check ${f}. Before a vowel sound, English uses an: an idea, an hour.`,
+    m2gr_enDid: (f) => `Check ${f}. After didn’t, the verb goes back to its base form: I didn’t go, she didn’t see.`,
+    m2gr_enModal: (f) => `Check ${f}. After can, should, must or will, the verb comes without to: I can go, you should try.`,
+    m2gr_enPeople: (f) => `Check ${f}. People is plural: people are, people were, people have.`,
+    m2gr_esGen: (f) => `Check ${f}. Look at the noun’s gender: words in -ción and -dad are feminine (la ciudad), with exceptions such as el problema, el día, la mano, la foto.`,
+    m2gr_esGente: (f) => `Check ${f}. Gente is singular in Spanish: la gente dice, la gente piensa.`,
+    m2gr_esHabia: (f) => `Check ${f}. When it means "there were", haber stays singular: había muchas personas, hubo dos problemas.`,
+    m2gr_esDel: (f) => `Check ${f}. A + el becomes al, and de + el becomes del: voy al cine, la casa del barrio. If el is the pronoun, it takes an accent: a él.`,
+    m2gr_esDeque: (f) => `Check ${f}. After creer, pensar or decir, use que without de: creo que, pienso que.`,
+    m2gr_esSi: (f) => `Check ${f}. After si, Spanish does not use the conditional: si tuviera tiempo, iría.`,
+    m2gr_frElis: (f) => `Check ${f}. Before a vowel, je, le, la, de, ne and que drop their vowel: j’ai, l’école, qu’il, s’il.`,
+    m2gr_frNe: (f) => `Check ${f}. In written French, the negation has two parts: je ne sais pas, ce n’est pas, il n’y a pas.`,
+    m2gr_frIls: (f) => `Check ${f}. With ils or elles, the present verb ends in -ent: ils parlent, elles aiment.`,
+    m2gr_frAux: (f) => `Check ${f}. Movement verbs such as aller, venir, arriver, partir and rester take être in the passé composé: je suis allé, elle est venue.`,
+    m2gr_frSi: (f) => `Check ${f}. After si, French uses the imparfait, not the conditional: si j’avais le temps, je viendrais.`,
+    m2gr_frBon: (f) => `Check ${f}. Plus bon becomes meilleur, and plus bien becomes mieux: c’est meilleur, ça va mieux.`,
     m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example',
     m2reactNote: (s) => `Time to first key: ${s} s.`,
     say2: {
@@ -321,6 +341,26 @@ const I18N = {
     m2coClose: (ex) => `Termina tu mensaje con una despedida, como ${ex}.`,
     m2coRepeat: (w, n) => `Usaste ${w} ${n} veces. Prueba con un sinónimo o un pronombre para variar.`,
     m2coNone: 'Nada que corregir en estos puntos. La próxima vez, prueba una situación nueva o el nivel siguiente.',
+    m2grLabel: 'Gramática para revisar:',
+    m2grNote: 'Sugerencias automáticas basadas en errores frecuentes. Pueden equivocarse: tómalas como pistas, no como una corrección completa.',
+    m2gr_enI: (f) => `Revisa ${f}. En inglés, el pronombre I va siempre en mayúscula: I think, I’m.`,
+    m2gr_en3s: (f) => `Revisa ${f}. Con he, she o it, el verbo en presente suele llevar -s: she works, he has, it doesn’t.`,
+    m2gr_enAn: (f) => `Revisa ${f}. Antes de un sonido vocálico, el inglés usa an: an idea, an hour.`,
+    m2gr_enDid: (f) => `Revisa ${f}. Después de didn’t, el verbo vuelve a su forma base: I didn’t go, she didn’t see.`,
+    m2gr_enModal: (f) => `Revisa ${f}. Después de can, should, must o will, el verbo va sin to: I can go, you should try.`,
+    m2gr_enPeople: (f) => `Revisa ${f}. People es plural: people are, people were, people have.`,
+    m2gr_esGen: (f) => `Revisa ${f}. Mira el género del sustantivo: las palabras en -ción y -dad son femeninas (la ciudad), y hay excepciones como el problema, el día, la mano, la foto.`,
+    m2gr_esGente: (f) => `Revisa ${f}. Gente es singular: la gente dice, la gente piensa.`,
+    m2gr_esHabia: (f) => `Revisa ${f}. Cuando indica que algo existe, haber va en singular: había muchas personas, hubo dos problemas.`,
+    m2gr_esDel: (f) => `Revisa ${f}. A + el se une en al, y de + el en del: voy al cine, la casa del barrio. Si el es pronombre, lleva tilde: a él.`,
+    m2gr_esDeque: (f) => `Revisa ${f}. Después de creer, pensar o decir, va que sin de: creo que, pienso que.`,
+    m2gr_esSi: (f) => `Revisa ${f}. Después de si no se usa el condicional: si tuviera tiempo, iría.`,
+    m2gr_frElis: (f) => `Revisa ${f}. Antes de vocal, je, le, la, de, ne y que pierden su vocal: j’ai, l’école, qu’il, s’il.`,
+    m2gr_frNe: (f) => `Revisa ${f}. En francés escrito, la negación tiene dos partes: je ne sais pas, ce n’est pas, il n’y a pas.`,
+    m2gr_frIls: (f) => `Revisa ${f}. Con ils o elles, el verbo en presente termina en -ent: ils parlent, elles aiment.`,
+    m2gr_frAux: (f) => `Revisa ${f}. Los verbos de movimiento como aller, venir, arriver, partir y rester usan être en el passé composé: je suis allé, elle est venue.`,
+    m2gr_frSi: (f) => `Revisa ${f}. Después de si, el francés usa el imparfait, no el condicional: si j’avais le temps, je viendrais.`,
+    m2gr_frBon: (f) => `Revisa ${f}. Plus bon pasa a ser meilleur, y plus bien pasa a ser mieux: c’est meilleur, ça va mieux.`,
     m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea',
     m2reactNote: (s) => `Tiempo hasta la primera tecla: ${s} s.`,
     say2: {
@@ -501,6 +541,26 @@ const I18N = {
     m2coClose: (ex) => `Terminez votre message par une formule de fin, comme ${ex}.`,
     m2coRepeat: (w, n) => `Vous avez utilisé ${w} ${n} fois. Essayez un synonyme ou un pronom pour varier.`,
     m2coNone: 'Rien à corriger sur ces points. La prochaine fois, essayez une nouvelle situation ou le niveau suivant.',
+    m2grLabel: 'Grammaire à vérifier :',
+    m2grNote: 'Suggestions automatiques fondées sur des erreurs fréquentes. Elles peuvent se tromper : prenez-les comme des pistes, pas comme une correction complète.',
+    m2gr_enI: (f) => `Vérifiez ${f}. En anglais, le pronom I s’écrit toujours en majuscule : I think, I’m.`,
+    m2gr_en3s: (f) => `Vérifiez ${f}. Avec he, she ou it, le verbe au présent prend en général un -s : she works, he has, it doesn’t.`,
+    m2gr_enAn: (f) => `Vérifiez ${f}. Devant un son voyelle, l’anglais utilise an : an idea, an hour.`,
+    m2gr_enDid: (f) => `Vérifiez ${f}. Après didn’t, le verbe revient à sa forme de base : I didn’t go, she didn’t see.`,
+    m2gr_enModal: (f) => `Vérifiez ${f}. Après can, should, must ou will, le verbe s’emploie sans to : I can go, you should try.`,
+    m2gr_enPeople: (f) => `Vérifiez ${f}. People est un pluriel : people are, people were, people have.`,
+    m2gr_esGen: (f) => `Vérifiez ${f}. Regardez le genre du nom : les mots en -ción et -dad sont féminins (la ciudad), avec des exceptions comme el problema, el día, la mano, la foto.`,
+    m2gr_esGente: (f) => `Vérifiez ${f}. Gente est singulier en espagnol : la gente dice, la gente piensa.`,
+    m2gr_esHabia: (f) => `Vérifiez ${f}. Au sens de « il y avait », haber reste au singulier : había muchas personas, hubo dos problemas.`,
+    m2gr_esDel: (f) => `Vérifiez ${f}. A + el devient al, et de + el devient del : voy al cine, la casa del barrio. Si el est le pronom, il prend un accent : a él.`,
+    m2gr_esDeque: (f) => `Vérifiez ${f}. Après creer, pensar ou decir, on met que sans de : creo que, pienso que.`,
+    m2gr_esSi: (f) => `Vérifiez ${f}. Après si, l’espagnol n’emploie pas le conditionnel : si tuviera tiempo, iría.`,
+    m2gr_frElis: (f) => `Vérifiez ${f}. Devant une voyelle, je, le, la, de, ne et que perdent leur voyelle : j’ai, l’école, qu’il, s’il.`,
+    m2gr_frNe: (f) => `Vérifiez ${f}. À l’écrit, la négation a deux parties : je ne sais pas, ce n’est pas, il n’y a pas.`,
+    m2gr_frIls: (f) => `Vérifiez ${f}. Avec ils ou elles, le verbe au présent se termine par -ent : ils parlent, elles aiment.`,
+    m2gr_frAux: (f) => `Vérifiez ${f}. Les verbes de mouvement comme aller, venir, arriver, partir et rester se conjuguent avec être au passé composé : je suis allé, elle est venue.`,
+    m2gr_frSi: (f) => `Vérifiez ${f}. Après si, on emploie l’imparfait, pas le conditionnel : si j’avais le temps, je viendrais.`,
+    m2gr_frBon: (f) => `Vérifiez ${f}. Plus bon devient meilleur, et plus bien devient mieux : c’est meilleur, ça va mieux.`,
     m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne',
     m2reactNote: (s) => `Temps avant la première touche : ${s} s.`,
     say2: {
@@ -641,7 +701,19 @@ const PRACTICE_SHEETS = {
     letterClose: ['cordialement', 'amicalement', 'bisous', 'bises', 'à bientôt', 'à plus', 'bien à vous', 'salutations', 'merci', 'bonne journée', 'bonne soirée', 'je t’embrasse', 'je vous embrasse'], closeEx: 'À bientôt',
     common: ['cette', 'comme', 'leurs', 'aussi', 'alors', 'ainsi', 'parce', 'quand', 'toute', 'toutes', 'votre', 'notre', 'elles', 'entre', 'avoir', 'faire', 'beaucoup', 'depuis',
              'pendant', 'encore', 'toujours', 'enfin', 'après', 'avant', 'chaque', 'autre', 'autres', 'peuvent', 'aussi', 'celle', 'celui', 'ceux', 'quelque', 'quelques', 'plusieurs',
-             'puisque', 'lorsque', 'pourquoi', 'comment', 'jamais', 'souvent', 'parfois', 'vraiment', 'surtout', 'pense', 'crois', 'c’est', 'qu’il', 'qu’elle']
+             'puisque', 'lorsque', 'pourquoi', 'comment', 'jamais', 'souvent', 'parfois', 'vraiment', 'surtout', 'pense', 'crois', 'c’est', 'qu’il', 'qu’elle'],
+    // Grammar tips (WritingCoach, post-test only): frequent learner mistakes that a pattern can spot with few false alarms. Each rule:
+    // id (message m2gr_<id> in every interface language), re (pattern body, or a list of them), and optional filters: cs (case-sensitive),
+    // start (only at the start of a sentence), notAfter (skip when the previous word is in the list), notNear (skip when this pattern is
+    // in the 30 characters before), notNext (skip when the text right after matches), notCap (skip when a later word is capitalised).
+    grammar: [
+      { id: 'frElis', re: ["(?:je|le|la|de|ne|me|te|se|que)\\s+(?!(?:ou|où|oui|onze)(?![\\p{L}]))[aeiouéèêâîôûœ][\\p{L}]*", "si\\s+ils?"] },
+      { id: 'frNe', re: "(?:(?:je|tu|il|elle|on|nous|vous|ils|elles|ça|cela)\\s+(?!(?:ne|ou|et|mais|aussi|non|même)(?![\\p{L}])|n')[\\p{L}]+|c'est|c'était|j'[\\p{L}]+|il\\s+y\\s+a)\\s+pas", notNext: "^\\s+mal(?![\\p{L}])" },
+      { id: 'frIls', re: "(?:ils|elles)\\s+(?!(?:se|le|ne|me|te|même)(?![\\p{L}]))[\\p{L}]+e" },
+      { id: 'frAux', re: "(?:ai|as|a|avons|avez|ont)\\s+(?:all[ée]|venu|arriv[ée]|parti|rest[ée]|tomb[ée]|devenu|revenu|né)(?:e|s|es)?" },
+      { id: 'frSi', start: true, re: "(?:si\\s+(?:je|tu|il|elle|on|nous|vous|ils|elles)\\s+|si\\s+j'|s'ils?\\s+)(?:[\\p{L}]*er|aur|pourr|voudr|devr|saur|viendr|tiendr|verr|ir|faudr)(?:ais|ait|ions|iez|aient)" },
+      { id: 'frBon', re: "plus\\s+(?:bons?|bonnes?|bien)", notNear: "(?:^|[^\\p{L}])n(?:e(?![\\p{L}])|')" }
+    ],
   },
   en: {
     ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English', es: 'Inglés', fr: 'Anglais' },   // Canadian English
@@ -656,6 +728,17 @@ const PRACTICE_SHEETS = {
     letterClose: ['regards', 'best', 'thanks', 'thank you', 'cheers', 'sincerely', 'see you', 'love', 'take care', 'yours', 'talk soon', 'all the best'], closeEx: 'Best regards',
     common: ['their', 'there', 'which', 'about', 'would', 'could', 'should', 'these', 'those', 'other', 'others', 'because', 'where', 'being', 'after', 'before', 'again',
              'every', 'really', 'think', 'while', 'since', 'still', 'also', 'maybe', 'always', 'never', 'often', 'something', 'someone', 'people', 'things', 'thing'],
+    grammar: [                                        // see the French sheet for the rule format
+      { id: 'enI', cs: true, re: "i(?:'(?:m|ve|ll|d))?", notNext: "^(?:\\.[\\p{L}]|\\))" },
+      { id: 'en3s', re: "(?:he|she)\\s+(?:have|do|go|want|need|like|make|think|know|work|live|get|come|take|feel|say|don't|dont)|it\\s+(?:don't|dont)",   // object «it» (make it work) is left out
+        notAfter: ['do', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'shall', 'must', 'may', 'might', 'let', 'lets', 'make', 'makes', 'made', 'help', 'helps', 'helped',
+                   'to', "didn't", "doesn't", "don't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", 'have', 'has', 'had', 'see', 'saw', 'watch', 'watched', 'hear', 'heard'] },
+      { id: 'enAn', cs: true, re: "a\\s+(?!one|once|eu|other)[aeioAEIO][\\p{L}]*" },
+      { id: 'enDid', re: "(?:didn't|didnt|did\\s+not)\\s+(?:went|saw|came|took|made|had|did|got|gave|knew|thought|bought|ate|wrote|said|told|found|felt|left|was|were|ran|met|spoke|sent|brought|began|chose|forgot|understood|wanted|liked|needed|worked|lived|tried|called|studied|played|visited|arrived|decided|helped|asked|finished|started|stayed|watched)" },
+      { id: 'enModal', re: "(?:can|could|should|must|will|would)\\s+to\\s+[\\p{L}]+",
+        notAfter: ['the', 'a', 'an', 'my', 'your', 'his', 'her', 'our', 'their', 'free', 'good', 'strong', 'own', 'this', 'that', 'of', 'against'] },
+      { id: 'enPeople', re: "people\\s+(?:is|was|has|does|doesn't)", notAfter: ['a', 'one', 'every', 'this', 'that'] }
+    ],
     ui: {                                             // only wording that names the practice language (existing keys only)
       en: { m1intro: 'Train speed and accuracy at the keyboard: copy the English text in 2 minutes. Capitals and punctuation count, and the clock starts on your first letter.',
             m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why. The texts describe fictional situations created for practice.',
@@ -695,6 +778,19 @@ const PRACTICE_SHEETS = {
     common: ['porque', 'cuando', 'donde', 'también', 'entre', 'desde', 'hasta', 'sobre', 'todos', 'todas', 'nuestro', 'nuestra', 'nuestros', 'nuestras', 'mucho', 'mucha',
              'muchos', 'muchas', 'puede', 'pueden', 'tiene', 'tienen', 'estar', 'hacer', 'mientras', 'aunque', 'entonces', 'después', 'antes', 'otros', 'otras', 'siempre',
              'nunca', 'algunos', 'algunas', 'cosas', 'personas', 'creo', 'pienso', 'además', 'sobre', 'según', 'durante', 'mismo', 'misma'],
+    grammar: [                                        // see the French sheet for the rule format
+      { id: 'esGen', re: ["(?:el|un|este|ese|aquel)\\s+[\\p{L}]+(?:ción|sión|dad|tad|tud)",
+                          "(?:los|unos|estos|esos)\\s+[\\p{L}]+(?:ciones|siones|dades|tades|tudes)",
+                          "(?:la|una|esta|esa)\\s+(?:problema|tema|sistema|idioma|d[ií]a|mapa|clima|planeta|poema|dilema)",
+                          "(?:las|unas|estas|esas)\\s+(?:problemas|temas|sistemas|idiomas|d[ií]as|mapas|planetas|poemas)",
+                          "(?:el|un|este|ese)\\s+(?:mano|foto|moto|gente|clase|noche|calle|leche|carne|llave|muerte|suerte|nariz)",
+                          "(?:los|unos|estos|esos)\\s+(?:manos|fotos|motos|clases|noches|calles|llaves)"] },
+      { id: 'esGente', re: "gente\\s+(?:son|están|estan|eran|tienen|dicen|piensan|creen|quieren|pueden|hacen|van|viven|trabajan|necesitan|saben|deben|prefieren|usan|hablan|buscan)" },
+      { id: 'esHabia', re: "(?:habían|habian|hubieron|habrán|habran)\\s+(?:muchos|muchas|varios|varias|unos|unas|pocos|pocas|algunos|algunas|demasiados|demasiadas|bastantes|dos|tres|cuatro|cinco|diez|cien|miles|personas|problemas|cosas|gente)" },
+      { id: 'esDel', cs: true, re: "(?:a|A|de|De)\\s+el" },
+      { id: 'esDeque', re: "(?:pienso|piensas|piensa|pensamos|piensan|creo|crees|cree|creemos|creen|opino|opinas|opina|opinan|digo|dice|dicen|dije|dijo|considero|supongo|me\\s+parece|te\\s+parece|le\\s+parece)\\s+de\\s+que" },
+      { id: 'esSi', start: true, notCap: true, re: "si\\s+(?:(?:yo|tú|tu|él|ella|usted|nosotros|nosotras|ellos|ellas|ustedes)\\s+)?[\\p{L}]+ría(?:s|mos|n)?" }
+    ],
     ui: {
       en: { m1intro: 'Train speed and accuracy at the keyboard: copy the Spanish text in 2 minutes. Accents, capitals, ¿ and ¡ count, and the clock starts on your first letter.',
             m3intro: 'Train quick reading comprehension: read a short text and answer 3 questions in 3 minutes. At the end you see the right answers and why. The texts describe fictional situations created for practice.',
@@ -749,6 +845,7 @@ function practiceSheet(v) {
     openEx: pick('openEx', (x) => typeof x === 'string', ''),
     closeEx: pick('closeEx', (x) => typeof x === 'string', ''),
     common: pick('common', (x) => Array.isArray(x) && x.every(w => typeof w === 'string'), []),
+    grammar: pick('grammar', (x) => Array.isArray(x) && x.every(r => !!r && typeof r.id === 'string' && (typeof r.re === 'string' || Array.isArray(r.re))), []),
     ui: pick('ui', isObj, {})
   });
 }
@@ -1308,10 +1405,12 @@ const ImprovReview = (function () {
 /* =================== WRITING COACH (pure, post-test only; never runs while writing) ===================
    Written Expression feedback: one thing that went well and at most 2 next steps, from what can be measured in the
    browser without a server: the word goal, the two connectors, sentence ends and length, a letter's greeting and closing,
-   one repeated word. It never judges grammar or ideas. The words it names come from the practice-language sheet
-   (letterOpen, letterClose, openEx, closeEx, common); the sentences follow the interface language. Any failure = no block. */
+   one repeated word. Plus at most 2 grammar tips (grammar()): frequent mistakes from the practice sheet's `grammar` rules,
+   shown as suggestions with a note that they can be wrong; no tip = no row (it never says the grammar is right). It does not
+   judge ideas. The words it names come from the practice-language sheet (letterOpen, letterClose, openEx, closeEx, common,
+   grammar); the sentences follow the interface language. Any failure = no block (grammar failure = no tips). */
 const WritingCoach = (function () {
-  const MAX_NEXT = 2;
+  const MAX_NEXT = 2, MAX_GR = 2;
   const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, "'");
   const q = (s) => lang === 'en' ? `"${s}"` : `« ${s} »`;
@@ -1332,6 +1431,39 @@ const WritingCoach = (function () {
     });
     let best = null; Object.keys(n).forEach(k => { if (best === null || n[k] > n[best]) best = k; });
     return best === null ? null : { word: shown[best], n: n[best] };
+  }
+  /* Grammar tips: each rule of PRACTICE.grammar is tried in order and gives at most one tip, quoting the first fragment it finds.
+     B: the fragment starts a word; S: it starts a sentence; E: it ends a word. A rule whose pattern does not compile is skipped. */
+  const B = "(?:^|[^\\p{L}\\-])", S = "(?:^|[.!?…:;]\\s*|\\n\\s*)", E = "(?![\\p{L}'])";
+  function skipGr(r, src, at, frag) {
+    const before = src.slice(0, at);
+    if (Array.isArray(r.notAfter)) { const m = before.match(/([\p{L}']+)[^\p{L}']*$/u); if (m && r.notAfter.indexOf(m[1].toLowerCase()) !== -1) return true; }
+    if (typeof r.notNear === 'string' && new RegExp(r.notNear, 'iu').test(before.slice(-30))) return true;
+    if (typeof r.notNext === 'string' && new RegExp(r.notNext, 'iu').test(src.slice(at + frag.length))) return true;
+    if (r.notCap && /\s\p{Lu}/u.test(frag)) return true;
+    return false;
+  }
+  function grammar(text) {
+    const src = String(text || '').replace(/’/g, "'"), out = [];
+    try {
+      for (const r of PRACTICE.grammar) {
+        if (out.length >= MAX_GR) break;
+        const msg = t('m2gr_' + r.id); if (typeof msg !== 'function') continue;
+        let frag = null;
+        for (const body of (Array.isArray(r.re) ? r.re : [r.re])) {
+          let re; try { re = new RegExp((r.start ? S : B) + '(' + body + ')' + E, r.cs ? 'gu' : 'giu'); } catch (e) { continue; }
+          let m;
+          while ((m = re.exec(src)) !== null) {
+            const at = m.index + m[0].length - m[1].length;
+            if (!skipGr(r, src, at, m[1])) { frag = m[1]; break; }
+            if (re.lastIndex <= m.index) re.lastIndex = m.index + 1;
+          }
+          if (frag) break;
+        }
+        if (frag) out.push(msg(q(frag.replace(/\s+/g, ' ').replace(/'/g, '’'))));
+      }
+    } catch (e) { return []; }
+    return out;
   }
   return {
     analyze(p) {
@@ -1362,7 +1494,7 @@ const WritingCoach = (function () {
         else if (found.length) good = t('m2coGoodOne')(q(found[0].fr));
         else if (sent.length >= 3 && all.length / sent.length >= 5 && !noPunct && !longOne) good = t('m2coGoodSent');   // 3+ sentences of 5+ words on average
         else good = t('m2coGoodTry');
-        return { good, next: next.slice(0, MAX_NEXT) };
+        return { good, next: next.slice(0, MAX_NEXT), gram: grammar(text) };
       } catch (e) { return null; }
     }
   };
@@ -1447,7 +1579,8 @@ const Results = {
     const fb = WritingCoach.analyze(p); if (!fb) return '';
     return `<section class="fixes wfb mt-4" id="rvCoach" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
       <p class="wfb-row"><b>${esc(t('m2coGood'))}</b> ${esc(fb.good)}</p>
-      <div class="wfb-row"><b>${esc(t('m2coNext'))}</b>${fb.next.length ? `<ul class="obs mt-1">${fb.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ` ${esc(t('m2coNone'))}`}</div></section>`;
+      <div class="wfb-row"><b>${esc(t('m2coNext'))}</b>${fb.next.length ? `<ul class="obs mt-1">${fb.next.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ` ${esc(t('m2coNone'))}`}</div>
+      ${fb.gram && fb.gram.length ? `<div class="wfb-row" id="rvGram"><b>${esc(t('m2grLabel'))}</b><ul class="obs mt-1">${fb.gram.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="wfb-note">${esc(t('m2grNote'))}</p></div>` : ''}</section>`;
   },
   draft(p) {                               // Improv only: the learner's own text, softly marked, plus up to 3 remarks
     const text = String(p.text || ''), rv = ImprovReview.analyze(text, p.conns, p.det);

@@ -542,6 +542,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .wfb-row { margin: 6px 0 0; font-size: .92rem; color: var(--ink); max-width: 70ch; }
 .wfb-row > b { font-weight: 600; }
 .wfb .obs { margin-top: 2px; }
+.wfb-note { margin: 4px 0 0; font-size: .78rem; font-style: italic; color: var(--ink-soft); max-width: 70ch; }   /* grammar tips: quiet reminder that they are suggestions */
 .fix-list { list-style: none; margin: 0; padding: 0; }
 .fix-list li { display: flex; flex-direction: column; gap: 1px; padding: 7px 0; border-top: 1px dashed var(--pencil); }
 .fix-list li:first-child { border-top: 0; }
