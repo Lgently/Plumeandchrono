@@ -731,9 +731,9 @@ const PRACTICE_SHEETS = {
     grammar: [                                        // see the French sheet for the rule format
       { id: 'enI', cs: true, re: "i(?:'(?:m|ve|ll|d))?", notNext: "^(?:\\.[\\p{L}]|\\))" },
       { id: 'en3s', re: "(?:he|she)\\s+(?:have|do|go|want|need|like|make|think|know|work|live|get|come|take|feel|say|don't|dont)|it\\s+(?:don't|dont)",   // object «it» (make it work) is left out
-        notAfter: ['do', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'shall', 'must', 'may', 'might', 'let', 'lets', 'make', 'makes', 'made', 'help', 'helps', 'helped',
-                   'to', "didn't", "doesn't", "don't", "won't", "can't", "couldn't", "wouldn't", "shouldn't", 'have', 'has', 'had', 'see', 'saw', 'watch', 'watched', 'hear', 'heard'] },
-      { id: 'enAn', cs: true, re: "a\\s+(?!one|once|eu|other)[aeioAEIO][\\p{L}]*" },
+        notAfter: ['do', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'shall', 'must', 'may', 'might', 'to',   // questions and verb groups: does he go, can she have
+                   "didn't", "doesn't", "don't", "won't", "can't", "couldn't", "wouldn't", "shouldn't"] },
+      { id: 'enAn', cs: true, re: "a\\s+(?![Oo]ne|[Oo]nce|[Ee]u|[Oo]ther)[aeioAEIO][\\p{L}]*" },
       { id: 'enDid', re: "(?:didn't|didnt|did\\s+not)\\s+(?:went|saw|came|took|made|had|did|got|gave|knew|thought|bought|ate|wrote|said|told|found|felt|left|was|were|ran|met|spoke|sent|brought|began|chose|forgot|understood|wanted|liked|needed|worked|lived|tried|called|studied|played|visited|arrived|decided|helped|asked|finished|started|stayed|watched)" },
       { id: 'enModal', re: "(?:can|could|should|must|will|would)\\s+to\\s+[\\p{L}]+",
         notAfter: ['the', 'a', 'an', 'my', 'your', 'his', 'her', 'our', 'their', 'free', 'good', 'strong', 'own', 'this', 'that', 'of', 'against'] },
