@@ -275,7 +275,7 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Cruce resuelto:** la rama del PR #5 (`?v=20261120c`) salió de `main` antes de la entrega `f`. Al traer `main` 62084d4 hubo cruce solo en `index.html` (las 4 líneas de versión) y en este archivo (secciones nuevas en ambos lados). Se tomó la cabecera de `main` completa (`translate="no"`, `class="notranslate"`, `<meta name="google" content="notranslate">`, descripción y metas `og:` / `twitter:card`) y se conservaron todas las secciones de ambos lados.
 - **Versión unificada:** `?v=20261120g` en `style.css`, `exercises.js`, `audio.js` y `app.js`, mayor que `c` y que `f`, para que ninguna tablet mezcle archivos.
 - **Bancos:** FR igual a `main` byte por byte (50 ids históricos: Sprint 12, Improvisación 27, Lectura 11). EN y ES conservan todos sus ids `en_…` / `es_…` y quedan con Sprint 15, Improvisación 13, Lectura 13 (3 preguntas cada una) y 34 conectores.
-- **Reglas de contención sin cambios:** cero `@keyframes`, `prefers-reduced-motion`, encabezado de 165 px desde 601 px (230 px a 360/412 desde la fila propia del selector FR · EN · ES), isotipo sin personaje animado, `Timers.clearAll()`, `#adSlot` oculto con `Results.ads()`, kit en «En preparación» y paridad de claves `I18N` EN/ES.
+- **Reglas de contención sin cambios:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (hoy 135 px a 360/412 px y 163–165 px desde 601 px, ver «Regla vigente del encabezado» al final; en esta versión medía 230 px a 360/412 por la fila propia del selector FR · EN · ES), isotipo sin personaje animado, `Timers.clearAll()`, `#adSlot` oculto con `Results.ads()`, kit en «En preparación» y paridad de claves `I18N` EN/ES.
 
 ## Ranking semanal por idioma de práctica (`?v=20261120h`)
 **Archivos modificados:** `app.js`, `index.html` (solo el `?v=` en las 4 líneas), este archivo y la prueba nueva `tests/ranking_test.js`. No cambian `style.css`, `exercises.js` ni `audio.js`; se suben (o se sirven desde GitHub Pages) los 5 juntos.
@@ -285,7 +285,7 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Sin controles nuevos:** no se tocó el encabezado ni la distribución de filas. El selector `FR · EN · ES` sigue siendo el único que cambia el idioma. Al cambiarlo, `PLANG.set()` ejecuta `Timers.clearAll()` y recarga, y el ranking se dibuja ya filtrado.
 - **Textos:** cambió `lbRulesMin` en EN y ES («Cada idioma de práctica y cada nivel tiene su propio ranking.») y se agregó `boardTitleLang` en EN y ES, el título de la hoja con el idioma. Mismas claves `I18N` en ambos. El nombre del idioma sale de `PRACTICE_SHEETS`.
 - **Supabase (cuando se conecte):** la tabla `scores` necesita la columna `plang text not null default 'fr'` (el SQL está en `app.js`; si la tabla ya existe, `alter table`). Las lecturas filtran por `plang` y las escrituras lo envían. Hoy el ranking es local y no cambia nada.
-- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (230 px a 360/412 px y 165 px desde 601 px), isotipo sin personaje animado, `Timers.clearAll()`, `#adSlot` oculto con `Results.ads()`, kit en «En preparación» e IDs de `exercises.js` (50 de FR, 41 de EN y 41 de ES).
+- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (hoy 135 px a 360/412 px y 163–165 px desde 601 px, ver «Regla vigente del encabezado» al final; en esta versión medía 230 px en celular), isotipo sin personaje animado, `Timers.clearAll()`, `#adSlot` oculto con `Results.ads()`, kit en «En preparación» e IDs de `exercises.js` (50 de FR, 41 de EN y 41 de ES).
 - **Qué revisar en la tablet:** en FR, EN y ES (vertical y horizontal), juega un sprint de 30 s con más de 90 % de precisión y publica el puntaje; abre Ranking y comprueba que solo aparece en ese idioma; cambia de idioma y comprueba que la tabla, la lista personal y los ejemplos cambian con él; tus puntajes viejos deben aparecer solo en FR.
 
 ## Nombre con más jerarquía y eslogan en el encabezado (`?v=20261120i`)
@@ -305,7 +305,7 @@ Qué revisar en la tablet: tocar EN y ES varias veces en vertical y en horizonta
 - **Improvisación con teclado táctil:** dentro de la barra fija hay una línea `#m2sbPrompt` con la situación en una línea y los 2 conectores (○ / ✓). Solo se ve con la clase `kb` en `#mod2`, que se pone al enfocar las notas o la redacción con `pointer: coarse` o hasta 820 px (misma regla que el Sprint), y se quita al reiniciar o terminar. Tocarla despliega el texto entero sin cerrar el teclado. Sin animación.
 - **Accesibilidad:** `aria-label` de `#fbBox`, `#fbManual` y la tecla de mayúsculas se traducen (claves nuevas `fbAria`, `fbReportAria`, `shiftAria`). Al cerrar la hoja de ranking (botón, fondo o Escape) el foco vuelve al botón que la abrió (`Board.close()`).
 - **Textos nuevos (EN y ES, paridad exacta):** `finishRun`, `say.atEnd`, `say.nearMax`, `fbAria`, `fbReportAria`, `shiftAria`, `m2sbHint`.
-- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (230 px a 360/412 px y 165 px desde 601 px), puntaje, `LB.check` y anti-trampas, IDs de `exercises.js`.
+- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (hoy 135 px a 360/412 px y 163–165 px desde 601 px, ver «Regla vigente del encabezado» al final; en esta versión medía 230 px en celular), puntaje, `LB.check` y anti-trampas, IDs de `exercises.js`.
 - **Qué revisar en la tablet:** en un Sprint avanzado en español, equivoca una letra al principio, sigue hasta el final y comprueba que no se corta: aparece «Terminar» y puedes volver a corregir. En Improvisación, con el teclado abierto, la situación debe seguir visible arriba, junto al reloj; tócala para verla completa.
 - **Textos más cortos (pedido de Seba):** se acortaron en EN y ES las introducciones de los tres modos, los globos del personaje en reposo, las notas de resultados (precisión, puntaje, nota de práctica), los textos del ranking, la tarjeta del kit, el formulario de opinión y los avisos de nivel. El significado se mantiene: la intro del Sprint sigue nombrando el idioma de práctica y las reglas del ranking siguen diciendo «idioma de práctica» (lo comprueban las pruebas). El aviso legal del pie no se tocó.
 - **Intros de cada modo:** dicen en dos líneas qué entrena el modo y cómo funciona (EN y ES; el Sprint nombra el idioma de práctica).
@@ -448,3 +448,20 @@ Prueba: `tests/fixes_test.js` (14).
 - `app.js`, claves `wIntro`: en inglés y español la bienvenida ya nombra las tres interfaces (inglés, español y francés) en vez de «EN/ES». En español y francés los modos usan los mismos nombres que las pestañas (Sprint de tipeo, Lectura exprés; Sprint de frappe, Lecture express) en vez de «Typing Sprint» y «Lecture rapide». En inglés el texto sigue en ASCII salvo el guion de «A1–C1», que ya estaba.
 - No se tocaron otras claves, el HTML de la bienvenida ni los estilos.
 - Las 4 líneas de `index.html` pasan a `?v=20261120x`.
+
+## Cero `@keyframes` y regla vigente del encabezado (`?v=20261201b`)
+
+**Archivos modificados:** `style.css`, `index.html` (versión) y este archivo. No cambian `app.js`, `exercises.js` ni `audio.js`.
+**Versión:** `?v=20261201b` en las 4 líneas de `index.html`.
+
+| Responsabilidad | Dueño en el código | Qué previene |
+|---|---|---|
+| Entrada de la bienvenida y de los resultados | `.welcome-scrim`, `.sheet.welcome`, `#resultsView`, `.rv-card` en `style.css`, con `transition` y un bloque `@starting-style` | La regla «cero `@keyframes`» vuelve a cumplirse: se quitaron `w-veil` y `w-rise`. Mismos tiempos que antes: el fondo aparece en 0,9 s (`ease-in-out`) y la tarjeta sube 24 px y pasa de 98 % a 100 % en 1,1 s, tras 0,2 s. Con «reducir movimiento» la regla global `transition: none` la muestra al instante. Un navegador sin `@starting-style` (anterior a Chrome 117, Safari 17.5 o Firefox 129) también la muestra al instante, sin animación |
+
+- **Medido (Chromium, 412 y 1280 px):** a 550 ms de abrir, el fondo y la tarjeta tienen la misma opacidad y el mismo desplazamiento que con los `@keyframes` de `?v=20261201a` (diferencia de un cuadro), y al final quedan en opacidad 1 y sin desplazamiento. Con `reducedMotion: 'reduce'` ambas aparecen en opacidad 1 desde el primer cuadro.
+- **Detalle del orden:** `#resultsView:not([hidden])` no declara `opacity: 1` (es el valor por defecto). Si lo declarara, por ir más abajo en el archivo le ganaría al bloque `@starting-style` y el fondo de los resultados no se fundiría.
+
+### Regla vigente del encabezado
+
+- **Celular (hasta 600 px, medido a 360 y 412): 135 px.** Desde 601 px: **163 px a 601 y 800 px, 165 px a 1280 px.** Medido en EN, ES y FR con `?v=20261201b`. Las menciones de 230 px y 192 px en secciones anteriores describen versiones viejas (antes de `?v=20261120l`).
+- **Sin cambios de reglas:** `Timers.clearAll()`, `#adSlot` oculto sin borrar `Results.ads()`, IDs de `exercises.js`, `translate="no"` y el meta `notranslate`, `prefers-reduced-motion`.

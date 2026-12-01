@@ -520,10 +520,15 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .w-lvs { flex-wrap: nowrap; gap: 4px; }   /* the 6 levels stay on one line ("Todos" / "Avanzado" wrapped to 2 lines at 320 px) */
   .w-lvs .w-opt { padding: 3px 4px; font-size: .78rem; }
 }
-@keyframes w-veil { from { opacity: 0; } to { opacity: 1; } }
-@keyframes w-rise { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
-.welcome-scrim:not([hidden]) { animation: w-veil .9s ease-in-out both; }
-.welcome-scrim:not([hidden]) .sheet.welcome { animation: w-rise 1.1s cubic-bezier(.22,.61,.36,1) .2s both; }
+/* Entrance without @keyframes (v=20261201b): CSS transitions that start from @starting-style when the element stops being hidden.
+   Same timing as before: the veil fades in over .9 s, the card rises 24 px and grows from 98 % over 1.1 s after .2 s.
+   Browsers without @starting-style show the window at once; prefers-reduced-motion turns every transition off. */
+.welcome-scrim:not([hidden]) { opacity: 1; transition: opacity .9s ease-in-out; }
+.welcome-scrim:not([hidden]) .sheet.welcome { opacity: 1; transform: none; transition: opacity 1.1s cubic-bezier(.22,.61,.36,1) .2s, transform 1.1s cubic-bezier(.22,.61,.36,1) .2s; }
+@starting-style {
+  .welcome-scrim:not([hidden]), #resultsView:not([hidden]) { opacity: 0; }
+  .welcome-scrim:not([hidden]) .sheet.welcome, #resultsView:not([hidden]) .rv-card { opacity: 0; transform: translateY(24px) scale(.98); }
+}
 
 /* Action first (v=20261120p): before a run, the Reading "0/3 answered" chip is hidden, so the start button sits higher. */
 #mod3:has(#m3pre:not([hidden])) .stickybar .chips { display: none; }
@@ -557,10 +562,10 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
    Below the ranking sheet (z 40, it can open from the results) and the welcome card (z 45). The card scrolls inside. */
 .rv-lock, .rv-lock body { overflow: hidden; }
 #resultsView:not([hidden]) { position: fixed; inset: 0; z-index: 35; margin: 0; padding: 12px; border-top: 0; display: flex; align-items: center; justify-content: center;
-  background: rgba(28,26,25,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); animation: w-veil .9s ease-in-out both; }
+  background: rgba(28,26,25,.62); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); transition: opacity .9s ease-in-out; }
 .rv-card { position: relative; background: var(--card); border: 1px solid var(--pencil); border-radius: 16px; width: 100%; max-width: 760px;
   max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain; padding: 20px 22px 22px;
-  animation: w-rise 1.1s cubic-bezier(.22,.61,.36,1) .2s both; outline: none; }
+  opacity: 1; transform: none; transition: opacity 1.1s cubic-bezier(.22,.61,.36,1) .2s, transform 1.1s cubic-bezier(.22,.61,.36,1) .2s; outline: none; }
 .rv-close { position: sticky; top: 0; float: right; margin: -6px -8px 0 8px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--pencil); background: var(--card);
   font-size: 1.4rem; line-height: 1; color: var(--ink-soft); display: inline-grid; place-items: center; z-index: 2; }
 @media (max-width: 560px) { #resultsView:not([hidden]) { padding: 8px; } .rv-card { padding: 16px 14px 18px; border-radius: 14px; } }
