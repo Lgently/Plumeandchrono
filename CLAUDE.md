@@ -32,9 +32,14 @@ App web de calentamiento diario para exámenes de francés en computadora (estil
 
 ## Pruebas
 
-- Suite automática: `node tests/run_all.js` corre las 5 pruebas de navegador (necesita Playwright con Chromium) y termina con error si alguna comprobación falla.
+- Suite automática: `node tests/run_all.js` corre el validador del banco y las 5 pruebas de navegador (necesita Playwright con Chromium) y termina con error si alguna comprobación falla.
 - GitHub Actions la corre sola en cada push a cualquier rama (y por lo tanto en cada PR): `.github/workflows/tests.yml`. Solo lee el código; no publica nada.
 - Las pruebas sirven la app por `http://127.0.0.1` (`tests/serve.js`), no por `file://`: en `file://` Chromium puede perder el localStorage al recargar.
+- Validador del banco: `node tests/bank_check.js` (sin navegador, tarda un segundo). Solo lee `exercises.js`, nunca lo modifica. Revisa: estructura y campos obligatorios no vacíos; idioma FR/EN/ES y nivel A1–C1; formato de ID según idioma, modo y nivel, e IDs únicos; que ningún ID congelado desaparezca ni cambie de idioma, modo o nivel; Lectura con 3 preguntas x 4 opciones distintas y una respuesta correcta 0–3 con explicación; Expresión escrita con tipo letter/opinion y meta numérica; sin comillas curvas “ ” en ningún idioma; Sprint EN solo ASCII más ’; sin espacios dobles, espacios al borde, caracteres invisibles o codificación rota; espacio antes de ? ! ; : en francés y nunca en EN/ES. Imprime los conteos por idioma y nivel.
+  - `FAIL` pone el CI en rojo. `KNOWN` es un problema ya listado en `tests/bank_known.json`, esperando el OK de Seba para corregirlo: se informa y no falla. `WARN` es para mirar y nunca falla (títulos repetidos, apóstrofo ’ en francés, comillas rectas en Sprint EN, conteos desparejos, respuestas correctas mal repartidas, IDs nuevos sin congelar).
+  - IDs nuevos: después de agregar ejercicios, correr `node tests/bank_check.js --freeze` y commitear `tests/bank_ids.json`. Solo agrega IDs, nunca borra ni cambia los que están.
+  - Al corregir un problema listado en `tests/bank_known.json`, borrar su línea (el validador avisa si queda una línea que ya no corresponde).
+  - En GitHub Actions corre como paso propio («Check the exercise bank») antes de instalar Playwright, y también dentro de `run_all.js`.
 - Además, verifica los cambios en Chromium con perfil de tablet táctil cuando sea posible.
 - Antes de dar algo por terminado, revisa el checklist de `DEPLOY.md`.
 
