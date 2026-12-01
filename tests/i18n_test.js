@@ -8,7 +8,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
 const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined ? ' ' + x : ''));
-const url = 'file://' + dir + '/index.html';
+const serve = require('./serve');   // http://127.0.0.1, not file:// (see serve.js)
+let url, srv;
 const SHOTS = process.env.SHOTS || '';
 
 // Interface dictionaries, read from app.js without running the page
@@ -38,6 +39,7 @@ const leaks = (ui) => {
     ok(`${l} dictionary has the same value types`, !kind.length, kind.join(','));
   }
 
+  srv = await serve(dir); url = srv.url;
   const br = await chromium.launch();
   const open = async (ui, pl, w = 1024) => {
     const ctx = await br.newContext({ viewport: { width: w, height: 1000 } });
@@ -142,6 +144,6 @@ const leaks = (ui) => {
     ok(`header ${w} px ui-${ui} = ${h} px, no side scroll`, r.h === h && r.sw <= w, JSON.stringify(r));
     await p.ctx.close();
   }
-  await br.close();
+  await br.close(); srv.close();
   console.log('DONE');
 })();
