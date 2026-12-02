@@ -1,4 +1,4 @@
-# Checks the exercise bank and runs the five browser tests (tests/run_all.js) on every push to any branch, which covers every PR,
+# Checks the exercise bank and runs the six browser tests (tests/run_all.js) on every push to any branch, which covers every PR,
 # and on demand from the Actions tab. It only reads the code: it does not publish or change anything.
 name: Tests
 

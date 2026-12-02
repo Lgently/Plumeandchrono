@@ -3,12 +3,17 @@
 const { chromium } = require('playwright');
 const path = require('path'), fs = require('fs'), os = require('os');
 const src = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-// app.js keeps its services private (no globals). Test a temporary copy that exposes them on window; the real files are never changed.
+// The app's names live in the shared global scope of the classic scripts in js/ (not on window). Test a temporary copy whose
+// last file (js/boot.js) also puts the ranking services on window; the real files are never changed.
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-rank-'));
-for (const f of ['index.html', 'style.css', 'exercises.js', 'audio.js', 'app.js']) fs.copyFileSync(path.join(src, f), path.join(dir, f));
-const appSrc = fs.readFileSync(path.join(dir, 'app.js'), 'utf8'), tail = 'applyLang();\n})();';
-if (!appSrc.trimEnd().endsWith(tail)) throw new Error('app.js ending changed: update the test hook');
-fs.writeFileSync(path.join(dir, 'app.js'), appSrc.trimEnd().slice(0, -tail.length) + 'window.Board = Board; window.LB = LB; window.LBView = LBView; window.rowLang = rowLang; window.PRACTICE = PRACTICE;\n' + tail);
+fs.cpSync(src, dir, { recursive: true, filter: (f) => !/[\\/](\.git|node_modules)$/.test(f) });
+// The ranking is off on the site for now (SITE.ranking = false in js/config.js): the copy turns it on to test it.
+const cfgFile = path.join(dir, 'js', 'config.js'), cfgSrc = fs.readFileSync(cfgFile, 'utf8');
+if (!/\branking: false,/.test(cfgSrc) && !/\branking: true,/.test(cfgSrc)) throw new Error('js/config.js: SITE.ranking changed, update the test hook');
+fs.writeFileSync(cfgFile, cfgSrc.replace(/\branking: false,/, 'ranking: true,'));
+const bootFile = path.join(dir, 'js', 'boot.js'), bootSrc = fs.readFileSync(bootFile, 'utf8'), tail = 'applyLang();';
+if (!bootSrc.trimEnd().endsWith(tail)) throw new Error('js/boot.js ending changed: update the test hook');
+fs.writeFileSync(bootFile, bootSrc.trimEnd().slice(0, -tail.length) + 'window.Board = Board; window.LB = LB; window.LBView = LBView; window.rowLang = rowLang; window.PRACTICE = PRACTICE;\n' + tail + '\n');
 // Serve the copy over http://127.0.0.1 (localStorage survives reloads there; on file:// it can be lost between reloads).
 const http = require('http');
 const server = http.createServer((req, res) => {

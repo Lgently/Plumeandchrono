@@ -1,8 +1,4 @@
 {
  "note": "Problems the validator found in exercises.js that are reported but not fixed yet (they need Seba's OK). They print as KNOWN and do not turn the CI red. When one is fixed, remove its line: the validator warns about lines that no longer match.",
- "known": [
-  { "rule": "sprint-en", "id": "en_sp_b2_01", "field": "text", "note": "Sprint EN with Montréal (é); the rule is ASCII plus ’ only. Proposal: Montreal." },
-  { "rule": "quotes", "id": "en_rd_a1_06", "field": "qs.0.why", "note": "Curly quotes around I’m sick today." },
-  { "rule": "quotes", "id": "en_rd_a1_15", "field": "text", "note": "Curly quotes around the pharmacist’s two sentences." }
- ]
+ "known": []
 }

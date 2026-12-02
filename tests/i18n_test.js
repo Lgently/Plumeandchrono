@@ -12,8 +12,8 @@ const serve = require('./serve');   // http://127.0.0.1, not file:// (see serve.
 let url, srv;
 const SHOTS = process.env.SHOTS || '';
 
-// Interface dictionaries, read from app.js without running the page
-const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
+// Interface dictionaries, read from js/i18n.js without running the page
+const src = fs.readFileSync(path.join(dir, 'js', 'i18n.js'), 'utf8');
 const a = src.indexOf('const I18N = {'), b = src.indexOf('\n};', a);
 const I18N = vm.runInNewContext('(' + src.slice(a + 13, b + 2) + ')', { LB: { MIN_ACC: 90 } });
 const flat = (o, p = '') => Object.keys(o).reduce((r, k) => {
@@ -79,13 +79,18 @@ const leaks = (ui) => {
     await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
     await p.waitForTimeout(300);
     ok(`${tag}: Sprint results open`, await p.evaluate(() => !document.getElementById('resultsView').hidden));
+    const NAMES = { en: { en: 'English', es: 'Spanish', fr: 'French' }, es: { en: 'inglés', es: 'español', fr: 'francés' }, fr: { en: 'anglais', es: 'espagnol', fr: 'français' } };
+    const kitTxt = await p.evaluate(() => { const k = document.querySelector('#resultsView .kit, #resultsView [class*=kit]'); return k ? k.textContent : document.getElementById('resultsView').textContent; });
+    ok(`${tag}: kit card names the practice language, not another one`, kitTxt.includes(NAMES[ui][pl]) && Object.keys(NAMES[ui]).filter(c => c !== pl).every(c => !kitTxt.includes(' ' + NAMES[ui][c] + ':') && !kitTxt.includes(' ' + NAMES[ui][c] + ' :')), kitTxt.slice(0, 160));
     await check(p, ui, `${tag} Sprint results`); if (first) await shot(p, '2-sprint-resultados');
     // ---------- ranking ----------
     await p.goto(url); await p.waitForTimeout(300);
-    await p.click('#boardBtn'); await p.waitForTimeout(300);
-    ok(`${tag}: ranking opens`, await p.evaluate(() => !document.getElementById('boardSheet').hidden));
-    await check(p, ui, `${tag} ranking`); if (first) await shot(p, '3-ranking');
-    await p.click('#closeBoard'); await p.waitForTimeout(150);
+    if (await p.evaluate(() => SITE.ranking)) {           // the ranking is off for now (SITE.ranking in js/config.js); ranking_test checks it turned on
+      await p.click('#boardBtn'); await p.waitForTimeout(300);
+      ok(`${tag}: ranking opens`, await p.evaluate(() => !document.getElementById('boardSheet').hidden));
+      await check(p, ui, `${tag} ranking`); if (first) await shot(p, '3-ranking');
+      await p.click('#closeBoard'); await p.waitForTimeout(150);
+    } else ok(`${tag}: ranking off: header button hidden`, await p.evaluate(() => document.getElementById('boardBtn').hidden && getComputedStyle(document.getElementById('boardBtn')).display === 'none'));
     // ---------- Written Expression ----------
     await p.click('#tab2'); await p.waitForTimeout(300);
     await check(p, ui, `${tag} Writing (ready)`);

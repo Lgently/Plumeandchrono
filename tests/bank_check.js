@@ -80,6 +80,10 @@ for (const { lang, mode, it } of items) {
   if (mode === 'improv') {
     if (it.kind !== 'letter' && it.kind !== 'opinion') err('improv', id, 'kind', `"${it.kind}" must be letter or opinion`);
     if (!Number.isInteger(it.goal) || it.goal <= 0) err('improv', id, 'goal', `goal must be a whole number above 0 (is ${JSON.stringify(it.goal)})`);
+    // tone (A1–A2 prompts, base of the kit route): informal, neutral or formal; A1 has no formal prompt
+    if ((it.level === 'A1' || it.level === 'A2') && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `A1–A2 prompts need tone informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
+    else if (it.tone !== undefined && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `tone must be informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
+    if (it.level === 'A1' && it.tone === 'formal') err('improv', id, 'tone', 'A1 has no formal prompts (formal starts at A2)');
   }
 
   // ---------- 5. Reading: 3 questions x 4 different options, one right answer ----------
