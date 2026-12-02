@@ -82,10 +82,12 @@ const leaks = (ui) => {
     await check(p, ui, `${tag} Sprint results`); if (first) await shot(p, '2-sprint-resultados');
     // ---------- ranking ----------
     await p.goto(url); await p.waitForTimeout(300);
-    await p.click('#boardBtn'); await p.waitForTimeout(300);
-    ok(`${tag}: ranking opens`, await p.evaluate(() => !document.getElementById('boardSheet').hidden));
-    await check(p, ui, `${tag} ranking`); if (first) await shot(p, '3-ranking');
-    await p.click('#closeBoard'); await p.waitForTimeout(150);
+    if (await p.evaluate(() => SITE.ranking)) {           // the ranking is off for now (SITE.ranking in js/config.js); ranking_test checks it turned on
+      await p.click('#boardBtn'); await p.waitForTimeout(300);
+      ok(`${tag}: ranking opens`, await p.evaluate(() => !document.getElementById('boardSheet').hidden));
+      await check(p, ui, `${tag} ranking`); if (first) await shot(p, '3-ranking');
+      await p.click('#closeBoard'); await p.waitForTimeout(150);
+    } else ok(`${tag}: ranking off: header button hidden`, await p.evaluate(() => document.getElementById('boardBtn').hidden && getComputedStyle(document.getElementById('boardBtn')).display === 'none'));
     // ---------- Written Expression ----------
     await p.click('#tab2'); await p.waitForTimeout(300);
     await check(p, ui, `${tag} Writing (ready)`);

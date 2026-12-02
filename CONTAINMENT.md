@@ -14,7 +14,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 4 | `js/characters.js` | `CHAR_PARTS`, `charSVG()`, `mimeSVG()` | dibujo de los personajes |
 | 5 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
 | 6 | `js/config.js` | `SITE`: kit, AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
-| 7 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos |
+| 7 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
 | 8 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
 | 9 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
 | 10 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |

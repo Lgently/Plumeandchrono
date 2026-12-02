@@ -50,6 +50,14 @@ const serve = require('./serve');
   ok('the shell sees the three modes with their hooks', await p.evaluate(() => [1, 2, 3].every(n => Modules[n] && ['mount', 'unmount', 'onLang'].every(h => typeof Modules[n][h] === 'function'))));
   ok('the services are ready', await p.evaluate(() => [typeof Timers, typeof Results, typeof Bank, typeof Levels, typeof LB, typeof Board, typeof Feedback, typeof Welcome].every(x => x === 'object')));
   ok('the feedback link carries the version', await p.evaluate((v) => (document.getElementById('fbLink').href.includes('v=' + v)) || !/^https:/.test(SITE.feedbackForm), css.v));
+  // Ranking switch (SITE.ranking in js/config.js): while it is off, no way into the ranking from the header or the Sprint results.
+  if (!(await p.evaluate(() => SITE.ranking))) {
+    ok('ranking off: header button hidden', await p.evaluate(() => getComputedStyle(document.getElementById('boardBtn')).display === 'none'));
+    await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
+    await p.waitForTimeout(400); await p.evaluate(() => { const b = document.getElementById('finishBtn'); if (b && !b.hidden) b.click(); }); await p.waitForTimeout(400);
+    ok('ranking off: Sprint results open without the ranking block', await p.evaluate(() => !document.getElementById('resultsView').hidden && !document.getElementById('rvBoard')));
+    ok('ranking off: Board.open() does nothing', await p.evaluate(() => { Board.open(); return document.getElementById('boardSheet').hidden; }));
+  }
   await br.close(); srv.close();
   console.log('DONE');
 })().catch(e => { console.error(e); process.exit(1); });

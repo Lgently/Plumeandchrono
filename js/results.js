@@ -148,7 +148,7 @@ const Results = {
       <h2 class="h-serif" id="rvTitle" style="font-size:1.45rem;margin:2px 0 2px">${esc(t('tab' + n))}${p.title && n === 1 ? ` <span class="rv-sub">· ${esc(p.title)}</span>` : ''}</h2>
       <p class="rv-note" style="margin:0 0 4px">${esc((t('rvReason') || {})[p.reason] || '')}</p>
       <div id="rvBody">${Results.body(n, p)}</div>
-      ${n === 1 ? '<div id="rvBoard" class="mt-5"></div>' : ''}
+      ${n === 1 && SITE.ranking ? '<div id="rvBoard" class="mt-5"></div>' : ''}
       ${n === 2 ? kit : ''}
       <div class="rv-actions mt-5">
         <button type="button" class="btn quill" id="rvAgain">${esc(n === 3 ? (Levels.pool('reading').list.length > 1 ? t('m3again') : t('m3againSame')) : t('again'))}</button>
