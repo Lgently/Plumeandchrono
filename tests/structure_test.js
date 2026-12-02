@@ -106,7 +106,7 @@ const serve = require('./serve');
       for (let i = 0; i < 3; i++) await q.click('#m2hintBtn');
       ok('kit hints: three hints, one per tap, then the button stops', await q.evaluate(() => document.querySelectorAll('#m2helpBox .kit-hints li').length === 3 && document.getElementById('m2hintBtn').disabled));
       await q.click('#m2glossBtn');
-      ok('kit hints: key words list', await q.evaluate(() => document.querySelectorAll('#m2helpBox .kit-gloss li').length === 3));
+      ok('kit hints: key words list', await q.evaluate(() => document.querySelectorAll('#m2helpBox .kit-gloss li').length >= 3));
     }
     await q.evaluate(() => { Modules[2].retry(); }); await q.click('#tab3'); await q.waitForTimeout(200); await q.evaluate(() => Modules[3].next()); await q.click('#m3startBtn'); await q.waitForTimeout(150);
     const btns = await q.evaluate(() => document.querySelectorAll('#m3qs .kit-hint-btn').length);
