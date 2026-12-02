@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/i18n.js · 2 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/i18n.js · 2 de 17 en el orden de carga de index.html.
    Textos de la interfaz en EN / ES / FR (I18N). Solo datos y funciones de texto; las pruebas leen este archivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -74,6 +74,10 @@ const I18N = {
     kitLead: 'To keep building on what you just wrote:',
     kitPoints: ['Put your ideas in order before you write', 'Link sentences with connectors that make sense', 'Develop a topic in clear, well-built paragraphs'],
     kitCta: 'See the Plume Training Kit', kitNotify: 'Notify me when it is out', kitPrep: 'In preparation', kitPrepNote: 'Link coming soon.', kitFine: 'PDF for tablet and print',
+    kitToneTitle: (n) => `The ${n} tone`, kitOpen: 'To start', kitClose: 'To finish', kitToneMore: 'Tone guide',
+    kitToneLocked: 'The guide to this tone (greetings, endings and tips) is in the Plume Training Kit.',
+    kitCodeAsk: 'Already have the kit? Enter your code', kitCodePh: 'Code from your kit', kitCodeBtn: 'Unlock',
+    kitCodeOk: 'Kit unlocked on this device.', kitCodeBad: 'This code does not work. Check it and try again.', kitHave: 'Kit unlocked on this device',
     adLabel: 'Advertisement', adReserved: 'Space reserved for Google AdSense',
     boardBusy: 'Finish or stop the exercise to open the ranking.',
     m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Written Expression',
@@ -276,6 +280,10 @@ const I18N = {
     kitLead: 'Para seguir trabajando sobre lo que acabas de escribir:',
     kitPoints: ['Ordenar tus ideas antes de escribir', 'Conectar frases con conectores que tengan sentido', 'Desarrollar un tema en párrafos claros y bien armados'],
     kitCta: 'Ver el Plume Training Kit', kitNotify: 'Avisarme cuando salga', kitPrep: 'En preparación', kitPrepNote: 'Enlace muy pronto.', kitFine: 'PDF para tablet e impresión',
+    kitToneTitle: (n) => `El tono ${n}`, kitOpen: 'Para empezar', kitClose: 'Para cerrar', kitToneMore: 'Guía del tono',
+    kitToneLocked: 'La guía de este tono (saludos, despedidas y consejos) está en el Plume Training Kit.',
+    kitCodeAsk: '¿Ya tienes el kit? Ingresa tu código', kitCodePh: 'Código de tu kit', kitCodeBtn: 'Activar',
+    kitCodeOk: 'Kit activado en este dispositivo.', kitCodeBad: 'Este código no funciona. Revísalo y vuelve a intentarlo.', kitHave: 'Kit activado en este dispositivo',
     adLabel: 'Publicidad', adReserved: 'Espacio reservado para Google AdSense',
     boardBusy: 'Termina o detén el ejercicio para abrir el ranking.',
     m2eyebrow: 'Módulo II · 60 s + 4 min', m2title: 'Expresión escrita',
@@ -478,6 +486,10 @@ const I18N = {
     kitLead: 'Pour continuer à partir de ce que vous venez d’écrire :',
     kitPoints: ['Mettre vos idées en ordre avant d’écrire', 'Relier vos phrases avec des connecteurs qui ont du sens', 'Développer un sujet en paragraphes clairs et bien construits'],
     kitCta: 'Voir le Plume Training Kit', kitNotify: 'M’avertir à sa sortie', kitPrep: 'En préparation', kitPrepNote: 'Lien bientôt disponible.', kitFine: 'PDF pour tablette et impression',
+    kitToneTitle: (n) => `Le ton ${n}`, kitOpen: 'Pour commencer', kitClose: 'Pour terminer', kitToneMore: 'Guide du ton',
+    kitToneLocked: 'Le guide de ce ton (salutations, formules de fin et conseils) est dans le Plume Training Kit.',
+    kitCodeAsk: 'Vous avez déjà le kit ? Saisissez votre code', kitCodePh: 'Code de votre kit', kitCodeBtn: 'Activer',
+    kitCodeOk: 'Kit activé sur cet appareil.', kitCodeBad: 'Ce code ne fonctionne pas. Vérifiez-le et réessayez.', kitHave: 'Kit activé sur cet appareil',
     adLabel: 'Publicité', adReserved: 'Espace réservé à Google AdSense',
     boardBusy: 'Terminez ou arrêtez l’exercice pour ouvrir le classement.',
     m2eyebrow: 'Module II · 60 s + 4 min', m2title: 'Expression écrite',

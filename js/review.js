@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/review.js · 8 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/review.js · 9 de 17 en el orden de carga de index.html.
    Correcciones posteriores a la prueba (puras, nunca corren mientras se escribe): ConnMatch, ImprovReview, WritingCoach.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

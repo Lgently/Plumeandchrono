@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-sprint.js · 11 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-sprint.js · 12 de 17 en el orden de carga de index.html.
    Modo I · Sprint de escritura (Modules[1]).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

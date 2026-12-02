@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/ranking.js · 7 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/ranking.js · 8 de 17 en el orden de carga de index.html.
    Ranking: top 10 personal (Board), filtro de apodos, ranking semanal (LB, LocalStore / SupabaseStore) y su hoja (LBView).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

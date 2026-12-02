@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/shell.js · 5 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/shell.js · 5 de 17 en el orden de carga de index.html.
    Base de la app: $(), idioma de interfaz (lang, t), glosas de conectores, registro de módulos (Modules, currentMod), busy / setBusy().
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

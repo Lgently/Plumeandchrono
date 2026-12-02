@@ -70,6 +70,28 @@ const serve = require('./serve');
     ok(`tone chip shows in the ${ui} interface`, chip.startsWith(word) && chip.length > word.length, chip);
     await c2.close();
   }
+  // Kit layer (js/kit.js): with no code configured the tone chip opens a note about the kit and no code form; a right code
+  // (its SHA-256 injected into SITE.kitCodes for the test) unlocks the guide, a wrong one does not, and the unlock survives a reload.
+  {
+    const c3 = await br.newContext({ viewport: { width: 412, height: 900 } });
+    await c3.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', '"es"'); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A1"'); });
+    const q = await c3.newPage(); await q.goto(srv.url); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300); await q.click('#m2startBtn'); await q.waitForTimeout(150);
+    ok('kit: no codes in the repository', await q.evaluate(() => Object.keys(SITE.kitCodes || {}).every(k => !(SITE.kitCodes[k] || []).length)));
+    ok('kit: the tone chip can be opened for English A1', await q.evaluate(() => !document.getElementById('m2tone').disabled));
+    await q.click('#m2tone'); await q.waitForTimeout(100);
+    ok('kit: closed kit shows the note and no code form while not on sale', await q.evaluate(() => { const b = document.getElementById('m2toneGuide'); return !b.hidden && b.textContent.includes('Plume Training Kit') && !b.querySelector('form'); }));
+    await q.evaluate(async () => { const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('PLUMETEST01')))].map(b => b.toString(16).padStart(2, '0')).join(''); SITE.kitCodes = { 'en-A1A2': [h] }; });
+    await q.click('#m2tone'); await q.click('#m2tone'); await q.waitForTimeout(100);
+    ok('kit: on sale, the bubble offers the code form', await q.evaluate(() => !!document.querySelector('#m2toneGuide form')));
+    await q.fill('#m2kitInput', 'nope-123'); await q.click('#m2kitForm button'); await q.waitForTimeout(200);
+    ok('kit: a wrong code is refused', await q.evaluate(() => /no funciona/.test(document.getElementById('m2kitMsg').textContent) && !localStorage.getItem('pc_kit')));
+    await q.fill('#m2kitInput', 'plume-test-01'); await q.click('#m2kitForm button'); await q.waitForTimeout(200);
+    ok('kit: the right code (any case, dashes) opens the tone guide', await q.evaluate(() => { const b = document.getElementById('m2toneGuide'); return !!b.querySelector('.kb-title') && !b.querySelector('form'); }));
+    await q.reload(); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300); await q.click('#m2startBtn'); await q.waitForTimeout(150); await q.click('#m2tone'); await q.waitForTimeout(100);
+    ok('kit: the unlock is kept on the device', await q.evaluate(() => !!document.querySelector('#m2toneGuide .kb-title')));
+    ok('kit: French practice has no kit yet (chip not clickable)', await q.evaluate(() => Kit.edition('fr', 'A1') === '' && Kit.edition('en', 'B1') === ''));
+    await c3.close();
+  }
   await br.close(); srv.close();
   console.log('DONE');
 })().catch(e => { console.error(e); process.exit(1); });

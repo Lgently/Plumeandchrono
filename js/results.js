@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/results.js · 9 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/results.js · 10 de 17 en el orden de carga de index.html.
    Ventana de resultados compartida (Results): cada modo solo le pasa un payload.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -124,6 +124,9 @@ const Results = {
       : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
           ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
           : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`;
+    // Kit layer (js/kit.js): the card says when the kit is unlocked on this device, or offers the code form once the kit is on sale.
+    const kitEd = Kit.edition(PRACTICE.code, p.level || Levels.cur), have = `<p class="kit-have mt-3">✓ ${esc(t('kitHave'))}</p>`;
+    const mine = kitEd && Kit.has(kitEd) ? have : Kit.onSale(kitEd) ? `<div id="rvKitCode">${Kit.form('rvKitC')}</div>` : '';
     // Plume Training Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
     const kit = n === 2
       ? `<aside class="kit kit-full mt-5" id="rvKit">
@@ -132,13 +135,13 @@ const Results = {
         <h3 class="h-serif" style="font-size:1.25rem;margin:2px 0 6px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitText')(plangName()))}</p>
         <ul class="kit-points">${t('kitPoints').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>
+        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>${mine}
       </aside>`
       : `<aside class="kit kit-compact mt-6" id="rvKit">
         <div class="eyebrow">${esc(t('kitEyebrow'))}</div>
         <h3 class="h-serif" style="font-size:1.1rem;margin:2px 0 4px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
-        <div class="flex flex-wrap items-center gap-3">${cta}</div>
+        <div class="flex flex-wrap items-center gap-3">${cta}</div>${mine}
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
     const others = [1, 2, 3].filter(m => m !== n);
@@ -163,6 +166,7 @@ const Results = {
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    Kit.bindForm('rvKitC', () => { const b = $('rvKitCode'); if (b) b.innerHTML = have; });
     Results.bindGo(n);
     Results.ads();
     if (n === 1) Results.board(p);

@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/feedback.js · 14 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/feedback.js · 15 de 17 en el orden de carga de index.html.
    Opiniones: enlaces al formulario externo (Feedback).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

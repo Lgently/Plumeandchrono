@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-reading.js · 13 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-reading.js · 14 de 17 en el orden de carga de index.html.
    Modo III · Lectura (Modules[3]).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

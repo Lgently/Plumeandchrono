@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/bank.js · 10 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/bank.js · 11 de 17 en el orden de carga de index.html.
    Banco y niveles (Bank, Levels, PROBLEMS) leídos de exercises.js, y selector de idioma de práctica (PLANG).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

@@ -1,7 +1,7 @@
 # Publicar Plume & Chrono (GitHub Pages) y probar en la tablet
 
 ## Archivos publicados (en la raíz del repositorio)
-- La app: `index.html`, `style.css`, `exercises.js`, `audio.js` y la carpeta `js/` (16 archivos).
+- La app: `index.html`, `style.css`, `exercises.js`, `audio.js` y la carpeta `js/` (17 archivos).
 - Páginas legales: `privacy.html`, `terms.html` (enlazadas desde el pie).
 - No se publican como parte de la app: `tests/`, `README.md`, `CLAUDE.md`, `CONTAINMENT.md`, `CHANGELOG.md` y este archivo (están en el repositorio, pero la app no los usa).
 

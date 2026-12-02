@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/config.js · 6 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/config.js · 6 de 17 en el orden de carga de index.html.
    Configuración pública del sitio (SITE): kit, AdSense, Supabase, formulario de opiniones. Editar acá al salir en vivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -8,6 +8,7 @@
    supabase: fill url + anonKey to move the weekly ranking from localStorage to a Supabase table (schema below). */
 const SITE = {
   kit: { en: '', es: '', fr: '' },
+  kitCodes: {},         // capa del kit: { 'en-A1A2': ['<sha256 del código normalizado>'] }. Vacío = sin formulario de código (el kit no está a la venta). Ver js/kit.js.
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',

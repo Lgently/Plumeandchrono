@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/welcome.js · 15 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/welcome.js · 16 de 17 en el orden de carga de index.html.
    Guía de bienvenida (Welcome).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
