@@ -2307,6 +2307,386 @@ window.PC_KIT = {
       "fr": "Cherchez coming home dans la dernière phrase."
      }
     ]
+   },
+   "en_rd_a2_01": {
+    "hints": [
+     {
+      "es": "Busca Daniel y works as en la segunda oración.",
+      "en": "Look for Daniel and works as in the second sentence.",
+      "fr": "Cherchez Daniel et works as dans la deuxième phrase."
+     },
+     {
+      "es": "Lee la quinta oración después de Everyone brought.",
+      "en": "Read the fifth sentence after Everyone brought.",
+      "fr": "Lisez la cinquième phrase après Everyone brought."
+     },
+     {
+      "es": "Busca I made en la sexta oración.",
+      "en": "Find I made in the sixth sentence.",
+      "fr": "Cherchez I made dans la sixième phrase."
+     }
+    ]
+   },
+   "en_rd_a2_02": {
+    "hints": [
+     {
+      "es": "Busca because of en la segunda oración.",
+      "en": "Look for because of in the second sentence.",
+      "fr": "Cherchez because of dans la deuxième phrase."
+     },
+     {
+      "es": "Lee lo que hizo the staff en la cuarta oración.",
+      "en": "Read what the staff did in the fourth sentence.",
+      "fr": "Lisez ce que le personnel a fait dans la quatrième phrase."
+     },
+     {
+      "es": "Busca she sat al final de la última oración.",
+      "en": "Find she sat at the end of the last sentence.",
+      "fr": "Cherchez she sat à la fin de la dernière phrase."
+     }
+    ]
+   },
+   "en_rd_a2_03": {
+    "hints": [
+     {
+      "es": "Busca he noticed en la segunda oración.",
+      "en": "Look for he noticed in the second sentence.",
+      "fr": "Cherchez he noticed dans la deuxième phrase."
+     },
+     {
+      "es": "Lee el final de la tercera oración después de could not.",
+      "en": "Read the end of the third sentence after could not.",
+      "fr": "Lisez la fin de la troisième phrase après could not."
+     },
+     {
+      "es": "Busca he paid en la quinta oración.",
+      "en": "Find he paid in the fifth sentence.",
+      "fr": "Cherchez he paid dans la cinquième phrase."
+     }
+    ]
+   },
+   "en_rd_a2_04": {
+    "hints": [
+     {
+      "es": "Busca la palabra since en la primera oración.",
+      "en": "Find the word since in the first sentence.",
+      "fr": "Cherchez le mot since dans la première phrase."
+     },
+     {
+      "es": "Lee la cuarta oración después de already checked.",
+      "en": "Read the fourth sentence after already checked.",
+      "fr": "Lisez la quatrième phrase après already checked."
+     },
+     {
+      "es": "Mira el final de la sexta oración sobre Saturday.",
+      "en": "Look at the end of the sixth sentence about Saturday.",
+      "fr": "Regardez la fin de la sixième phrase, au sujet de Saturday."
+     }
+    ]
+   },
+   "en_rd_a2_05": {
+    "hints": [
+     {
+      "es": "Lee la tercera oración que empieza con Before.",
+      "en": "Read the third sentence starting with Before.",
+      "fr": "Lisez la troisième phrase qui commence par Before."
+     },
+     {
+      "es": "Busca every evening en la quinta oración.",
+      "en": "Look for every evening in the fifth sentence.",
+      "fr": "Cherchez every evening dans la cinquième phrase."
+     },
+     {
+      "es": "Lee la última oración después de If you want to join.",
+      "en": "Read the last sentence after If you want to join.",
+      "fr": "Lisez la dernière phrase après If you want to join."
+     }
+    ]
+   },
+   "en_rd_a2_06": {
+    "hints": [
+     {
+      "es": "Lee la lista de espacios en la segunda oración.",
+      "en": "Read the list of spaces in the second sentence.",
+      "fr": "Lisez la liste des espaces dans la deuxième phrase."
+     },
+     {
+      "es": "Busca membership card en la quinta oración.",
+      "en": "Look for membership card in the fifth sentence.",
+      "fr": "Cherchez membership card dans la cinquième phrase."
+     },
+     {
+      "es": "Lee el final de la sexta oración después de except on Sunday.",
+      "en": "Read the end of the sixth sentence after except on Sunday.",
+      "fr": "Lisez la fin de la sixième phrase après except on Sunday."
+     }
+    ]
+   },
+   "en_rd_a2_07": {
+    "hints": [
+     {
+      "es": "Lee la segunda oración después de The trip took.",
+      "en": "Read the second sentence after The trip took.",
+      "fr": "Lisez la deuxième phrase après The trip took."
+     },
+     {
+      "es": "Busca chose the train because en la tercera oración.",
+      "en": "Look for chose the train because in the third sentence.",
+      "fr": "Cherchez chose the train because dans la troisième phrase."
+     },
+     {
+      "es": "Lee la oración que empieza con Next time.",
+      "en": "Read the sentence starting with Next time.",
+      "fr": "Lisez la phrase qui commence par Next time."
+     }
+    ]
+   },
+   "en_rd_a2_08": {
+    "hints": [
+     {
+      "es": "Mira el final de la segunda oración.",
+      "en": "Look at the end of the second sentence.",
+      "fr": "Regardez la fin de la deuxième phrase."
+     },
+     {
+      "es": "Busca la palabra bring en la quinta oración.",
+      "en": "Find the word bring in the fifth sentence.",
+      "fr": "Cherchez le mot bring dans la cinquième phrase."
+     },
+     {
+      "es": "Lee la oración que empieza con After the shot.",
+      "en": "Read the sentence starting with After the shot.",
+      "fr": "Lisez la phrase qui commence par After the shot."
+     }
+    ]
+   },
+   "en_rd_a2_09": {
+    "hints": [
+     {
+      "es": "Lee la segunda oración sobre su país.",
+      "en": "Read the second sentence about their country.",
+      "fr": "Lisez la deuxième phrase sur son pays."
+     },
+     {
+      "es": "Busca took lessons en la quinta oración.",
+      "en": "Look for took lessons in the fifth sentence.",
+      "fr": "Cherchez took lessons dans la cinquième phrase."
+     },
+     {
+      "es": "Lee la séptima oración después de After.",
+      "en": "Read the seventh sentence after After.",
+      "fr": "Lisez la septième phrase après After."
+     }
+    ]
+   },
+   "en_rd_a2_10": {
+    "hints": [
+     {
+      "es": "Lee el principio de la primera oración.",
+      "en": "Read the start of the first sentence.",
+      "fr": "Lisez le début de la première phrase."
+     },
+     {
+      "es": "Busca The service is en la cuarta oración.",
+      "en": "Find The service is in the fourth sentence.",
+      "fr": "Cherchez The service is dans la quatrième phrase."
+     },
+     {
+      "es": "Busca for example en la última oración.",
+      "en": "Look for for example in the last sentence.",
+      "fr": "Cherchez for example dans la dernière phrase."
+     }
+    ]
+   },
+   "en_rd_a2_11": {
+    "hints": [
+     {
+      "es": "Mira el final de la segunda oración.",
+      "en": "Look at the end of the second sentence.",
+      "fr": "Regardez la fin de la deuxième phrase."
+     },
+     {
+      "es": "Lee el final de la cuarta oración después de but.",
+      "en": "Read the end of the fourth sentence after but.",
+      "fr": "Lisez la fin de la quatrième phrase après but."
+     },
+     {
+      "es": "Busca good idea en la quinta oración.",
+      "en": "Find good idea in the fifth sentence.",
+      "fr": "Cherchez good idea dans la cinquième phrase."
+     }
+    ]
+   },
+   "en_rd_a2_12": {
+    "hints": [
+     {
+      "es": "Lee la segunda oración que empieza con At first.",
+      "en": "Read the second sentence starting with At first.",
+      "fr": "Lisez la deuxième phrase qui commence par At first."
+     },
+     {
+      "es": "Busca educators advised en la tercera oración.",
+      "en": "Look for educators advised in the third sentence.",
+      "fr": "Cherchez educators advised dans la troisième phrase."
+     },
+     {
+      "es": "Lee la última oración después de The only problem.",
+      "en": "Read the last sentence after The only problem.",
+      "fr": "Lisez la dernière phrase après The only problem."
+     }
+    ]
+   },
+   "en_rd_a2_13": {
+    "hints": [
+     {
+      "es": "Lee la tercera oración después de don't forget.",
+      "en": "Read the third sentence after don't forget.",
+      "fr": "Lisez la troisième phrase après don’t forget."
+     },
+     {
+      "es": "Busca It costs about en la séptima oración.",
+      "en": "Find It costs about in the seventh sentence.",
+      "fr": "Cherchez It costs about dans la septième phrase."
+     },
+     {
+      "es": "Lee el final de la última oración después de check the heater.",
+      "en": "Read the end of the last sentence after check the heater.",
+      "fr": "Lisez la fin de la dernière phrase après check the heater."
+     }
+    ]
+   },
+   "en_rd_a2_14": {
+    "hints": [
+     {
+      "es": "Lee la cuarta oración que termina con not allowed.",
+      "en": "Read the fourth sentence ending with not allowed.",
+      "fr": "Lisez la quatrième phrase qui finit par not allowed."
+     },
+     {
+      "es": "Busca picked up en la quinta oración.",
+      "en": "Look for picked up in the fifth sentence.",
+      "fr": "Cherchez picked up dans la cinquième phrase."
+     },
+     {
+      "es": "Lee la última oración del texto.",
+      "en": "Read the last sentence of the text.",
+      "fr": "Lisez la dernière phrase du texte."
+     }
+    ]
+   },
+   "en_rd_a2_15": {
+    "hints": [
+     {
+      "es": "Lee el final de la primera oración.",
+      "en": "Read the end of the first sentence.",
+      "fr": "Lisez la fin de la première phrase."
+     },
+     {
+      "es": "Busca la palabra weeks al final de la tercera oración.",
+      "en": "Find the word weeks at the end of the third sentence.",
+      "fr": "Cherchez le mot weeks à la fin de la troisième phrase."
+     },
+     {
+      "es": "Lee la última oración que empieza con Groups are small.",
+      "en": "Read the last sentence starting with Groups are small.",
+      "fr": "Lisez la dernière phrase qui commence par Groups are small."
+     }
+    ]
+   },
+   "en_rd_a2_16": {
+    "hints": [
+     {
+      "es": "Lee la cuarta oración que empieza con The second one.",
+      "en": "Read the fourth sentence starting with The second one.",
+      "fr": "Lisez la quatrième phrase qui commence par The second one."
+     },
+     {
+      "es": "Busca la cifra en la tercera oración sobre el primer apartamento.",
+      "en": "Look for the amount in the third sentence about the first apartment.",
+      "fr": "Cherchez le montant dans la troisième phrase sur le premier appartement."
+     },
+     {
+      "es": "Lee la séptima oración después de Please confirm.",
+      "en": "Read the seventh sentence after Please confirm.",
+      "fr": "Lisez la septième phrase après Please confirm."
+     }
+    ]
+   },
+   "en_rd_a2_17": {
+    "hints": [
+     {
+      "es": "Lee el final de la segunda oración.",
+      "en": "Read the end of the second sentence.",
+      "fr": "Lisez la fin de la deuxième phrase."
+     },
+     {
+      "es": "Busca roadside assistance y lee la oración siguiente.",
+      "en": "Find roadside assistance and read the next sentence.",
+      "fr": "Cherchez roadside assistance et lisez la phrase suivante."
+     },
+     {
+      "es": "Lee la última oración que empieza con Tonight.",
+      "en": "Read the last sentence starting with Tonight.",
+      "fr": "Lisez la dernière phrase qui commence par Tonight."
+     }
+    ]
+   },
+   "en_rd_a2_18": {
+    "hints": [
+     {
+      "es": "Lee el final de la segunda oración.",
+      "en": "Read the end of the second sentence.",
+      "fr": "Lisez la fin de la deuxième phrase."
+     },
+     {
+      "es": "Busca what matters en la cuarta oración.",
+      "en": "Look for what matters in the fourth sentence.",
+      "fr": "Cherchez what matters dans la quatrième phrase."
+     },
+     {
+      "es": "Lee la quinta oración después de includes.",
+      "en": "Read the fifth sentence after includes.",
+      "fr": "Lisez la cinquième phrase après includes."
+     }
+    ]
+   },
+   "en_rd_a2_19": {
+    "hints": [
+     {
+      "es": "Busca fake messages y lee la segunda oración.",
+      "en": "Find fake messages and read the second sentence.",
+      "fr": "Cherchez fake messages et lisez la deuxième phrase."
+     },
+     {
+      "es": "Busca never asks for en la tercera oración.",
+      "en": "Look for never asks for in the third sentence.",
+      "fr": "Cherchez never asks for dans la troisième phrase."
+     },
+     {
+      "es": "Lee la quinta oración que empieza con Call your bank.",
+      "en": "Read the fifth sentence starting with Call your bank.",
+      "fr": "Lisez la cinquième phrase qui commence par Call your bank."
+     }
+    ]
+   },
+   "en_rd_a2_20": {
+    "hints": [
+     {
+      "es": "Busca To use a bike en la cuarta oración.",
+      "en": "Look for To use a bike in the fourth sentence.",
+      "fr": "Cherchez To use a bike dans la quatrième phrase."
+     },
+     {
+      "es": "Busca las palabras monthly pass.",
+      "en": "Look for the words monthly pass.",
+      "fr": "Cherchez les mots monthly pass."
+     },
+     {
+      "es": "Lee la oración que empieza con Bikes are available.",
+      "en": "Read the sentence that starts with Bikes are available.",
+      "fr": "Lisez la phrase qui commence par Bikes are available."
+     }
+    ]
    }
   }
  }
