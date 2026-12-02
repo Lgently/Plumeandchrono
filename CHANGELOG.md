@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261202e · 2026-12-02 · Tono de las consignas de Expresión escrita (sin publicar hasta el OK de Seba)
+- Las 120 consignas A1–A2 (FR, EN, ES) llevan `tone`: informal (amigo, familia, compañero de casa), neutral (compañero de trabajo, vecino, profesor, clase y todas las opiniones) o formal (inmobiliaria, atención al cliente, escuela, organización, clínica, jefe, dueño). En A1 no hay consignas formales: el formal arranca en A2.
+- Expresión escrita muestra «Tono: …» junto al nivel, en el idioma de la interfaz. Es la base de la «Ruta del kit»: el Plume Training Kit usa los mismos tres tonos.
+- Archivos: `exercises.js` (dato `tone` y descripción), `js/mod-writing.js`, `js/i18n.js`, `index.html` (versión). Pruebas nuevas en `structure_test.js`.
+
 ## 20261202b · 2026-12-02 · App separada en módulos (sin cambios visibles)
 - `app.js` (un solo archivo de unas 2.900 líneas) pasa a 16 archivos en `js/`, uno por responsabilidad: `core.js`, `i18n.js`, `practice.js`, `characters.js`, `shell.js`, `config.js`, `ranking.js`, `review.js`, `results.js`, `bank.js`, `mod-sprint.js`, `mod-writing.js`, `mod-reading.js`, `feedback.js`, `welcome.js` y `boot.js` (se carga último). El código es el mismo, solo repartido; el mapa está en `CONTAINMENT.md`.
 - Único ajuste de lógica: `Feedback` lee la versión de `js/boot.js` (antes de `app.js`) para el parámetro `v` del formulario de opiniones.

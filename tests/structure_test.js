@@ -50,6 +50,18 @@ const serve = require('./serve');
   ok('the shell sees the three modes with their hooks', await p.evaluate(() => [1, 2, 3].every(n => Modules[n] && ['mount', 'unmount', 'onLang'].every(h => typeof Modules[n][h] === 'function'))));
   ok('the services are ready', await p.evaluate(() => [typeof Timers, typeof Results, typeof Bank, typeof Levels, typeof LB, typeof Board, typeof Feedback, typeof Welcome].every(x => x === 'object')));
   ok('the feedback link carries the version', await p.evaluate((v) => (document.getElementById('fbLink').href.includes('v=' + v)) || !/^https:/.test(SITE.feedbackForm), css.v));
+  // Tone of the Written Expression prompts (bank field `tone`, A1/A2): valid values everywhere it is set, every A1/A2 prompt has one,
+  // and the chip next to the level shows it in the interface language.
+  const toneBad = await p.evaluate(() => ['fr', 'en', 'es'].flatMap(l => ((PC_BANK.langs[l] || {}).improv || []).filter(x => (x.tone !== undefined && ['neutral', 'formal', 'informal'].indexOf(x.tone) === -1) || ((x.level === 'A1' || x.level === 'A2') && !x.tone)).map(x => x.id)));
+  ok('every A1/A2 Written Expression prompt has a valid tone', !toneBad.length, toneBad.join(','));
+  for (const [ui, word] of [['en', 'Tone: '], ['es', 'Tono: '], ['fr', 'Ton : ']]) {
+    const c2 = await br.newContext({ viewport: { width: 412, height: 900 } });
+    await c2.addInitScript((ui) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A2"'); }, ui);
+    const q = await c2.newPage(); await q.goto(srv.url); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300);
+    const chip = await q.evaluate(() => { const e = document.getElementById('m2tone'); return e && !e.hidden ? e.textContent : ''; });
+    ok(`tone chip shows in the ${ui} interface`, chip.startsWith(word) && chip.length > word.length, chip);
+    await c2.close();
+  }
   await br.close(); srv.close();
   console.log('DONE');
 })().catch(e => { console.error(e); process.exit(1); });

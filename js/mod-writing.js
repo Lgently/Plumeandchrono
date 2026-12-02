@@ -29,7 +29,7 @@ Modules[2] = (function Improv() {
       <div class="flex flex-wrap items-center gap-3 mt-3">
         <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button></div></div>
     <div id="m2body" class="work" hidden>
-      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span></div>
+      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><span class="chip" id="m2tone" hidden></span></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
       <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
       <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
@@ -80,7 +80,7 @@ Modules[2] = (function Improv() {
   function loadScenario() {
     const P = Levels.pool('improv').list;
     if (!P.length) {                                  // no bank at all: friendly notice, start is disabled in reset()
-      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = '';
+      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; paintTone();
       renderConns(''); Levels.note('improv'); return;
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
@@ -88,7 +88,7 @@ Modules[2] = (function Improv() {
     pools = Levels.pools(lvlOf(scenario), scenario.kind);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
-    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario));
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
@@ -149,6 +149,12 @@ Modules[2] = (function Improv() {
   /* The intro, editor label and writing cue follow the prompt kind: an opinion asks for an introduction and a first
      argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
   const isLetter = () => !!scenario && scenario.kind === 'letter';
+  /* Tone of the prompt (bank field `tone`, A1/A2 for now): a chip next to the level, in the interface language. No tone = no chip. */
+  function paintTone() {
+    const el = $('m2tone'); if (!el) return;
+    const tone = scenario && ['neutral', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
+    el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
+  }
   function kindLabels() {
     $('m2intro').textContent = t(isLetter() ? 'm2introLetter' : 'm2intro');
     $('m2editorLabel').textContent = t(isLetter() ? 'm2editorLabelLetter' : 'm2editorLabel');
@@ -263,6 +269,6 @@ Modules[2] = (function Improv() {
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); }
+    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
   };
 })();
