@@ -30,7 +30,7 @@ const Board = {
       `</tbody></table>`;
   },
   opener: null,
-  open() { if (busy) return; Board.opener = document.activeElement; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
+  open() { if (busy || !SITE.ranking) return; Board.opener = document.activeElement; Board.refresh(); $('boardSheet').hidden = false; $('closeBoard').focus(); },
   close() {   // hide the sheet and give the focus back to whatever opened it (the Ranking button)
     if ($('boardSheet').hidden) return;
     $('boardSheet').hidden = true;
