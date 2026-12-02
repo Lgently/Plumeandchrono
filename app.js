@@ -2807,15 +2807,23 @@ const Feedback = (function () {
 })();
 
 /* =================== WELCOME GUIDE (isolated: one card, no timers, no sound) ===================
-   Owns: #welcomeSheet and #guideBtn (footer). Opens by itself once, while localStorage has no pc_onboarding_done = "1";
+   Owns: #welcomeSheet and #guideBtn (footer). Opens by itself while localStorage has no pc_onboarding_done = "1", and again 7 days after it was last closed (pc_onboarding_at);
    the Guide button opens it again. Every text comes from I18N in the interface language only. Its EN | ES | FR buttons call
    setLang() (same as the header). The practice and level buttons are only a draft until "Start practicing" or Escape:
    then the level goes through Levels / pickLevel() and a new practice language through PLANG.set() (same reload as the
    header selector). Never opens while a run is in progress. */
 const Welcome = (function () {
   const KEY = 'pc_onboarding_done', DELAY = 1500;   // ms before the card opens by itself on the first visit (the Guide button opens it at once)
-  const done = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return true; } };   // storage blocked: never nag
-  const markDone = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+  // Weekly reminder (v=20261202a, Seba): the card opens by itself again 7 days after it was last closed. pc_onboarding_at keeps that time (ms).
+  // A "1" saved before this version has no time yet: the clock starts on this visit, so those visitors see it again a week later.
+  const AT = 'pc_onboarding_at', WEEK = 7 * 24 * 60 * 60 * 1000;
+  const done = () => { try {
+    if (localStorage.getItem(KEY) !== '1') return false;
+    const at = Number(localStorage.getItem(AT)), now = Date.now();
+    if (!at || !isFinite(at) || at > now) { localStorage.setItem(AT, String(now)); return true; }   // no time, or a clock moved back: start counting now
+    return now - at < WEEK;
+  } catch (e) { return true; } };   // storage blocked: never nag
+  const markDone = () => { try { localStorage.setItem(KEY, '1'); localStorage.setItem(AT, String(Date.now())); } catch (e) {} };
   let pick = null, opener = null;
   const box = () => $('welcomeSheet');
   const isOpen = () => { const b = box(); return !!b && !b.hidden; };

@@ -465,3 +465,15 @@ Prueba: `tests/fixes_test.js` (14).
 
 - **Celular (hasta 600 px, medido a 360 y 412): 135 px.** Desde 601 px: **163 px a 601 y 800 px, 165 px a 1280 px.** Medido en EN, ES y FR con `?v=20261201b`. Las menciones de 230 px y 192 px en secciones anteriores describen versiones viejas (antes de `?v=20261120l`).
 - **Sin cambios de reglas:** `Timers.clearAll()`, `#adSlot` oculto sin borrar `Results.ads()`, IDs de `exercises.js`, `translate="no"` y el meta `notranslate`, `prefers-reduced-motion`.
+
+## Bienvenida una vez por semana (`?v=20261202a`)
+
+**Archivos modificados:** `app.js` (solo `Welcome`), `tests/welcome_test.js`, `index.html` (versión) y este archivo. No cambian `style.css`, `exercises.js` ni `audio.js`.
+**Versión:** `?v=20261202a` en las 4 líneas de `index.html`.
+
+| Responsabilidad | Dueño en el código | Qué previene |
+|---|---|---|
+| Recordatorio semanal de la bienvenida | `Welcome` (`done()` y `markDone()`), claves `pc_onboarding_done` y `pc_onboarding_at` | La tarjeta se abre sola en la primera visita y otra vez 7 días después de la última vez que se cerró. Al cerrarla («Empezar a practicar» o Escape) se guarda la hora y el plazo vuelve a empezar. Un `"1"` guardado antes de esta versión no tiene hora: el reloj arranca en esa visita (no se abre en el momento). Una hora en el futuro (reloj del equipo atrasado) también reinicia el plazo. Con `localStorage` bloqueado nunca se abre sola, igual que antes |
+
+- Las demás pruebas siguen sembrando `pc_onboarding_done = "1"` sin hora, así que la tarjeta no las tapa.
+- **Sin cambios de reglas:** cero `@keyframes`, `prefers-reduced-motion`, encabezado (135 px en celular, 163–165 px desde 601 px), `Timers.clearAll()`, `#adSlot` oculto con `Results.ads()`, IDs de `exercises.js`, `translate="no"`.

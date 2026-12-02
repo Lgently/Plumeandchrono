@@ -85,6 +85,22 @@ const server = http.createServer((req, res) => {
   ok('saved pc_plang / pc_lang are respected', await p.evaluate(() => PC_BANK.active === 'es' && document.documentElement.lang === 'fr'));
   ok('no card when pc_onboarding_done = "1"', !(await shown(p)));
   await p.ctx.close();
+  // ---------- weekly reminder (v=20261202a): the card comes back 7 days after it was last closed ----------
+  const DAY = 24 * 60 * 60 * 1000;
+  p = await open(1024, { pc_onboarding_done: '1' });
+  ok('old "1" without pc_onboarding_at: no card, clock starts now', !(await shown(p)) && await p.evaluate(() => Math.abs(Date.now() - Number(localStorage.getItem('pc_onboarding_at'))) < 60000));
+  await p.ctx.close();
+  p = await open(1024, { pc_onboarding_done: '1', pc_onboarding_at: String(Date.now() - 2 * DAY) });
+  ok('closed 2 days ago: no card', !(await shown(p)));
+  await p.ctx.close();
+  p = await open(1024, { pc_onboarding_done: '1', pc_onboarding_at: String(Date.now() - 8 * DAY) });
+  ok('closed 8 days ago: the card opens again', await shown(p));
+  await p.evaluate(() => document.getElementById('wStart').click()); await p.waitForTimeout(200);
+  ok('closing it again restarts the week', !(await shown(p)) && await p.evaluate(() => localStorage.getItem('pc_onboarding_done') === '1' && Date.now() - Number(localStorage.getItem('pc_onboarding_at')) < 60000));
+  await p.ctx.close();
+  p = await open(1024, { pc_onboarding_done: '1', pc_onboarding_at: String(Date.now() + 3 * DAY) });
+  ok('a time in the future (clock moved back): no card, clock restarts', !(await shown(p)) && await p.evaluate(() => Number(localStorage.getItem('pc_onboarding_at')) <= Date.now()));
+  await p.ctx.close();
 
   // ---------- the whole card is visible without scrolling inside it (v=20261120p, Seba): phones from 320 x 568 to tablets ----------
   for (const [w, h] of [[320, 568], [360, 640], [412, 780], [800, 1280], [1280, 800], [1280, 620], [1024, 600]]) for (const ui of ['en', 'es', 'fr']) {
