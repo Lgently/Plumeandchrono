@@ -5,6 +5,9 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261202d · 2026-12-02 · La tarjeta del kit nombra el idioma que se practica (sin publicar hasta el OK de Seba)
+- `kitText` y `kitShort` dejan de decir siempre «francés»: nombran el idioma de práctica en el idioma de la interfaz (por ejemplo «Escribe con más claridad en inglés»). Francés, inglés y español van a la par.
+- Archivos: `js/i18n.js`, `js/results.js`, `index.html` (versión). Prueba nueva en `i18n_test.js`.
 ## 20261202c · 2026-12-02 · Ranking oculto por ahora (sin publicar hasta el OK de Seba)
 - Nueva bandera `SITE.ranking` en `js/config.js` (hoy `false`): oculta el botón «Ranking» del encabezado y el bloque de ranking en los resultados del Sprint, y `Board.open()` no hace nada. Poner `true` lo vuelve a mostrar tal como estaba. Los mejores puntajes se siguen guardando en el dispositivo.
 - Archivos: `js/config.js`, `js/boot.js`, `js/results.js`, `js/ranking.js`, `index.html` (versión).
