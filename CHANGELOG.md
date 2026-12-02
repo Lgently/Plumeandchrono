@@ -1,0 +1,29 @@
+# Registro de cambios · Plume & Chrono
+
+Cada versión publicada lleva su valor de `?v=` (el mismo en todas las líneas de `index.html`). Lo más nuevo va arriba.
+Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El detalle completo está en el historial de git y en los PR.
+
+Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
+
+## 20261202b · 2026-12-02 · App separada en módulos (sin cambios visibles)
+- `app.js` (un solo archivo de unas 2.900 líneas) pasa a 16 archivos en `js/`, uno por responsabilidad: `core.js`, `i18n.js`, `practice.js`, `characters.js`, `shell.js`, `config.js`, `ranking.js`, `review.js`, `results.js`, `bank.js`, `mod-sprint.js`, `mod-writing.js`, `mod-reading.js`, `feedback.js`, `welcome.js` y `boot.js` (se carga último). El código es el mismo, solo repartido; el mapa está en `CONTAINMENT.md`.
+- Único ajuste de lógica: `Feedback` lee la versión de `js/boot.js` (antes de `app.js`) para el parámetro `v` del formulario de opiniones.
+- Pruebas: nueva `tests/structure_test.js` (archivos presentes, misma `?v=`, sin errores de carga, sin choque de nombres con el navegador); `i18n_test.js` lee `js/i18n.js`; `ranking_test.js` engancha `js/boot.js`.
+- Comprobación: 54 pantallas (3 modos × 3 idiomas de interfaz × 3 idiomas de práctica × celular 412 px y PC 1024 px) con el mismo HTML y la misma posición de cada elemento que `20261202a`.
+
+## 20261202a · 2026-12-02 · Bienvenida semanal
+- La bienvenida vuelve a abrirse sola 7 días después de cerrarla (`pc_onboarding_at`). Pruebas en `welcome_test.js`.
+
+## 20261201b · 2026-12-01 · Contención sin @keyframes
+- `w-veil` y `w-rise` pasan a transiciones con `@starting-style`; encabezado 135 px en celular y 165 px desde 601 px.
+
+## 20261201a · 2026-12-01 · Consejos de gramática
+- Expresión escrita: sugerencias básicas (máx. 6 reglas por idioma) con aviso de que pueden equivocarse; menos falsas alarmas.
+
+## 20261120z · 2026-12-01 · Pruebas automáticas y celular
+- GitHub Actions corre `node tests/run_all.js` en cada push y PR. Encabezado de celular a 135 px y bienvenida entera en 320×568.
+
+## 2026-11-29 / 2026-11-30 · Versiones 20261120r a 20261120x
+- Personajes calcados de la referencia (PR #18), «A tener en cuenta» en resultados (PR #16/#17), resultados como ventana (PR #20), textos de bienvenida y compartir (PR #21/#22), Cloudflare Web Analytics (PR #23), devolución en Expresión escrita (PR #25), legales en francés (PR #19).
+
+Las versiones anteriores están en el historial de git y en `CONTAINMENT.md` (sección por versión).

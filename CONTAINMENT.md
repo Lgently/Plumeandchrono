@@ -1,6 +1,35 @@
 # Mapa de Contención · Plume & Chrono (Iteraciones 1 a 4)
 
-Cinco archivos con orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido), `app.js` (lógica). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (16 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+
+## Estructura de archivos de la lógica (desde `?v=20261202b`)
+
+Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un archivo por responsabilidad, cargados por `index.html` en este orden (el orden importa: cada archivo puede usar lo que cargaron los anteriores al arrancar; dentro de funciones y eventos puede usar todo):
+
+| # | Archivo | Qué tiene | Dónde mirar si falla… |
+|---|---|---|---|
+| 1 | `js/core.js` | `store` (localStorage seguro), `safe()`, `quiet()`, `fin()`, `Timers`, `Sound`, `esc()`, `NOASSIST`, `fmtClock()` | relojes fantasma, guardado, sonido que frena algo |
+| 2 | `js/i18n.js` | `I18N`: todos los textos de la interfaz EN / ES / FR | un texto que falta o sale en otro idioma |
+| 3 | `js/practice.js` | `PRACTICE_SHEETS`, `PRACTICE`, elección inicial del idioma de práctica, `Accents()`, `Coach()` | barra de tildes, reglas por idioma de práctica, consejos de gramática (`grammar`) |
+| 4 | `js/characters.js` | `CHAR_PARTS`, `charSVG()`, `mimeSVG()` | dibujo de los personajes |
+| 5 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
+| 6 | `js/config.js` | `SITE`: kit, AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
+| 7 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos |
+| 8 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
+| 9 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
+| 10 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |
+| 11 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
+| 12 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
+| 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
+| 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
+| 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
+| 16 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
+
+Reglas de la estructura:
+- Son scripts clásicos sin build: comparten un mismo ámbito global (los `const` de un archivo se ven desde los demás, sin quedar en `window`). Por eso cada nombre de primer nivel se declara en **un solo archivo** y no puede repetir un nombre del navegador (`tests/structure_test.js` lo comprueba).
+- Funcionalidad nueva (desbloqueo del kit, juegos, landing) va en su propio archivo de `js/`, agregado a `index.html` antes de `js/boot.js`, con la misma `?v=` que el resto.
+- Cada cambio publicado suma una entrada en `CHANGELOG.md` y actualiza el mapa visual (Mapa visual del proyecto (para Seba y para quien entre al proyecto): https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq (fuente en la carpeta del proyecto, `mapa-app/mapa-app.html`)): historial y, si cambia un archivo de `js/`, su estación.
+- Las secciones de abajo son el historial por versión: donde dicen `app.js`, hoy es el archivo de `js/` de la tabla.
 
 ## Dónde vive cada responsabilidad
 
