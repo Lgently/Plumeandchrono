@@ -965,6 +965,966 @@ window.PC_KIT = {
       "fr": "venteux (il y a du vent)"
      }
     ]
+   },
+   "en_a2_01": {
+    "hints": [
+     {
+      "es": "Saluda a tu compañero e invítalo a tu cumpleaños del sábado.",
+      "en": "Greet your colleague and invite them to your birthday party on Saturday.",
+      "fr": "Saluez votre collègue et invitez-le à votre anniversaire samedi.",
+      "ex": "Hello Sam, I would like to invite you to my birthday party on Saturday."
+     },
+     {
+      "es": "Di la hora y el lugar del encuentro en frases claras.",
+      "en": "Say the time and place of the party in clear sentences.",
+      "fr": "Dites l’heure et le lieu de la fête en phrases claires.",
+      "ex": "It starts at 6:00 p.m. at my apartment near the park."
+     },
+     {
+      "es": "Pregunta si puede ir y cierra con una despedida amable.",
+      "en": "Ask whether they can come and close with a friendly sign-off.",
+      "fr": "Demandez s’il peut venir et terminez par un salut amical.",
+      "ex": "Please let me know whether you can come. Thanks, Ana"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "colleague",
+      "es": "compañero o compañera de trabajo",
+      "en": "someone you work with",
+      "fr": "collègue"
+     },
+     {
+      "w": "birthday party",
+      "es": "fiesta de cumpleaños",
+      "en": "a celebration for someone's birthday",
+      "fr": "fête d’anniversaire"
+     },
+     {
+      "w": "whether",
+      "es": "si",
+      "en": "used to ask about a yes or no choice",
+      "fr": "si"
+     },
+     {
+      "w": "invite",
+      "es": "invitar",
+      "en": "to ask someone to join an event",
+      "fr": "inviter"
+     }
+    ]
+   },
+   "en_a2_02": {
+    "hints": [
+     {
+      "es": "Saluda a tu amigo y cuenta que buscas compañero de casa.",
+      "en": "Greet your friend and say you are looking for a roommate.",
+      "fr": "Saluez votre ami et dites que vous cherchez un colocataire.",
+      "ex": "Hey Leo! I'm looking for a roommate for my apartment."
+     },
+     {
+      "es": "Describe el apartamento e indica el precio del alquiler.",
+      "en": "Describe the apartment and state how much the rent is.",
+      "fr": "Décrivez l’appartement et indiquez le montant du loyer.",
+      "ex": "It has two bedrooms and a sunny kitchen, and the rent is $700 a month."
+     },
+     {
+      "es": "Pregunta si le interesa y despídete de forma informal.",
+      "en": "Ask if they are interested and say goodbye informally.",
+      "fr": "Demandez s’il est intéressé et dites au revoir.",
+      "ex": "Are you interested? Let me know! See you soon!"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "roommate",
+      "es": "compañero o compañera de casa",
+      "en": "a person who shares a home with you",
+      "fr": "colocataire"
+     },
+     {
+      "w": "rent",
+      "es": "alquiler",
+      "en": "money paid regularly to live in a home",
+      "fr": "loyer"
+     },
+     {
+      "w": "interested",
+      "es": "interesado o interesada",
+      "en": "wanting to know more or take part",
+      "fr": "intéressé"
+     },
+     {
+      "w": "looking for",
+      "es": "buscando",
+      "en": "trying to find something or someone",
+      "fr": "chercher"
+     }
+    ]
+   },
+   "en_a2_03": {
+    "hints": [
+     {
+      "es": "Di qué opción prefieres entre ciudad grande y pueblo pequeño.",
+      "en": "Say which option you prefer between a big city and a small town.",
+      "fr": "Dites quelle option vous préférez entre grande ville et petite ville.",
+      "ex": "I think living in a small town is better for daily life."
+     },
+     {
+      "es": "Da una razón clara y sencilla para apoyar tu postura.",
+      "en": "Give one clear and simple reason to support your view.",
+      "fr": "Donnez une raison claire et simple pour appuyer votre avis.",
+      "ex": "The streets are quiet and you can walk to many places."
+     },
+     {
+      "es": "Cierra con una oración corta que resuma tu idea.",
+      "en": "Close with a short sentence that sums up your point.",
+      "fr": "Terminez par une phrase courte qui résume votre idée.",
+      "ex": "Because it feels calm, I prefer a small town."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "small town",
+      "es": "pueblo o ciudad pequeña",
+      "en": "a place to live smaller than a big city",
+      "fr": "petite ville"
+     },
+     {
+      "w": "better",
+      "es": "mejor",
+      "en": "of higher quality or more suitable",
+      "fr": "meilleur"
+     },
+     {
+      "w": "quiet",
+      "es": "tranquilo o silencioso",
+      "en": "with little noise or activity",
+      "fr": "calme"
+     },
+     {
+      "w": "simple",
+      "es": "sencillo o simple",
+      "en": "easy to understand and not complicated",
+      "fr": "simple"
+     }
+    ]
+   },
+   "en_a2_04": {
+    "hints": [
+     {
+      "es": "Usa saludo formal y di que buscas un apartamento en alquiler.",
+      "en": "Use a formal greeting and say you are looking for an apartment to rent.",
+      "fr": "Utilisez une formule formelle et dites que vous cherchez un appartement.",
+      "ex": "Dear Sir or Madam, I am writing to ask about a rental apartment."
+     },
+     {
+      "es": "Indica zona, número de habitaciones y presupuesto sin contracciones.",
+      "en": "Give the neighbourhood, number of rooms, and budget without contractions.",
+      "fr": "Indiquez le quartier, le nombre de pièces et le budget sans contractions.",
+      "ex": "I am looking for a one-bedroom apartment near the centre for around $1,200 a month."
+     },
+     {
+      "es": "Pide una visita y cierra con una despedida formal.",
+      "en": "Ask for a visit and close with a formal sign-off.",
+      "fr": "Demandez une visite et terminez par une formule formelle.",
+      "ex": "Could I visit the apartment on Friday afternoon? Sincerely, Maria Lopez"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "rental agency",
+      "es": "agencia de alquiler o inmobiliaria",
+      "en": "a company that helps people rent homes",
+      "fr": "agence de location"
+     },
+     {
+      "w": "neighbourhood",
+      "es": "barrio o zona",
+      "en": "a part of a town or city where people live",
+      "fr": "quartier"
+     },
+     {
+      "w": "budget",
+      "es": "presupuesto",
+      "en": "the amount of money you plan to spend",
+      "fr": "budget"
+     },
+     {
+      "w": "visit",
+      "es": "visita",
+      "en": "going to see a place before deciding",
+      "fr": "visite"
+     }
+    ]
+   },
+   "en_a2_05": {
+    "hints": [
+     {
+      "es": "Saluda a tus vecinos y explica el ruido tarde por la noche.",
+      "en": "Greet your neighbours and explain the late-night noise.",
+      "fr": "Saluez vos voisins et expliquez le bruit tard le soir.",
+      "ex": "Hello neighbours, I am writing because there is loud noise late at night."
+     },
+     {
+      "es": "Cuenta con educación cómo afecta tu descanso.",
+      "en": "Say politely how it affects your sleep or rest.",
+      "fr": "Dites poliment comment cela gêne votre repos.",
+      "ex": "It is hard to sleep after 11:00 p.m. on weekdays."
+     },
+     {
+      "es": "Propón una solución amable y despídete con cortesía.",
+      "en": "Suggest a polite solution and close courteously.",
+      "fr": "Proposez une solution polie et terminez courtoisement.",
+      "ex": "Could we keep music and voices low after 10:30 p.m.? Kind regards, Paul"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "noise",
+      "es": "ruido",
+      "en": "sound, often loud or unwanted",
+      "fr": "bruit"
+     },
+     {
+      "w": "late at night",
+      "es": "tarde por la noche",
+      "en": "at a late hour in the night",
+      "fr": "tard le soir"
+     },
+     {
+      "w": "polite",
+      "es": "educado o cortés",
+      "en": "showing good manners and respect",
+      "fr": "poli"
+     },
+     {
+      "w": "solution",
+      "es": "solución",
+      "en": "a way to fix a problem",
+      "fr": "solution"
+     }
+    ]
+   },
+   "en_a2_06": {
+    "hints": [
+     {
+      "es": "Di si prefieres trabajar desde casa o en la oficina.",
+      "en": "Say whether you prefer working from home or at the office.",
+      "fr": "Dites si vous préférez travailler à la maison ou au bureau.",
+      "ex": "I prefer working from home because I do not lose time on the bus."
+     },
+     {
+      "es": "Añade una segunda razón sencilla y un ejemplo cotidiano.",
+      "en": "Add a second simple reason and one everyday example.",
+      "fr": "Ajoutez une deuxième raison simple et un exemple concret.",
+      "ex": "Also, I can focus better in a quiet room. For example, I finish reports faster."
+     },
+     {
+      "es": "Cierra con una conclusión breve y clara.",
+      "en": "Close with a brief and clear conclusion.",
+      "fr": "Terminez par une conclusion brève et claire.",
+      "ex": "That is why working from home suits me well."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "working from home",
+      "es": "trabajar desde casa",
+      "en": "doing your job at home instead of an office",
+      "fr": "télétravail"
+     },
+     {
+      "w": "office",
+      "es": "oficina",
+      "en": "a room or building where people work at desks",
+      "fr": "bureau"
+     },
+     {
+      "w": "reason",
+      "es": "razón o motivo",
+      "en": "a fact or idea that explains a choice",
+      "fr": "raison"
+     },
+     {
+      "w": "example",
+      "es": "ejemplo",
+      "en": "one case that shows what you mean",
+      "fr": "exemple"
+     }
+    ]
+   },
+   "en_a2_07": {
+    "hints": [
+     {
+      "es": "Saluda a tu amigo y di qué hiciste en tu primer día.",
+      "en": "Greet your friend and say what you did on your first day.",
+      "fr": "Saluez votre ami et dites ce que vous avez fait le premier jour.",
+      "ex": "Hi Mia! On my first day in the new city, I walked around the centre."
+     },
+     {
+      "es": "Cuenta qué más hiciste y cómo te sentiste.",
+      "en": "Tell what else you did and how you felt.",
+      "fr": "Dites ce que vous avez fait d’autre et ce que vous avez ressenti.",
+      "ex": "I bought groceries and found my apartment. I felt nervous, but excited."
+     },
+     {
+      "es": "Termina con una frase cercana para tu amigo.",
+      "en": "End with a friendly sentence for your friend.",
+      "fr": "Terminez par une phrase amicale pour votre ami.",
+      "ex": "It was a big day! Talk to you soon!"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "first day",
+      "es": "primer día",
+      "en": "the first day of a trip or new life",
+      "fr": "premier jour"
+     },
+     {
+      "w": "felt",
+      "es": "sentí o me sentí",
+      "en": "past tense of feel, for emotions",
+      "fr": "ressenti"
+     },
+     {
+      "w": "nervous",
+      "es": "nervioso o nerviosa",
+      "en": "worried or uneasy about something new",
+      "fr": "nerveux"
+     },
+     {
+      "w": "excited",
+      "es": "entusiasmado o emocionado",
+      "en": "happy and eager about something",
+      "fr": "enthousiaste"
+     }
+    ]
+   },
+   "en_a2_08": {
+    "hints": [
+     {
+      "es": "Usa saludo formal y explica qué compraste y cómo llegó.",
+      "en": "Use a formal greeting and explain what you bought and how it arrived.",
+      "fr": "Utilisez un salut formel et expliquez l’achat et l’état du colis.",
+      "ex": "Dear Customer Service, I bought a kettle online and it arrived damaged."
+     },
+     {
+      "es": "Describe el daño sin usar contracciones.",
+      "en": "Describe the damage without using contractions.",
+      "fr": "Décrivez le dommage sans utiliser de contractions.",
+      "ex": "The handle is broken, so I cannot use it safely."
+     },
+     {
+      "es": "Pide cambio o reembolso y cierra con cortesía.",
+      "en": "Ask for an exchange or a refund and close politely.",
+      "fr": "Demandez un échange ou un remboursement et terminez poliment.",
+      "ex": "I would like an exchange or a refund. Best regards, Daniel Ruiz"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "damaged",
+      "es": "dañado o roto",
+      "en": "broken or harmed so it does not work well",
+      "fr": "endommagé"
+     },
+     {
+      "w": "customer service",
+      "es": "atención al cliente",
+      "en": "the team that helps buyers with orders or problems",
+      "fr": "service client"
+     },
+     {
+      "w": "exchange",
+      "es": "cambio por otro producto",
+      "en": "getting a new item instead of the damaged one",
+      "fr": "échange"
+     },
+     {
+      "w": "refund",
+      "es": "reembolso o devolución del dinero",
+      "en": "getting your money back",
+      "fr": "remboursement"
+     }
+    ]
+   },
+   "en_a2_09": {
+    "hints": [
+     {
+      "es": "Expresa tu opinión sobre cocinar en casa al comienzo.",
+      "en": "State your opinion about cooking at home at the start.",
+      "fr": "Donnez votre avis sur le fait de cuisiner à la maison.",
+      "ex": "I think cooking at home is very important for health and budget."
+     },
+     {
+      "es": "Explica el motivo y da un ejemplo sencillo.",
+      "en": "Explain why and give a simple example.",
+      "fr": "Expliquez pourquoi et donnez un exemple simple.",
+      "ex": "You know what ingredients you use. For example, I cook soup and rice."
+     },
+     {
+      "es": "Cierra con una idea breve sobre la rutina diaria.",
+      "en": "Close with a short idea about daily routine.",
+      "fr": "Terminez par une idée brève sur la routine quotidienne.",
+      "ex": "Simple home meals also save money during the week."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "important",
+      "es": "importante",
+      "en": "having strong value or meaning",
+      "fr": "important"
+     },
+     {
+      "w": "explain",
+      "es": "explicar",
+      "en": "to give reasons or make something clear",
+      "fr": "expliquer"
+     },
+     {
+      "w": "ingredients",
+      "es": "ingredientes",
+      "en": "foods used together to make a dish",
+      "fr": "ingrédients"
+     },
+     {
+      "w": "save money",
+      "es": "ahorrar dinero",
+      "en": "to spend less or keep money for later",
+      "fr": "économiser de l’argent"
+     }
+    ]
+   },
+   "en_a2_10": {
+    "hints": [
+     {
+      "es": "Saluda a tu compañero y agradece la invitación a cenar.",
+      "en": "Greet your co-worker and thank them for the dinner invitation.",
+      "fr": "Saluez votre collègue et remerciez pour l’invitation à dîner.",
+      "ex": "Hi Carla, thank you very much for inviting me to dinner."
+     },
+     {
+      "es": "Explica por qué no puedes ir en esa fecha.",
+      "en": "Explain why you cannot go on that date.",
+      "fr": "Expliquez pourquoi vous ne pouvez pas venir ce jour-là.",
+      "ex": "I cannot make it on Friday because I have an early shift."
+     },
+     {
+      "es": "Propón otra fecha y despídete con amabilidad.",
+      "en": "Suggest another date and close kindly.",
+      "fr": "Proposez une autre date et terminez gentiment.",
+      "ex": "Could we go next Tuesday instead? Kind regards, Mark"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "invite",
+      "es": "invitar",
+      "en": "to ask someone to come to a meal or event",
+      "fr": "inviter"
+     },
+     {
+      "w": "thank",
+      "es": "agradecer",
+      "en": "to say you are grateful for something",
+      "fr": "remercier"
+     },
+     {
+      "w": "suggest",
+      "es": "sugerir o proponer",
+      "en": "to offer an idea or option",
+      "fr": "proposer"
+     },
+     {
+      "w": "date",
+      "es": "fecha o día",
+      "en": "a specific day on the calendar",
+      "fr": "date"
+     }
+    ]
+   },
+   "en_a2_11": {
+    "hints": [
+     {
+      "es": "Presenta tu primera idea para mejorar tu ciudad.",
+      "en": "Introduce your first idea to improve life in your city.",
+      "fr": "Présentez votre première idée pour améliorer la vie en ville.",
+      "ex": "First, I think the city needs more buses during rush hour."
+     },
+     {
+      "es": "Explica esa primera idea en una frase simple.",
+      "en": "Explain that first idea in a simple sentence.",
+      "fr": "Expliquez cette première idée dans une phrase simple.",
+      "ex": "More buses help people get to work on time."
+     },
+     {
+      "es": "Añade una segunda idea y explícala brevemente.",
+      "en": "Add a second idea and explain it briefly.",
+      "fr": "Ajoutez une deuxième idée et expliquez-la brièvement.",
+      "ex": "Also, more benches in parks give people places to rest."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "change",
+      "es": "cambiar",
+      "en": "to make something different from how it is now",
+      "fr": "changer"
+     },
+     {
+      "w": "make life better",
+      "es": "mejorar la vida",
+      "en": "to improve daily living for people",
+      "fr": "améliorer la vie"
+     },
+     {
+      "w": "idea",
+      "es": "idea",
+      "en": "a plan or thought about what to do",
+      "fr": "idée"
+     },
+     {
+      "w": "public transit",
+      "es": "transporte público",
+      "en": "buses or trains used by the public",
+      "fr": "transports en commun"
+     }
+    ]
+   },
+   "en_a2_12": {
+    "hints": [
+     {
+      "es": "Usa saludo formal, preséntate y di tu nivel actual.",
+      "en": "Use a formal greeting, introduce yourself, and state your current level.",
+      "fr": "Utilisez un salut formel, présentez-vous et indiquez votre niveau.",
+      "ex": "Dear Sir or Madam, my name is Sofia Gomez and my level is A2."
+     },
+     {
+      "es": "Explica que quieres inscribirte, sin contracciones.",
+      "en": "Say that you want to sign up for the course without contractions.",
+      "fr": "Dites que vous souhaitez vous inscrire, sans contractions.",
+      "ex": "I would like to sign up for the English course this month."
+     },
+     {
+      "es": "Haz dos preguntas sobre el curso y cierra formalmente.",
+      "en": "Ask two questions about the course and close formally.",
+      "fr": "Posez deux questions sur le cours et terminez formellement.",
+      "ex": "What are the class hours, and how much is the fee? Best regards, Sofia Gomez"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "sign up for",
+      "es": "inscribirse en",
+      "en": "to register to join a class or course",
+      "fr": "s’inscrire à"
+     },
+     {
+      "w": "introduce yourself",
+      "es": "presentarte",
+      "en": "to give your name and basic information",
+      "fr": "se présenter"
+     },
+     {
+      "w": "level",
+      "es": "nivel",
+      "en": "how much of a language you know",
+      "fr": "niveau"
+     },
+     {
+      "w": "course",
+      "es": "curso",
+      "en": "a series of lessons on a subject",
+      "fr": "cours"
+     }
+    ]
+   },
+   "en_a2_13": {
+    "hints": [
+     {
+      "es": "Di si prefieres leer un libro o ver una película y da una razón.",
+      "en": "Say if you prefer reading a book or watching a movie, with one reason.",
+      "fr": "Dites si vous préférez lire ou voir un film, avec une raison.",
+      "ex": "I prefer watching a movie because I can follow the story easily."
+     },
+     {
+      "es": "Da una segunda razón breve para tu elección.",
+      "en": "Give a second short reason for your choice.",
+      "fr": "Donnez une deuxième raison courte pour votre choix.",
+      "ex": "Also, it is a nice way to relax in the evening."
+     },
+     {
+      "es": "Menciona un libro o película que te gustó en una oración.",
+      "en": "Mention a book or movie you liked in one sentence.",
+      "fr": "Mentionnez un livre ou un film que vous avez aimé.",
+      "ex": "Last month I watched a comedy movie and really liked it."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "reading a book",
+      "es": "leer un libro",
+      "en": "looking at and understanding words in a book",
+      "fr": "lire un livre"
+     },
+     {
+      "w": "watching a movie",
+      "es": "ver una película",
+      "en": "looking at a film on a screen",
+      "fr": "regarder un film"
+     },
+     {
+      "w": "choice",
+      "es": "elección",
+      "en": "what you pick or decide",
+      "fr": "choix"
+     },
+     {
+      "w": "liked",
+      "es": "me gustó",
+      "en": "past tense of like",
+      "fr": "j’ai aimé"
+     }
+    ]
+   },
+   "en_a2_14": {
+    "hints": [
+     {
+      "es": "Saluda a tu amigo y di adónde fuiste de viaje.",
+      "en": "Greet your friend and say where you went on your trip.",
+      "fr": "Saluez votre ami et dites où vous êtes allé en voyage.",
+      "ex": "Hi Lucas! I just came back from a trip to Montreal."
+     },
+     {
+      "es": "Cuenta qué hiciste allí y qué no te gustó.",
+      "en": "Tell what you did there and what you did not like.",
+      "fr": "Dites ce que vous avez fait et ce que vous n’avez pas aimé.",
+      "ex": "I walked in the old streets, but I didn't like the cold rain."
+     },
+     {
+      "es": "Cierra el correo con una despedida informal.",
+      "en": "Close the email with an informal sign-off.",
+      "fr": "Terminez l’e-mail par un au revoir informel.",
+      "ex": "Let's catch up soon! Take care, Elena"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "trip",
+      "es": "viaje",
+      "en": "going to another place and coming back",
+      "fr": "voyage"
+     },
+     {
+      "w": "came back",
+      "es": "volví o regresé",
+      "en": "returned home after being away",
+      "fr": "je suis rentré"
+     },
+     {
+      "w": "didn't like",
+      "es": "no me gustó",
+      "en": "the past negative of like",
+      "fr": "je n’ai pas aimé"
+     },
+     {
+      "w": "catch up",
+      "es": "ponerse al día",
+      "en": "talk with someone to share news",
+      "fr": "prendre des nouvelles"
+     }
+    ]
+   },
+   "en_a2_15": {
+    "hints": [
+     {
+      "es": "Usa saludo formal, preséntate y di cuándo tienes disponibilidad.",
+      "en": "Use a formal greeting, introduce yourself, and say when you are available.",
+      "fr": "Utilisez un salut formel, présentez-vous et dites vos disponibilités.",
+      "ex": "Dear Coordinator, my name is David Chen and I am available on Saturdays."
+     },
+     {
+      "es": "Explica qué puedes hacer sin usar contracciones.",
+      "en": "Explain what you can do without using contractions.",
+      "fr": "Expliquez ce que vous pouvez faire sans contractions.",
+      "ex": "I can help organize materials and welcome visitors at the front desk."
+     },
+     {
+      "es": "Agradece el tiempo y cierra formalmente.",
+      "en": "Thank them for their time and close formally.",
+      "fr": "Remerciez pour leur temps et terminez formellement.",
+      "ex": "Thank you for your time. Kind regards, David Chen"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "volunteer",
+      "es": "hacer voluntariado",
+      "en": "offer time and help without getting paid",
+      "fr": "faire du bénévolat"
+     },
+     {
+      "w": "organization",
+      "es": "organización",
+      "en": "a group formed for a purpose or service",
+      "fr": "organisme"
+     },
+     {
+      "w": "available",
+      "es": "disponible",
+      "en": "free and ready to help at certain times",
+      "fr": "disponible"
+     },
+     {
+      "w": "help",
+      "es": "ayudar",
+      "en": "do useful work for others",
+      "fr": "aider"
+     }
+    ]
+   },
+   "en_a2_16": {
+    "hints": [
+     {
+      "es": "Da tu opinión sobre el tiempo frente a pantallas en niños.",
+      "en": "Give your opinion about children spending time on screens.",
+      "fr": "Donnez votre avis sur le temps d’écran chez les enfants.",
+      "ex": "I think many children spend too much time on screens every day."
+     },
+     {
+      "es": "Añade una razón corta de por qué importa.",
+      "en": "Add a short reason why this matters.",
+      "fr": "Ajoutez une raison courte expliquant pourquoi cela compte.",
+      "ex": "Too much screen time can reduce outdoor play and sleep."
+     },
+     {
+      "es": "Sugiere una solución sencilla para cerrar.",
+      "en": "Suggest one simple solution to close.",
+      "fr": "Proposez une solution simple pour conclure.",
+      "ex": "Families can set a daily time limit for screens."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "screens",
+      "es": "pantallas",
+      "en": "phones, tablets, TVs, or computer displays",
+      "fr": "écrans"
+     },
+     {
+      "w": "too much",
+      "es": "demasiado",
+      "en": "more than is good or needed",
+      "fr": "trop"
+     },
+     {
+      "w": "solution",
+      "es": "solución",
+      "en": "an action that helps solve an issue",
+      "fr": "solution"
+     },
+     {
+      "w": "outdoor",
+      "es": "al aire libre",
+      "en": "outside in the open air",
+      "fr": "en plein air"
+     }
+    ]
+   },
+   "en_a2_17": {
+    "hints": [
+     {
+      "es": "Saluda formalmente e indica qué cita con el dentista cancelas.",
+      "en": "Greet formally and say which dentist appointment you cancel.",
+      "fr": "Saluez formellement et précisez le rendez-vous annulé.",
+      "ex": "Dear Clinic Team, I need to cancel my appointment on Thursday at 2:00 p.m."
+     },
+     {
+      "es": "Explica el motivo sin usar contracciones.",
+      "en": "Explain the reason without using contractions.",
+      "fr": "Expliquez la raison sans utiliser de contractions.",
+      "ex": "I have a work meeting that I cannot change."
+     },
+     {
+      "es": "Pide una nueva cita y despídete con cortesía.",
+      "en": "Ask for a new appointment and close politely.",
+      "fr": "Demandez un nouveau rendez-vous et terminez poliment.",
+      "ex": "Could I book a new appointment next week? Best regards, Nora Diaz"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "cancel",
+      "es": "cancelar",
+      "en": "to stop a planned meeting or appointment",
+      "fr": "annuler"
+     },
+     {
+      "w": "dentist appointment",
+      "es": "cita con el dentista",
+      "en": "a planned visit to a dentist",
+      "fr": "rendez-vous chez le dentiste"
+     },
+     {
+      "w": "new appointment",
+      "es": "nueva cita",
+      "en": "another planned time to visit",
+      "fr": "nouveau rendez-vous"
+     },
+     {
+      "w": "book",
+      "es": "reservar o pedir",
+      "en": "to arrange a time in advance",
+      "fr": "réserver"
+     }
+    ]
+   },
+   "en_a2_18": {
+    "hints": [
+     {
+      "es": "Saluda a tu jefe y avisa que llegarás tarde mañana.",
+      "en": "Greet your manager and say you will be late tomorrow morning.",
+      "fr": "Saluez votre responsable et prévenez de votre retard demain matin.",
+      "ex": "Dear Ms. Patel, I am writing to let you know I will be late tomorrow morning."
+     },
+     {
+      "es": "Explica el motivo sin usar contracciones.",
+      "en": "Explain the reason without using contractions.",
+      "fr": "Expliquez la raison sans utiliser de contractions.",
+      "ex": "I have a medical appointment at eight in the morning."
+     },
+     {
+      "es": "Di cómo te pondrás al día y cierra formalmente.",
+      "en": "Say how you will catch up and close formally.",
+      "fr": "Dites comment vous rattraperez et terminez formellement.",
+      "ex": "I will stay one extra hour to catch up. Kind regards, Sam Rivera"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "manager",
+      "es": "jefe o gerente",
+      "en": "a person in charge of workers or a team",
+      "fr": "responsable"
+     },
+     {
+      "w": "tomorrow morning",
+      "es": "mañana por la mañana",
+      "en": "the early part of the next day",
+      "fr": "demain matin"
+     },
+     {
+      "w": "catch up",
+      "es": "ponerse al día",
+      "en": "to finish work you missed",
+      "fr": "rattraper"
+     },
+     {
+      "w": "let you know",
+      "es": "avisarle o informarle",
+      "en": "to give someone information",
+      "fr": "vous informer"
+     }
+    ]
+   },
+   "en_a2_19": {
+    "hints": [
+     {
+      "es": "Da tu opinión sobre hacer algo de ejercicio cada día.",
+      "en": "Give your view on doing some exercise every day.",
+      "fr": "Donnez votre avis sur un peu d’exercice chaque jour.",
+      "ex": "I think doing a little exercise every day is good for most people."
+     },
+     {
+      "es": "Añade dos razones sencillas y un ejemplo de tu vida.",
+      "en": "Add two simple reasons and one example from your life.",
+      "fr": "Ajoutez deux raisons simples et un exemple de votre vie.",
+      "ex": "It helps energy and mood. For example, I walk for twenty minutes after work."
+     },
+     {
+      "es": "Cierra con una oración breve que apoye tu idea.",
+      "en": "Close with a short sentence supporting your view.",
+      "fr": "Terminez par une phrase courte qui appuie votre idée.",
+      "ex": "A short daily habit is easy to keep."
+     }
+    ],
+    "glossary": [
+     {
+      "w": "exercise",
+      "es": "ejercicio",
+      "en": "physical activity to stay healthy",
+      "fr": "exercice"
+     },
+     {
+      "w": "every day",
+      "es": "cada día o todos los días",
+      "en": "on all days",
+      "fr": "chaque jour"
+     },
+     {
+      "w": "energy",
+      "es": "energía",
+      "en": "strength to stay active",
+      "fr": "énergie"
+     },
+     {
+      "w": "habit",
+      "es": "hábito",
+      "en": "something you do often and regularly",
+      "fr": "habitude"
+     }
+    ]
+   },
+   "en_a2_20": {
+    "hints": [
+     {
+      "es": "Usa saludo formal y describe el problema de la calefacción.",
+      "en": "Use a formal greeting and describe the heating problem.",
+      "fr": "Utilisez un salut formel et décrivez le problème de chauffage.",
+      "ex": "Dear Mr. Brown, the heating in my apartment is not working well."
+     },
+     {
+      "es": "Di desde cuándo ocurre, sin usar contracciones.",
+      "en": "Say since when it is a problem, without contractions.",
+      "fr": "Dites depuis quand le problème dure, sans contractions.",
+      "ex": "It has been cold in the rooms since Monday evening."
+     },
+     {
+      "es": "Pide una reparación y cierra con una despedida formal.",
+      "en": "Ask for a repair and close with a formal sign-off.",
+      "fr": "Demandez une réparation et terminez formellement.",
+      "ex": "Could someone come to repair it soon? Sincerely, Clara Ortiz"
+     }
+    ],
+    "glossary": [
+     {
+      "w": "heating",
+      "es": "calefacción",
+      "en": "the system that warms a building or home",
+      "fr": "chauffage"
+     },
+     {
+      "w": "landlord",
+      "es": "dueño o dueña del apartamento",
+      "en": "the person who rents out a home",
+      "fr": "propriétaire"
+     },
+     {
+      "w": "since",
+      "es": "desde",
+      "en": "from a past time until now",
+      "fr": "depuis"
+     },
+     {
+      "w": "repair",
+      "es": "reparar o reparación",
+      "en": "to fix something that is broken",
+      "fr": "réparer"
+     }
+    ]
    }
   },
   "reading": {
