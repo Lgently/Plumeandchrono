@@ -28,7 +28,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 Reglas de la estructura:
 - Son scripts clásicos sin build: comparten un mismo ámbito global (los `const` de un archivo se ven desde los demás, sin quedar en `window`). Por eso cada nombre de primer nivel se declara en **un solo archivo** y no puede repetir un nombre del navegador (`tests/structure_test.js` lo comprueba).
 - Funcionalidad nueva (desbloqueo del kit, juegos, landing) va en su propio archivo de `js/`, agregado a `index.html` antes de `js/boot.js`, con la misma `?v=` que el resto.
-- Cada cambio publicado suma una entrada en `CHANGELOG.md`.
+- Cada cambio publicado suma una entrada en `CHANGELOG.md` y actualiza el mapa visual (Mapa visual del proyecto (para Seba y para quien entre al proyecto): https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq (fuente en la carpeta del proyecto, `mapa-app/mapa-app.html`)): historial y, si cambia un archivo de `js/`, su estación.
 - Las secciones de abajo son el historial por versión: donde dicen `app.js`, hoy es el archivo de `js/` de la tabla.
 
 ## Dónde vive cada responsabilidad

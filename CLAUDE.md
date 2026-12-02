@@ -16,6 +16,7 @@ App web de calentamiento diario para exámenes de francés en computadora (estil
 
 - `CONTAINMENT.md`: mapa de responsabilidades por módulo y estructura de `js/`. Léelo antes de cambiar la lógica.
 - `CHANGELOG.md`: registro de cambios por versión. Sumá una entrada en cada cambio publicado.
+- Mapa visual del proyecto (para Seba y para quien entre al proyecto): https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq (fuente en la carpeta del proyecto, `mapa-app/mapa-app.html`). **Regla:** cada cambio publicado actualiza también ese mapa (historial y, si cambia un archivo de `js/`, su estación), en lenguaje simple.
 - `DEPLOY.md`: cómo se publica (GitHub Pages desde `main`) y checklist de prueba en tablet Android.
 
 ## Despliegue
