@@ -12,8 +12,8 @@ const serve = require('./serve');   // http://127.0.0.1, not file:// (see serve.
 let url, srv;
 const SHOTS = process.env.SHOTS || '';
 
-// Interface dictionaries, read from app.js without running the page
-const src = fs.readFileSync(path.join(dir, 'app.js'), 'utf8');
+// Interface dictionaries, read from js/i18n.js without running the page
+const src = fs.readFileSync(path.join(dir, 'js', 'i18n.js'), 'utf8');
 const a = src.indexOf('const I18N = {'), b = src.indexOf('\n};', a);
 const I18N = vm.runInNewContext('(' + src.slice(a + 13, b + 2) + ')', { LB: { MIN_ACC: 90 } });
 const flat = (o, p = '') => Object.keys(o).reduce((r, k) => {

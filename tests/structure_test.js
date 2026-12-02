@@ -1,0 +1,55 @@
+const { chromium } = require('playwright');
+// Structure of the app files (js/ split by module). Run from the repository root: node tests/structure_test.js [folder]
+// Checks: every script in index.html exists and carries the same ?v= as style.css; the page loads with no 404, no script error
+// and no console error; no top-level name of js/ collides with a built-in name of the browser window; the shell sees the
+// three modes with their hooks. Needs Playwright with Chromium. Prints PASS / FAIL per check, then DONE.
+const fs = require('fs'), path = require('path');
+const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined ? ' ' + x : ''));
+const serve = require('./serve');
+
+(async () => {
+  const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
+  const local = [...html.matchAll(/<(?:script|link)[^>]+(?:src|href)="([^"#:]+\.(?:js|css))(\?v=([\w.-]+))?"/g)].map(m => ({ file: m[1], v: m[3] || '' }));
+  const css = local.find(x => x.file === 'style.css');
+  ok('index.html lists local scripts', local.filter(x => x.file.endsWith('.js')).length >= 3, local.length);
+  ok('every local file exists', local.every(x => fs.existsSync(path.join(dir, x.file))), JSON.stringify(local.filter(x => !fs.existsSync(path.join(dir, x.file)))));
+  ok('every local file has the same ?v= as style.css', !!css && css.v && local.every(x => x.v === css.v), JSON.stringify(local.filter(x => !css || x.v !== css.v)));
+  const jsDir = path.join(dir, 'js'), listed = local.filter(x => x.file.startsWith('js/')).map(x => x.file.slice(3));
+  const onDisk = fs.readdirSync(jsDir).filter(f => f.endsWith('.js'));
+  ok('every file of js/ is loaded by index.html', onDisk.every(f => listed.includes(f)), JSON.stringify(onDisk.filter(f => !listed.includes(f))));
+  ok('js/boot.js loads last', listed[listed.length - 1] === 'boot.js', listed.join(','));
+
+  // Top-level names declared by the js/ files (const / let / function / class at column 0, plus "const A = …, B = …" on one line).
+  const names = new Map();
+  for (const f of onDisk) for (const line of fs.readFileSync(path.join(jsDir, f), 'utf8').split('\n')) {
+    const m = /^(?:const|let|var|function|class)\s+([\w$]+)/.exec(line); if (!m) continue;
+    const found = [m[1]];
+    if (/^(const|let) /.test(line)) for (const x of line.matchAll(/,\s*([A-Z_][\w$]*)\s*=/g)) found.push(x[1]);
+    found.forEach(n => names.set(n, (names.get(n) || []).concat(f)));
+  }
+  const dup = [...names].filter(([, fs_]) => fs_.length > 1);
+  ok('each top-level name is declared in one file only', !dup.length, JSON.stringify(dup));
+
+  const srv = await serve(dir), br = await chromium.launch();
+  const blank = await br.newPage();
+  await blank.setContent('<!doctype html><title>x</title>');
+  const clash = await blank.evaluate((list) => list.filter(n => n in window), [...names.keys()]);
+  ok('no top-level name shadows a built-in name of window', !clash.length, clash.join(','));
+
+  const ctx = await br.newContext({ viewport: { width: 1024, height: 900 } });
+  await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); });
+  const p = await ctx.newPage(), errs = [], cons = [], miss = [];
+  p.on('pageerror', e => errs.push(e.message));
+  p.on('console', m => { if (m.type() === 'error') cons.push(m.text()); });
+  p.on('response', r => { if (r.url().startsWith('http://127.0.0.1') && r.status() >= 400) miss.push(r.status() + ' ' + r.url()); });
+  await p.goto(srv.url); await p.waitForTimeout(400);
+  ok('no local file answers with an error', !miss.length, miss.join(' | '));
+  ok('no script error on load', !errs.length, errs.join(' | '));
+  ok('no console error on load', !cons.filter(c => !/tailwind|cloudflareinsights|ERR_|net::/i.test(c)).length, cons.join(' | '));
+  ok('the shell sees the three modes with their hooks', await p.evaluate(() => [1, 2, 3].every(n => Modules[n] && ['mount', 'unmount', 'onLang'].every(h => typeof Modules[n][h] === 'function'))));
+  ok('the services are ready', await p.evaluate(() => [typeof Timers, typeof Results, typeof Bank, typeof Levels, typeof LB, typeof Board, typeof Feedback, typeof Welcome].every(x => x === 'object')));
+  ok('the feedback link carries the version', await p.evaluate((v) => (document.getElementById('fbLink').href.includes('v=' + v)) || !/^https:/.test(SITE.feedbackForm), css.v));
+  await br.close(); srv.close();
+  console.log('DONE');
+})().catch(e => { console.error(e); process.exit(1); });

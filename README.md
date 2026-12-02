@@ -27,7 +27,7 @@ Five plain files (see below) with:
 
 Real prizes need the live Supabase ranking with server-side checks.
 
-## Files (upload all five to `public_html`, same folder, no build step)
+## Files (published from `main` by GitHub Pages, no build step)
 
 | File | What it is |
 |---|---|
@@ -35,7 +35,7 @@ Real prizes need the live Supabase ranking with server-side checks.
 | `style.css` | All the paper-and-ink styling, responsive, `.fb-*` and level styles |
 | `exercises.js` | Data only: banks by language (`fr` active) and mode, each item tagged with `level` |
 | `audio.js` | Web Audio (`window.PCAudio`), safe on silent or blocked devices |
-| `app.js` | Logic: modules, Timers, Results, ranking, `SITE` config, Feedback |
+| `js/` | Logic, one file per responsibility (shared services, texts, ranking, results, each mode, `SITE` config in `js/config.js`, `boot.js` last). Map in `CONTAINMENT.md`, history in `CHANGELOG.md` |
 
 Adding exercises: append items to `exercises.js` (see the shape described at its top). Adding English or Spanish exercise sets later: fill `langs.en` / `langs.es` and set `PC_BANK.active`. See `DEPLOY.md` for the upload and test checklist.
 

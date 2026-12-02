@@ -1,24 +1,24 @@
 # Publicar Plume & Chrono (GitHub Pages) y probar en la tablet
 
 ## Archivos publicados (en la raíz del repositorio)
-- La app: `index.html`, `style.css`, `exercises.js`, `audio.js`, `app.js`.
+- La app: `index.html`, `style.css`, `exercises.js`, `audio.js` y la carpeta `js/` (16 archivos).
 - Páginas legales: `privacy.html`, `terms.html` (enlazadas desde el pie).
-- No se publican como parte de la app: `tests/`, `README.md`, `CLAUDE.md`, `CONTAINMENT.md` y este archivo (están en el repositorio, pero la app no los usa).
+- No se publican como parte de la app: `tests/`, `README.md`, `CLAUDE.md`, `CONTAINMENT.md`, `CHANGELOG.md` y este archivo (están en el repositorio, pero la app no los usa).
 
 ## Cómo se publica
 La app se sirve con **GitHub Pages desde la rama `main`**. No hay build ni subida manual: lo que se fusiona en `main` queda publicado en unos minutos.
 1. Los cambios se hacen en una rama y se revisan en un PR. Nada se fusiona en `main` sin el OK explícito de Seba.
-2. Antes de fusionar, el valor de `?v=` en las 4 líneas de `index.html` (`style.css`, `exercises.js`, `audio.js`, `app.js`) debe ser el mismo en las cuatro y distinto del que ya está publicado. Así la tablet no mezcla archivos viejos y nuevos.
+2. Antes de fusionar, el valor de `?v=` en todas las líneas de `index.html` (`style.css`, `exercises.js`, `audio.js` y cada archivo de `js/`) debe ser el mismo en todas y distinto del que ya está publicado (`tests/structure_test.js` controla que sea el mismo). Sumá la entrada en `CHANGELOG.md`. Así la tablet no mezcla archivos viejos y nuevos.
 3. Después del merge, abrí la URL de GitHub Pages del repositorio (Settings > Pages) en la tablet y recorré el checklist de abajo.
 4. Dominio propio: Hostinger solo tiene el dominio (DNS). Para usar un subdominio se agrega un registro CNAME en Hostinger y el dominio en Settings > Pages. No se suben archivos a Hostinger.
 
 ## Antes de publicar
-- `app.js`, bloque `SITE`: completar `kit.en` / `kit.es` / `kit.fr` (enlaces https del Plume Training Kit), `ads.client` / `ads.slot` (AdSense) y, si querés ranking en vivo, `supabase.url` / `supabase.anonKey`. Para el feedback por endpoint: `feedbackEndpoint`.
+- `js/config.js`, bloque `SITE`: completar `kit.en` / `kit.es` / `kit.fr` (enlaces https del Plume Training Kit), `ads.client` / `ads.slot` (AdSense) y, si querés ranking en vivo, `supabase.url` / `supabase.anonKey`. Para el feedback por endpoint: `feedbackEndpoint`.
 - Si usás AdSense, agregá su script en `index.html` (dentro de `<head>`) cuando tengas el id de cliente.
 
 ## Checklist de prueba en la tablet Android
 - [ ] Carga sin pantalla en blanco; los 3 modos abren y el encabezado muestra el mimo en calma.
-- [ ] Rutas: en Chrome (menú > Herramientas > consola) no hay 404 para `style.css`, `exercises.js`, `audio.js` ni `app.js`.
+- [ ] Rutas: en Chrome (menú > Herramientas > consola) no hay 404 para `style.css`, `exercises.js`, `audio.js` ni los archivos de `js/`.
 - [ ] Nivel: tocar Todos / A1 / A2 / B1 / B2 / Avanzado cambia el ejercicio; "Otro texto" / "Otro ejercicio" respeta el nivel; durante una prueba los botones de nivel se bloquean.
 - [ ] Teclado virtual: al tocar el cuadro de escritura aparece el teclado, la barra de tildes inserta en el cursor sin cerrarlo, y pegar está bloqueado.
 - [ ] Sonido real (volumen subido, no en silencio): ding al empezar, tic-tac en los últimos 20 s y alarma en 0:00; el botón de audio lo apaga.
