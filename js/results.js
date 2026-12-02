@@ -130,14 +130,14 @@ const Results = {
         <p class="kit-lead">${esc(t('kitLead'))}</p>
         <div class="eyebrow">${esc(t('kitEyebrow'))}</div>
         <h3 class="h-serif" style="font-size:1.25rem;margin:2px 0 6px">${esc(t('kitTitle'))}</h3>
-        <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitText'))}</p>
+        <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitText')(plangName()))}</p>
         <ul class="kit-points">${t('kitPoints').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>
       </aside>`
       : `<aside class="kit kit-compact mt-6" id="rvKit">
         <div class="eyebrow">${esc(t('kitEyebrow'))}</div>
         <h3 class="h-serif" style="font-size:1.1rem;margin:2px 0 4px">${esc(t('kitTitle'))}</h3>
-        <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort'))}</p>
+        <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
         <div class="flex flex-wrap items-center gap-3">${cta}</div>
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);

@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261202d · 2026-12-02 · La tarjeta del kit nombra el idioma que se practica (sin publicar hasta el OK de Seba)
+- `kitText` y `kitShort` dejan de decir siempre «francés»: nombran el idioma de práctica en el idioma de la interfaz (por ejemplo «Escribe con más claridad en inglés»). Francés, inglés y español van a la par.
+- Archivos: `js/i18n.js`, `js/results.js`, `index.html` (versión). Prueba nueva en `i18n_test.js`.
+
 ## 20261202b · 2026-12-02 · App separada en módulos (sin cambios visibles)
 - `app.js` (un solo archivo de unas 2.900 líneas) pasa a 16 archivos en `js/`, uno por responsabilidad: `core.js`, `i18n.js`, `practice.js`, `characters.js`, `shell.js`, `config.js`, `ranking.js`, `review.js`, `results.js`, `bank.js`, `mod-sprint.js`, `mod-writing.js`, `mod-reading.js`, `feedback.js`, `welcome.js` y `boot.js` (se carga último). El código es el mismo, solo repartido; el mapa está en `CONTAINMENT.md`.
 - Único ajuste de lógica: `Feedback` lee la versión de `js/boot.js` (antes de `app.js`) para el parámetro `v` del formulario de opiniones.

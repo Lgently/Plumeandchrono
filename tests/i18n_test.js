@@ -79,6 +79,9 @@ const leaks = (ui) => {
     await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
     await p.waitForTimeout(300);
     ok(`${tag}: Sprint results open`, await p.evaluate(() => !document.getElementById('resultsView').hidden));
+    const NAMES = { en: { en: 'English', es: 'Spanish', fr: 'French' }, es: { en: 'inglés', es: 'español', fr: 'francés' }, fr: { en: 'anglais', es: 'espagnol', fr: 'français' } };
+    const kitTxt = await p.evaluate(() => { const k = document.querySelector('#resultsView .kit, #resultsView [class*=kit]'); return k ? k.textContent : document.getElementById('resultsView').textContent; });
+    ok(`${tag}: kit card names the practice language, not another one`, kitTxt.includes(NAMES[ui][pl]) && Object.keys(NAMES[ui]).filter(c => c !== pl).every(c => !kitTxt.includes(' ' + NAMES[ui][c] + ':') && !kitTxt.includes(' ' + NAMES[ui][c] + ' :')), kitTxt.slice(0, 160));
     await check(p, ui, `${tag} Sprint results`); if (first) await shot(p, '2-sprint-resultados');
     // ---------- ranking ----------
     await p.goto(url); await p.waitForTimeout(300);
