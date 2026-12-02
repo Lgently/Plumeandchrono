@@ -8,6 +8,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 ## 20261202e · 2026-12-02 · Tono de las consignas de Expresión escrita (sin publicar hasta el OK de Seba)
 - Las 120 consignas A1–A2 (FR, EN, ES) llevan `tone`: informal (amigo, familia, compañero de casa), neutral (compañero de trabajo, vecino, profesor, clase y todas las opiniones) o formal (inmobiliaria, atención al cliente, escuela, organización, clínica, jefe, dueño). En A1 no hay consignas formales: el formal arranca en A2.
 - Expresión escrita muestra «Tono: …» junto al nivel, en el idioma de la interfaz. Es la base de la «Ruta del kit»: el Plume Training Kit usa los mismos tres tonos.
+- Opiniones A1–A2: la descripción del modo, la etiqueta del cuadro y el aviso del reloj ya no dicen «introducción y primer argumento, primera etapa de un texto más largo» (eso es de B1 en adelante). Dicen «escribe tu opinión: di qué piensas, da tus razones y usa tus dos conectores», igual en EN, ES y FR.
 - Archivos: `exercises.js` (dato `tone` y descripción), `js/mod-writing.js`, `js/i18n.js`, `index.html` (versión). Pruebas nuevas en `structure_test.js`.
 
 ## 20261202b · 2026-12-02 · App separada en módulos (sin cambios visibles)

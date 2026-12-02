@@ -155,9 +155,12 @@ Modules[2] = (function Improv() {
     const tone = scenario && ['neutral', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
     el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
   }
+  /* A1/A2 opinions ask for a short, complete opinion (not "the first stage of a longer text"): own wording, same in EN / ES / FR. */
+  const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');
+  const kindKey = (base) => base + (isLetter() ? 'Letter' : isBasic() ? 'Basic' : '');
   function kindLabels() {
-    $('m2intro').textContent = t(isLetter() ? 'm2introLetter' : 'm2intro');
-    $('m2editorLabel').textContent = t(isLetter() ? 'm2editorLabelLetter' : 'm2editorLabel');
+    $('m2intro').textContent = t(kindKey('m2intro'));
+    $('m2editorLabel').textContent = t(kindKey('m2editorLabel'));
   }
   function setLabels() {
     kindLabels();
@@ -214,7 +217,7 @@ Modules[2] = (function Improv() {
     phase = 'write'; dur = WRITE; phaseT0 = performance.now(); lastSec = WRITE + 1; firstKeyAt = null;
     notes.readOnly = true; $('m2writeBox').hidden = false;
     Sound.ding();
-    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : isLetter() ? 'writeLetter' : 'write');
+    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : kindKey('write'));
     coach.clock(WRITE); coach.bar(1); setLabels();
     timerId = Timers.every(tick, 150);
     editor.focus({ preventScroll: true });
