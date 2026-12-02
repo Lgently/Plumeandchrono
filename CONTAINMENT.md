@@ -1,6 +1,6 @@
 # Mapa de Contención · Plume & Chrono (Iteraciones 1 a 4)
 
-Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido), `kit-data.js` (contenido de la capa del kit) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
 
 ## Estructura de archivos de la lógica (desde `?v=20261202b`)
 
@@ -14,7 +14,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 4 | `js/characters.js` | `CHAR_PARTS`, `charSVG()`, `mimeSVG()` | dibujo de los personajes |
 | 5 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
 | 6 | `js/config.js` | `SITE`: kit (enlaces y `kitCodes`), AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
-| 7 | `js/kit.js` | `KIT_GUIDE` (guía de tono por edición del kit), `Kit` (desbloqueo con el código del PDF, guardado en `pc_kit`; formulario del código) | capa del kit: globo del tono en Expresión escrita, código que no activa |
+| 7 | `js/kit.js` | `KIT_GUIDE` (guía de tono por edición del kit), `Kit` (`hints()` lee `kit-data.js`: pistas y palabras clave por ejercicio; desbloqueo con el código del PDF, guardado en `pc_kit`; formulario del código) | capa del kit: globo del tono en Expresión escrita, código que no activa |
 | 8 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
 | 9 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
 | 10 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |

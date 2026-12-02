@@ -61,6 +61,14 @@ Modules[3] = (function Reading() {
     item.qs.forEach((q, qi) => {
       const wrap = document.createElement('div'); wrap.className = 'q'; wrap.setAttribute('role', 'radiogroup'); wrap.setAttribute('aria-labelledby', 'm3q' + qi);
       const h = document.createElement('div'); h.className = 'q-text'; h.id = 'm3q' + qi; h.lang = PL; h.textContent = `${qi + 1}. ${q.q}`; wrap.appendChild(h);
+      // Kit layer: one hint per question (where to look, never the answer), only with the kit unlocked (kit-data.js).
+      const kh = quiet(() => { const ed = Kit.edition(PRACTICE.code, lvlOf(item)); return ed && Kit.has(ed) ? Kit.hints(ed, 'reading', item.id) : null; });
+      if (kh && kh.hints[qi]) {
+        const hb = document.createElement('button'); hb.type = 'button'; hb.className = 'kit-hint-btn'; hb.textContent = t('kitHintBtn'); hb.setAttribute('aria-expanded', 'false');
+        const hp = document.createElement('p'); hp.className = 'kit-bubble kit-qhint'; hp.hidden = true; hp.id = 'm3hint' + qi; hb.setAttribute('aria-controls', hp.id);
+        hb.addEventListener('click', () => { hp.hidden = !hp.hidden; hp.textContent = Kit.say(kh.hints[qi]); hb.setAttribute('aria-expanded', String(!hp.hidden)); });
+        wrap.appendChild(hb); wrap.appendChild(hp);
+      }
       shown[qi].o.forEach((o, oi) => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', 'false');
         b.dataset.q = qi; b.dataset.o = oi; b.lang = PL;

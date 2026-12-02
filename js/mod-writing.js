@@ -32,6 +32,8 @@ Modules[2] = (function Improv() {
       <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><button type="button" class="chip tone-chip" id="m2tone" aria-expanded="false" aria-controls="m2toneGuide" hidden></button></div>
       <div class="kit-bubble mt-2" id="m2toneGuide" aria-live="polite" hidden></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
+      <div class="kit-help mt-2" id="m2help" hidden><div class="flex flex-wrap gap-2"><button type="button" class="btn alt kit-help-btn" id="m2hintBtn" aria-controls="m2helpBox"></button><button type="button" class="btn alt kit-help-btn" id="m2glossBtn" aria-controls="m2helpBox" aria-expanded="false"></button></div>
+        <div class="kit-bubble mt-2" id="m2helpBox" aria-live="polite" hidden></div></div>
       <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
       <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
@@ -70,7 +72,9 @@ Modules[2] = (function Improv() {
   const PKEY = practiceCode(PC_BANK.active);
   const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
   function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
-  let toneOpen = false;   // tone bubble (kit layer) open
+  let toneOpen = false, hintN = 0, glossOpen = false;   // kit layer: tone bubble open, hints shown (0-3), key words open
+  $('m2hintBtn').addEventListener('click', () => { hintN++; glossOpen = false; paintHelp(); });
+  $('m2glossBtn').addEventListener('click', () => { glossOpen = !glossOpen; paintHelp(); });
   $('m2tone').addEventListener('click', () => { toneOpen = !toneOpen; paintTone(); });
   let scenario = null, conns = [], seen = [], lastId = store.get('pc_imp_last', null), exOpen = -1;   // lastId: stable id of the last scenario (not repeated next)   // exOpen: chip whose one-line example is shown
   let phaseT0 = 0, dur = PLAN, timerId = null, lastSec = PLAN, firstKeyAt = null, lastRes = null;
@@ -91,7 +95,7 @@ Modules[2] = (function Improv() {
     pools = Levels.pools(lvlOf(scenario), scenario.kind);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
-    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; paintTone();
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; hintN = 0; glossOpen = false; paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
@@ -162,6 +166,7 @@ Modules[2] = (function Improv() {
     el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
     const ed = tone ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '';
     el.disabled = !ed; if (!ed) toneOpen = false;
+    paintHelp();
     el.title = ed ? t('kitToneMore') : '';
     el.classList.toggle('open', toneOpen); el.setAttribute('aria-expanded', String(toneOpen));
     if (!toneOpen) { box.hidden = true; box.innerHTML = ''; return; }
@@ -176,6 +181,20 @@ Modules[2] = (function Improv() {
     box.hidden = false;
     quiet(() => { const c = el.getBoundingClientRect(), r = box.getBoundingClientRect(); box.style.setProperty('--tail', Math.max(14, Math.round(c.left - r.left + c.width / 2 - 7)) + 'px'); });   // bubble tail under the chip
     Kit.bindForm('m2kit', () => paintTone());
+  }
+  /* Kit layer: hints (one more on each tap, up to 3) and key words of this prompt, only with the kit unlocked (kit-data.js). */
+  function paintHelp() {
+    const wrap = $('m2help'), box = $('m2helpBox'); if (!wrap || !box) return;
+    const ed = scenario ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '', h = ed && Kit.has(ed) ? Kit.hints(ed, 'writing', scenario.id) : null;
+    wrap.hidden = !h; if (!h) { box.hidden = true; box.innerHTML = ''; return; }
+    const n = Math.min(hintN, h.hints.length), gl = Array.isArray(h.glossary) ? h.glossary : [];
+    const hb = $('m2hintBtn'); hb.textContent = n === 0 ? t('kitHintBtn') : `${t('kitHintMore')} (${n}/${h.hints.length})`; hb.disabled = n >= h.hints.length;
+    hb.setAttribute('aria-expanded', String(n > 0 && !glossOpen));
+    const gb = $('m2glossBtn'); gb.textContent = t('kitGlossBtn'); gb.hidden = !gl.length; gb.setAttribute('aria-expanded', String(glossOpen)); gb.classList.toggle('open', glossOpen);
+    if (glossOpen) box.innerHTML = `<ul class="kit-gloss">${gl.map(g => `<li><b lang="${PL}">${esc(g.w)}</b> · ${esc(Kit.say(g))}</li>`).join('')}</ul>`;
+    else if (n) box.innerHTML = `<ol class="kit-hints">${h.hints.slice(0, n).map(x => `<li>${esc(Kit.say(x))}${x.ex ? `<br><span class="s" lang="${PL}">${esc(x.ex)}</span>` : ''}</li>`).join('')}</ol>`;
+    else box.innerHTML = '';
+    box.hidden = !box.innerHTML;
   }
   /* A1/A2 opinions ask for a short, complete opinion (not "the first stage of a longer text"): own wording, same in EN / ES / FR. */
   const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');

@@ -45,6 +45,10 @@ const Kit = (() => {
     has(ed) { return !!ed && !!read()[ed]; },
     onSale(ed) { return !!ed && codes(ed).length > 0; },
     guide(ed, tone) { return (KIT_GUIDE[ed] || {})[tone] || null; },
+    /* Hints and glossary of one exercise (kit-data.js). kind: 'writing' | 'reading'. Null when the edition or the exercise has none. */
+    hints(ed, kind, id) { const d = ((window.PC_KIT || {})[ed] || {})[kind] || {}; const h = id && d[id]; return h && Array.isArray(h.hints) && h.hints.length ? h : null; },
+    /* Text of a hint in the interface language (falls back to English). */
+    say(o) { return (o && (o[lang] || o.en)) || ''; },
     /* Resolves to the edition the code opens ('' = wrong code). */
     async unlock(code) {
       const c = norm(code); if (c.length < 6 || !(window.crypto && crypto.subtle)) return '';
