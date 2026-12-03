@@ -22,6 +22,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 12 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
 | 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
 | — | `js/sim-data.js` | `PC_SIM`: 60 consignas del simulacro de escritura (generado por `tools/build_sim_data.js`) | modo IV |
+| — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
 | — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
 | 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |

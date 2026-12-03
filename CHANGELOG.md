@@ -15,6 +15,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Pestañas en celular: la grilla pasa a columnas automáticas (4 pestañas caben en una fila); `tests/ml_test.js` ignora pestañas ocultas.
 - Pruebas nuevas: `tests/sim_test.js` (datos, interruptor, bloqueo, corrida completa, reloj, idioma, repetición). Entra en `tests/run_all.js`.
 - Archivos: `js/mod-sim.js`, `js/sim-data.js`, `tools/build_sim_data.js`, `js/boot.js`, `js/config.js`, `js/i18n.js`, `index.html` (pestaña, sección, scripts y versión), `style.css`, `tests/*`.
+- Corrección con IA (APAGADA, sin desplegar): `worker/grade.mjs` (función de Cloudflare: licencia en KV, tope diario, consigna tomada del servidor, texto del usuario tratado como datos, no cobra si falla o la salida es inválida, no guarda textos) y `js/sim-ai.js` (botón, consentimiento de envío, código de IA, resultado con aviso «no es el puntaje real»). `SITE.simAI.url` vacío = «próximamente». Pruebas: `tests/ai_worker_test.js` (sin red) y `tests/sim_test.js`. Detalle de cómo encenderla: `worker/README.md`.
 - Pendiente antes de publicar: fusionar la rama del kit (código de desbloqueo), prueba en tablet, revisión de código y OK de Seba.
 
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios

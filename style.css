@@ -599,3 +599,8 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .sim-self { display: grid; gap: 8px; max-width: 78ch; } .sim-self-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: .9rem; }
   .sim-avg { font-weight: 600; margin: 0; } .sim-ai { border: 1px dashed var(--pencil); border-radius: 10px; padding: 10px 12px; max-width: 78ch; font-size: .9rem; }
   .sim-bar .chip.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .sim-ai-row { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; } .sim-ai-consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: .85rem; color: var(--ink-soft); } .sim-ai-consent input { margin-top: 3px; min-width: 20px; min-height: 20px; }
+  .sim-ai-err { color: var(--seal); margin: 8px 0 0; font-size: .9rem; } .sim-ai-res { margin-top: 12px; } .sim-ai-overall { font-size: 1.05rem; margin: 8px 0; }
+  .sim-ai-scores { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; } .sim-ai-scores li { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--pencil); border-radius: 8px; padding: 6px 10px; background: var(--card); font-size: .9rem; }
+  .sim-ai-h { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); margin: 12px 0 4px; } .sim-ai-list { margin: 0; padding-left: 1.1rem; font-size: .92rem; } .sim-ai-list q { font-family: var(--serif); color: var(--quill); }
+

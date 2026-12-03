@@ -107,6 +107,31 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   // language change on the result screen translates the form check
   await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
   ok('result is translated after a language change', await p.evaluate(() => /Cantidad de palabras/.test(document.getElementById('mod4').textContent)));
+  // 5. AI correction block (function simulated with page.route; no network, no key)
+  p = await mk(() => { localStorage.setItem('pc_sim_preview', '1'); });
+  await p.click('#tab4'); await p.click('#simStartBtn'); await p.click('#simGo'); await p.fill('#simField', 'Dear Sam,\n\n' + words(60) + '\n\nBest regards,\nA'); await p.click('#simDone'); await p.waitForTimeout(150);
+  ok('AI off: shows coming soon and no button', await p.evaluate(() => /Coming soon/.test(document.getElementById('mod4').textContent) && !document.getElementById('simAiBtn')));
+  await p.evaluate(() => { SITE.simAI.url = 'https://ai.test/grade'; Modules[4].onLang(); });
+  ok('AI on: code field, consent box and button', await p.evaluate(() => !!document.getElementById('simAiBtn') && !!document.getElementById('simAiOk') && !!document.getElementById('simAiCode')));
+  let sentBody = null;
+  await p.route('https://ai.test/grade', async (route) => { sentBody = JSON.parse(route.request().postData()); await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ scores: { task: 7, organization: 8, vocabulary: 7, grammar: 6 }, strengths: [{ note: 'Clear', quote: 'Dear Sam' }], improve: [{ note: 'Fix', quote: 'word3' }], corrected: 'Corrected text here.', remaining: 99 }) }); });
+  await p.fill('#simAiCode', 'ABC-123-XYZ'); await p.click('#simAiBtn'); await p.waitForTimeout(150);
+  ok('without consent nothing is sent', sentBody === null && await p.evaluate(() => /Tick the box/.test(document.getElementById('simAiMsg').textContent)));
+  await p.check('#simAiOk'); await p.click('#simAiBtn'); await p.waitForTimeout(400);
+  ok('request carries licence, prompt id, exam, text and interface language', !!sentBody && sentBody.license === 'ABC-123-XYZ' && /^en_sim_cp1_/.test(sentBody.itemId) && sentBody.exam === 'celpip' && sentBody.text.startsWith('Dear Sam') && sentBody.uiLang === 'en', JSON.stringify(sentBody));
+  ok('result shows estimated score with the not-official notice, notes and corrected text', await p.evaluate(() => { const m = document.getElementById('simAiOut').textContent; return /Estimated score: 7 \/ 12/.test(m) && /not your real exam score/.test(m) && /Clear/.test(m) && /Corrected text here/.test(m) && /99 corrections left/.test(m); }));
+  ok('code and consent are remembered on the device', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_ai_license')) === 'ABC-123-XYZ' && JSON.parse(localStorage.getItem('pc_ai_ok')) === true));
+  await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
+  ok('AI result is translated and kept after a language change', await p.evaluate(() => /Puntaje estimado: 7 \/ 12/.test(document.getElementById('simAiOut').textContent)));
+  await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.fulfill({ status: 402, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: 'no_credits', remaining: 0 }) }));
+  await p.click('#simAiBtn'); await p.waitForTimeout(400);
+  ok('no credits: clear message, no score', await p.evaluate(() => /No te quedan correcciones/.test(document.getElementById('simAiOut').textContent) && !/Puntaje estimado/.test(document.getElementById('simAiOut').textContent)));
+  await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.abort());
+  await p.click('#simAiBtn'); await p.waitForTimeout(400);
+  ok('network failure: says nothing was charged', await p.evaluate(() => /No se cobró nada/.test(document.getElementById('simAiOut').textContent)));
+  ok('no script error (AI block)', !p.errs.length, p.errs.join('|'));
+  await p.context().close();
+
   await br.close(); srv.close && srv.close();
   console.log('DONE');
 })().catch(e => { console.log('FAIL crash ' + e.message); console.log('DONE'); process.exit(0); });

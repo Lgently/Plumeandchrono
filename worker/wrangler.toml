@@ -1,0 +1,15 @@
+# Plantilla de Cloudflare Workers (plan gratis). NO desplegada. Completar el id del KV al crearlo.
+name = "plume-ai-grade"
+main = "grade.mjs"
+compatibility_date = "2026-11-01"
+
+[vars]
+MODEL = "claude-haiku-5-5"
+ALLOWED_ORIGIN = "https://plume.lifeandgently.com"
+DAILY_CAP = "10"
+
+[[kv_namespaces]]
+binding = "LICENSES"
+id = ""   # wrangler kv namespace create LICENSES
+
+# Secreto (nunca en este archivo): wrangler secret put ANTHROPIC_API_KEY

@@ -193,7 +193,7 @@ Modules[4] = (function Simulation() {
         <h3 class="eyebrow mt-4">${esc(t('simYouWrote'))}</h3><div class="sim-text" lang="en">${esc(rec.text) || '—'}</div>
         <button type="button" class="btn alt mt-4" id="simModelBtn" aria-expanded="false">${esc(t('simModelShow'))}</button>
         <div id="simModel" hidden class="mt-2"><p class="pre-note">${esc(t('simModelNote'))}</p><div class="sim-text model" lang="en">${esc(it ? it.model : '')}</div></div>
-        <div class="sim-ai mt-4"><b>${esc(t('simAiTitle'))}</b> <span class="chip">${esc(t('soon'))}</span><p class="pre-note" style="margin:4px 0 0">${esc(t('simAiSoon'))}</p></div>
+        ${SimAI.html(rec)}
         <div class="flex flex-wrap gap-2 mt-4">${nextBtn}<button type="button" class="btn ${after === 'next' ? 'alt' : 'quill'}" id="simAgain">${esc(t('simAgain'))}</button><button type="button" class="btn alt" id="simBack">${esc(t('simBack'))}</button></div>
       </div>${legal()}`);
     root.querySelectorAll('[data-crit]').forEach(g => g.addEventListener('click', (e) => {
@@ -205,6 +205,7 @@ Modules[4] = (function Simulation() {
     const n = $('simNext'); if (n) n.addEventListener('click', () => { run.step++; openTask(); });
     $('simAgain').addEventListener('click', () => { run.step = 0; run.results = []; openTask(); });
     $('simBack').addEventListener('click', showStart);
+    SimAI.bind(rec, () => drawResult(rec, after));
     run.lastRec = rec;
   }
 

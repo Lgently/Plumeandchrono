@@ -15,3 +15,8 @@ const head = `/* Plume & Chrono · js/sim-data.js · GENERADO por tools/build_si
 `;
 fs.writeFileSync(path.join(__dirname, '..', 'js', 'sim-data.js'), head + 'window.PC_SIM = [\n' + items.map(i => JSON.stringify(i)).join(',\n') + '\n];\n');
 console.log('js/sim-data.js:', items.length, 'consignas');
+
+// Consignas sin textos modelo para la funcion de IA (worker/items.mjs): el servidor las toma por id, el cliente no puede inventarlas.
+const prompts = {}; for (const it of items) { const o = Object.assign({}, it); delete o.model; delete o.topic; delete o.tone; prompts[it.id] = o; }
+fs.writeFileSync(path.join(__dirname, '..', 'worker', 'items.mjs'), '/* GENERADO por tools/build_sim_data.js. Solo las consignas (sin textos modelo). No editar a mano. */\nexport const ITEMS = ' + JSON.stringify(prompts) + ';\n');
+console.log('worker/items.mjs:', items.length, 'consignas');
