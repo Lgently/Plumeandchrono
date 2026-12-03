@@ -104,6 +104,9 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   await p.waitForTimeout(600);
   ok('time up ends the task and shows the notice', await p.evaluate(() => /Time is up/.test(document.getElementById('mod4').textContent) && !!document.getElementById('simAvg')));
   ok('time check says the clock ran out', await p.evaluate(() => /clock ran out/.test(document.getElementById('mod4').textContent)));
+  // language change on the result screen translates the form check
+  await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
+  ok('result is translated after a language change', await p.evaluate(() => /Cantidad de palabras/.test(document.getElementById('mod4').textContent)));
   await br.close(); srv.close && srv.close();
   console.log('DONE');
 })().catch(e => { console.log('FAIL crash ' + e.message); console.log('DONE'); process.exit(0); });

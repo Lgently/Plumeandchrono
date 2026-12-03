@@ -30,7 +30,7 @@ const Sim = {
       const close = lines.slice(-3).some(l => /(regards|sincerely|yours|thanks|thank you|best wishes|best,|cheers|take care|see you|talk soon|warm wishes|all the best|looking forward)/i.test(l));
       rows.push({ k: 'simChkGreet', s: open && close ? 'ok' : 'warn', m: open && close ? t('simGreetOk') : (it.opening && !/\.\.\./.test(it.opening) && !open ? t('simGreetNoOpen')(it.opening) : t('simGreetNo')) });
     }
-    rows.push({ k: 'simChkPoints', s: 'info', points: it.points.map((p, i) => ({ text: p.text, found: it.kind === 'survey' ? p.keywords.some(w => low.includes(w)) : p.keywords.some(w => low.includes(w)) })) });
+    rows.push({ k: 'simChkPoints', s: 'info', points: it.points.map((p) => ({ text: p.text, found: p.keywords.some(w => low.includes(w)) })) });
     if (it.tone === 'formal' || it.kind === 'essay') {
       const c = [...new Set((text.match(/\b[A-Za-z]+[’'](?:t|ll|re|ve|m|d)\b/g) || []).map(x => x.toLowerCase()))];
       rows.push({ k: 'simChkTone', s: c.length ? 'warn' : 'ok', m: c.length ? t('simToneNo')(c.slice(0, 4).join(', ')) : t('simToneOk') });
@@ -170,14 +170,14 @@ Modules[4] = (function Simulation() {
   function finish(timeUp) {
     if (!run || run.done) return; run.done = true; Timers.clearAll();
     const it = run.item, text = run.text, secs = run.startedAt ? Math.min(it.minutes * 60, (Date.now() - run.startedAt) / 1000) : 0;
-    const rec = { id: it.id, text, words: Sim.words(text), secs, timeUp: !!timeUp, free: run.free, checks: Sim.check(it, text, timeUp ? it.minutes * 60 : secs, !run.free), self: [0, 0, 0, 0] };
-    const h = hist(); h[it.id] = { text, words: rec.words, at: Date.now() }; store.set('pc_sim_hist', h);
+    const rec = { id: it.id, item: it, text, words: Sim.words(text), secs, timeUp: !!timeUp, free: run.free, tUsed: timeUp ? it.minutes * 60 : secs, self: [0, 0, 0, 0] };
+    if (rec.words > 0) { const h = hist(); h[it.id] = { text, words: rec.words, at: Date.now() }; store.set('pc_sim_hist', h); }
     run.results.push(rec); run.lastId = it.id;
     screen = 'result'; setBusy(false); drawResult(rec, run.step < run.list.length - 1 ? 'next' : run.list.length > 1 ? 'full' : 'end');
   }
   function drawResult(rec, after) {
-    const it = rec.id && (window.PC_SIM || []).find(x => x.id === rec.id);
-    const rows = rec.checks.map(r => r.points ? `<li class="sim-row info"><b>${esc(t(r.k))}</b><ul class="sim-pts">${r.points.map(p => `<li class="${p.found ? 'ok' : 'warn'}"><span class="sim-mark" aria-hidden="true">${p.found ? '✓' : '!'}</span> <span lang="en">${esc(p.text)}</span> <span class="sim-pstat">${esc(t(p.found ? 'simPointOk' : 'simPointNo'))}</span></li>`).join('')}</ul><span class="sim-note">${esc(t('simPointNote'))}</span></li>`
+    const it = rec.item;
+    const rows = Sim.check(it, rec.text, rec.tUsed, !rec.free).map(r => r.points ? `<li class="sim-row info"><b>${esc(t(r.k))}</b><ul class="sim-pts">${r.points.map(p => `<li class="${p.found ? 'ok' : 'warn'}"><span class="sim-mark" aria-hidden="true">${p.found ? '✓' : '!'}</span> <span lang="en">${esc(p.text)}</span> <span class="sim-pstat">${esc(t(p.found ? 'simPointOk' : 'simPointNo'))}</span></li>`).join('')}</ul><span class="sim-note">${esc(t('simPointNote'))}</span></li>`
       : `<li class="sim-row ${r.s}"><span class="sim-mark" aria-hidden="true">${r.s === 'ok' ? '✓' : '!'}</span><b>${esc(t(r.k))}</b><span>${esc(r.m)}</span></li>`).join('');
     const crit = ['simCrit1', 'simCrit2', 'simCrit3', 'simCrit4'];
     const timeUp = rec.timeUp ? `<p class="sim-timeup">${esc(t('simTimeUp'))}</p>` : '';
