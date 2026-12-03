@@ -21,6 +21,8 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 11 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
 | 12 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
 | 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
+| — | `js/sim-data.js` | `PC_SIM`: 60 consignas del simulacro de escritura (generado por `tools/build_sim_data.js`) | modo IV |
+| — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
 | 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
 | 16 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |

@@ -5,6 +5,18 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261203a · 2026-12-03 · SIN PUBLICAR · Simulacro de escritura (módulo IV, apagado por defecto)
+- Nueva pestaña IV «Simulacro de examen» con formato similar a CELPIP-General (correo 27 min y encuesta 26 min, 150–200 palabras) e IELTS General Training (carta 20 min, 150+; ensayo 40 min, 250+). Tres modos: escritura completa (dos tareas), tarea suelta y práctica libre (sin reloj, con pistas). El examen elegido se recuerda.
+- Resultado sin puntaje oficial: control de forma (palabras, tiempo, párrafos, saludo y cierre, puntos de la consigna, tono, conectores), autoevaluación de 4 criterios y texto modelo. Corrección con IA: marcada «próximamente».
+- Rotación por código: primero las consignas no hechas, luego la más antigua; si se repite, muestra el intento anterior (`pc_sim_hist`).
+- 60 consignas con texto modelo en `js/sim-data.js`, generado por `tools/build_sim_data.js` desde las tandas auditadas (15 por examen y tipo). Textos de interfaz en EN/ES/FR (`js/i18n.js`).
+- Interruptor: `SITE.simulacro` en `js/config.js` (false = pestaña oculta). Con el interruptor encendido se abre con un código de kit en inglés (`pc_kit`, lo escribe `js/kit.js`, todavía en la rama del kit). Vista previa privada en un dispositivo: `localStorage.pc_sim_preview = "1"`.
+- Tareas siempre en inglés; la barra de nivel y el idioma de práctica no aplican y se ocultan en este módulo.
+- Pestañas en celular: la grilla pasa a columnas automáticas (4 pestañas caben en una fila); `tests/ml_test.js` ignora pestañas ocultas.
+- Pruebas nuevas: `tests/sim_test.js` (datos, interruptor, bloqueo, corrida completa, reloj, idioma, repetición). Entra en `tests/run_all.js`.
+- Archivos: `js/mod-sim.js`, `js/sim-data.js`, `tools/build_sim_data.js`, `js/boot.js`, `js/config.js`, `js/i18n.js`, `index.html` (pestaña, sección, scripts y versión), `style.css`, `tests/*`.
+- Pendiente antes de publicar: fusionar la rama del kit (código de desbloqueo), prueba en tablet, revisión de código y OK de Seba.
+
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
 - Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
 - Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.

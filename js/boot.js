@@ -60,7 +60,7 @@ function showMod(n) {
   Timers.clearAll(); setBusy(false);                                   // no ghost clocks after a tab change
   currentMod = n;
   document.querySelectorAll('.tab').forEach(tb => tb.setAttribute('aria-selected', String(+tb.dataset.mod === n)));
-  [1, 2, 3].forEach(i => { $('mod' + i).hidden = i !== n; });
+  [1, 2, 3, 4].forEach(i => { $('mod' + i).hidden = i !== n; });
   safe(() => Modules[n] && Modules[n].mount());
 }
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => showMod(+tb.dataset.mod)));
@@ -79,7 +79,8 @@ quiet(() => $('lvlSelect').addEventListener('change', (e) => pickLevel(e.target.
 /* =================== BOOT =================== */
 quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = PL; }));   // practice-language texts in index.html
 quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACTICE.srcAria); });
-quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
+quiet(() => { $('boardBtn').hidden = !SITE.ranking; });
+quiet(() => { $('tab4').hidden = !Sim.visible(); });   // SITE.simulacro (js/config.js) or the private preview switch pc_sim_preview   // SITE.ranking (js/config.js) turns the ranking on or off
 safe(() => Feedback.init());
 Levels.paint();
 Levels.note({ 1: 'sprint', 2: 'improv', 3: 'reading' }[currentMod]);

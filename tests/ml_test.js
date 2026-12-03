@@ -29,7 +29,7 @@ let url, srv;
       return { sel: getComputedStyle(sel).display !== 'none', chips: getComputedStyle(chips).display !== 'none', sw: document.documentElement.scrollWidth, tag: getComputedStyle(document.querySelector('.brand-tag')).display !== 'none' }; });
     ok(`levels at ${w} px: ${w <= 600 ? 'list' : 'chips'}, tagline ${w <= 600 ? 'hidden' : 'shown'}, no side scroll (${pl}/ui-${lang})`,
       (w <= 600 ? lay.sel && !lay.chips && !lay.tag : !lay.sel && lay.chips && lay.tag) && lay.sw <= w, JSON.stringify(lay));
-    const tabs = await q.evaluate(() => [...document.querySelectorAll('.tab')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
+    const tabs = await q.evaluate(() => [...document.querySelectorAll('.tab:not([hidden])')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
     ok(`tabs at ${w} px: same top and height, one line (${pl}/ui-${lang})`, tabs.every(x => x[0] === tabs[0][0] && x[1] === tabs[0][1]) && tabs[0][1] <= 46, JSON.stringify(tabs));
     await ctx.close();
   }
