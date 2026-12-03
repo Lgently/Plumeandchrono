@@ -10,7 +10,7 @@ claude.calls = [];
 const req = (b, o) => new Request('https://x.test/grade', { method: 'POST', headers: Object.assign({ 'content-type': 'application/json' }, o || {}), body: JSON.stringify(b) });
 
 (async () => {
-  const W = await import(pathToFileURL(path.join(__dirname, '..', 'worker', 'grade.mjs')).href), { ITEMS } = await import(pathToFileURL(path.join(__dirname, '..', 'worker', 'items.mjs')).href);
+  const W = await import(pathToFileURL(path.join(__dirname, '..', 'worker', process.env.WORKER_FILE || 'grade.mjs')).href), { ITEMS } = await import(pathToFileURL(path.join(__dirname, '..', 'worker', 'items.mjs')).href);
   const ids = Object.keys(ITEMS);
   ok('items: 60 prompts, none carries a model answer', ids.length === 60 && ids.every(i => !('model' in ITEMS[i])));
   const mk = (rem) => { const L = kv(); L.m.set('lic:' + sha('KITCODE123'), JSON.stringify({ remaining: rem })); return { LICENSES: L, ANTHROPIC_API_KEY: 'k', DAILY_CAP: '3' }; };
