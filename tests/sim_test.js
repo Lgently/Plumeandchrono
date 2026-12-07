@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 // Exam simulation (Module IV, js/mod-sim.js + js/sim-data.js). Run from the repository root: node tests/sim_test.js [folder]
-// Checks the data (60 prompts, 15 per exam and task type, model answers), the switch (tab hidden by default), the gate,
+// Checks the data (92 prompts: 60 original + 32 added from the CELPIP Weekend 4 topics, model answers), the switch (tab hidden by default), the gate,
 // and a full run in the browser: full section, single task, free practice, language change while writing, clock, result.
 const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
@@ -16,10 +16,11 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   let p = await mk();
   ok('tab IV is hidden by default', await p.evaluate(() => getComputedStyle(document.getElementById('tab4')).display === 'none'));
   const data = await p.evaluate(() => window.PC_SIM);
-  ok('60 prompts', data.length === 60, data.length);
-  ok('ids are unique', new Set(data.map(x => x.id)).size === 60);
+  ok('92 prompts', data.length === 92, data.length);
+  ok('ids are unique', new Set(data.map(x => x.id)).size === 92);
   const grp = {}; data.forEach(x => { const k = x.exam + '/' + x.kind; grp[k] = (grp[k] || 0) + 1; });
-  ok('15 per exam and task type', Object.keys(grp).length === 4 && Object.values(grp).every(v => v === 15), JSON.stringify(grp));
+  ok('prompts per exam and task type (original 15 each kept, new ones added)', Object.keys(grp).length === 4 && grp['celpip/email'] === 27 && grp['celpip/survey'] === 27 && grp['ielts_gt/letter'] === 19 && grp['ielts_gt/essay'] === 19, JSON.stringify(grp));
+  ok('the original 60 ids are still there', ['cp1', 'cp2', 'ig1', 'ig2'].every(k => Array.from({ length: 15 }, (_, i) => 'en_sim_' + k + '_' + String(i + 1).padStart(2, '0')).every(id => data.some(x => x.id === id))));
   ok('every prompt has 3 points, a model and a clock', data.every(x => x.points.length === 3 && x.model && x.minutes > 0 && x.minWords > 0 && x.situation && x.task_line));
   ok('formats: CELPIP 27/26 min 150-200, IELTS 20/40 min 150+/250+', data.every(x => x.exam === 'celpip' ? (x.maxWords === 200 && x.minWords === 150 && x.minutes === (x.task === 1 ? 27 : 26)) : (!x.maxWords && x.minWords === (x.task === 1 ? 150 : 250) && x.minutes === (x.task === 1 ? 20 : 40))));
   ok('surveys carry options A and B; letters carry an opening', data.filter(x => x.kind === 'survey').every(x => x.options && x.options.length === 2) && data.filter(x => x.kind === 'letter').every(x => x.opening));

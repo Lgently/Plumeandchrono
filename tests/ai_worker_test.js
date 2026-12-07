@@ -12,7 +12,7 @@ const req = (b, o) => new Request('https://x.test/grade', { method: 'POST', head
 (async () => {
   const W = await import(pathToFileURL(path.join(__dirname, '..', 'worker', process.env.WORKER_FILE || 'grade.mjs')).href), { ITEMS } = await import(pathToFileURL(path.join(__dirname, '..', 'worker', 'items.mjs')).href);
   const ids = Object.keys(ITEMS);
-  ok('items: 60 prompts, none carries a model answer', ids.length === 60 && ids.every(i => !('model' in ITEMS[i])));
+  ok('items: 92 prompts, none carries a model answer', ids.length === 92 && ids.every(i => !('model' in ITEMS[i])));
   const mk = (rem) => { const L = kv(); L.m.set('lic:' + sha('KITCODE123'), JSON.stringify({ remaining: rem })); return { LICENSES: L, ANTHROPIC_API_KEY: 'k', DAILY_CAP: '3' }; };
   const body = (o) => Object.assign({ itemId: 'en_sim_cp1_01', exam: 'celpip', text: words(80), license: 'kit-code-123', uiLang: 'es' }, o || {});
 

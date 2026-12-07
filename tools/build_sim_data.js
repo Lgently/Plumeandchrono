@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const src = path.resolve(process.argv[2] || '/mnt/project-files/simulacro-escritura');
 const KEEP = ['id', 'exam', 'task', 'kind', 'tone', 'topic', 'minutes', 'minWords', 'maxWords', 'situation', 'task_line', 'options', 'points', 'wordsLine', 'extraLine', 'opening', 'model'];
 const items = [];
-for (const f of ['tanda1', 'tanda2', 'tanda3']) for (const it of JSON.parse(fs.readFileSync(path.join(src, f + '.json'), 'utf8'))) {
+for (const f of ['tanda1', 'tanda2', 'tanda3', 'tanda4']) for (const it of JSON.parse(fs.readFileSync(path.join(src, f + '.json'), 'utf8'))) {
   const o = {}; for (const k of KEEP) if (it[k] !== undefined && it[k] !== null) o[k] = it[k];
   items.push(o);
 }
