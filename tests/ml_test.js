@@ -13,7 +13,7 @@ let url, srv;
   const b = await chromium.launch();
   const open = async (pl, lang = 'en', w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
+    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_reading_preview', '1'); localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /\[P&C\]/.test(m.text())) p.errs.push(m.text()); });
     await p.goto(url); await p.waitForTimeout(350); p.ctx = ctx; return p;
   };
@@ -21,7 +21,7 @@ let url, srv;
   //            163 px at 601/800 px (visible "Practice" label, tighter chips), 165 px at 1280 px ----------
   for (const pl of ['fr', 'en', 'es']) for (const lang of ['en', 'es']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600, reducedMotion: 'reduce' });
-    await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
+    await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_reading_preview', '1'); localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
     const q = await ctx.newPage(); await q.goto(url); await q.waitForTimeout(350);
     const got = await q.evaluate(() => Math.round(document.querySelector('header.masthead').getBoundingClientRect().height));
     ok(`header ${w} px ${pl}/ui-${lang} = ${h} px`, got === h, got);

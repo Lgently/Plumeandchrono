@@ -58,6 +58,14 @@ const serve = require('./serve');
     ok('ranking off: Sprint results open without the ranking block', await p.evaluate(() => !document.getElementById('resultsView').hidden && !document.getElementById('rvBoard')));
     ok('ranking off: Board.open() does nothing', await p.evaluate(() => { Board.open(); return document.getElementById('boardSheet').hidden; }));
   }
+  // Reading switch (SITE.reading in js/config.js): while it is off, no tab, no panel, no button and no rotation step leads to Reading.
+  if (!(await p.evaluate(() => SITE.reading || READING_ON))) {
+    ok('reading off: tab hidden', await p.evaluate(() => getComputedStyle(document.getElementById('tab3')).display === 'none'));
+    ok('reading off: panel hidden', await p.evaluate(() => getComputedStyle(document.getElementById('mod3')).display === 'none'));
+    ok('reading off: results screen has no Reading button', await p.evaluate(() => !document.querySelector('#resultsView [data-go="3"]')));
+    ok('reading off: next mode after Written Expression is the Sprint', await p.evaluate(() => Results.goMode(1) === 2 && Results.goMode(2) === 1));
+    ok('reading off: showMod(3) does nothing', await p.evaluate(() => { const c = currentMod; showMod(3); return currentMod === c && document.getElementById('mod3').hidden; }));
+  }
   // Tone of the Written Expression prompts (bank field `tone`, A1/A2): valid values everywhere it is set, every A1/A2 prompt has one,
   // and the chip next to the level shows it in the interface language.
   const toneBad = await p.evaluate(() => ['fr', 'en', 'es'].flatMap(l => ((PC_BANK.langs[l] || {}).improv || []).filter(x => (x.tone !== undefined && ['neutral', 'formal', 'informal'].indexOf(x.tone) === -1) || ((x.level === 'A1' || x.level === 'A2') && !x.tone)).map(x => x.id)));

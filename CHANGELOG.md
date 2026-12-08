@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+
+## Sin publicar · Modo Lectura oculto (rama claude/project-thread-qlq47n)
+- Seba 2026-12-08: el proyecto se enfoca en escritura. El modo III (Speed Reading) queda oculto: sin pestaña, sin panel, sin botón en resultados y fuera de la rotación «¿seguimos?». Código y bancos de lectura intactos.
+- Reactivar: `reading: true` en `SITE` (`js/config.js`). Vista previa sin publicar: `localStorage.pc_reading_preview = '1'`.
+- Archivos: `js/config.js` (SITE.reading, READING_ON), `js/boot.js`, `js/results.js`, `js/i18n.js` (wIntro sin «lectura»), `index.html` (descripción), `tests/structure_test.js` (+5), `tests/ml_test.js` y `tests/i18n_test.js` (activan la vista previa).
+- Falta al publicar: subir `?v=` y actualizar el mapa visual.
+
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
 - Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
 - Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.

@@ -53,6 +53,7 @@ $('copyMail').addEventListener('click', () => {
 
 /* =================== TABS =================== */
 function showMod(n) {
+  if (n === 3 && !READING_ON) return;                                  // Reading is switched off (SITE.reading)
   const leaving = Modules[currentMod];
   if (n === currentMod) { if (Results.visible()) { Results.hide(); safe(() => leaving.mount()); } return; }   // tapping the open tab on a results screen returns to the exercise
   Results.hide();
@@ -79,6 +80,7 @@ quiet(() => $('lvlSelect').addEventListener('change', (e) => pickLevel(e.target.
 /* =================== BOOT =================== */
 quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = PL; }));   // practice-language texts in index.html
 quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACTICE.srcAria); });
+quiet(() => { if (!READING_ON) { $('tab3').hidden = true; $('mod3').hidden = true; } });   // Reading hidden: no tab, no panel
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
 safe(() => Feedback.init());
 Levels.paint();

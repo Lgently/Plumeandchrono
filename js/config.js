@@ -12,9 +12,12 @@ const SITE = {
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
   ranking: false,       // Seba 2026-12-02: ranking hidden for now (header button and the Sprint results block). true shows it again; scores keep being saved on the device meanwhile.
+  reading: false,       // Seba 2026-12-08: modo Lectura (Speed Reading) oculto, el proyecto se enfoca en escritura. true lo vuelve a mostrar; el codigo y los bancos de lectura siguen intactos. Vista previa: localStorage pc_reading_preview=1.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
   feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.
 };
+/* Reading mode on/off in one place: SITE.reading, or the preview switch for tests/Seba. */
+const READING_ON = (() => { try { return !!SITE.reading || localStorage.getItem('pc_reading_preview') === '1'; } catch (e) { return !!SITE.reading; } })();
 /* Supabase schema (run once in the SQL editor), then add a row-level policy that allows insert/select to anon
    and CHECK constraints so the server also rejects cheats:
      create table scores (id uuid primary key default gen_random_uuid(), week_id text not null, nick text not null,

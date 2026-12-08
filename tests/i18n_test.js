@@ -43,7 +43,7 @@ const leaks = (ui) => {
   const br = await chromium.launch();
   const open = async (ui, pl, w = 1024) => {
     const ctx = await br.newContext({ viewport: { width: w, height: 1000 } });
-    await ctx.addInitScript(([ui, pl]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
+    await ctx.addInitScript(([ui, pl]) => { localStorage.setItem('pc_reading_preview', '1'); if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(300); p.ctx = ctx; return p;
   };
