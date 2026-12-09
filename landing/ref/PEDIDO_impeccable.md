@@ -2,6 +2,12 @@
 
 Repo Lgently/Plumeandchrono, rama `claude/project-thread-2dgw8r`, carpeta `landing/`. Solo la landing. No toques la app, `privacy.html`, `terms.html` ni nada fuera de `landing/`. No subas ni publiques; mostrame capturas a 412 y 1024 px y esperá mi OK.
 
+## PASO 0 (obligatorio, antes de proponer nada)
+Abrí y MIRÁ estas dos imágenes (leelas con la herramienta de lectura de imágenes, o pedime que las arrastre al chat) y describí en 3 líneas qué ves en cada una:
+1. `landing/ref/layout-referencia.jpg`: el layout de referencia. Es la base de la estructura de la landing, no solo del hero: hero grande con imagen de fondo y titular centrado con dos botones, luego fila de tres bloques con icono, título corto y botón, luego una sección con mockups y una sección de dos columnas. Aplicá esa estructura a la landing, con los textos y la paleta en grises de Plume.
+2. `landing/ref/teclado-hero.webp`: la imagen del hero.
+Si no podés abrirlas, avisame y pará; no propongas sin haberlas visto.
+
 ## Hero (lo que hay que hacer)
 - Layout de referencia: `landing/ref/layout-referencia.jpg`. De ahí tomá SOLO la estructura (hero grande con imagen de fondo y titular centrado, botones debajo, tres bloques con iconos, etc.). Nada de sus colores ni sus objetos.
 - Imagen del hero: `landing/ref/teclado-hero.webp` (teclado generado por mí, sin teclado numérico, con letras). Usala tal cual, en tonos grises; no la redibujes ni la alteres. Hoy el hero tiene un teclado SVG provisorio (`.hero-img.kb`): reemplazalo por esta foto.
