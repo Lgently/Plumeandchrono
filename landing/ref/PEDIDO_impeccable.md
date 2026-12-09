@@ -15,6 +15,19 @@ Si no podés abrirlas, avisame y pará; no propongas sin haberlas visto.
 - Enter es el enlace real a la app (`../`): botón accesible por teclado y lectores de pantalla, con clic/toque en la tecla de la foto y también con la tecla Enter del teclado real. Guardia: el atajo solo funciona con el hero visible y el foco fuera de formularios, botones y enlaces. Texto debajo del gancho: «Press Enter to continue» (táctil: «Tap Enter to continue»).
 - El texto completo del titular queda en el HTML (SEO y lectores de pantalla); la animación solo muestra e ilumina.
 
+## ANIMACION DEL HERO: criterios de aceptacion (hay que cumplirlos TODOS)
+Ya existe una implementacion provisoria en `landing/index.html` (script al final y estilos `.kb`, `.k.on`, `.enter`, `.hint` en `landing/landing.css`). Usala como punto de partida, reemplazando el teclado SVG por la foto, y verificala en el navegador. No alcanza con maquetar: la animacion tiene que FUNCIONAR.
+1. Al cargar la pagina en escritorio (>600 px, sin reducir movimiento): primero aparece «Plume & Chrono» (fade); luego el gancho «Write with rhythm. Improvise with ease.» se ESCRIBE letra por letra en pantalla.
+2. A cada letra escrita, la tecla correspondiente de la foto se ILUMINA un instante (unos 250 ms) y vuelve a su estado. Espacio ilumina la barra espaciadora; el punto, la tecla del punto. Las letras de la foto quedan visibles.
+3. Duracion total de la escritura: 4 a 5 segundos (unos 95-110 ms por caracter).
+4. Al terminar, la tecla Enter queda DESTACADA con un brillo suave y lento (no parpadeo) y con una etiqueta «Go ->» o similar.
+5. Enter es un enlace real a la app (`../`): se activa con clic/toque sobre la tecla de la foto, con foco de teclado (Tab) y tambien con la tecla Enter del teclado real. Guardia: el atajo solo actua si el hero esta visible y el foco no esta en un formulario, boton o enlace.
+6. Debajo del gancho dice «Press Enter to continue» (en pantallas tactiles: «Tap Enter to continue»).
+7. Cero `@keyframes`: solo JavaScript + transiciones CSS.
+8. Con `prefers-reduced-motion: reduce` y en celular (<=600 px): NO hay animacion; gancho completo visible, teclas sin parpadeo, Enter destacado y clicable.
+9. El texto completo del titular esta siempre en el HTML (SEO y lectores de pantalla); `aria-label` del h1 con el texto completo; los caracteres animados con `aria-hidden`.
+10. Verificacion obligatoria antes de decir que esta listo: abrir la pagina en el navegador, sacar capturas a 2 s (a mitad de la escritura, con teclas iluminadas) y al final (Enter destacado), y confirmar que Enter navega a `../`. Mostrame las capturas.
+
 ## Restricciones fijas
 - Estilo calmo tipo Kindle. Paleta en grises: papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC. Sin azul; botón principal negro.
 - Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
