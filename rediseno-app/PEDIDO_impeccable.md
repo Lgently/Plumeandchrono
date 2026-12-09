@@ -8,9 +8,12 @@ Mirá `landing/ref/layout-referencia.jpg` y `landing/ref/teclado-hero.webp` y de
 ## Qué se pule
 Estética de la landing aplicada a la app: papel liso tipo Kindle, grises, tipografía Lora (títulos) + Inter (texto), mucho aire, bordes finos, botón principal negro. Estructura tomada de la referencia: bloques limpios, jerarquía clara, un solo foco por pantalla.
 
+## Prioridad (pedido de Seba 2026-12-09)
+La interfaz de los EJERCICIOS (práctica: Sprint y Expresión escrita) debe verse más sofisticada, manteniendo siempre la calma estilo Kindle. La web de referencia (`layout-referencia.jpg`) va en la dirección buscada. Sofisticación = jerarquía, tipografía, proporciones, espacio y detalles finos; NO más decoración ni más color.
+
 ## Alcance por pantalla (ver también README.md)
 1. Encabezado + pestañas I / II / III + selector de nivel y de idioma.
-2. Módulo I, Sprint de tipeo (texto a copiar, barra de acentos, campo, cifras, chips de error).
+2. PRÁCTICA (prioridad): `maquetas.html` sección «Practica». Modo foco: consigna como página de libro, campo grande con márgenes de lectura, reloj y progreso discretos arriba, contador de palabras y ayudas (conectores, pistas) en un panel lateral/plegable, controles agrupados. Módulo I, Sprint de tipeo (texto a copiar, barra de acentos, campo, cifras, chips de error).
 3. Módulo II, Expresión escrita (consigna, campo, cronómetro, devolución).
 4. Módulo III, Lectura (sigue en el código; se pule igual, sin decidir si se oculta).
 5. Resultados.
