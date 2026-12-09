@@ -1,0 +1,22 @@
+# Pedido para Impeccable: pulir el hero de la landing de Plume & Chrono
+
+Repo Lgently/Plumeandchrono, rama `claude/project-thread-2dgw8r`, carpeta `landing/`. Solo la landing. No toques la app, `privacy.html`, `terms.html` ni nada fuera de `landing/`. No subas ni publiques; mostrame capturas a 412 y 1024 px y esperá mi OK.
+
+## Hero (lo que hay que hacer)
+- Layout de referencia: `landing/ref/layout-referencia.jpg`. De ahí tomá SOLO la estructura (hero grande con imagen de fondo y titular centrado, botones debajo, tres bloques con iconos, etc.). Nada de sus colores ni sus objetos.
+- Imagen del hero: `landing/ref/teclado-hero.webp` (teclado generado por mí, sin teclado numérico, con letras). Usala tal cual, en tonos grises; no la redibujes ni la alteres. Hoy el hero tiene un teclado SVG provisorio (`.hero-img.kb`): reemplazalo por esta foto.
+- Idea: la frase gancho «Write with rhythm. Improvise with ease.» se escribe en pantalla y las teclas correspondientes de la foto se iluminan a medida que se escribe (superpuestas en código, con coordenadas medidas sobre la foto). Al final se destaca Enter con un brillo suave.
+- Enter es el enlace real a la app (`../`): botón accesible por teclado y lectores de pantalla, con clic/toque en la tecla de la foto y también con la tecla Enter del teclado real. Guardia: el atajo solo funciona con el hero visible y el foco fuera de formularios, botones y enlaces. Texto debajo del gancho: «Press Enter to continue» (táctil: «Tap Enter to continue»).
+- El texto completo del titular queda en el HTML (SEO y lectores de pantalla); la animación solo muestra e ilumina.
+
+## Restricciones fijas
+- Estilo calmo tipo Kindle. Paleta en grises: papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC. Sin azul; botón principal negro.
+- Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
+- Contraste mínimo 4,5:1; un solo H1; objetivos táctiles >= 24 px; foco visible.
+- No prometer puntaje ni IA como algo activo. Sin contenido de lectura. Sin botón de compra. Sin fotos de stock.
+- Botón «Notify me» al formulario de Tally (ya conectado): no lo toques.
+- Que no parezca una web hecha por IA: identidad propia, atención al detalle, sin decoración innecesaria.
+
+## Forma de trabajo
+1. Leé `landing/` y proponé el cambio en una página. Esperá mi OK antes de editar.
+2. Con mi OK, implementá, corré una verificación de contraste y mostrame capturas.
