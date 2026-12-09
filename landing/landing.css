@@ -43,3 +43,9 @@ section{padding-top:24px;padding-bottom:32px}
 .art{width:100%;height:auto;display:block}.art-box{background:var(--wash);border-bottom:1px solid var(--pencil);padding:18px}.hero-img .art{max-width:480px;margin:0 auto}@media(max-width:600px){.name{font-size:1.65rem}.mark{width:44px;height:44px}}
 .rv-on .rv{opacity:0;transition:opacity .6s ease}.rv-on .rv.rv-in{opacity:1}
 .card-soft .card-b p{color:var(--ink)}
+.kb .art{max-width:600px;margin:0 auto}
+.enter{cursor:pointer;outline:none}
+.enter .halo{opacity:0;transition:opacity 1.4s ease}
+.enter.lit .halo{opacity:.35}
+.enter:hover .halo,.enter:focus-visible .halo{opacity:.5}
+.enter:focus-visible .key{stroke:#6B6A65;stroke-width:4}
