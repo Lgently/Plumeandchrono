@@ -34,7 +34,7 @@ Ya existe una implementacion provisoria en `landing/index.html` (script al final
 13. Color y pulso de la mascara de Enter: relleno con un gris de la paleta (`#6B6A65` o `#1E1E1C`) cuya opacidad varia suavemente entre 0,6 y 1, con un pulso lento de unos 2 segundos, hecho con JavaScript + transicion CSS (sin `@keyframes`), sin parpadeo brusco. La mascara copia la forma de la tecla (criterio 11). Con `prefers-reduced-motion: reduce` queda fija en el gris de reposo, sin pulso. Mostrar la captura (estado encendido y estado de reposo).
 
 ## Restricciones fijas
-- Estilo calmo tipo Kindle. Paleta en grises: papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC. Sin azul; botón principal negro.
+- Estilo calmo tipo Kindle. Paleta (fijada por mí): grises y negros con efecto tinta (papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC) y resaltes en **azul tinta apagado #3B4A63**, nunca azul intenso. Botón principal negro. Usá #3B4A63 solo para resaltes puntuales (enlaces, brillo de teclas, detalles).
 - Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
 - Contraste mínimo 4,5:1; un solo H1; objetivos táctiles >= 24 px; foco visible.
 - No prometer puntaje ni IA como algo activo. Sin contenido de lectura. Sin botón de compra. Sin fotos de stock.
