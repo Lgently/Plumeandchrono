@@ -31,6 +31,8 @@ Ya existe una implementacion provisoria en `landing/index.html` (script al final
 11. Destaque de Enter con la FORMA REAL de la tecla: en la foto (1344x756 px) Enter es una tecla en L (parte superior ancha y parte inferior angosta). Nada de rectangulos. Usar un trazo/mascara SVG que siga esa silueta, con relleno suave y borde con desenfoque (por ejemplo `filter: blur` o `feGaussianBlur`), recortado a esa forma. Punto de partida medido a ojo sobre la foto (hay que afinarlo sobre la imagen real): `M1224 313 H1292 V468 H1252 V383 H1215 Z`, con esquinas redondeadas. El mismo contorno es el area clicable del enlace.
 12. Mostrar la captura a mitad de la animacion y la del final, con la mascara de Enter bien ajustada a la tecla, antes de dar por listo.
 
+13. Color y pulso de la mascara de Enter: relleno con un gris de la paleta (`#6B6A65` o `#1E1E1C`) cuya opacidad varia suavemente entre 0,6 y 1, con un pulso lento de unos 2 segundos, hecho con JavaScript + transicion CSS (sin `@keyframes`), sin parpadeo brusco. La mascara copia la forma de la tecla (criterio 11). Con `prefers-reduced-motion: reduce` queda fija en el gris de reposo, sin pulso. Mostrar la captura (estado encendido y estado de reposo).
+
 ## Restricciones fijas
 - Estilo calmo tipo Kindle. Paleta en grises: papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC. Sin azul; botón principal negro.
 - Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
