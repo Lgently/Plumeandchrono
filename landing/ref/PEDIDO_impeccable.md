@@ -38,7 +38,7 @@ Ya existe una implementacion provisoria en `landing/index.html` (script al final
 - Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
 - Contraste mínimo 4,5:1; un solo H1; objetivos táctiles >= 24 px; foco visible.
 - No prometer puntaje ni IA como algo activo. Sin contenido de lectura. Sin botón de compra. Sin fotos de stock.
-- Botón «Notify me» al formulario de Tally (ya conectado): no lo toques.
+- Listas de espera: hay DOS botones «Notify me», uno por producto, cada uno con su formulario de Tally. En el hero, los dos cuadernos son el acceso: cuaderno «Exam Prep» -> `https://tally.so/r/kbyr2J`; cuaderno «Training Kit» -> **URL PENDIENTE** (Seba la pasa; hasta entonces dejalo como `href="#"` marcado con un comentario y desactivado, sin inventar enlaces). Abajo, en el bloque de lista de espera, un botón por producto con los mismos enlaces. No toques el botón «Notify me» que ya existe hasta que yo lo confirme.
 - Que no parezca una web hecha por IA: identidad propia, atención al detalle, sin decoración innecesaria.
 
 ## Forma de trabajo
