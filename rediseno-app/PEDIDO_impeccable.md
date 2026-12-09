@@ -21,11 +21,11 @@ La interfaz de los EJERCICIOS (práctica: Sprint y Expresión escrita) debe vers
 Fuera de alcance: lógica, textos, i18n, banco de ejercicios, simulacro (se pule después).
 
 ## Criterios visuales
-- Paleta de grises: papel #F5F4F0, tarjeta #FBFAF7, trazo #E4E2DC, tinta #1E1E1C, gris medio #6B6A65. PALETA DE LA APP SIN DECIDIR: hoy usa pergamino #F4F1EA, azul #1E40AF y lacre #B45309 (tiempo crítico). Seba decide si converge a grises o conserva un acento; entregá la muestra en grises y marcá dónde iría un acento (tiempo crítico, errores, foco).
+- PALETA DECIDIDA POR SEBA (2026-12-09): grises y negros con efecto tinta, resaltes en azul tinta APAGADO, nunca intenso. Base: papel #F5F4F0, tarjeta #FBFAF7, trazo #E4E2DC, tinta #1E1E1C, gris medio #6B6A65. Acento propuesto: azul tinta #3B4A63 con fondo suave #E3E6EC (contraste 8:1 sobre papel); Impeccable puede afinar el tono sin hacerlo más saturado. Acento solo en resaltes, foco, pestaña activa, barra de tiempo y cifra clave. Tiempo crítico y errores no van en rojo ni lacre: tinta oscura + texto/icono.
 - Cero `@keyframes`: solo transiciones CSS. Con `prefers-reduced-motion` todo estático.
 - Contraste mínimo 4,5:1; objetivos táctiles >= 44 px en la app; foco visible; un solo H1 por pantalla.
 - Encabezado en celular no mayor a 135 px (601+ hasta 165 px). Textos del banco y de la UI no se cambian.
-- Sin azul por defecto, sin decoración innecesaria, sin fotos de stock; que no parezca hecho por IA.
+- Sin azul intenso, sin decoración innecesaria, sin fotos de stock; que no parezca hecho por IA.
 - Inglés solo ASCII + ’; sin comillas curvas.
 
 ## Cómo se adapta después a la app real (solo con OK de Seba)
