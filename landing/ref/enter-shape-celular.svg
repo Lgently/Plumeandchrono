@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Silueta de la tecla Enter (en L) medida sobre hero-celular.jpeg.
+     Mismo sistema de coordenadas que esa imagen: viewBox 0 0 756 1344 (px de la foto).
+     Superponer con el mismo tamano y posicion que la foto. El mismo path es el area clicable. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 756 1344" width="756" height="1344">
+  <path id="enter-shape-celular" d="M526 793.75 H541.3 Q543.3 793.75 543.3 795.75 V833 Q543.3 835 541.3 835 H531.6 Q529.6 835 529.6 833 V813 H525.8 Q523.75 813 523.75 811 V795.75 Q523.75 793.75 526 793.75 Z" fill="#6B6A65" fill-opacity="0.7"/>
+</svg>
