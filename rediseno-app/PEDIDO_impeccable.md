@@ -1,0 +1,35 @@
+# Pedido para Impeccable: rediseño visual de la app (muestra aparte)
+
+Repo Lgently/Plumeandchrono, rama `claude/rediseno-app`, carpeta `rediseno-app/`. Esto es una MUESTRA: no toques `js/`, `index.html`, `style.css`, `landing/` ni nada de producción. No subas ni publiques; mostrá capturas a 412 y 1024 px y esperá el OK de Seba.
+
+## PASO 0 (obligatorio)
+Mirá `landing/ref/layout-referencia.jpg` y `landing/ref/teclado-hero.webp` y describí en 3 líneas qué ves. Si no podés abrirlas, pará y avisá. Mirá también `rediseno-app/maquetas.html` (punto de partida en grises).
+
+## Qué se pule
+Estética de la landing aplicada a la app: papel liso tipo Kindle, grises, tipografía Lora (títulos) + Inter (texto), mucho aire, bordes finos, botón principal negro. Estructura tomada de la referencia: bloques limpios, jerarquía clara, un solo foco por pantalla.
+
+## Alcance por pantalla (ver también README.md)
+1. Encabezado + pestañas I / II / III + selector de nivel y de idioma.
+2. Módulo I, Sprint de tipeo (texto a copiar, barra de acentos, campo, cifras, chips de error).
+3. Módulo II, Expresión escrita (consigna, campo, cronómetro, devolución).
+4. Módulo III, Lectura (sigue en el código; se pule igual, sin decidir si se oculta).
+5. Resultados.
+6. Ranking (hoy oculto), tarjeta del kit y feedback.
+Fuera de alcance: lógica, textos, i18n, banco de ejercicios, simulacro (se pule después).
+
+## Criterios visuales
+- Paleta de grises: papel #F5F4F0, tarjeta #FBFAF7, trazo #E4E2DC, tinta #1E1E1C, gris medio #6B6A65. PALETA DE LA APP SIN DECIDIR: hoy usa pergamino #F4F1EA, azul #1E40AF y lacre #B45309 (tiempo crítico). Seba decide si converge a grises o conserva un acento; entregá la muestra en grises y marcá dónde iría un acento (tiempo crítico, errores, foco).
+- Cero `@keyframes`: solo transiciones CSS. Con `prefers-reduced-motion` todo estático.
+- Contraste mínimo 4,5:1; objetivos táctiles >= 44 px en la app; foco visible; un solo H1 por pantalla.
+- Encabezado en celular no mayor a 135 px (601+ hasta 165 px). Textos del banco y de la UI no se cambian.
+- Sin azul por defecto, sin decoración innecesaria, sin fotos de stock; que no parezca hecho por IA.
+- Inglés solo ASCII + ’; sin comillas curvas.
+
+## Cómo se adapta después a la app real (solo con OK de Seba)
+1. Seba aprueba primero la muestra de la landing y luego la de la app.
+2. `rediseno.css` define variables con los mismos nombres que `style.css` (`--paper`, `--card`, `--pencil`, `--ink`, `--ink-soft`, `--quill`, `--seal`, `--serif`, `--sans`). Se reemplazan valores en `:root` de `style.css` y se ajustan reglas de componentes una por una.
+3. Rama nueva desde main, versión mayor que la publicada, entrada en CHANGELOG.md, `node tests/run_all.js` en verde, prueba en tablet y OK de Seba antes de fusionar. Actualizar el mapa visual.
+
+## Forma de trabajo
+1. Leé `rediseno-app/` y proponé cambios en una página. Esperá el OK antes de editar.
+2. Con el OK, implementá solo en `rediseno-app/`, verificá contraste y mostrá capturas.
