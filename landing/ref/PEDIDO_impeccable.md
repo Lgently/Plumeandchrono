@@ -28,6 +28,9 @@ Ya existe una implementacion provisoria en `landing/index.html` (script al final
 9. El texto completo del titular esta siempre en el HTML (SEO y lectores de pantalla); `aria-label` del h1 con el texto completo; los caracteres animados con `aria-hidden`.
 10. Verificacion obligatoria antes de decir que esta listo: abrir la pagina en el navegador, sacar capturas a 2 s (a mitad de la escritura, con teclas iluminadas) y al final (Enter destacado), y confirmar que Enter navega a `../`. Mostrame las capturas.
 
+11. Destaque de Enter con la FORMA REAL de la tecla: en la foto (1344x756 px) Enter es una tecla en L (parte superior ancha y parte inferior angosta). Nada de rectangulos. Usar un trazo/mascara SVG que siga esa silueta, con relleno suave y borde con desenfoque (por ejemplo `filter: blur` o `feGaussianBlur`), recortado a esa forma. Punto de partida medido a ojo sobre la foto (hay que afinarlo sobre la imagen real): `M1224 313 H1292 V468 H1252 V383 H1215 Z`, con esquinas redondeadas. El mismo contorno es el area clicable del enlace.
+12. Mostrar la captura a mitad de la animacion y la del final, con la mascara de Enter bien ajustada a la tecla, antes de dar por listo.
+
 ## Restricciones fijas
 - Estilo calmo tipo Kindle. Paleta en grises: papel #F5F4F0, tinta #1E1E1C, gris medio #6B6A65, gris claro #E4E2DC. Sin azul; botón principal negro.
 - Cero `@keyframes`: animar con JavaScript + transiciones CSS. En celular (<=600 px) y con «reducir movimiento»: todo estático, gancho completo y Enter destacado.
