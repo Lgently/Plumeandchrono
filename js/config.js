@@ -12,6 +12,7 @@ const SITE = {
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
   ranking: false,       // Seba 2026-12-02: ranking hidden for now (header button and the Sprint results block). true shows it again; scores keep being saved on the device meanwhile.
+  reading: false,       // Seba 2026-12-10: Speed Reading (mode III) hidden for now; the project focuses on writing. true shows it again. Preview without publishing: localStorage pc_reading = 1.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
   feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.
 };

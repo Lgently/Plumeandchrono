@@ -13,7 +13,7 @@ let url, srv;
   const b = await chromium.launch();
   const open = async (pl, lang = 'en', w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
+    await ctx.addInitScript(([pl, lang]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_reading', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); if (pl) localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, lang]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'warning' && /\[P&C\]/.test(m.text())) p.errs.push(m.text()); });
     await p.goto(url); await p.waitForTimeout(350); p.ctx = ctx; return p;
   };
@@ -29,10 +29,17 @@ let url, srv;
       return { sel: getComputedStyle(sel).display !== 'none', chips: getComputedStyle(chips).display !== 'none', sw: document.documentElement.scrollWidth, tag: getComputedStyle(document.querySelector('.brand-tag')).display !== 'none' }; });
     ok(`levels at ${w} px: ${w <= 600 ? 'list' : 'chips'}, tagline ${w <= 600 ? 'hidden' : 'shown'}, no side scroll (${pl}/ui-${lang})`,
       (w <= 600 ? lay.sel && !lay.chips && !lay.tag : !lay.sel && lay.chips && lay.tag) && lay.sw <= w, JSON.stringify(lay));
-    const tabs = await q.evaluate(() => [...document.querySelectorAll('.tab')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
+    const tabs = await q.evaluate(() => [...document.querySelectorAll('.tab:not([hidden])')].map(t => { const r = t.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.height)]; }));
     ok(`tabs at ${w} px: same top and height, one line (${pl}/ui-${lang})`, tabs.every(x => x[0] === tabs[0][0] && x[1] === tabs[0][1]) && tabs[0][1] <= 46, JSON.stringify(tabs));
     await ctx.close();
   }
+  // ---------- Speed Reading hidden by default (SITE.reading = false), preview with pc_reading = 1 ----------
+  { const ctx = await b.newContext({ viewport: { width: 1024, height: 900 } }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); });
+    const q = await ctx.newPage(); await q.goto(url); await q.waitForTimeout(350);
+    ok('Speed Reading hidden: no tab III, mode not reachable', await q.evaluate(() => { showMod(3); return document.getElementById('tab3').hidden && document.getElementById('mod3').hidden && currentMod === 1; }));
+    await q.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); }); await q.waitForTimeout(400);
+    ok('Speed Reading hidden: results offer only Written Expression and next mode is Written Expression', await q.evaluate(() => [...document.querySelectorAll('#resultsView [data-go]')].map(b => b.dataset.go).join() === '2' && Results.goMode(2) === 1 && Results.goMode(1) === 2));
+    await ctx.close(); }
   // ---------- default (v=20261120p): en for a new visitor, stored as pc_plang on the first load ----------
   let p = await open(null);
   ok('default practice = en', await p.evaluate(() => PC_BANK.active === 'en' && JSON.parse(localStorage.getItem('pc_plang')) === 'en'));
