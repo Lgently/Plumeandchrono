@@ -141,7 +141,7 @@ const Results = {
         <div class="flex flex-wrap items-center gap-3">${cta}</div>
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
-    const others = [1, 2, 3].filter(m => m !== n);
+    const others = [1, 2, 3].filter(m => m !== n && (m !== 3 || READING_ON));
     view.innerHTML = `<div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
       <button type="button" class="rv-close" id="rvClose" aria-label="${esc(t('close'))}" title="${esc(t('close'))}"><span aria-hidden="true">×</span></button>
       <div class="eyebrow">${esc(t('rvEyebrow'))}${p.level ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(p.level))}</span>` : ''}</div>
@@ -171,7 +171,7 @@ const Results = {
   /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Written Expression → Reading → Sprint,
      same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
      (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
-  goMode(n) { return n % 3 + 1; },
+  goMode(n) { const m = n % 3 + 1; return m === 3 && !READING_ON ? 1 : m; },
   goBox(n, c, kitReady) {
     if (c.stage === 'ask') {
       const m = Results.goMode(n), lv = LEVELS.indexOf(Levels.cur) !== -1 ? ` · ${esc(Levels.full(Levels.cur))}` : '';

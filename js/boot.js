@@ -52,7 +52,9 @@ $('copyMail').addEventListener('click', () => {
 });
 
 /* =================== TABS =================== */
+const READING_ON = SITE.reading === true || (() => { try { return localStorage.getItem('pc_reading') === '1'; } catch (e) { return false; } })();   // SITE.reading (js/config.js)
 function showMod(n) {
+  if (n === 3 && !READING_ON) return;
   const leaving = Modules[currentMod];
   if (n === currentMod) { if (Results.visible()) { Results.hide(); safe(() => leaving.mount()); } return; }   // tapping the open tab on a results screen returns to the exercise
   Results.hide();
@@ -79,6 +81,7 @@ quiet(() => $('lvlSelect').addEventListener('change', (e) => pickLevel(e.target.
 /* =================== BOOT =================== */
 quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = PL; }));   // practice-language texts in index.html
 quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACTICE.srcAria); });
+quiet(() => { $('tab3').hidden = !READING_ON; });   // Speed Reading off: no tab, no way to reach it
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
 safe(() => Feedback.init());
 Levels.paint();
