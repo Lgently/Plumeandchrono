@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-// Browser test for the interface languages (EN · ES · FR), independent of the practice language (FR · EN · ES).
+// Browser test for the interface text (English only since 2026-12-10; the ES / FR dictionaries and their parity checks were removed).
 // Run from the repository root:
 //   node tests/i18n_test.js            (tests the site in the repository root)
 //   node tests/i18n_test.js <folder>   (tests another copy of the 5 files)
@@ -21,24 +21,15 @@ const flat = (o, p = '') => Object.keys(o).reduce((r, k) => {
   if (v && typeof v === 'object' && !Array.isArray(v)) Object.assign(r, flat(v, p + k + '.')); else r[p + k] = v;
   return r;
 }, {});
-const D = { en: flat(I18N.en), es: flat(I18N.es), fr: flat(I18N.fr) };
+const D = { en: flat(I18N.en) };
 const strings = (l) => Object.values(D[l]).flatMap(v => Array.isArray(v) ? v : [v]).filter(v => typeof v === 'string');
 // Strings of one interface that must never show up in another (long enough to be meaningful, not shared by both)
 const leaks = (ui) => {
   const mine = new Set(strings(ui));
-  return ['en', 'es', 'fr'].filter(l => l !== ui).flatMap(l => strings(l)).filter(s => s.length >= 8 && !mine.has(s));
+  return Object.keys(D).filter(l => l !== ui).flatMap(l => strings(l)).filter(s => s.length >= 8 && !mine.has(s));
 };
 
 (async () => {
-  // ---------- dictionaries ----------
-  for (const l of ['es', 'fr']) {
-    const miss = Object.keys(D.en).filter(k => !(k in D[l])), extra = Object.keys(D[l]).filter(k => !(k in D.en));
-    ok(`${l} dictionary has every key of en`, !miss.length && !extra.length, JSON.stringify({ miss, extra }));
-    const kind = Object.keys(D.en).filter(k => typeof D.en[k] !== typeof D[l][k] || Array.isArray(D.en[k]) !== Array.isArray(D[l][k]) ||
-      (Array.isArray(D.en[k]) && D.en[k].length !== D[l][k].length) || (typeof D.en[k] === 'function' && D.en[k].length !== D[l][k].length));
-    ok(`${l} dictionary has the same value types`, !kind.length, kind.join(','));
-  }
-
   srv = await serve(dir); url = srv.url;
   const br = await chromium.launch();
   const open = async (ui, pl, w = 1024) => {
@@ -67,14 +58,13 @@ const leaks = (ui) => {
   };
   const shot = async (p, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, name + '.png'), fullPage: true }); } };
 
-  const COMBOS = [['fr', 'fr'], ['fr', 'en'], ['fr', 'es'], ['en', 'fr'], ['es', 'fr']];
+  const COMBOS = [['en', 'en']];
   for (const [ui, pl] of COMBOS) {
-    const tag = `ui ${ui} + practice ${pl}`, first = ui === 'fr' && pl === 'fr';
+    const tag = `ui ${ui} + practice ${pl}`, first = true;
     // ---------- home + Sprint ----------
     let p = await open(ui, pl);
     ok(`${tag}: html lang is the interface language`, await p.evaluate(() => document.documentElement.lang) === ui);
-    ok(`${tag}: interface button pressed`, await p.evaluate((ui) => document.querySelector(`#langGroup [data-lang=${ui}]`).getAttribute('aria-pressed') === 'true', ui));
-    ok(`${tag}: practice language active`, await p.evaluate((pl) => PC_BANK.active === pl && document.querySelector(`[data-pcode=${pl}]`).getAttribute('aria-pressed') === 'true', pl));
+    ok(`${tag}: practice language active`, await p.evaluate((pl) => PC_BANK.active === pl, pl));
     await check(p, ui, `${tag} Sprint`); if (first) await shot(p, '1-sprint');
     await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
     await p.waitForTimeout(300);
@@ -119,32 +109,9 @@ const leaks = (ui) => {
     await p.ctx.close();
   }
 
-  // ---------- persistence and independence ----------
-  {
-    const p = await open('en', 'es');
-    await p.click('#langFR'); await p.waitForTimeout(250);
-    ok('switching to FR changes the interface', await p.evaluate(() => document.documentElement.lang === 'fr' && document.getElementById('tab1').textContent.includes('Sprint de frappe')));
-    ok('switching the interface keeps the practice language', await p.evaluate(() => PC_BANK.active === 'es' && JSON.parse(localStorage.getItem('pc_plang')) === 'es'));
-    await p.reload(); await p.waitForTimeout(350);
-    ok('FR interface persists after reload', await p.evaluate(() => document.documentElement.lang === 'fr' && JSON.parse(localStorage.getItem('pc_lang')) === 'fr' && document.getElementById('langFR').getAttribute('aria-pressed') === 'true'));
-    ok('practice language persists after reload', await p.evaluate(() => PC_BANK.active === 'es'));
-    await p.click('#langES'); await p.waitForTimeout(250);
-    ok('switching back to ES works', await p.evaluate(() => document.documentElement.lang === 'es' && PC_BANK.active === 'es'));
-    ok('no errors while switching', p.errs.length === 0, JSON.stringify(p.errs));
-    await p.ctx.close();
-  }
-  // ---------- connector roles in French ----------
-  for (const pl of ['fr', 'en', 'es']) {
-    const p = await open('fr', pl);
-    await p.click('#tab2'); await p.waitForTimeout(250); await p.click('#m2startBtn'); await p.waitForTimeout(250);
-    const roles = await p.$$eval('#m2conns small', e => e.map(x => x.textContent.replace(/^·\s*/, '').trim()).filter(Boolean));
-    const enRoles = new Set(['addition', 'contrast', 'sequence', 'purpose', 'reinforce', 'consequence', 'confirming or explaining', 'give an example', 'changing the topic', 'introduce a topic', 'reinforcing an argument', 'consequence or example']);
-    ok(`ui fr + practice ${pl}: connector roles in French`, roles.length >= 2 && roles.every(r => !enRoles.has(r)), JSON.stringify(roles));
-    await p.ctx.close();
-  }
-  // ---------- header height with three interface buttons ----------
-  for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
-    const p = await open(ui, 'fr', w);
+  // ---------- header height (English only) ----------
+  for (const ui of ['en']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
+    const p = await open(ui, 'en', w);
     const r = await p.evaluate(() => ({ h: Math.round(document.querySelector('.masthead').getBoundingClientRect().height), sw: document.documentElement.scrollWidth }));
     ok(`header ${w} px ui-${ui} = ${h} px, no side scroll`, r.h === h && r.sw <= w, JSON.stringify(r));
     await p.ctx.close();

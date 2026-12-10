@@ -32,22 +32,14 @@ const server = http.createServer((req, res) => {
   ok('first visit: practice in English', await p.evaluate(() => PC_BANK.active === 'en' && JSON.parse(localStorage.getItem('pc_plang')) === 'en'));
   ok('first visit: card not shown right away (waits 1.5 s)', p.early === false);
   ok('first visit: welcome card opens', await shown(p));
-  ok('card has the beta tag, both steps, the test note and the CTA', await p.evaluate(() => { const s = document.getElementById('welcomeSheet').textContent;
-    return /Public Beta · Testing Version/.test(s) && /1\. Choose the language you want to practice/.test(s) && /2\. Choose your current level/.test(s) && /Give my feedback/.test(s) && /Start practicing →/.test(s); }));
-  ok('EN practice preselected', await p.evaluate(() => document.querySelector('[data-wpl=en]').getAttribute('aria-pressed') === 'true'));
+  ok('card has the beta tag, the level step, the test note and the CTA', await p.evaluate(() => { const s = document.getElementById('welcomeSheet').textContent;
+    return /Public Beta · Testing Version/.test(s) && !/Choose the language/.test(s) && /1\. Choose your current level/.test(s) && /Give my feedback/.test(s) && /Start practicing →/.test(s); }));
+  ok('no language buttons in the card', await p.evaluate(() => !document.querySelector('[data-wpl], [data-wlang]')));
   ok('levels All, A1, A2, B1, B2, Advanced', await p.evaluate(() => [...document.querySelectorAll('[data-wlv]')].map(b => b.textContent).join(',')) === 'All,A1,A2,B1,B2,Advanced');
   ok('focus starts inside the card', await p.evaluate(() => document.getElementById('welcomeSheet').contains(document.activeElement)));
   for (let i = 0; i < 14; i++) await p.keyboard.press('Tab');
   ok('Tab keeps the focus inside the card', await p.evaluate(() => document.getElementById('welcomeSheet').contains(document.activeElement)));
-  // interface language from the card, synced with the header
-  await p.click('[data-wlang=es]'); await p.waitForTimeout(150);
-  ok('card ES button switches the interface', await p.evaluate(() => document.documentElement.lang === 'es' && JSON.parse(localStorage.getItem('pc_lang')) === 'es' && document.getElementById('langES').getAttribute('aria-pressed') === 'true'));
-  let s = await text(p);
-  ok('card texts only in Spanish', /Beta pública/.test(s) && /Elige el idioma/.test(s) && /Dar mi opinión/.test(s) && /Empezar a practicar/.test(s) && !/Choose|Choisissez|Testing Version|Version de test/.test(s), s.replace(/\s+/g, ' '));
-  ok('card practice names in Spanish', await p.evaluate(() => [...document.querySelectorAll('[data-wpl] span')].map(x => x.textContent).join(',')) === 'Inglés,Francés,Español');
-  await p.click('[data-wlang=fr]'); await p.waitForTimeout(150);
-  s = await text(p);
-  ok('card texts only in French', /Bêta publique/.test(s) && /Choisissez la langue/.test(s) && /Donner mon avis/.test(s) && /Commencer à pratiquer/.test(s) && !/Choose|Elige|Testing Version|Versión de prueba/.test(s), s.replace(/\s+/g, ' '));
+  const s = await text(p);
   ok('no curly double quotes in the card', !/[“”]/.test(s));
   // level only (same practice language): applied without reload
   await p.click('[data-wlv=B1]'); await p.click('#wStart'); await p.waitForTimeout(250);
@@ -61,28 +53,21 @@ const server = http.createServer((req, res) => {
   // later visit: no card; Guide reopens it with the current choices
   await p.reload(); await p.waitForTimeout(2900);
   ok('later visit: card stays closed', !(await shown(p)));
-  ok('later visit: French interface kept', await p.evaluate(() => document.documentElement.lang === 'fr'));
+  ok('later visit: English interface', await p.evaluate(() => document.documentElement.lang === 'en'));
   await p.click('#guideBtn'); await p.waitForTimeout(1400);
   ok('Guide button reopens the card', await shown(p));
   ok('reopened card shows the current level', await p.evaluate(() => document.querySelector('[data-wlv=B1]').getAttribute('aria-pressed') === 'true'));
-  // Escape applies the current choice, including a new practice language (reload)
-  await p.click('[data-wpl=es]'); await p.click('[data-wlv=A2]');
-  await p.keyboard.press('Escape');
-  await p.waitForFunction(() => window.PC_BANK && PC_BANK.active === 'es', null, { timeout: 8000 }); await p.waitForTimeout(400);
-  ok('Escape applies practice ES (reload)', await p.evaluate(() => PC_BANK.active === 'es' && JSON.parse(localStorage.getItem('pc_plang')) === 'es' && document.querySelector('[data-pcode=es]').getAttribute('aria-pressed') === 'true'));
+  // Escape applies the current choice
+  await p.click('[data-wlv=A2]');
+  await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   ok('Escape applies level A2', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_level')) === 'A2'));
   ok('card closed after the reload', !(await shown(p)));
   ok('no page errors (guide)', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
 
-  // ---------- a learner from before this version (progress, no pc_plang) keeps French ----------
-  p = await open(1024, { pc_ex_id: JSON.stringify('fr_sp_a1_01'), pc_runs: JSON.stringify([]) });
-  ok('returning learner without pc_plang keeps French practice', await p.evaluate(() => PC_BANK.active === 'fr' && JSON.parse(localStorage.getItem('pc_plang')) === 'fr'));
-  ok('returning learner sees the card once, FR preselected', await shown(p) && await p.evaluate(() => document.querySelector('[data-wpl=fr]').getAttribute('aria-pressed') === 'true'));
-  await p.ctx.close();
-  // ---------- an explicit saved choice always wins ----------
+  // ---------- a saved fr / es choice from an older visit falls back to English ----------
   p = await open(1024, { pc_plang: JSON.stringify('es'), pc_lang: JSON.stringify('fr'), pc_onboarding_done: '1' });
-  ok('saved pc_plang / pc_lang are respected', await p.evaluate(() => PC_BANK.active === 'es' && document.documentElement.lang === 'fr'));
+  ok('old saved pc_plang / pc_lang es / fr fall back to English', await p.evaluate(() => PC_BANK.active === 'en' && document.documentElement.lang === 'en'));
   ok('no card when pc_onboarding_done = "1"', !(await shown(p)));
   await p.ctx.close();
   // ---------- weekly reminder (v=20261202a): the card comes back 7 days after it was last closed ----------
@@ -103,7 +88,7 @@ const server = http.createServer((req, res) => {
   await p.ctx.close();
 
   // ---------- the whole card is visible without scrolling inside it (v=20261120p, Seba): phones from 320 x 568 to tablets ----------
-  for (const [w, h] of [[320, 568], [360, 640], [412, 780], [800, 1280], [1280, 800], [1280, 620], [1024, 600]]) for (const ui of ['en', 'es', 'fr']) {
+  for (const [w, h] of [[320, 568], [360, 640], [412, 780], [800, 1280], [1280, 800], [1280, 620], [1024, 600]]) for (const ui of ['en']) {
     p = await open(w, { pc_lang: JSON.stringify(ui) }, { viewport: { width: w, height: h } }); await p.waitForTimeout(500);
     const m = await p.evaluate(() => { const c = document.querySelector('#welcomeSheet .sheet'), r = c.getBoundingClientRect(); return { sh: c.scrollHeight, ch: c.clientHeight, top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight }; });
     ok(`${w} x ${h} ui-${ui}: whole card visible, no scroll inside`, m.sh <= m.ch + 1 && m.top >= 0 && m.bottom <= m.vh, JSON.stringify(m));
@@ -111,7 +96,7 @@ const server = http.createServer((req, res) => {
   }
 
   // ---------- phones and tablets: no side scroll, nothing cut, CTA reachable ----------
-  for (const w of [320, 360, 412, 601, 800, 1280]) for (const ui of ['en', 'es', 'fr']) {
+  for (const w of [320, 360, 412, 601, 800, 1280]) for (const ui of ['en']) {
     p = await open(w, { pc_lang: JSON.stringify(ui) });
     const m = await p.evaluate(() => {
       const card = document.querySelector('#welcomeSheet .sheet'), r = card.getBoundingClientRect(), vw = document.documentElement.clientWidth;

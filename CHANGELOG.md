@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261210a · 2026-12-10 · App solo en inglés (sin publicar)
+- Seba 2026-12-10: por ahora la app queda solo en inglés (interfaz y práctica). Se quitaron los botones EN | ES | FR, el selector de idioma de práctica FR · EN · ES y los pasos de idioma de la tarjeta de bienvenida. `shell.js` fija `lang = 'en'`; un `pc_lang` o `pc_plang` viejo con es/fr cae en inglés sin errores.
+- Textos: se borraron los bloques `es` y `fr` de `js/i18n.js`, las secciones ES/FR de `privacy.html` y `terms.html`, la descripción y la vista previa de `index.html` (ahora en inglés) y las menciones del README.
+- Datos: se borraron los bancos `fr` y `es` de `exercises.js` (quedan 300 ejercicios en inglés y 34 conectores, sin glosa `es`), las fichas `fr` y `es` de `js/practice.js` y los personajes mimo y cronista de `js/characters.js`. Todo se recupera del historial de git (commit 82f2b07).
+- Pruebas: `tests/bank_ids.json` queda solo con IDs `en` (excepción única a «solo crece»); `bank_check`, `structure`, `ml`, `i18n`, `welcome`, `ranking` y `fixes` reducidas a inglés.
+- Sin tocar a propósito: `js/ranking.js` y `js/config.js` (ranking oculto; conservan el campo `plang` fr/en/es y apodos de muestra por compatibilidad con datos guardados), el campo interno `fr` del conector y `CONTAINMENT.md`.
+- Archivos: `index.html`, `js/{shell,boot,welcome,bank,i18n,practice,characters,review,mod-sprint}.js`, `exercises.js`, `privacy.html`, `terms.html`, `README.md`, `tests/*`.
+
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
 - Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
 - Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.

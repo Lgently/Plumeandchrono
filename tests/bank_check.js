@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const IDS_FILE = path.join(__dirname, 'bank_ids.json');
 const KNOWN_FILE = path.join(__dirname, 'bank_known.json');
-const LANGS = ['fr', 'en', 'es'];
+const LANGS = ['en'];   // English only since 2026-12-10 (fr and es banks removed)
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const MODES = ['sprint', 'improv', 'connectors', 'reading'];
 const ID_MODES = ['sprint', 'improv', 'reading'];           // modes whose items carry a stable id
@@ -65,7 +65,7 @@ for (const { lang, mode, it } of items) {
 
   // ---------- 2. required fields ----------
   const need = { sprint: ['id', 'level', 'theme', 'title', 'text'], improv: ['id', 'level', 'kind', 'theme', 'text'],
-                 connectors: ['type', 'en', 'es', 'ex'], reading: ['id', 'level', 'theme', 'title', 'text'] }[mode];
+                 connectors: ['type', 'en', 'ex'], reading: ['id', 'level', 'theme', 'title', 'text'] }[mode];
   for (const f of need) if (!isStr(it[f])) err('fields', id, f, 'missing or empty');
   if (mode === 'connectors' && !isStr(it.fr) && !isStr(it.word)) err('fields', id, 'word', 'missing word (fr / word)');
 
@@ -207,9 +207,9 @@ knownHits.forEach(x => console.log('KNOWN ' + line(x)));
 warns.forEach(x => console.log('WARN ' + line(x)));
 
 console.log(`\nBank: ${items.length} items, ${nIds} ids (${Object.keys(frozen).length} frozen).`);
-console.log('Counts per level (FR / EN / ES):');
+console.log('Counts per level (EN):');
 for (const m of ID_MODES) console.log(`  ${m.padEnd(8)} ` + LEVELS.map(lv => `${lv} ${LANGS.map(l => ((count[m] || {})[lv] || {})[l] || 0).join('/')}`).join('  '));
-console.log(`  connectors FR ${BANK.langs.fr.connectors.length} · EN ${BANK.langs.en.connectors.length} · ES ${BANK.langs.es.connectors.length}`);
+console.log(`  connectors EN ${BANK.langs.en.connectors.length}`);
 console.log(`Summary: ${errors.length} error(s), ${knownHits.length} known, ${warns.length} warning(s).`);
 console.log('DONE');
 process.exit(errors.length ? 1 : 0);

@@ -125,11 +125,11 @@ const Levels = {
   }
 };
 
-/* =================== PRACTICE-LANGUAGE SELECTOR (FR · EN · ES), independent of the interface language (pc_lang) ===================
+/* =================== PRACTICE-LANGUAGE SELECTOR (English only for now), independent of the interface language (pc_lang) ===================
    Changing it: stops every clock, stores the choice (pc_plang), points PC_BANK.active at the new bank and reloads the page, so the sheet
    (character, key bar, accent rules, connectors), the bank and every module restart clean from one single source. It is locked while a run is in progress. */
 const PLANG = {
-  codes: ['fr', 'en', 'es'].filter(practiceReady),
+  codes: ['en'].filter(practiceReady),
   set(code) {
     if (busy || PLANG.codes.indexOf(code) === -1 || code === PRACTICE.code) return;
     Timers.clearAll();

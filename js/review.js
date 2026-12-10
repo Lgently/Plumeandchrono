@@ -55,7 +55,7 @@ const ImprovReview = (function () {
   const ACC = PRACTICE.accentWords;                 // from the practice-language sheet (fr: the exact list used before)
   const strip1 = (ch) => { const d = ch.normalize('NFD'); return (d[0] || ch).toLowerCase(); };
   const isL = (ch) => !!ch && /\p{L}/u.test(ch);
-  const q = (s) => (lang === 'es' || lang === 'fr') ? `« ${s} »` : `“${s}”`;
+  const q = (s) => `“${s}”`;
   function connectorMarks(text, conns, det) {
     const marks = [], miss = [], used = [], loose = [];
     (conns || []).forEach((c, ci) => {
@@ -121,7 +121,7 @@ const ImprovReview = (function () {
         if (c.loose.length) obs.push({ kind: 'ctx', text: t('m2obsCtx')(c.loose.join(', ')) });
         if (a.pairs.length) obs.push({ kind: 'acc', text: t('m2obsAccent')(a.pairs.join(', ')) });
         if (k.pairs.length) obs.push({ kind: 'cap', text: t('m2obsCap')(k.pairs.join(', ')) });
-        if (obs.length < MAX_OBS && !c.miss.length && c.used.length) obs.push({ kind: 'ok', text: t('m2obsConnOk')(c.used.join(lang === 'es' ? ' y ' : lang === 'fr' ? ' et ' : ' and ')) });
+        if (obs.length < MAX_OBS && !c.miss.length && c.used.length) obs.push({ kind: 'ok', text: t('m2obsConnOk')(c.used.join(' and ')) });
         return { html: paint(text, c.marks.concat(a.marks, k.marks)), obs: obs.slice(0, MAX_OBS) };
       } catch (e) { return { html: esc(text), obs: [] }; }
     }
@@ -139,7 +139,7 @@ const WritingCoach = (function () {
   const MAX_NEXT = 2, MAX_GR = 2;
   const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/’/g, "'");
-  const q = (s) => lang === 'en' ? `"${s}"` : `« ${s} »`;
+  const q = (s) => `"${s}"`;
   const words = (s) => String(s || '').match(WORD) || [];
   const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const has = (hay, list) => list.some(w => { const k = norm(w).trim(); return !!k && new RegExp(`(^|[^\\p{L}'])${reEsc(k)}(?![\\p{L}])`, 'u').test(hay); });
