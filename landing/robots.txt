@@ -1,0 +1,17 @@
+# Place this file at the root of the domain when the landing becomes the home page.
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://plume.lifeandgently.com/sitemap.xml

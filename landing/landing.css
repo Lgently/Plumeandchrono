@@ -1,58 +1,153 @@
-:root{--paper:#F5F4F0;--card:#FBFAF7;--pencil:#E4E2DC;--ink:#1E1E1C;--soft:#6B6A65;--quill:#1E1E1C;--wash:#E4E2DC;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+:root{--paper:#F5F4F0;--card:#FBFAF7;--pencil:#E4E2DC;--ink:#1E1E1C;--soft:#6B6A65;--quill:#1E1E1C;--accent:#3B4A63;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
 img{max-width:100%;height:auto;display:block}
-a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}.btn{text-decoration:none}
+a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:1080px;margin:0 auto;padding-left:20px;padding-right:20px}
-.top{border-bottom:1px solid var(--pencil)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:84px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-.mark{width:52px;height:52px;color:var(--ink)}
-.name{font:600 2rem/1 var(--serif)}.name em{color:var(--soft);font-weight:500}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);font-weight:600;text-decoration:none}
 .btn-primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.btn-sm{min-height:40px;padding:0 16px;font-size:.9rem}
-.btn:focus-visible{outline:2px solid var(--quill);outline-offset:3px}
-.btn.is-pending{background:var(--pencil);border-color:var(--pencil);color:var(--soft);pointer-events:none}
-.hero{display:grid;gap:32px;padding-top:40px;padding-bottom:48px;align-items:center}
-.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
-h1{font:600 2.2rem/1.15 var(--serif);margin:0 0 16px}h1 em{color:var(--soft);font-weight:500}
-.lead{font-size:1.1rem;color:var(--soft);margin:0 0 24px;max-width:46ch}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.hero-img img,.card img{border:1px solid var(--pencil);border-radius:14px;background:var(--card)}
+.btn:focus-visible,.open-app:focus-visible{outline:2px solid var(--quill);outline-offset:3px}
+.btn-off{background:var(--pencil);border-color:var(--pencil);color:#55544F;cursor:not-allowed}
+section{padding-top:24px;padding-bottom:32px}
+h1{font:600 2.2rem/1.15 var(--serif);margin:0 0 16px}h1 em{color:var(--ink);font-weight:500}
 h2{font:600 1.6rem/1.2 var(--serif);margin:0 0 20px}
 h3{font:600 1.15rem/1.3 var(--serif);margin:0 0 6px}
-section{padding-top:24px;padding-bottom:32px}
-.steps{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:14px}
-.steps li{display:flex;gap:14px;background:var(--card);border:1px solid var(--pencil);border-radius:14px;padding:16px}
-.steps p{margin:2px 0 0;color:var(--soft)}
-.n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--wash);color:var(--ink);font-weight:700;display:grid;place-items:center}
-.cards{display:grid;gap:18px}
-.card{background:var(--card);border:1px solid var(--pencil);border-radius:16px;overflow:hidden}
-.card img{border:0;border-radius:0;border-bottom:1px solid var(--pencil)}
-.card-b{padding:18px}.card-b p{margin:0;color:var(--soft)}
-.card-soft{display:flex;align-items:center;background:var(--wash);border-color:var(--wash)}
-.soon{display:grid;gap:18px}
-.panel{background:var(--card);border:1px dashed var(--soft);border-radius:16px;padding:24px}
-.panel h2{margin-bottom:10px}.panel p:last-child{margin:0;color:var(--soft)}
-.tag{display:inline-block;margin:0 0 10px;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--pencil);border-radius:999px;padding:2px 10px;color:var(--soft)}
-.wl{text-align:center;padding-bottom:56px}.wl p{color:var(--soft)}
-.foot{border-top:1px solid var(--pencil);padding:24px 0;font-size:.82rem;color:var(--soft)}.foot p{margin:4px 0}
-@media(min-width:601px){h1{font-size:3rem}.hero{grid-template-columns:1fr 1fr}.steps{grid-template-columns:repeat(3,1fr)}.cards{grid-template-columns:1fr 1fr}.card-soft{grid-column:1/-1}.soon{grid-template-columns:1fr 1fr}}
-.art{width:100%;height:auto;display:block}.art-box{background:var(--wash);border-bottom:1px solid var(--pencil);padding:18px}.hero-img .art{max-width:480px;margin:0 auto}@media(max-width:600px){.name{font-size:1.65rem}.mark{width:44px;height:44px}}
-.card-soft .card-b p{color:var(--ink)}
-.kb .art{max-width:600px;margin:0 auto}
-.enter{cursor:pointer;outline:none}
-.enter .halo{opacity:0;transition:opacity 1.4s ease}
-.enter.lit .halo{opacity:.35}
-.enter:hover .halo,.enter:focus-visible .halo{opacity:.5}
-.enter:focus-visible .key{stroke:#6B6A65;stroke-width:4}
+
+/* Brand: a row of keycaps over the photo. The hourglass key stands in for the "&" until the logo is drawn. */
+.top{position:fixed;top:0;left:0;right:0;z-index:5;padding:14px 20px 0;pointer-events:none}
+.brand{display:inline-block;text-decoration:none;pointer-events:auto}
+.brand:focus-visible{outline:2px solid var(--quill);outline-offset:4px;border-radius:6px}
+.lk-row{--s:clamp(22px,calc((100vw - 40px)/14.5),30px);display:flex;gap:calc(var(--s)*.12)}
+.lk{width:var(--s);height:var(--s);border-radius:calc(var(--s)*.16);background:linear-gradient(#E9E8E3,#D3D2CC);box-shadow:0 calc(var(--s)*.07) 0 #9E9D97,0 calc(var(--s)*.18) calc(var(--s)*.3) rgba(30,30,28,.2);display:grid;place-items:center;font:600 calc(var(--s)*.56)/1 var(--serif);color:var(--ink);font-style:normal}
+.lk-amp svg{width:62%;height:62%;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .rv-on .rv{opacity:0;transition:opacity .6s ease}.rv-on .rv.rv-in{opacity:1}
-.rv-on .ch{opacity:0}.rv-on .ch.ch-in{opacity:1}
-.hint{margin:0 0 14px;font-size:.85rem;color:var(--soft)}.h-touch{display:none}
+
+/* "Open the app": always visible, small */
+.open-app{position:fixed;z-index:20;top:14px;right:20px;display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:600 .85rem var(--sans);text-decoration:none}
+.open-app:hover{background:var(--ink);color:var(--paper)}
+
+/* Scene, stacked version (no JS, reduced motion): text blocks one under the other, photo in between */
+.story{padding:0}
+.story-pin{display:flex;flex-direction:column}
+.msgs{display:contents}
+.msg{width:100%;max-width:1080px;margin:0 auto;padding:28px 20px;text-align:center}
+.msg h2{margin-bottom:14px}
+.m1{order:1;padding-top:76px}.kb-stage{order:2}.m2{order:3}.m3{order:4}.m4{order:5}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:0 0 12px}
+.hint{margin:0 0 14px;font-size:.95rem;color:var(--ink)}.h-touch{display:none}
 @media (hover:none){.h-mouse{display:none}.h-touch{display:inline}}
-.kb .keys rect{fill:#FBFAF7;stroke:#E4E2DC;stroke-width:2;transition:fill .25s ease,stroke .25s ease}
-.kb .keys text{font:600 18px Inter,system-ui,sans-serif;fill:#1E1E1C;transition:fill .25s ease}
-.kb .k.on rect{fill:#1E1E1C;stroke:#1E1E1C}.kb .k.on text{fill:#F5F4F0}
-.enter .halo{fill:#6B6A65}.enter .key{fill:#1E1E1C;stroke:#1E1E1C;stroke-width:2}.enter .etx{font:700 19px Inter,system-ui,sans-serif;fill:#F5F4F0}
+.msg-list{list-style:none;margin:0 auto;padding:0;max-width:640px;display:grid;gap:16px}
+.msg-list strong{display:block;font:600 1.2rem/1.3 var(--serif)}
+.msg-list span{display:block;color:var(--ink)}
+.msg-steps{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap;gap:12px 36px;counter-reset:s}
+.msg-steps li{counter-increment:s;font-weight:600}
+.msg-steps li::before{content:counter(s);display:block;font:600 1.7rem/1.2 var(--serif);color:var(--accent)}
+
+.kb-stage{position:relative;margin:0;width:100%;overflow:hidden;background:var(--card);container-type:inline-size;--H:1344}
+.kb-inner{position:relative}
+.kb-stage img{width:100%;height:auto;border:0;border-radius:0}
+.kb-over,.kb-enter,.kb-m{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kb-m{display:none}
+.kb-over .k rect{fill:transparent;transition:fill .25s ease}
+.kb-over .k text{font:600 16px Inter,system-ui,sans-serif;fill:transparent;transition:fill .25s ease}
+.kb-over .k.on rect{fill:rgba(30,30,28,.88)}
+.kb-over .k.on text{fill:#F5F4F0}
+/* Enter: the real link into the app. Its outline is the key's own L shape (enter-shape.svg); the same path is the clickable area. */
+.kb-enter .enter{cursor:pointer;outline:none;text-decoration:none}
+.enter-hit{fill:transparent;stroke:none;pointer-events:all}
+.enter-shape{fill:transparent;pointer-events:all;transition:fill .25s ease,opacity 2s ease-in-out}
+.enter-go{font:600 11px Inter,system-ui,sans-serif;fill:transparent;pointer-events:none;transition:fill .25s ease}
+.enter:hover .enter-shape{fill:rgba(30,30,28,.2)}
+.enter.lit .enter-shape{fill:#1E1E1C;opacity:.85}
+.enter.lit .enter-go{fill:#F5F4F0}
+.enter:focus-visible .enter-shape{stroke:var(--accent);stroke-width:2}
+/* Notebooks: the black one is the Exam Prep waitlist link (outline traced from the photo) */
+.kb-enter .nb{cursor:pointer;outline:none;text-decoration:none}
+.nb-shape{fill:transparent;pointer-events:all;transition:fill .25s ease}
+.nb-label{font:600 20px Lora,Georgia,serif;fill:#F5F4F0;pointer-events:none}
+.nb-sub{font:600 11px Inter,system-ui,sans-serif;fill:#E4E2DC;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+.nb:hover .nb-shape{fill:rgba(245,244,240,.12)}
+.nb:focus-visible .nb-shape{stroke:#F5F4F0;stroke-width:3}
+
+/* Phone image: 756x1344 portrait of the same scene (keyboard scaled .565). The overlays are drawn in the desktop photo's space and mapped onto it. */
+@media(max-width:600px){
+  .kb-stage{aspect-ratio:672/1100}
+  .kb-inner{height:100%}
+  .kb-stage picture img{height:100%;object-fit:cover;object-position:bottom}
+  .kb-stage .kb-over,.kb-stage .kb-enter{display:none}
+  .kb-m{display:block;top:-32.36%;height:132.36%}
+
+  .top{text-align:center}
+  .open-app{top:auto;bottom:16px;right:16px}
+  h1{font-size:2rem}
+}
+@media(max-width:380px){h1{font-size:1.8rem}}
+@media(min-width:601px){h1{font-size:clamp(2rem,4.2vw,3.5rem)}}
+
+/* Scene, pinned version (JS on, motion allowed): about four screens of scroll, one message at a time in the same place */
+.story-on .story{height:400vh;height:400svh;position:relative}
+.story-on .story-pin{position:sticky;top:0;height:100vh;height:100svh;display:block;overflow:hidden}
+.story-on .kb-stage{position:absolute;inset:0;width:auto;aspect-ratio:auto;--H:1344}
+.story-on .kb-inner{--w:max(100cqw,calc(100svh*1.7778));position:absolute;left:0;bottom:0;width:var(--w);margin-left:calc((100cqw - var(--w))*.58);aspect-ratio:1344/756;height:auto}
+.story-on .kb-stage img,.story-on .kb-stage picture img{width:100%;height:100%;object-fit:fill}
+.story-on .msgs{display:block;position:absolute;z-index:3;left:0;right:0;top:15vh;top:15svh;pointer-events:none}
+.story-on .msg{position:absolute;left:0;right:0;top:0;padding:0 20px;opacity:0;transition:opacity .5s ease}
+.story-on .msg.on{opacity:1}
+.story-on .msg.on a{pointer-events:auto}
+.story-on .msg:not(.on) .btn{visibility:hidden}
+.story-on .m1{padding-top:0}
+@media(max-width:600px){
+  .story-on .kb-stage{--H:1344}
+  .story-on .kb-inner{--w:max(100cqw,calc(100svh*.4615));top:auto;bottom:0;margin-left:calc((100cqw - var(--w))*.5);aspect-ratio:672/1456}
+  .story-on .kb-m{top:0;height:100%}
+  .story-on .msgs{top:13vh;top:13svh}
+}
+
+
+.wl{text-align:center;padding-bottom:56px}.wl p{color:var(--soft)}
+@media (prefers-reduced-motion: reduce){.enter-shape,.enter-go,.kb-over .k rect,.kb-over .k text,.msg{transition:none}}
+/* Legal line: the last block when stacked; in the pinned scene it fades in with the last message */
+.foot{order:6;padding:24px 20px;text-align:center;font-size:.8rem;color:var(--soft)}.foot p{margin:0}
+.story-on .foot{position:absolute;z-index:3;left:0;right:0;bottom:14px;padding:0 20px;color:var(--ink);opacity:0;transition:opacity .5s ease}
+.story-on .foot.on{opacity:1}
+@media (prefers-reduced-motion: reduce){.foot{transition:none}}
+/* Phone: one clear action. No Enter key to tap, no "tap Enter" line; the button sits just above the keyboard, and the floating pill steps aside on the last message. */
+@media(max-width:600px){
+  .kb-enter .enter,.hint{display:none}
+  .story-on .m4{top:calc(100svh - .068 * max(100svh, 216.67vw) - 41px - 13svh)}
+  .m4 .btn{background:transparent;color:var(--ink);border:2px solid var(--ink);font-weight:700;font-size:.92rem;min-height:42px;padding:0 24px}
+  .story-on .foot{text-align:center;padding:0 16px;bottom:10px;font-size:.7rem;line-height:1.35}
+
+}
+.story-on.at-end .open-app{display:none}
+/* Message typography: Lora for the voice, Inter for the detail; one clear size step between them */
+.msg h2{font-size:clamp(1.7rem,3.2vw,2.3rem);line-height:1.15;margin-bottom:18px}
+.msg-list{gap:20px}
+.msg-list strong{font-size:1.3rem;margin-bottom:2px}
+.msg-list span{font-size:1.05rem;line-height:1.5}
+.msg-steps{gap:14px 44px}
+.msg-steps li{font:600 1.35rem/1.25 var(--serif)}
+.msg-steps li::before{font-size:2.1rem;margin-bottom:2px}
+@media(max-width:600px){.msg-steps{gap:16px 30px}.msg-steps li{font-size:1.2rem}}
+@media(max-width:600px){.msg-steps{flex-direction:column;align-items:center;gap:8px}.msg-steps li{display:flex;align-items:baseline;gap:12px;font-size:1.25rem}.msg-steps li::before{display:inline;font-size:1.5rem;margin:0}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Desktop and tablet: the lit Enter key is the call to action, so the message is only the line pointing at it */
+@media(min-width:601px){.m4 .btn{display:none}.m4 .hint{font:600 1.15rem/1.3 var(--sans);margin:0}}
+/* Phone: messages sit just above the notebooks, closer to the keyboard, bottom-aligned so they keep the same baseline */
+@media(max-width:600px){
+  .story-on .msgs{top:auto;height:0;bottom:calc(.49 * max(100svh, 216.67vw) + 28px)}
+  .story-on .msg{top:auto;bottom:0}
+}
+@media(max-width:600px){.story-on .m4{bottom:auto}}
+@media(max-width:600px){.story-on .m4{top:calc(.422 * max(100svh, 216.67vw) - 13px)}}
+
+/* Message 1: welcome + lead, soft shadow so the letters seem to float above the wood */
+.m1 h1,.m1 .lead{text-shadow:0 1px 1px rgba(255,255,255,.7),0 6px 12px rgba(30,30,28,.22),0 14px 26px rgba(30,30,28,.14)}
+.m1 .lead{font:500 1.05rem/1.5 var(--sans);color:var(--ink);max-width:34ch;margin:0 auto}
+.m4 .tagline{font:600 1.15rem/1.3 var(--serif);margin:0 0 10px}.m4 .tagline em{font-weight:500}
+@media(min-width:601px){.m1 .lead{font-size:1.2rem;max-width:44ch}.m4 .tagline{font-size:1.5rem}}
+.m1 h1,.m1 .lead{text-wrap:balance}
+@media(max-width:600px){.m1 h1{font-size:1.75rem}}
+.m4 .eyebrow{margin:0 0 8px}
+@media(max-width:600px){.story-on .m4-text{position:absolute;left:0;right:0;bottom:calc(100% + .422 * max(100svh, 216.67vw) - 13px)}}
