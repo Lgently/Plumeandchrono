@@ -27,15 +27,11 @@ const Welcome = (function () {
   function render() {
     const b = box(); if (!b || !pick) return;
     const fb = t('fbOpen'), test = esc(t('wTest')(fb)).replace(esc(fb), `<b>${esc(fb)}</b>`);
-    const ui = ['en', 'es', 'fr'].map(l => `<button type="button" data-wlang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
-    const pl = ['en', 'fr', 'es'].filter(c => PLANG.codes.indexOf(c) !== -1).map(c => { const nm = (PRACTICE_SHEETS[c].name || {})[lang] || c;
-      return `<button type="button" class="w-opt w-pl" data-wpl="${c}" aria-pressed="${c === pick.pl}"><b>${c.toUpperCase()}</b><span>${esc(nm)}</span></button>`; }).join('');
     const lv = ['all'].concat(LEVELS).map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
     b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
-      <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
+      <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span></div>
       <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
       <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
-      <div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>
       <div class="w-step"><h3 class="w-h">${esc(t('wStep2'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>
       <p class="w-test">${test}</p>
       <button type="button" class="btn quill w-go" id="wStart">${esc(t('wStart'))}</button>
@@ -44,7 +40,7 @@ const Welcome = (function () {
   function open() {
     const b = box(); if (!b || busy || isOpen()) return;
     safe(() => Board.close());
-    pick = { pl: PRACTICE.code, lv: Levels.cur };
+    pick = { lv: Levels.cur };
     opener = document.activeElement;
     render(); b.hidden = false;
     document.documentElement.classList.add('w-lock');
@@ -55,7 +51,6 @@ const Welcome = (function () {
     markDone();
     const b = box(), p = pick; b.hidden = true; b.innerHTML = ''; pick = null;
     document.documentElement.classList.remove('w-lock');
-    if (p.pl !== PRACTICE.code && PLANG.codes.indexOf(p.pl) !== -1) { Levels.set(p.lv); PLANG.set(p.pl); return; }   // reloads with the new bank and level
     if (p.lv !== Levels.cur) pickLevel(p.lv);      // the open module loads an exercise of that level
     const o = opener; opener = null;
     quiet(() => { const target = (o && document.contains(o) && o.id === 'guideBtn') ? o : (currentMod === 1 ? $('startBtn') : document.querySelector('.tab[aria-selected="true"]'));
@@ -65,8 +60,6 @@ const Welcome = (function () {
     const b = box(); if (!b) return;
     b.addEventListener('click', (e) => {
       const el = e.target && e.target.closest && e.target.closest('button'); if (!el) return;
-      if (el.dataset.wlang) { setLang(el.dataset.wlang); quiet(() => b.querySelector(`[data-wlang="${el.dataset.wlang}"]`).focus()); return; }
-      if (el.dataset.wpl) { pick.pl = el.dataset.wpl; render(); quiet(() => b.querySelector(`[data-wpl="${pick.pl}"]`).focus()); return; }
       if (el.dataset.wlv) { pick.lv = el.dataset.wlv; render(); quiet(() => b.querySelector(`[data-wlv="${pick.lv}"]`).focus()); return; }
       if (el.id === 'wStart') apply();
     });
@@ -87,7 +80,7 @@ const Welcome = (function () {
   function onLang() {
     const g = $('guideBtn'); if (g) g.setAttribute('aria-label', t('wGuideAria'));
     if (!isOpen()) return;
-    const a = document.activeElement, b = box(), keep = a && b.contains(a) ? (a.id ? '#' + a.id : ['wlang', 'wpl', 'wlv'].map(k => a.dataset[k] ? `[data-${k}="${a.dataset[k]}"]` : '').join('')) : '#wStart';
+    const a = document.activeElement, b = box(), keep = a && b.contains(a) ? (a.id ? '#' + a.id : ['wlv'].map(k => a.dataset[k] ? `[data-${k}="${a.dataset[k]}"]` : '').join('')) : '#wStart';
     render(); quiet(() => (b.querySelector(keep || '#wStart') || $('wStart')).focus({ preventScroll: true }));   // the redraw keeps the focus where it was
   }
   return { init, open, apply, onLang, isOpen };
