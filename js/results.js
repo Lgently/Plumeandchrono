@@ -52,17 +52,17 @@ const Results = {
     }
     if (n === 2) {
       const pct = p.goal ? Math.min(100, Math.round((p.words / p.goal) * 100)) : 0;
-      const used = p.det.filter(d => d.found).length;
+      const used = p.free ? p.used.length : p.det.filter(d => d.found).length;
       const secs = Math.round(p.secs), time = `${Math.floor(secs / 60)} min ${secs % 60} s`;
       return `<div class="stats auto mt-3">
           <div class="stat"><div class="k">${esc(t('m2resWords'))}</div><div class="v">${p.words}<small> / ${p.goal}</small></div></div>
-          <div class="stat"><div class="k">${esc(t('m2resConn'))}</div><div class="v">${used}/2</div></div>
+          <div class="stat"><div class="k">${esc(t('m2resConn'))}</div><div class="v">${used}${p.free ? '' : '/2'}</div></div>
           <div class="stat"><div class="k">${esc(t('m2resTime'))}</div><div class="v" style="font-size:1.05rem">${esc(time)}</div></div>
         </div>
         <div class="goalbar mt-3" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <p class="rv-note">${esc(p.words >= p.goal ? t('m2goalMet') : t('m2goalShort')(p.goal - p.words))}</p>
-        <div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
-        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>
+        ${p.free ? Results.free(p) : `<div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
+        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>`}
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
         ${Results.coach(p)}
         ${Results.draft(p)}
@@ -80,6 +80,18 @@ const Results = {
         ${it.chosen === it.correct ? '' : `<div class="corr-line">${esc(t('rvRight'))}: <span lang="${PL}"><b>${letters[it.correct]}. ${esc(it.o[it.correct])}</b></span></div>`}
         <div class="why" lang="${PL}">${esc(it.why)}</div></div>`).join('')}`;
   },
+  free(p) {                                // Free mode only: connectors found in the whole bank + soft hints + up to 2 suggestions (ConnFree). Automatic review, not AI.
+    const used = Array.isArray(p.used) ? p.used : [], hints = Array.isArray(p.hints) ? p.hints : [], sug = Array.isArray(p.suggest) ? p.suggest : [];
+    const q = (w) => lang === 'en' ? `"${w}"` : `« ${w} »`;
+    const hint = (h) => h.kind === 'comma' ? t('m2freeHintComma')(q(h.w)) : h.kind === 'sub' ? t('m2freeHintSub')(q(h.w)) : t('m2freeHintRepeat')(q(h.w), h.n);
+    const pitch = typeof SITE !== 'undefined' && SITE.aiPitch && !Results.aiPitchShown && p.words > 0;   // AI-DEPENDENT line: off until the AI correction is live (SITE.aiPitch); once per session
+    if (pitch) Results.aiPitchShown = true;
+    return `<section class="fixes wfb mt-4" id="rvFree" aria-labelledby="rvFreeT"><h3 class="fix-h" id="rvFreeT">${esc(t('m2freeLabel'))}</h3>
+      ${used.length ? `<div class="chips mt-2">${used.map(c => `<span class="chip conn ok">✓ <b lang="${PL}">${esc(c.fr)}</b></span>`).join('')}</div>` : `<p class="rv-note">${esc(t('m2freeNone'))}</p>`}
+      ${hints.length ? `<ul class="obs mt-2">${hints.map(h => `<li>${esc(hint(h))}</li>`).join('')}</ul>` : ''}
+      ${sug.length ? `<div class="wfb-row mt-2"><b>${esc(t('m2freeTry'))}</b><ul class="obs mt-1">${sug.map(c => `<li><b lang="${PL}">${esc(c.fr)}</b> · ${esc(connGloss(c))}${c.ex ? ` <span lang="${PL}">${esc(c.ex)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+      <p class="rv-note">${esc(t('m2freeNote'))}${pitch ? ' ' + esc(t('m2freeAi')) : ''}</p></section>`;
+  },
   coach(p) {                               // Written Expression only: one thing that went well + at most 2 next steps (WritingCoach)
     const fb = WritingCoach.analyze(p); if (!fb) return '';
     return `<section class="fixes wfb mt-4" id="rvCoach" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
@@ -88,7 +100,7 @@ const Results = {
       ${fb.gram && fb.gram.length ? `<div class="wfb-row" id="rvGram"><b>${esc(t('m2grLabel'))}</b><ul class="obs mt-1">${fb.gram.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="wfb-note">${esc(t('m2grNote'))}</p></div>` : ''}</section>`;
   },
   draft(p) {                               // Improv only: the learner's own text, softly marked, plus up to 3 remarks
-    const text = String(p.text || ''), rv = ImprovReview.analyze(text, p.conns, p.det);
+    const text = String(p.text || ''), rv = p.free ? ImprovReview.analyze(text, p.used || [], (p.used || []).map(() => ({ found: true }))) : ImprovReview.analyze(text, p.conns, p.det);
     if (!text.trim()) return `<div class="eyebrow mt-5">${esc(t('m2draftLabel'))}</div><p class="rv-note">${esc(t('m2draftEmpty'))}</p>`;
     return `<div class="flex flex-wrap items-center justify-between gap-2 mt-5"><div class="eyebrow">${esc(t('m2draftLabel'))}</div>
         <button type="button" class="btn alt btn-sm" id="rvCopyDraft">${esc(t('m2copy'))}</button></div>
