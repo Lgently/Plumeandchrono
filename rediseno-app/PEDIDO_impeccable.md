@@ -2,6 +2,15 @@
 
 Repo Lgently/Plumeandchrono, rama `claude/rediseno-app`, carpeta `rediseno-app/`. Esto es una MUESTRA: no toques `js/`, `index.html`, `style.css`, `landing/` ni nada de producción. No subas ni publiques; mostrá capturas a 412 y 1024 px y esperá el OK de Seba.
 
+## CONCEPTO "ESCRITORIO" (decidido por Seba 2026-12-10, PRIMA sobre lo anterior si hay contradiccion)
+La landing es el escritorio; la app es el MISMO escritorio preparado para practicar. Seba deja el DISENO FINAL a Impeccable; `escritorio.html` y `escritorio.css` son solo un boceto de composicion (no de calidad visual).
+- Fondo: SOLO la textura de madera clara marfil de la landing (`landing/ref/hero-escritorio-marfil.jpeg`, rama de la landing). Nada de teclado, taza ni libretas debajo o alrededor de la hoja: usar un recorte o textura de madera limpia, sin objetos. No modificar los archivos de `landing/ref/`: copiar a `rediseno-app/img/`.
+- Centro: una hoja lisa (papel #FBFAF7) con la consigna ("Your task") y el campo de escritura. Es el unico foco.
+- Conectores y tono: en una linea dentro de la hoja, bajo la consigna. SIN block de notas. SIN mascota. SIN parlante.
+- Reloj: Seba quiere un reloj de escritorio rectangular, gris, con digitos digitales cuadrados, pero el boceto SVG le parecio feo y puede resolverlo distinto. NO disenarlo hasta que Seba lo defina; dejar un hueco discreto para el tiempo restante (que siga funcionando como texto accesible) y proponer 2 variantes sobrias.
+- El logo de Plume lo rehace Impeccable aparte; no usarlo como definitivo.
+- No tocar `landing/ref/*`, `js/`, `index.html` ni `style.css`. Trabajar solo en `rediseno-app/`. Capturas a 412 y 1024 px y esperar el OK de Seba.
+
 ## PASO 0 (obligatorio)
 Mirá `landing/ref/layout-referencia.jpg` y `landing/ref/teclado-hero.webp` y describí en 3 líneas qué ves. Si no podés abrirlas, pará y avisá. Mirá también `rediseno-app/maquetas.html` (punto de partida en grises).
 
