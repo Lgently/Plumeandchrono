@@ -1,0 +1,41 @@
+/* Maqueta "escritorio de practica": mismo escritorio claro de la landing, preparado para practicar. Cero @keyframes. */
+:root{--paper:#F5F4F0;--card:#FBFAF7;--pencil:#E4E2DC;--ink:#1E1E1C;--ink-soft:#6B6A65;--quill:#3B4A63;--quill-wash:#E3E6EC;--serif:'Lora',Georgia,serif;--sans:'Inter',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 var(--sans);min-height:100vh;
+ /* madera clara marfil con veta suave, solo CSS */
+ background:
+  repeating-linear-gradient(92deg,rgba(120,105,85,.05) 0 2px,transparent 2px 11px),
+  repeating-linear-gradient(88deg,rgba(255,255,255,.35) 0 1px,transparent 1px 23px),
+  linear-gradient(180deg,#EFEBE3,#E8E3D9)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
+.brand{font:600 1.4rem/1 var(--serif)}.brand em{color:var(--ink-soft);font-weight:500}
+.pills{display:flex;gap:6px}.pills button{min-height:44px;min-width:44px;border:1px solid var(--ink-soft);background:rgba(251,250,247,.7);border-radius:999px;font:inherit;cursor:pointer}
+.pills .on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.desk{max-width:1040px;margin:0 auto;padding:8px 20px 40px;display:grid;gap:18px;grid-template-areas:"clock" "sheet" "notes";align-items:start}
+@media(min-width:900px){.desk{grid-template-columns:1fr 250px;grid-template-areas:"sheet clock" "sheet notes"}}
+.clock{grid-area:clock;display:flex;align-items:center;gap:14px}
+.deskclock{background:linear-gradient(#8D8C87,#7A7974);border-radius:12px;padding:10px 14px;box-shadow:0 2px 0 rgba(0,0,0,.18),0 8px 14px rgba(60,50,35,.18);border:1px solid #6B6A65}
+.lcd{background:#C9CFC6;border-radius:6px;padding:6px 12px;font:700 2.2rem/1 ui-monospace,"Courier New",monospace;letter-spacing:.12em;color:#2B2D2A;font-variant-numeric:tabular-nums;text-shadow:1px 1px 0 rgba(255,255,255,.35);border:1px solid #5F615C}
+.lcd small{display:block;font:600 .6rem var(--sans);letter-spacing:.1em;color:#4E504B;margin-bottom:2px}
+.mascot{width:72px;height:72px;flex:none}
+.sheet{grid-area:sheet;background:var(--card);border:1px solid var(--pencil);border-radius:4px;padding:clamp(22px,5vw,52px);box-shadow:0 1px 0 #fff inset,0 14px 28px rgba(60,50,35,.18),0 2px 4px rgba(60,50,35,.12)}
+.eyebrow{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+h1{font:600 1.5rem/1.2 var(--serif);margin:6px 0 10px}
+.prompt{font:1.2rem/1.65 var(--serif);max-width:58ch;margin:0 0 18px;padding-bottom:16px;border-bottom:1px solid var(--pencil)}
+.field{width:100%;min-height:300px;border:0;outline:0;resize:vertical;background:
+  repeating-linear-gradient(transparent 0 33px,var(--pencil) 33px 34px);
+  font:1.1rem/34px var(--serif);color:var(--ink);padding:0}
+.field:focus-visible{outline:2px solid var(--quill);outline-offset:6px}
+.timebar{height:4px;background:var(--pencil);border-radius:2px;margin:10px 0 0}.timebar i{display:block;height:100%;width:40%;background:var(--quill)}
+.meta{display:flex;justify-content:space-between;color:var(--ink-soft);font-size:.85rem;margin-top:10px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 1rem var(--sans);cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--paper)}.btn:focus-visible{outline:2px solid var(--quill);outline-offset:3px}
+/* block de notas (recordatorios) */
+.notes{grid-area:notes;background:#F3EBC8;border:1px solid #D9CFA0;border-radius:3px;padding:30px 18px 16px;position:relative;transform:rotate(-1deg);box-shadow:0 10px 18px rgba(60,50,35,.2);color:var(--ink)}
+.notes::before{content:"";position:absolute;top:0;left:0;right:0;height:14px;background:#6B6A65;border-radius:3px 3px 0 0}
+.notes summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:600 .78rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#4A4637}
+.notes ul{margin:6px 0 10px;padding:0;list-style:none;font:1rem/1.9 var(--serif);background:repeating-linear-gradient(transparent 0 29px,#D9CFA0 29px 30px)}
+.notes b{background:linear-gradient(var(--quill-wash),var(--quill-wash)) 0 90%/100% .35em no-repeat}
+@media(max-width:899px){.notes{transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
