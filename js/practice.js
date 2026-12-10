@@ -4,16 +4,16 @@
 'use strict';
 
 /* =================== PRACTICE-LANGUAGE SHEETS (one sheet per language being PRACTISED) ===================
-   Everything that depends on the practice language (PC_BANK.active, today 'en') lives here, never on the interface language.
-   English is the only sheet for now (Seba 2026-12-10); the French and Spanish sheets were removed and can be restored from git history
-   (commit 82f2b07). Another language is added back as a new sheet plus its bank in exercises.js.
+   Everything that depends on the practice language (PC_BANK.active, today 'en') lives here, never on the interface
+   language (pc_lang = EN | ES | FR, which only changes UI texts). English is the only practice sheet for now (Seba 2026-12-10):
+   the French and Spanish practice sheets were removed and can be restored from git history (commit 82f2b07).
    Safety: an unknown or alias code ('en-CA', 'English'…) resolves to its sheet, else to en; a missing or
    malformed field falls back to a neutral default of the right type (never throws). */
 const PRACTICE_SHEETS = {
   en: {
-    ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English' },   // Canadian English
+    ready: true, htmlLang: 'en-CA', char: 'en', name: { en: 'English', es: 'Inglés', fr: 'Anglais' },   // Canadian English
     keys: [], upper: {}, base: {},                    // no special-key bar: the English text has no accents
-    doublePunct: '', regionalTypo: null,              // no spacing rule before ? ! : ; and no regional toggle
+    doublePunct: '', regionalTypo: null,              // no French spacing before ? ! : ; and no Quebec toggle
     apos: true,                                       // ' and ’ are the same apostrophe
     andWords: ['and'], noQue: [],
     srcAria: 'Text to copy',
@@ -23,7 +23,7 @@ const PRACTICE_SHEETS = {
     letterClose: ['regards', 'best', 'thanks', 'thank you', 'cheers', 'sincerely', 'see you', 'love', 'take care', 'yours', 'talk soon', 'all the best'], closeEx: 'Best regards',
     common: ['their', 'there', 'which', 'about', 'would', 'could', 'should', 'these', 'those', 'other', 'others', 'because', 'where', 'being', 'after', 'before', 'again',
              'every', 'really', 'think', 'while', 'since', 'still', 'also', 'maybe', 'always', 'never', 'often', 'something', 'someone', 'people', 'things', 'thing'],
-    grammar: [                                        // rule format: id, re, optional notAfter / notNext / cs
+    grammar: [                                        // see the French sheet for the rule format
       { id: 'enI', cs: true, re: "i(?:'(?:m|ve|ll|d))?", notNext: "^(?:\\.[\\p{L}]|\\))" },
       { id: 'en3s', re: "(?:he|she)\\s+(?:have|do|go|want|need|like|make|think|know|work|live|get|come|take|feel|say|don't|dont)|it\\s+(?:don't|dont)",   // object «it» (make it work) is left out
         notAfter: ['do', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'shall', 'must', 'may', 'might', 'to',   // questions and verb groups: does he go, can she have
@@ -40,11 +40,21 @@ const PRACTICE_SHEETS = {
             keysLabel: 'Special keys',
             soonText2: '60 seconds to plan three ideas, then 4 minutes to write an introduction using two English connectors drawn at random.',
             soonText3: 'An English text beside three multiple-choice questions, against a strict 3-minute clock.' },
+      es: { m1intro: 'Entrena velocidad y precisión al teclado: copia el texto en inglés en 2 minutos. Cuentan las mayúsculas y la puntuación, y el reloj empieza con tu primera letra.',
+            m3intro: 'Entrena la comprensión rápida: lee un texto breve y responde 3 preguntas en 3 minutos. Al final ves las respuestas correctas y por qué. Los textos describen situaciones ficticias creadas para practicar.',
+            keysLabel: 'Teclas especiales',
+            soonText2: '60 segundos para planear tres ideas y luego 4 minutos para escribir una introducción con dos conectores en inglés sorteados.',
+            soonText3: 'Un texto en inglés junto a tres preguntas de opción múltiple, con un reloj estricto de 3 minutos.' },
+      fr: { m1intro: 'Entraînez votre vitesse et votre précision au clavier : recopiez le texte en anglais en 2 minutes. Les majuscules et la ponctuation comptent, et le chrono démarre à la première lettre.',
+            m3intro: 'Entraînez la compréhension rapide : lisez un court texte et répondez à 3 questions en 3 minutes. À la fin, vous voyez les bonnes réponses et pourquoi. Les textes décrivent des situations fictives conçues pour l’entraînement.',
+            keysLabel: 'Touches spéciales',
+            soonText2: '60 secondes pour planifier trois idées, puis 4 minutes pour écrire une introduction avec deux connecteurs anglais tirés au hasard.',
+            soonText3: 'Un texte en anglais à côté de trois questions à choix multiples, avec un chrono strict de 3 minutes.' }
     }
   },
 };
-const PRACTICE_ALIASES = { eng: 'en', english: 'en' };
-function practiceCode(v) {                 // 'en', 'EN', 'en-CA', 'English' -> 'en'; anything unknown -> 'en'
+const PRACTICE_ALIASES = { eng: 'en', english: 'en', ingles: 'en', 'inglés': 'en' };
+function practiceCode(v) {                 // 'fr', 'FR', 'en-CA', 'English' -> 'en'; anything unknown -> 'en'
   const k = String(v == null ? '' : v).trim().toLowerCase();
   if (PRACTICE_SHEETS[k]) return k;
   const head = k.split(/[-_]/)[0], a = PRACTICE_SHEETS[head] ? head : (PRACTICE_ALIASES[k] || PRACTICE_ALIASES[head]);
@@ -93,9 +103,9 @@ const practiceReady = (c) => { const s = PRACTICE_SHEETS[c], b = window.PC_BANK 
   if (typeof saved !== 'string' && window.PC_BANK && practiceReady(practiceCode(window.PC_BANK.active))) store.set('pc_plang', practiceCode(window.PC_BANK.active));   // decided once, then kept
 })();
 const PRACTICE = practiceSheet(window.PC_BANK && window.PC_BANK.active);
-/* Wording that names the practice language (copy intro, key bar label, hints) overrides EXISTING interface texts only, so keys stay in parity. fr has no overrides. */
+/* Wording that names the practice language (copy intro, key bar label, hints) overrides EXISTING interface texts only, so EN/ES keys stay in parity. fr has no overrides. */
 (function () {
-  ['en'].forEach(l => {
+  ['en', 'es', 'fr'].forEach(l => {
     const o = PRACTICE.ui[l]; if (!o || typeof o !== 'object') return;
     Object.keys(o).forEach(k => {
       if (!(k in I18N[l])) return;

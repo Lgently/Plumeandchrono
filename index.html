@@ -2,15 +2,15 @@
 <html lang="en" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
-<!-- The app's exercises are in English: browser auto-translation would rename the brand and translate the text to copy. -->
+<!-- The app has its own EN | ES switch and its exercises are in French / English / Spanish: browser auto-translation would rename the brand, turn "EN" into "ES" and translate the text to copy. -->
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="description" content="Try Plume &amp; Chrono, a web app to train written expression and reading in English (A1–C1) for exams, work and everyday life, with a typing sprint, written expression and speed reading.">
+<meta name="description" content="Prueba Plume &amp; Chrono, una app web para entrenar escritura y expresión en francés, inglés y español (A1–C1) aplicada a exámenes, trabajo y vida cotidiana, con sprint de escritura, expresión escrita y lectura exprés.">
 <!-- Link preview (WhatsApp, Telegram, social): same title and text as the page. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Plume &amp; Chrono">
 <meta property="og:title" content="Plume &amp; Chrono">
-<meta property="og:description" content="Try Plume &amp; Chrono, a web app to train written expression and reading in English (A1–C1) for exams, work and everyday life, with a typing sprint, written expression and speed reading.">
+<meta property="og:description" content="Prueba Plume &amp; Chrono, una app web para entrenar escritura y expresión en francés, inglés y español (A1–C1) aplicada a exámenes, trabajo y vida cotidiana, con sprint de escritura, expresión escrita y lectura exprés.">
 <meta name="twitter:card" content="summary">
 <title>Plume &amp; Chrono</title>
 <!-- Brand mark (isotipo): key + stopwatch crown + pen nib, one ink. Same drawing as #pcMark below; 32 x 32 grid. -->
@@ -60,6 +60,11 @@
       </div>
       <div class="flex flex-wrap items-center gap-2">
       <div class="mast-tools">
+        <div class="pill-group" role="group" id="langGroup" aria-label="Language">
+          <button type="button" id="langEN" data-lang="en">EN</button>
+          <button type="button" id="langES" data-lang="es">ES</button>
+          <button type="button" id="langFR" data-lang="fr">FR</button>
+        </div>
         <button type="button" class="ghost-btn icon-btn" id="audioBtn" aria-pressed="true" aria-label="Exam Audio: ON" title="Exam Audio: ON"><svg class="snd-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5h3.2L12 5.6v12.8l-4.8-3.9H4z" fill="currentColor" stroke-width="1.4"/><path class="snd-on" d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4"/><path class="snd-off" d="M15.6 9.4l5 5.2M20.6 9.4l-5 5.2"/></svg><span id="audioLabel" hidden>Exam Audio: ON</span><span id="audioShort" hidden>Audio on</span></button>
         <button type="button" class="ghost-btn" id="boardBtn"><span aria-hidden="true">✒︎</span><span class="lbl-long" data-i18n="board">Weekly Leaderboard</span><span class="lbl-short" aria-hidden="true" data-i18n="boardShort">Ranking</span></button>
       </div>
@@ -72,6 +77,7 @@
     </nav>
     <div class="levelbar" id="levelBar" role="group" aria-labelledby="lvlLabel">
       <!-- Practice language (what you practise: FR · EN · ES): round buttons before the level selector. Not the interface language (EN | ES, top right). -->
+      <div class="plang" id="plangBar" role="group" aria-labelledby="plangLbl" hidden><span class="eyebrow plang-lbl" id="plangLbl" data-i18n="plangLabel">Practice</span><div class="plang-btns" id="plangGroup" role="group" aria-label="Practice language"><button type="button" class="plang-btn" data-pcode="fr" aria-pressed="true" aria-label="French">FR</button><button type="button" class="plang-btn" data-pcode="en" aria-pressed="false" aria-label="English">EN</button><button type="button" class="plang-btn" data-pcode="es" aria-pressed="false" aria-label="Español">ES</button></div></div>
       <span class="eyebrow" id="lvlLabel" data-i18n="lvlLabel">Level</span>
       <div class="lvl-opts">
         <button type="button" class="lvl on" data-level="all" aria-pressed="true" data-i18n="lvlAll">All</button>
@@ -101,7 +107,7 @@
       </div>
       <div class="formula-box"><div class="formula-note" data-i18n="m1formulaNote">Accuracy weighs more than speed.</div></div>
     </div>
-    <p class="work intro" data-i18n="m1intro">Copy the English text exactly.</p>
+    <p class="work intro" data-i18n="m1intro">Copy the French text exactly.</p>
 
     <!-- Coach: reactive mime + bubble + clock (the header mime stays calm) -->
     <div class="coach">
@@ -120,23 +126,23 @@
       <div class="source-title" id="srcTitle">—</div>
       <div class="eyebrow" id="srcMeta"></div>
     </div>
-    <div class="source" id="source" lang="en" data-plang aria-label="Texte à recopier"></div>
+    <div class="source" id="source" lang="fr" data-plang aria-label="Texte à recopier"></div>
 
     <!-- Accent bar -->
     <!-- Compact live strip: current segment of the model text + time, pinned at the top while typing (tablet/phone) -->
     <div class="live-strip mt-4" id="liveStrip" aria-hidden="true">
-      <div class="ls-text" id="lsText" lang="en" data-plang></div>
+      <div class="ls-text" id="lsText" lang="fr" data-plang></div>
       <div class="ls-clock" id="lsClock">2:00</div>
     </div>
     <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow>
-      <div class="eyebrow" data-i18n="keysLabel">Special keys</div>
+      <div class="eyebrow" data-i18n="keysLabel">French keys</div>
       <div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint">Inserts at the cursor</div>
     </div>
     <div class="accents" id="accents"></div>
 
     <!-- Writing field -->
     <label for="field" class="sr-only" data-i18n="fieldLabel">Your copy</label>
-    <textarea id="field" class="field mt-3" lang="en" data-plang rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Tap here and type…"></textarea>
+    <textarea id="field" class="field mt-3" lang="fr" data-plang rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Tap here and type…"></textarea>
 
     <div class="flex flex-wrap gap-2 mt-3">
       <button type="button" class="btn quill" id="startBtn" data-i18n="start">Start</button>

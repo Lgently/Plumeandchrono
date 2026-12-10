@@ -72,17 +72,25 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   ok('no errors (en)', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
 
-  // 3) Results screen in demo mode: no nickname form, no sample rows, own scores one tap away
-  p = await open('en', { pc_runs: [{ mod: 'sprint', at: '2026-11-04T10:00:00Z', score: 37, wpm: 40, acc: 96, lvl: 'A1', plang: 'en' }] });
+  // 4) Spanish interface: language name and rules text
+  p = await open('en', {}, 'es');
+  await p.click('#boardBtn'); await p.waitForTimeout(300);
+  ok('ES sheet title reads "Ranking de español" under "Top 20 semanal"', await p.textContent('#boardTitle') === 'Ranking de inglés' && await p.textContent('#boardSheet .eyebrow') === 'Top 20 semanal');
+  ok('ES demo sheet: «Ranking público: próximamente.»', /^Ranking público: próximamente\. Tus mejores puntajes se guardan solo en este dispositivo\.$/.test((await p.textContent('#lbBox')).trim()));
+  ok('ES live sheet: rules text mentions the practice language', await p.evaluate(async () => { LB.live = true; await LBView.sheet(); const r = /idioma de práctica/.test(document.getElementById('lbBox').textContent); LB.live = false; await LBView.sheet(); return r; }));
+  await p.ctx.close();
+
+  // 5) Results screen in demo mode (FR interface): no nickname form, no sample rows, own scores one tap away
+  p = await open('en', { pc_runs: [{ mod: 'sprint', at: '2026-11-04T10:00:00Z', score: 37, wpm: 40, acc: 96, lvl: 'A1', plang: 'en' }] }, 'fr');
   await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
   await p.waitForTimeout(500);
   const rv = await p.evaluate(() => { const b = document.getElementById('rvBoard'); return b ? { text: b.textContent.replace(/\s+/g, ' ').trim(), form: !!b.querySelector('#lbForm, input'), rows: b.querySelectorAll('tr').length, btn: !!document.getElementById('lbMine') } : null; });
-  ok('results: "Public ranking: coming soon.", no nickname form, no table', !!rv && /Public ranking: coming soon\./.test(rv.text) && !rv.form && rv.rows === 0 && rv.btn, JSON.stringify(rv));
-  ok('results: no stored week of sample rows is created in demo', await p.evaluate(() => localStorage.getItem('pc_week') === null));
+  ok('FR results: «Classement public : bientôt.», no nickname form, no table', !!rv && /Classement public : bientôt\./.test(rv.text) && !rv.form && rv.rows === 0 && rv.btn, JSON.stringify(rv));
+  ok('FR results: no stored week of sample rows is created in demo', await p.evaluate(() => localStorage.getItem('pc_week') === null));
   await p.click('#lbMine'); await p.waitForTimeout(300);
   const sh = await p.evaluate(() => ({ open: !document.getElementById('boardSheet').hidden, rows: document.querySelectorAll('#boardTable tbody tr').length, runs: JSON.parse(localStorage.getItem('pc_runs') || '[]').length }));
-  ok('results: opens the sheet with the personal list', sh.open && sh.rows === 1 && sh.runs >= 1, JSON.stringify(sh));
-  ok('no errors (results)', p.errs.length === 0, JSON.stringify(p.errs));
+  ok('FR results: «Voir mes meilleurs scores» opens the sheet with the personal list', sh.open && sh.rows === 1 && sh.runs >= 1, JSON.stringify(sh));
+  ok('no errors (fr results)', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
   console.log('DONE'); await b.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true });
 })();

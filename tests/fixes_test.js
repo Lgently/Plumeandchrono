@@ -28,19 +28,27 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   };
   const fixes = (p) => p.evaluate(() => [...document.querySelectorAll('.fix-list li')].map(li => ({ got: li.querySelector('.fix-got').textContent, want: li.querySelector('.fix-want').textContent, why: li.querySelector('.fix-why').textContent })));
 
-  // ---------- English practice and interface: capital, missing word, spelling ----------
-  let p = await open('en', 'en');
+  // ---------- English practice, Spanish interface: capital, missing word, spelling ----------
+  let p = await open('en', 'es');
   let m = await run(p, (t) => { const w = t.split(' '); w[0] = w[0].toLowerCase(); w.splice(3, 1); w[6] = w[6].split('').reverse().join(''); return w.join(' '); });
   let f = await fixes(p);
-  ok('en: results open', await p.evaluate(() => !document.getElementById('resultsView').hidden));
-  ok('en: title "Keep in mind"', await p.evaluate(() => (document.getElementById('rvFixT') || {}).textContent === 'Keep in mind'), await p.evaluate(() => (document.getElementById('rvFixT') || {}).textContent));
-  ok('en: a capital-letter item', f.some(x => x.why === 'capital or small letter'), JSON.stringify(f));
-  ok('en: a missing-word item or a spelling item', f.some(x => x.why === 'word left out' || x.why === 'check the spelling'), JSON.stringify(f));
-  ok('en: at most 5 items, right form differs from what was typed', f.length >= 2 && f.length <= 5 && f.every(x => x.got !== x.want), JSON.stringify(f));
-  ok('en: no curly double quotes', !/[“”]/.test(JSON.stringify(f)));
+  ok('en/ui-es: results open', await p.evaluate(() => !document.getElementById('resultsView').hidden));
+  ok('en/ui-es: title "A tener en cuenta"', await p.evaluate(() => (document.getElementById('rvFixT') || {}).textContent === 'A tener en cuenta'));
+  ok('en/ui-es: a capital-letter item', f.some(x => x.why === 'mayúscula o minúscula'), JSON.stringify(f));
+  ok('en/ui-es: at most 5 items, right form differs from what was typed', f.length >= 2 && f.length <= 5 && f.every(x => x.got !== x.want), JSON.stringify(f));
+  ok('en/ui-es: no curly quotes', !/[“”]/.test(JSON.stringify(f)));
   await p.click('#rvGoNo'); await p.waitForTimeout(150);
-  ok('en: feedback ask from the 1st result', await p.evaluate(() => !!document.getElementById('rvNudge') && JSON.parse(localStorage.getItem('pc_results')) === 1));
-  ok('en: no page errors', p.errs.length === 0, JSON.stringify(p.errs));
+  ok('en/ui-es: feedback ask from the 1st result', await p.evaluate(() => !!document.getElementById('rvNudge') && JSON.parse(localStorage.getItem('pc_results')) === 1));
+  ok('en/ui-es: no page errors', p.errs.length === 0, JSON.stringify(p.errs));
+  await p.ctx.close();
+
+  // ---------- English practice, French interface: missing word + spelling ----------
+  p = await open('en', 'fr');
+  m = await run(p, (t) => { const w = t.split(' '); w.splice(3, 1); w[6] = w[6].split('').reverse().join(''); return w.join(' '); });
+  f = await fixes(p);
+  ok('en/ui-fr: title "À garder en tête"', await p.evaluate(() => (document.getElementById('rvFixT') || {}).textContent === 'À garder en tête'));
+  ok('en/ui-fr: a missing-word item or a spelling item', f.some(x => x.why === 'mot oublié' || x.why === 'vérifiez l’orthographe'), JSON.stringify(f));
+  ok('en/ui-fr: no page errors', p.errs.length === 0, JSON.stringify(p.errs));
   await p.ctx.close();
 
   // ---------- a perfect copy: no list ----------
@@ -51,7 +59,7 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   await p.ctx.close();
 
   // ---------- phone: list fits, no side scroll ----------
-  p = await open('en', 'en', 360);
+  p = await open('en', 'fr', 360);
   await run(p, (t) => { const w = t.split(' '); w[0] = w[0].toLowerCase(); w.splice(3, 1); return w.join(' '); });
   const lay = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, n: document.querySelectorAll('.fix-list li').length }));
   ok('360 px: list shown, no side scroll', lay.n >= 1 && lay.n <= 5 && lay.sw <= 360, JSON.stringify(lay));

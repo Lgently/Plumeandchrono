@@ -14,7 +14,10 @@ function paintAudio() {
 function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.dataset.i18n); if (typeof v === 'string') el.textContent = v; });
-  quiet(() => { $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
+  $('langEN').setAttribute('aria-pressed', lang === 'en');
+  $('langES').setAttribute('aria-pressed', lang === 'es');
+  $('langFR').setAttribute('aria-pressed', lang === 'fr');
+  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
     $('fbBox').setAttribute('aria-label', t('fbAria'));
     document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();
@@ -29,6 +32,9 @@ function applyLang() {
   if (!$('boardSheet').hidden) Board.refresh();
 }
 function setLang(l) { lang = l; store.set('pc_lang', l); applyLang(); }
+$('langEN').addEventListener('click', () => setLang('en'));
+$('langES').addEventListener('click', () => setLang('es'));
+$('langFR').addEventListener('click', () => setLang('fr'));
 
 $('audioBtn').setAttribute('aria-pressed', Sound.enabled);
 $('audioBtn').addEventListener('click', () => {
