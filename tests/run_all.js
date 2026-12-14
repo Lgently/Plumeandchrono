@@ -4,7 +4,7 @@
 // so this runner reads the output: a FAIL line, a missing DONE or a crash marks the test as failed.
 // The exit code is 1 when any test failed, which turns the GitHub check red.
 const { spawnSync } = require('child_process'), path = require('path');
-const TESTS = ['bank_check.js', 'structure_test.js', 'ml_test.js', 'ranking_test.js', 'i18n_test.js', 'welcome_test.js', 'fixes_test.js'];
+const TESTS = ['bank_check.js', 'structure_test.js', 'ml_test.js', 'ranking_test.js', 'i18n_test.js', 'welcome_test.js', 'fixes_test.js', 'free_test.js'];
 let bad = 0; const rows = [];
 for (const t of TESTS) {
   const r = spawnSync(process.execPath, [path.join(__dirname, t)], { encoding: 'utf8', timeout: 15 * 60 * 1000, maxBuffer: 64 * 1024 * 1024 });
