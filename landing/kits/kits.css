@@ -22,6 +22,7 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 .kit p{margin:0;text-wrap:pretty}
 .kit h3{margin:6px 0 0;font:600 .8rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft)}
 .kit ul{margin:0;padding-left:1.1rem}.kit li{margin-bottom:6px}
+.price{font:600 1.05rem var(--serif);margin-top:4px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--quill);background:var(--quill);color:var(--card);border-radius:10px;padding:10px 24px;min-height:46px;font:600 .92rem var(--sans);text-decoration:none;box-shadow:0 0 0 4px var(--quill-wash)}
 .btn:hover{filter:brightness(1.08)}
