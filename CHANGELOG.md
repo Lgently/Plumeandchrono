@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261214a · 2026-12-14 · Expresión escrita: modo Libre de conectores
+- Seba 2026-12-10/14: tercer botón «Libre» junto a Sorpresa y Elegir (Sorpresa sigue siendo el inicio; la elección se guarda en `pc_conn_mode`). En Libre no hay conectores obligatorios: se gana con la meta de palabras y se oculta el bloque de conectores.
+- Devolución en Libre (`ConnFree` en `js/review.js`, sin IA): conectores usados, de todo el banco, con las reglas de posición de siempre; hasta 3 pistas suaves («revisa»): falta de coma tras un conector al inicio, Because/Although/Whereas abriendo oración sin coma, mismo conector 3+ veces; hasta 2 sugerencias de tipos no usados con el nivel de la consigna y su ejemplo (solo textos de 15+ palabras). Aclara que no juzga el sentido ni es corrección con IA.
+- Aviso de IA (`m2freeAi`, «el kit incluye corrección con IA…», una vez por sesión) apagado con `SITE.aiPitch=false` en `js/config.js`. Frase dependiente de la IA: encender solo cuando la IA esté lista.
+- Textos nuevos en EN, ES y FR. Archivos: `js/mod-writing.js`, `js/review.js`, `js/results.js`, `js/i18n.js`, `js/config.js`, `index.html` (versión), `tests/free_test.js` (nueva, en `run_all.js`).
+
 ## 20261210a · 2026-12-10 · Ejercicios de práctica solo en inglés (sin publicar)
 - Seba 2026-12-10: por ahora se practica solo en inglés. La interfaz sigue en EN | ES | FR sin cambios (i18n, legales, selector de interfaz).
 - Se borraron los bancos `fr` y `es` de `exercises.js` (quedan 300 ejercicios en inglés y 34 conectores con glosa en EN y ES), las fichas de práctica `fr` y `es` de `js/practice.js` y los personajes mimo y cronista de `js/characters.js`. `PLANG.codes` queda en `['en']`: el selector de idioma de práctica se oculta solo, y la tarjeta de bienvenida pasa a un solo paso (nivel, «1.»). Un `pc_plang` viejo con fr/es cae en inglés sin errores. Todo lo borrado se recupera del historial de git (commit 82f2b07).
