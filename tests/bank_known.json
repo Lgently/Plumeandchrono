@@ -1,0 +1,4 @@
+{
+ "note": "Problems the validator found in exercises.js that are reported but not fixed yet (they need Seba's OK). They print as KNOWN and do not turn the CI red. When one is fixed, remove its line: the validator warns about lines that no longer match.",
+ "known": []
+}

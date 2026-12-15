@@ -1,0 +1,96 @@
+// Weekly ranking per practice language (FR / EN / ES). Run from the repository root: node tests/ranking_test.js
+// Needs Playwright with Chromium. Prints PASS / FAIL per check, then DONE.
+const { chromium } = require('playwright');
+const path = require('path'), fs = require('fs'), os = require('os');
+const src = path.resolve(process.argv[2] || path.join(__dirname, '..'));
+// The app's names live in the shared global scope of the classic scripts in js/ (not on window). Test a temporary copy whose
+// last file (js/boot.js) also puts the ranking services on window; the real files are never changed.
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-rank-'));
+fs.cpSync(src, dir, { recursive: true, filter: (f) => !/[\\/](\.git|node_modules)$/.test(f) });
+// The ranking is off on the site for now (SITE.ranking = false in js/config.js): the copy turns it on to test it.
+const cfgFile = path.join(dir, 'js', 'config.js'), cfgSrc = fs.readFileSync(cfgFile, 'utf8');
+if (!/\branking: false,/.test(cfgSrc) && !/\branking: true,/.test(cfgSrc)) throw new Error('js/config.js: SITE.ranking changed, update the test hook');
+fs.writeFileSync(cfgFile, cfgSrc.replace(/\branking: false,/, 'ranking: true,'));
+const bootFile = path.join(dir, 'js', 'boot.js'), bootSrc = fs.readFileSync(bootFile, 'utf8'), tail = 'applyLang();';
+if (!bootSrc.trimEnd().endsWith(tail)) throw new Error('js/boot.js ending changed: update the test hook');
+fs.writeFileSync(bootFile, bootSrc.trimEnd().slice(0, -tail.length) + 'window.Board = Board; window.LB = LB; window.LBView = LBView; window.rowLang = rowLang; window.PRACTICE = PRACTICE;\n' + tail + '\n');
+// Serve the copy over http://127.0.0.1 (localStorage survives reloads there; on file:// it can be lost between reloads).
+const http = require('http');
+const server = http.createServer((req, res) => {
+  const f = path.join(dir, req.url.split('?')[0] === '/' ? 'index.html' : req.url.split('?')[0].replace(/\.\./g, ''));
+  fs.readFile(f, (e, d) => { if (e) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }[path.extname(f)] || 'text/plain' }); res.end(d); });
+});
+let url = '';
+const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined ? ' ' + x : ''));
+(async () => {
+  await new Promise(r => server.listen(0, '127.0.0.1', r)); url = 'http://127.0.0.1:' + server.address().port + '/';
+  const b = await chromium.launch();
+  const open = async (pl, seed, lang = 'en') => {
+    const ctx = await b.newContext({ viewport: { width: 1024, height: 900 } });
+    await ctx.addInitScript(([pl, seed, lang]) => {
+      localStorage.setItem('pc_onboarding_done', '1');   // the welcome guide (v=20261120p) is tested in welcome_test.js
+      if (!localStorage.getItem('__seeded')) { localStorage.setItem('__seeded', '1'); localStorage.setItem('pc_lang', JSON.stringify(lang)); localStorage.setItem('pc_plang', JSON.stringify(pl));
+        for (const k in seed) localStorage.setItem(k, JSON.stringify(seed[k])); }
+    }, [pl, seed, lang]);
+    const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); p.ctx = ctx;
+    await p.goto(url); await p.waitForTimeout(400); return p;
+  };
+  const rows = (p, c) => p.evaluate(async (c) => (await LB.rows('', c)).map(r => r.id + '|' + r.plang + '|' + !!r.sample), c);
+  const week = (new Date()).toISOString().slice(0, 10);
+
+  // 1) Legacy storage (no plang anywhere): English only now, so old rows without plang are not shown in the English list
+  const legacyRuns = [{ mod: 'sprint', at: '2026-11-01T10:00:00Z', score: 40, wpm: 44, acc: 95, lvl: 'B1' }];
+  let p = await open('en', { pc_runs: legacyRuns });
+  ok('legacy run without plang is kept in storage as fr (not shown in English)', await p.evaluate(() => Board.load().filter(x => rowLang(x) === 'fr').length) === 1);
+  ok('English example rows: 4 per level (20) and unique ids', await p.evaluate(async () => { const r = (await LB.rows('', 'en')).filter(x => x.sample); return r.length === 20 && r.every(x => x.plang === 'en') && new Set(r.map(x => x.id)).size === 20; }));
+  ok('no errors (legacy)', p.errs.length === 0, JSON.stringify(p.errs));
+  await p.ctx.close();
+
+  // 2) Submitting in EN tags the row en
+  p = await open('en', {});
+  const res = await p.evaluate(async () => {
+    const run = { typed: 200, score: 40.5, wpm: 45, acc: 95, elapsed: 60, level: 'B1' };
+    run.score = Math.round(run.wpm * Math.pow(run.acc / 100, 2) * 10) / 10;
+    const r = await LB.submit(run, 'TestEN', '');
+    const o = JSON.parse(localStorage.getItem('pc_week'));
+    const mine = o.rows.find(x => x.id === r.id);
+    return { ok: r.ok, plang: mine && mine.plang, en: (await LB.rows('', 'en')).some(x => x.id === r.id), active: PC_BANK.active };
+  });
+  ok('EN submit ok and active = en', res.ok && res.active === 'en');
+  ok('stored row carries plang en', res.plang === 'en');
+  ok('EN row visible in EN', res.en);
+  const pb = await p.evaluate(() => { const a = Board.save({ score: 30, wpm: 33, acc: 95, lvl: 'B1' }); const all = Board.load(); return { rank: a, plangs: all.map(x => x.plang) }; });
+  ok('personal best saved with plang en, rank 1 in EN', pb.rank === 1 && pb.plangs.every(c => c === 'en'));
+  await p.click('#boardBtn'); await p.waitForTimeout(300);
+  const head = await p.evaluate(() => { const h = document.getElementById('boardTitle'), r = h.getBoundingClientRect(), eb = document.querySelector('#boardSheet [data-i18n="boardEyebrow"]'); return { title: h.textContent, eyebrowHidden: eb.hidden && eb.getBoundingClientRect().height === 0, visible: r.width > 0 && r.height > 0, open: !document.getElementById('boardSheet').hidden, chip: !!document.querySelector('#boardSheet .plang-chip') }; });
+  ok('demo sheet: title "English ranking", no "Weekly Top 20" eyebrow', head.title === 'English ranking' && head.eyebrowHidden && head.visible && head.open, JSON.stringify(head));
+  const demo = await p.evaluate(async () => { LBView.pick('B1'); await LBView.sheet(); const b = document.getElementById('lbBox'); return { text: b.textContent.trim(), rows: b.querySelectorAll('tr').length, ex: b.querySelectorAll('.tag.ex, tr.sample').length, pills: b.querySelectorAll('.lb-lvl').length }; });
+  ok('demo sheet: only the "coming soon" notice, no table, no sample rows, no level pills', demo.text === 'Public ranking: coming soon. Your best scores are saved on this device only.' && demo.rows === 0 && demo.ex === 0 && demo.pills === 0, JSON.stringify(demo));
+  ok('demo sheet: public-ranking rules (Top 20, "example" rows) are hidden', await p.evaluate(() => document.getElementById('rulesList').hidden && document.querySelector('#boardSheet [data-i18n="rulesTitle"]').hidden && !/example|Top 20/i.test(document.getElementById('boardSheet').innerText)));
+  const bt = await p.$$eval('#boardTable tbody tr td:nth-child(2)', e => e.map(x => x.textContent).join()); ok('personal list shows exactly the EN run (30)', bt === '30', bt);
+  ok('no errors (en)', p.errs.length === 0, JSON.stringify(p.errs));
+  await p.ctx.close();
+
+  // 4) Spanish interface: language name and rules text
+  p = await open('en', {}, 'es');
+  await p.click('#boardBtn'); await p.waitForTimeout(300);
+  ok('ES sheet title reads "Ranking de español" under "Top 20 semanal"', await p.textContent('#boardTitle') === 'Ranking de inglés' && await p.textContent('#boardSheet .eyebrow') === 'Top 20 semanal');
+  ok('ES demo sheet: «Ranking público: próximamente.»', /^Ranking público: próximamente\. Tus mejores puntajes se guardan solo en este dispositivo\.$/.test((await p.textContent('#lbBox')).trim()));
+  ok('ES live sheet: rules text mentions the practice language', await p.evaluate(async () => { LB.live = true; await LBView.sheet(); const r = /idioma de práctica/.test(document.getElementById('lbBox').textContent); LB.live = false; await LBView.sheet(); return r; }));
+  await p.ctx.close();
+
+  // 5) Results screen in demo mode (FR interface): no nickname form, no sample rows, own scores one tap away
+  p = await open('en', { pc_runs: [{ mod: 'sprint', at: '2026-11-04T10:00:00Z', score: 37, wpm: 40, acc: 96, lvl: 'A1', plang: 'en' }] }, 'fr');
+  await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
+  await p.waitForTimeout(500);
+  const rv = await p.evaluate(() => { const b = document.getElementById('rvBoard'); return b ? { text: b.textContent.replace(/\s+/g, ' ').trim(), form: !!b.querySelector('#lbForm, input'), rows: b.querySelectorAll('tr').length, btn: !!document.getElementById('lbMine') } : null; });
+  ok('FR results: «Classement public : bientôt.», no nickname form, no table', !!rv && /Classement public : bientôt\./.test(rv.text) && !rv.form && rv.rows === 0 && rv.btn, JSON.stringify(rv));
+  ok('FR results: no stored week of sample rows is created in demo', await p.evaluate(() => localStorage.getItem('pc_week') === null));
+  await p.click('#lbMine'); await p.waitForTimeout(300);
+  const sh = await p.evaluate(() => ({ open: !document.getElementById('boardSheet').hidden, rows: document.querySelectorAll('#boardTable tbody tr').length, runs: JSON.parse(localStorage.getItem('pc_runs') || '[]').length }));
+  ok('FR results: «Voir mes meilleurs scores» opens the sheet with the personal list', sh.open && sh.rows === 1 && sh.runs >= 1, JSON.stringify(sh));
+  ok('no errors (fr results)', p.errs.length === 0, JSON.stringify(p.errs));
+  await p.ctx.close();
+  console.log('DONE'); await b.close(); server.close(); fs.rmSync(dir, { recursive: true, force: true });
+})();

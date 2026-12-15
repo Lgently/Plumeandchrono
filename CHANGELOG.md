@@ -1,0 +1,63 @@
+# Registro de cambios · Plume & Chrono
+
+Cada versión publicada lleva su valor de `?v=` (el mismo en todas las líneas de `index.html`). Lo más nuevo va arriba.
+Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El detalle completo está en el historial de git y en los PR.
+
+Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
+
+## 20261214a · 2026-12-14 · Expresión escrita: modo Libre de conectores
+- Seba 2026-12-10/14: tercer botón «Libre» junto a Sorpresa y Elegir (Sorpresa sigue siendo el inicio; la elección se guarda en `pc_conn_mode`). En Libre no hay conectores obligatorios: se gana con la meta de palabras y se oculta el bloque de conectores.
+- Devolución en Libre (`ConnFree` en `js/review.js`, sin IA): conectores usados, de todo el banco, con las reglas de posición de siempre; hasta 3 pistas suaves («revisa»): falta de coma tras un conector al inicio, Because/Although/Whereas abriendo oración sin coma, mismo conector 3+ veces; hasta 2 sugerencias de tipos no usados con el nivel de la consigna y su ejemplo (solo textos de 15+ palabras). Aclara que no juzga el sentido ni es corrección con IA.
+- Aviso de IA (`m2freeAi`, «el kit incluye corrección con IA…», una vez por sesión) apagado con `SITE.aiPitch=false` en `js/config.js`. Frase dependiente de la IA: encender solo cuando la IA esté lista.
+- Textos nuevos en EN, ES y FR. Archivos: `js/mod-writing.js`, `js/review.js`, `js/results.js`, `js/i18n.js`, `js/config.js`, `index.html` (versión), `tests/free_test.js` (nueva, en `run_all.js`).
+
+## 20261210a · 2026-12-10 · Ejercicios de práctica solo en inglés (sin publicar)
+- Seba 2026-12-10: por ahora se practica solo en inglés. La interfaz sigue en EN | ES | FR sin cambios (i18n, legales, selector de interfaz).
+- Se borraron los bancos `fr` y `es` de `exercises.js` (quedan 300 ejercicios en inglés y 34 conectores con glosa en EN y ES), las fichas de práctica `fr` y `es` de `js/practice.js` y los personajes mimo y cronista de `js/characters.js`. `PLANG.codes` queda en `['en']`: el selector de idioma de práctica se oculta solo, y la tarjeta de bienvenida pasa a un solo paso (nivel, «1.»). Un `pc_plang` viejo con fr/es cae en inglés sin errores. Todo lo borrado se recupera del historial de git (commit 82f2b07).
+- Pruebas: `tests/bank_ids.json` queda solo con IDs `en` (excepción única a «solo crece»); `bank_check`, `ml`, `i18n`, `welcome`, `ranking` y `fixes` ajustadas a práctica en inglés con interfaz EN/ES/FR.
+- Lectura oculta (Seba 2026-12-10): nueva bandera `SITE.reading` en `js/config.js` (hoy `false`). Sin la pestaña III ni forma de abrir el modo; `showMod(3)` no hace nada; la lista «cambiar de modo» y la rotación «¿seguimos practicando?» van solo entre Sprint y Expresión escrita. El código de `js/mod-reading.js` y los textos de lectura quedan. `true` lo vuelve a mostrar; vista previa sin publicar: `localStorage.pc_reading = 1` (las pruebas la usan). Archivos: `js/config.js`, `js/boot.js`, `js/results.js`, `tests/ml_test.js`, `tests/i18n_test.js`.
+- Textos que nombraban la lectura y los idiomas de práctica: `wIntro` (EN, ES y FR) y la descripción/vista previa de `index.html` ahora hablan solo de expresión escrita en inglés. Archivos: `js/i18n.js`, `index.html`.
+- Sin tocar a propósito: `js/ranking.js`, `js/config.js` (ranking oculto; `plang` fr/en/es por compatibilidad con datos guardados) y el campo interno `fr` de los conectores.
+- Archivos: `exercises.js`, `js/practice.js`, `js/characters.js`, `js/bank.js`, `js/welcome.js`, `js/mod-sprint.js`, `index.html` (versión), `tests/*`.
+
+## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
+- Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
+- Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.
+- Correcciones del banco que encontró (aprobadas por Seba): `en_sp_b2_01` «Montréal» → «Montreal» (Sprint EN solo ASCII); comillas curvas → rectas en `en_rd_a1_06` (explicación de la pregunta 1) y `en_rd_a1_15` (texto).
+- Archivos: `tests/bank_check.js`, `tests/bank_ids.json`, `tests/bank_known.json`, `tests/run_all.js`, `.github/workflows/tests.yml`, `exercises.js` (3 textos), `CLAUDE.md`, `index.html` (versión).
+
+## 20261202e · 2026-12-02 · Publicado junto con c y d (una sola versión: 20261202e en todas las líneas de index.html) · Tono de las consignas de Expresión escrita
+- Las 120 consignas A1–A2 (FR, EN, ES) llevan `tone`: informal (amigo, familia, compañero de casa), neutral (compañero de trabajo, vecino, profesor, clase y todas las opiniones) o formal (inmobiliaria, atención al cliente, escuela, organización, clínica, jefe, dueño). En A1 no hay consignas formales: el formal arranca en A2.
+- Expresión escrita muestra «Tono: …» junto al nivel, en el idioma de la interfaz. Es la base de la «Ruta del kit»: el Plume Training Kit usa los mismos tres tonos.
+- Opiniones A1–A2: la descripción del modo, la etiqueta del cuadro y el aviso del reloj ya no dicen «introducción y primer argumento, primera etapa de un texto más largo» (eso es de B1 en adelante). Dicen «escribe tu opinión: di qué piensas, da tus razones y usa tus dos conectores», igual en EN, ES y FR.
+- Archivos: `exercises.js` (dato `tone` y descripción), `js/mod-writing.js`, `js/i18n.js`, `index.html` (versión). Pruebas nuevas en `structure_test.js`.
+## 20261202d · 2026-12-02 · La tarjeta del kit nombra el idioma que se practica
+- `kitText` y `kitShort` dejan de decir siempre «francés»: nombran el idioma de práctica en el idioma de la interfaz (por ejemplo «Escribe con más claridad en inglés»). Francés, inglés y español van a la par.
+- Archivos: `js/i18n.js`, `js/results.js`, `index.html` (versión). Prueba nueva en `i18n_test.js`.
+## 20261202c · 2026-12-02 · Ranking oculto por ahora
+- Nueva bandera `SITE.ranking` en `js/config.js` (hoy `false`): oculta el botón «Ranking» del encabezado y el bloque de ranking en los resultados del Sprint, y `Board.open()` no hace nada. Poner `true` lo vuelve a mostrar tal como estaba. Los mejores puntajes se siguen guardando en el dispositivo.
+- Archivos: `js/config.js`, `js/boot.js`, `js/results.js`, `js/ranking.js`, `index.html` (versión).
+- Pruebas: `structure_test.js` controla el ranking apagado; `ranking_test.js` prueba una copia con el ranking encendido; `i18n_test.js` sigue la bandera.
+
+## 20261202b · 2026-12-02 · App separada en módulos (sin cambios visibles)
+- `app.js` (un solo archivo de unas 2.900 líneas) pasa a 16 archivos en `js/`, uno por responsabilidad: `core.js`, `i18n.js`, `practice.js`, `characters.js`, `shell.js`, `config.js`, `ranking.js`, `review.js`, `results.js`, `bank.js`, `mod-sprint.js`, `mod-writing.js`, `mod-reading.js`, `feedback.js`, `welcome.js` y `boot.js` (se carga último). El código es el mismo, solo repartido; el mapa está en `CONTAINMENT.md`.
+- Único ajuste de lógica: `Feedback` lee la versión de `js/boot.js` (antes de `app.js`) para el parámetro `v` del formulario de opiniones.
+- Pruebas: nueva `tests/structure_test.js` (archivos presentes, misma `?v=`, sin errores de carga, sin choque de nombres con el navegador); `i18n_test.js` lee `js/i18n.js`; `ranking_test.js` engancha `js/boot.js`.
+- Comprobación: 54 pantallas (3 modos × 3 idiomas de interfaz × 3 idiomas de práctica × celular 412 px y PC 1024 px) con el mismo HTML y la misma posición de cada elemento que `20261202a`.
+
+## 20261202a · 2026-12-02 · Bienvenida semanal
+- La bienvenida vuelve a abrirse sola 7 días después de cerrarla (`pc_onboarding_at`). Pruebas en `welcome_test.js`.
+
+## 20261201b · 2026-12-01 · Contención sin @keyframes
+- `w-veil` y `w-rise` pasan a transiciones con `@starting-style`; encabezado 135 px en celular y 165 px desde 601 px.
+
+## 20261201a · 2026-12-01 · Consejos de gramática
+- Expresión escrita: sugerencias básicas (máx. 6 reglas por idioma) con aviso de que pueden equivocarse; menos falsas alarmas.
+
+## 20261120z · 2026-12-01 · Pruebas automáticas y celular
+- GitHub Actions corre `node tests/run_all.js` en cada push y PR. Encabezado de celular a 135 px y bienvenida entera en 320×568.
+
+## 2026-11-29 / 2026-11-30 · Versiones 20261120r a 20261120x
+- Personajes calcados de la referencia (PR #18), «A tener en cuenta» en resultados (PR #16/#17), resultados como ventana (PR #20), textos de bienvenida y compartir (PR #21/#22), Cloudflare Web Analytics (PR #23), devolución en Expresión escrita (PR #25), legales en francés (PR #19).
+
+Las versiones anteriores están en el historial de git y en `CONTAINMENT.md` (sección por versión).
