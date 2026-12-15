@@ -13,7 +13,7 @@ Las situaciones siguen saliendo al azar para todos; quien tiene el código del k
 ## Cómo funciona
 1. Nueva fila en la pantalla previa, bajo «Conectores»: **Situación: [Al azar] [Elegir]**. Solo se muestra con `Kit.has('en-A1A2')`. Sin kit no aparece nada (ni candado ni aviso de compra, según el criterio de Seba).
 2. «Al azar» = comportamiento actual (por defecto, también con kit).
-3. «Elegir» muestra una lista del nivel activo (con nivel «Todos»: A1 y luego A2). Cada fila: título corto, chip de tono, tipo (carta/opinión), marca «hecha» (local, `pc_sim_done`-style, por id). Tocar una fila la fija; el botón «Empezar planificación» queda igual.
+3. «Elegir» muestra una lista de UN nivel, con dos pestañas A1 | A2 dentro del selector. Abre en el nivel activo; si el nivel activo es «Todos» o B1+, abre en A1. No hay lista de 40 mezclada (decisión de Seba 2026-12-15). Cada fila: título corto, chip de tono, tipo (carta/opinión), marca «hecha» (local, `pc_sim_done`-style, por id). Tocar una fila la fija; el botón «Empezar planificación» queda igual.
 4. La elección vale para el próximo ejercicio; al terminar vuelve a «Al azar» salvo que se deje «Elegir» activo (se guarda el modo, no la situación).
 5. Los conectores (Sorpresa / Elegir / Libre) siguen independientes.
 6. Si cambia el nivel y la situación elegida ya no está en el pool, se sortea otra.
@@ -43,9 +43,9 @@ Cada «Practícalo en Plume & Chrono» puede nombrar la situación por su títul
 - Depende de que `claude/kit-desbloqueo` se fusione primero.
 
 ## Decisiones abiertas para Seba
-1. Sin kit: ¿ocultar el control del todo (recomendado) o mostrarlo apagado con una línea «Con el kit eliges la situación»?
-2. Con nivel «Todos»: ¿lista de 40 por niveles o pedir primero un nivel?
-3. ¿Marca «hecha» sí o no?
+1. RESUELTA (Seba 2026-12-15): sin kit el control no se muestra.
+2. RESUELTA (Seba 2026-12-15): sin lista «Todos»; se elige nivel A1 o A2. Alcance recomendado: solo dentro del selector. Quitar «Todos» de TODA la app afectaría a quien no tiene kit y a B1-C1, y sería un cambio aparte.
+3. ABIERTA: ¿Marca «hecha» sí o no?
 
 ## 40 títulos para auditar (ES / EN / FR)
 Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
