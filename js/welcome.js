@@ -21,6 +21,17 @@ const Welcome = (function () {
     return now - at < WEEK;
   } catch (e) { return true; } };   // storage blocked: never nag
   const markDone = () => { try { localStorage.setItem(KEY, '1'); localStorage.setItem(AT, String(Date.now())); } catch (e) {} };
+  // Waitlist redirect (Seba 2026-12-15): Tally sends people to /?from=training-kit or /?from=exam-prep. The card opens with a thank-you block (even if it was closed before),
+  // and the parameter is removed from the address bar at once, so a reload or a later visit does not repeat it.
+  const FROM = { 'training-kit': 'Plume Training Kit', 'exam-prep': 'Plume Exam Prep' };
+  let thanks = null;
+  function readFrom() {
+    try {
+      const u = new URL(location.href), f = u.searchParams.get('from'); if (f === null) return;
+      if (Object.prototype.hasOwnProperty.call(FROM, f)) thanks = FROM[f];
+      u.searchParams.delete('from'); history.replaceState(null, '', u.pathname + (u.search || '') + u.hash);
+    } catch (e) {}
+  }
   let pick = null, opener = null;
   const box = () => $('welcomeSheet');
   const isOpen = () => { const b = box(); return !!b && !b.hidden; };
@@ -33,6 +44,7 @@ const Welcome = (function () {
     const lv = LEVELS.map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
     b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
       <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
+      ${thanks ? `<div class="w-thanks" role="status"><h3 class="w-h">${esc(t('wThanksTitle'))}</h3><p>${esc(t('wThanks')(thanks))}</p></div>` : ''}
       <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
       <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
       ${PLANG.codes.length > 1 ? `<div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>` : ''}
@@ -52,7 +64,7 @@ const Welcome = (function () {
   }
   function apply() {                               // "Start practicing" and Escape: keep the current choices
     if (!isOpen()) return;
-    markDone();
+    markDone(); thanks = null;
     const b = box(), p = pick; b.hidden = true; b.innerHTML = ''; pick = null;
     document.documentElement.classList.remove('w-lock');
     if (p.pl !== PRACTICE.code && PLANG.codes.indexOf(p.pl) !== -1) { Levels.set(p.lv); PLANG.set(p.pl); return; }   // reloads with the new bank and level
@@ -82,7 +94,9 @@ const Welcome = (function () {
     });
     const g = $('guideBtn'); if (g) g.addEventListener('click', open);
     onLang();
-    if (!done()) Timers.after(() => { if (!done()) open(); }, DELAY);   // first visit: the page shows for a moment, then the card comes in
+    readFrom();
+    if (thanks) Timers.after(open, DELAY);                         // came from the waitlist form: thank them, even on a repeat visit
+    else if (!done()) Timers.after(() => { if (!done()) open(); }, DELAY);   // first visit: the page shows for a moment, then the card comes in
   }
   function onLang() {
     const g = $('guideBtn'); if (g) g.setAttribute('aria-label', t('wGuideAria'));
