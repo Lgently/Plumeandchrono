@@ -45,7 +45,7 @@ Cada «Practícalo en Plume & Chrono» puede nombrar la situación por su títul
 ## Decisiones abiertas para Seba
 1. RESUELTA (Seba 2026-12-15): sin kit el control no se muestra.
 2. RESUELTA (Seba 2026-12-15): sin lista «Todos»; se elige nivel A1 o A2. Alcance recomendado: solo dentro del selector. Quitar «Todos» de TODA la app afectaría a quien no tiene kit y a B1-C1, y sería un cambio aparte.
-3. ABIERTA: ¿Marca «hecha» sí o no?
+3. RESUELTA (Seba 2026-12-15): sí, marca «hecha» local por id.
 
 ## 40 títulos para auditar (ES / EN / FR)
 Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
