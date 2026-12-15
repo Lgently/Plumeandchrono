@@ -603,3 +603,10 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .kit-hint-btn[aria-expanded="true"] { border-style: solid; background: var(--quill-wash); }
 .kit-qhint { margin: 8px 0 6px; font-size: .86rem; }
 .kit-qhint::before { left: 22px; }
+/* Kit layer: situation picker (Expresion escrita). */
+.sit-pick { max-width: 62ch; }
+.sit-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.sit-row { width: 100%; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; text-align: left; padding: 8px 12px; border: 1px solid var(--pencil); border-radius: 12px; background: var(--card); color: var(--ink); font-size: .92rem; }
+.sit-row[aria-pressed="true"] { border-color: var(--quill); background: var(--quill-wash); }
+.sit-t { flex: 1 1 auto; font-weight: 600; }
+.sit-done { font-size: .78rem; color: var(--ink-soft); }

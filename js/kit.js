@@ -29,6 +29,50 @@ const KIT_GUIDE = {
   }
 };
 
+/* Short titles of the 40 English A1-A2 writing prompts (situation picker, kit layer). Same ids as the bank; shown in the interface language. */
+const KIT_SIT = {
+  en_a1_01: { en: 'Meeting a new friend', es: 'Conocer a un amigo nuevo', fr: 'Faire connaissance' },
+  en_a1_02: { en: 'Cooking or eating out', es: 'Cocinar o salir a comer', fr: 'Cuisiner ou sortir' },
+  en_a1_03: { en: 'My job and schedule', es: 'Mi trabajo y mi horario', fr: 'Mon travail et mes horaires' },
+  en_a1_04: { en: 'My favourite season', es: 'Mi estación favorita', fr: 'Ma saison préférée' },
+  en_a1_05: { en: 'My home', es: 'Mi casa', fr: 'Mon logement' },
+  en_a1_06: { en: 'Missing English class', es: 'Faltar a clase de inglés', fr: 'Absent du cours d’anglais' },
+  en_a1_07: { en: 'My favourite dish', es: 'Mi plato favorito', fr: 'Mon plat préféré' },
+  en_a1_08: { en: 'A holiday postcard', es: 'Una postal de vacaciones', fr: 'Une carte postale de vacances' },
+  en_a1_09: { en: 'A normal day', es: 'Un día normal', fr: 'Une journée normale' },
+  en_a1_10: { en: 'Bus, car or bike', es: 'Bus, auto o bici', fr: 'Bus, voiture ou vélo' },
+  en_a1_11: { en: 'Shopping list', es: 'Lista de compras', fr: 'Liste de courses' },
+  en_a1_12: { en: 'A new neighbour', es: 'Un vecino nuevo', fr: 'Un nouveau voisin' },
+  en_a1_13: { en: 'My weekends', es: 'Mis fines de semana', fr: 'Mes week-ends' },
+  en_a1_14: { en: 'Birthday invitation', es: 'Invitación de cumpleaños', fr: 'Invitation d’anniversaire' },
+  en_a1_15: { en: 'Pets', es: 'Mascotas', fr: 'Animaux de compagnie' },
+  en_a1_16: { en: 'Thanking a friend', es: 'Agradecer a un amigo', fr: 'Remercier un ami' },
+  en_a1_17: { en: 'City or countryside', es: 'Ciudad o campo', fr: 'Ville ou campagne' },
+  en_a1_18: { en: 'Joining a new class', es: 'Un curso nuevo', fr: 'Un nouveau cours' },
+  en_a1_19: { en: 'My mornings', es: 'Mis mañanas', fr: 'Mes matins' },
+  en_a1_20: { en: 'Weather and clothes', es: 'Clima y ropa', fr: 'Météo et vêtements' },
+  en_a2_01: { en: 'Inviting a colleague', es: 'Invitar a un colega', fr: 'Inviter un collègue' },
+  en_a2_02: { en: 'Looking for a roommate', es: 'Buscar compañero de casa', fr: 'Chercher un colocataire' },
+  en_a2_03: { en: 'Big city or small town', es: 'Ciudad grande o pueblo', fr: 'Grande ville ou village' },
+  en_a2_04: { en: 'Asking for a visit', es: 'Pedir una visita', fr: 'Demander une visite' },
+  en_a2_05: { en: 'Noisy neighbours', es: 'Vecinos ruidosos', fr: 'Voisins bruyants' },
+  en_a2_06: { en: 'Home or office', es: 'Casa u oficina', fr: 'Maison ou bureau' },
+  en_a2_07: { en: 'First day in a new city', es: 'Primer día en ciudad nueva', fr: 'Premier jour dans une nouvelle ville' },
+  en_a2_08: { en: 'Damaged order', es: 'Pedido dañado', fr: 'Commande endommagée' },
+  en_a2_09: { en: 'Cooking at home', es: 'Cocinar en casa', fr: 'Cuisiner à la maison' },
+  en_a2_10: { en: 'Declining a dinner', es: 'Rechazar una cena', fr: 'Refuser un dîner' },
+  en_a2_11: { en: 'Improving my city', es: 'Mejorar mi ciudad', fr: 'Améliorer ma ville' },
+  en_a2_12: { en: 'English course enquiry', es: 'Consulta por un curso', fr: 'Renseignements sur un cours' },
+  en_a2_13: { en: 'Book or movie', es: 'Libro o película', fr: 'Livre ou film' },
+  en_a2_14: { en: 'Back from a trip', es: 'De vuelta de un viaje', fr: 'De retour de voyage' },
+  en_a2_15: { en: 'Offering to volunteer', es: 'Ofrecerme de voluntario', fr: 'Proposer du bénévolat' },
+  en_a2_16: { en: 'Children and screens', es: 'Niños y pantallas', fr: 'Enfants et écrans' },
+  en_a2_17: { en: 'Cancelling an appointment', es: 'Cancelar una cita', fr: 'Annuler un rendez-vous' },
+  en_a2_18: { en: 'Late for work', es: 'Llegar tarde al trabajo', fr: 'En retard au travail' },
+  en_a2_19: { en: 'Daily exercise', es: 'Ejercicio diario', fr: 'Exercice quotidien' },
+  en_a2_20: { en: 'Heating problem', es: 'Problema de calefacción', fr: 'Problème de chauffage' },
+};
+
 const Kit = (() => {
   const KEY = 'pc_kit';
   const read = () => { const s = store.get(KEY, {}); return s && typeof s === 'object' ? s : {}; };
@@ -43,6 +87,11 @@ const Kit = (() => {
     /* Edition that covers this practice language and level, or '' when no kit exists for it yet. */
     edition(plang, lvl) { const ed = plang + '-' + band(lvl); return band(lvl) && KIT_GUIDE[ed] ? ed : ''; },
     has(ed) { return !!ed && !!read()[ed]; },
+    /* Situation picker (Expresion escrita): only where an edition covers English A1-A2 and its code is loaded. */
+    sitOn(plang) { return plang === 'en' && Kit.has(Kit.edition('en', 'A1')); },
+    sitTitle(id) { const o = KIT_SIT[id]; return o ? (o[lang] || o.en) : ''; },
+    sitDone(id) { const d = store.get('pc_sit_done', {}); return !!(d && typeof d === 'object' && d[id]); },
+    sitMark(id) { const d = store.get('pc_sit_done', {}); const m = d && typeof d === 'object' ? d : {}; if (!m[id]) { m[id] = Date.now(); store.set('pc_sit_done', m); } },
     onSale(ed) { return !!ed && codes(ed).length > 0; },
     guide(ed, tone) { return (KIT_GUIDE[ed] || {})[tone] || null; },
     /* Hints and glossary of one exercise (kit-data.js). kind: 'writing' | 'reading'. Null when the edition or the exercise has none. */

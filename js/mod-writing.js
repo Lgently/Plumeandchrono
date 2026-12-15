@@ -26,6 +26,13 @@ Modules[2] = (function Improv() {
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickTurn"></span><select class="conn-select" id="m2pickTurn" lang="${PL}"></select></label>
       </div>
+      <div id="m2sit" class="mt-3" hidden>
+        <div class="conn-mode"><span class="eyebrow" data-i18n="m2sitLabel"></span>
+          <div class="pill-group" role="group"><button type="button" data-smode="random" aria-pressed="true" data-i18n="m2sitRandom"></button><button type="button" data-smode="pick" aria-pressed="false" data-i18n="m2sitPick"></button></div></div>
+        <div class="sit-pick mt-2" id="m2sitBox" hidden>
+          <div class="pill-group" role="group" id="m2sitTabs"><button type="button" data-slvl="A1" aria-pressed="true">A1</button><button type="button" data-slvl="A2" aria-pressed="false">A2</button></div>
+          <p class="pre-note mt-2" data-i18n="m2sitHint"></p>
+          <ul class="sit-list" id="m2sitList"></ul></div></div>
       <div class="flex flex-wrap items-center gap-3 mt-3">
         <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button></div></div>
     <div id="m2body" class="work" hidden>
@@ -84,20 +91,41 @@ Modules[2] = (function Improv() {
   const detect = (text, c) => ConnMatch.detect(text, c);   // whole words, accent-insensitive; ambiguous words only in a connector position
 
   /* ----- scenario ----- */
-  function loadScenario() {
+  /* Kit layer: situation picker. Only with the English A1-A2 kit unlocked (Kit.sitOn); without it nothing is drawn and the
+     situation stays random. Mode (random / pick) is remembered; the chosen situation is not: after a run it is random again. */
+  let smode = store.get('pc_sit_mode', 'random') === 'pick' ? 'pick' : 'random', stab = 'A1';
+  function renderSit() {
+    const wrap = $('m2sit'), on = Kit.sitOn(PRACTICE.code); wrap.hidden = !on; if (!on) return;
+    wrap.querySelectorAll('[data-smode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.smode === smode)));
+    const open = smode === 'pick'; $('m2sitBox').hidden = !open; if (!open) return;
+    $('m2sitTabs').querySelectorAll('[data-slvl]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.slvl === stab)));
+    $('m2sitList').innerHTML = Bank.list('improv').filter(x => lvlOf(x) === stab).map(x => {
+      const ttl = Kit.sitTitle(x.id) || String(x.text).slice(0, 40), done = Kit.sitDone(x.id), cur = !!scenario && scenario.id === x.id;
+      return `<li><button type="button" class="sit-row" data-sid="${esc(x.id)}" aria-pressed="${cur}"><span class="sit-t">${esc(ttl)}</span>${x.tone ? `<span class="chip">${esc(t('tone_' + x.tone))}</span>` : ''}${done ? `<span class="sit-done">✓ ${esc(t('m2sitDone'))}</span>` : ''}</button></li>`;
+    }).join('');
+  }
+  $('m2sit').addEventListener('click', (e) => {
+    const m = e.target.closest('[data-smode]'), l = e.target.closest('[data-slvl]'), r = e.target.closest('[data-sid]');
+    if (phase !== 'ready') return;
+    if (m) { smode = m.dataset.smode; store.set('pc_sit_mode', smode); if (smode === 'pick' && scenario && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2')) stab = lvlOf(scenario); }
+    else if (l) stab = l.dataset.slvl;
+    else if (r) { loadScenario(r.dataset.sid); return; }
+    renderSit();
+  });
+  function loadScenario(forceId) {
     const P = Levels.pool('improv').list;
     if (!P.length) {                                  // no bank at all: friendly notice, start is disabled in reset()
       scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; toneOpen = false; paintTone();
       renderConns(''); Levels.note('improv'); return;
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
-    scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
+    scenario = (forceId && Bank.list('improv')[Bank.find('improv', forceId)]) || P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
     pools = Levels.pools(lvlOf(scenario), scenario.kind);
     conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; hintN = 0; glossOpen = false; paintTone();
     renderConns(editor.value); kindLabels();
-    Levels.note('improv');
+    Levels.note('improv'); renderSit();
   }
   /* ----- connector mode (Surprise / Choose) ----- */
   function fillSelect(sel, list, want) {
@@ -241,7 +269,7 @@ Modules[2] = (function Improv() {
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
     accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
-    $('m2startBtn').disabled = !scenario || conns.length < 2;
+    $('m2startBtn').disabled = !scenario || conns.length < 2; renderSit();
   }
   function start() {
     if (!scenario || conns.length < 2) return;
@@ -279,6 +307,7 @@ Modules[2] = (function Improv() {
     if (words === 0) { coach.mime('calm'); coach.say('empty'); }
     else if (win) { coach.mime('victory'); coach.say('win'); }
     else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : 'close'); }
+    if (words > 0 && scenario.id && Kit.sitOn(PRACTICE.code)) Kit.sitMark(scenario.id);
     setBusy(false); setLabels(); Results.show(2, lastRes);
   }
   /* ----- input ----- */
@@ -313,6 +342,6 @@ Modules[2] = (function Improv() {
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
+    onLang() { renderSit(); coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
   };
 })();
