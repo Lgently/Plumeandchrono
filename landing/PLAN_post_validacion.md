@@ -26,8 +26,8 @@ Pasos (los hace Seba donde dice «Seba»; Claude no ejecuta despliegues):
 - Más adelante, si el tráfico lo justifica: páginas por idioma (`/es/`, `/fr/`) con `hreflang`.
 
 ## Contenido y diseño
-- Catálogo «Plume Kits» (lo arma Seba): imagen interactiva de cuadernillos; cada kit con «Join the waitlist» hoy y «Get the kit» cuando exista. Cambiar el enlace del botón «Training Kits · Próximamente» (hoy va al Tally de Exam Prep) y unificar el nombre del producto («Plume Training Kit»).
-- Falta el Tally del Training Kit.
+- Catálogo «Plume Kits» (lo arma Seba): imagen interactiva de cuadernillos; cada kit con «Join the waitlist» hoy y «Get the kit» cuando exista. El botón «Training Kits · Próximamente» ya enlaza al catálogo (`kits/`). Unificar el nombre del producto («Plume Training Kit»).
+- Tallies: Training Kit `https://tally.so/r/kbyr2J`, Exam Prep `https://tally.so/r/GerPzZ`.
 - Logo propio de Seba para reemplazar la tecla del reloj de arena (la «&» provisoria).
 - Pulido de diseño aparte: ubicación de textos, movimiento con scroll en celular, posible taza/block como fondo.
 

@@ -9,7 +9,7 @@ Secuencia dentro de una hoja con marco tipo e-reader sobre madera marfil:
 1. «Te quedás en blanco al momento de comunicar tus ideas.» (centrado)
 2. Aparece «Welcome to Plume & Chrono» (centrado) y sube; aparece la descripción «Free English writing practice for exams, work and daily life, with no sign-up. A typing sprint and timed written expression.»
 3. Botón «Start» (azul, igual al de la app) + «Levels A1–C1».
-4. Debajo de la hoja, botón apaisado secundario «Discover our Training Kits · Coming soon». Hoy enlaza al Tally de Exam Prep (`https://tally.so/r/kbyr2J`) porque todavía no hay catálogo.
+4. Debajo de la hoja, botón apaisado secundario «Discover our Training Kits · Coming soon». Enlaza al catálogo (`kits/`, es decir `/kits/` cuando la landing sea la home); la lista de espera de cada kit vive en el catálogo.
 Arriba, centrado: logo de fila de teclas «P L U M E ⧖ C H R O N O» (el reloj de arena es provisorio hasta el logo propio). Arriba a la derecha: selector EN · ES · FR.
 Debajo del primer pantallazo: sección «What is Plume & Chrono?» con datos reales (texto para buscadores y asistentes) y pie legal.
 
@@ -31,7 +31,7 @@ Título y descripción orientados a «Free English writing practice, A1–C1, no
 ## 5. Qué se puede y qué no decir
 - Sí: práctica de escritura en inglés, A1–C1, sprint de copia y expresión escrita cronometrada, devolución inmediata, gratis y sin registro, interfaz en inglés, español y francés.
 - No: lectura, ranking, francés o español como idiomas de práctica, simulacro, ni kit comprable. No hay botón de compra, no se promete puntaje ni IA.
-- Los kits: «Plume Training Kit» está en preparación; «Exam Prep» tiene lista de espera (Tally ya conectado). El Tally del Training Kit todavía no existe. Cada kit muestra «Join the waitlist» y pasa a «Get the kit» cuando exista; el catálogo tendrá una imagen interactiva de cuadernillos hecha por Seba.
+- Los kits: «Plume Training Kit» está en preparación; las listas de espera son dos formularios de Tally: Training Kit = `https://tally.so/r/kbyr2J`, Exam Prep = `https://tally.so/r/GerPzZ`. Cada kit muestra «Join the waitlist» y pasa a «Get the kit» cuando exista; el catálogo tendrá una imagen interactiva de cuadernillos hecha por Seba.
 
 ## 6. Dónde va a estar alojado
 Plan acordado (opción A, ver `PLAN_post_validacion.md`):
@@ -44,7 +44,7 @@ Plan acordado (opción A, ver `PLAN_post_validacion.md`):
 Subidos a la rama: `provisoria.html`, `provisoria.css`, `ref/madera-marfil.jpg`, `PLAN_post_validacion.md`, `og-image.jpg`, `robots.txt`, `sitemap.xml`, imágenes de `ref/`. Sin subir: `.jury/` y `plume-src/` (carpetas de trabajo).
 
 ## 8. Pendientes que afectan al catálogo
-- URL del Tally del Training Kit y del Exam Prep por kit.
+- Tallies definidos: Training Kit `kbyr2J`, Exam Prep `GerPzZ`. Revisar que cada botón del catálogo use el suyo.
 - Nombre definitivo del producto (singular «Plume Training Kit» vs «Training Kits»).
 - Cambiar el enlace del botón «Training Kits» de la landing para que apunte a `/kits/`.
 - Logo propio y revisión de las traducciones FR/ES.
