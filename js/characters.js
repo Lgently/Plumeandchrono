@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/characters.js · 4 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/characters.js · 4 de 17 en el orden de carga de index.html.
    Personajes SVG (mimo, prócer, cronista): CHAR_PARTS, charSVG(), mimeSVG().
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

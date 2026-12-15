@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/bank.js · 10 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/bank.js · 10 de 17 en el orden de carga de index.html.
    Banco y niveles (Bank, Levels, PROBLEMS) leídos de exercises.js, y selector de idioma de práctica (PLANG).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -60,14 +60,13 @@ const Bank = {
   idAt(mode, i) { const x = Bank.list(mode)[i]; return x && x.id ? x.id : null; }
 };
 const Levels = {
-  cur: (() => { const v = store.get('pc_level', 'all'); return v === 'all' || LEVELS.indexOf(v) !== -1 ? v : 'all'; })(),
+  cur: (() => { const v = store.get('pc_level', 'A1'); return LEVELS.indexOf(v) !== -1 ? v : 'A1'; })(),   // default A1; a saved "all" (old versions) becomes A1
   mode: null,
-  set(v) { Levels.cur = (v === 'all' || LEVELS.indexOf(v) !== -1) ? v : 'all'; store.set('pc_level', Levels.cur); },
-  label(code) { return code === 'all' ? t('lvlAll') : code === 'C1' ? t('lvlC1') : code; },       // C1 is shown as Advanced / Avanzado
+  set(v) { Levels.cur = LEVELS.indexOf(v) !== -1 ? v : 'A1'; store.set('pc_level', Levels.cur); },
+  label(code) { return code === 'C1' ? t('lvlC1') : code; },       // C1 is shown as Advanced / Avanzado
   full(code) { return code === 'C1' ? 'C1 · ' + t('lvlC1') : code; },
   pool(mode) {
     const all = Bank.list(mode).map((item, i) => ({ item, i }));
-    if (Levels.cur === 'all') return { list: all, fallback: false };
     const f = all.filter(x => lvlOf(x.item) === Levels.cur);
     return f.length ? { list: f, fallback: false } : { list: all, fallback: all.length > 0 };
   },

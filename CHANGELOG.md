@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261215a · 2026-12-15 · Sin «Todos», nivel A1 por defecto y globos de ayuda (sin publicar)
+- Seba 2026-12-15: se quita la opción «Todos» del selector de nivel (barra, lista del celular y tarjeta de bienvenida). Nivel por defecto A1; un `pc_level` = «all» guardado por versiones anteriores pasa a A1. El selector de situaciones del kit no se toca.
+- Globos de ayuda (`js/tips.js`, nuevo): 4 consejos en la primera visita, uno por uno, después de cerrar la tarjeta de bienvenida; botón «Siguiente», «No volver a mostrar» (`pc_tips_off`) y botón «?» en el pie para verlos otra vez (`pc_tips_seen`). Tarjeta no modal con `role="dialog"`, foco en «Siguiente», Escape cierra, sin animaciones (respeta reduced-motion), sin avisos de compra. Textos en EN, ES y FR.
+- Archivos: `js/bank.js`, `js/welcome.js`, `js/tips.js`, `js/boot.js`, `js/i18n.js`, `index.html` (versión `20261215a` y archivo nuevo), `style.css`, `CONTAINMENT.md`, `tests/tips_test.js` (nueva, en `run_all.js`), `tests/ml_test.js` y `tests/welcome_test.js` (ya no esperan «Todos»).
+
 ## 20261214a · 2026-12-14 · Expresión escrita: modo Libre de conectores
 - Seba 2026-12-10/14: tercer botón «Libre» junto a Sorpresa y Elegir (Sorpresa sigue siendo el inicio; la elección se guarda en `pc_conn_mode`). En Libre no hay conectores obligatorios: se gana con la meta de palabras y se oculta el bloque de conectores.
 - Devolución en Libre (`ConnFree` en `js/review.js`, sin IA): conectores usados, de todo el banco, con las reglas de posición de siempre; hasta 3 pistas suaves («revisa»): falta de coma tras un conector al inicio, Because/Although/Whereas abriendo oración sin coma, mismo conector 3+ veces; hasta 2 sugerencias de tipos no usados con el nivel de la consigna y su ejemplo (solo textos de 15+ palabras). Aclara que no juzga el sentido ni es corrección con IA.

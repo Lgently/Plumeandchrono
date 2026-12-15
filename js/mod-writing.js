@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-writing.js · 12 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-writing.js · 12 de 17 en el orden de carga de index.html.
    Modo II · Expresión escrita (Modules[2], clave interna improv).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

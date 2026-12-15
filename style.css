@@ -572,3 +572,13 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .rv-card:focus, .rv-card:focus-visible { outline: none; }
 /* Floating windows: a soft, wide shadow so the card seems to hover over the page. */
 .sheet.welcome, .rv-card { box-shadow: 0 2px 6px rgba(20,18,17,.10), 0 18px 48px -8px rgba(20,18,17,.35), 0 40px 90px -20px rgba(20,18,17,.30); }
+
+/* Help tips (js/tips.js): one non-modal card at the bottom, the target gets an outline. No animation. */
+.tip-box { position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: flex; justify-content: center; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.tip-box[hidden] { display: none; }
+.tip-card { pointer-events: auto; width: min(100%, 440px); background: var(--card); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 24px rgba(28,26,25,.28); }
+.tip-count { margin: 0 0 4px; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
+.tip-text { margin: 0 0 12px; font-size: .95rem; }
+.tip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.tip-off { border: 0; background: transparent; font: inherit; font-size: .85rem; color: var(--quill); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; cursor: pointer; }
+.tip-target { outline: 3px solid var(--quill); outline-offset: 4px; border-radius: 8px; }
