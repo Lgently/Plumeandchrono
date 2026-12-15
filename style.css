@@ -479,6 +479,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-title { margin: 0; font-weight: inherit; display: flex; flex-direction: column; }
 .w-hello { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--ink-soft); line-height: 1.2; }
 .w-brand .brand-name { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.w-thanks { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--pencil); border-radius: 6px; background: rgba(0,0,0,.03); }
+.w-thanks .w-h { margin: 0; }
+.w-thanks p { margin: 4px 0 0; font-size: .88rem; line-height: 1.45; color: var(--ink); }
 .w-intro { margin: 6px 0 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.45; }
 .w-step { margin-top: 12px; }
 .w-h { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink); }

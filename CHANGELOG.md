@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261215b · 2026-12-15 · Bienvenida para quien llega desde la lista de espera (sin publicar)
+- Seba 2026-12-15: Tally redirige a `https://plume.lifeandgently.com/?from=training-kit` o `?from=exam-prep` (cambio en los formularios pendiente de su OK). La tarjeta de bienvenida (`js/welcome.js`) se abre con un bloque de agradecimiento, aunque ya se haya cerrado antes, y quita `?from=` de la barra de direcciones con `history.replaceState`, así no se repite al recargar. Un valor desconocido no muestra nada. Textos en EN, ES y FR (`wThanksTitle`, `wThanks`); sin avisos de compra.
+- Archivos: `js/welcome.js`, `js/i18n.js`, `style.css`, `index.html` (versión `20261215b`), `tests/welcome_test.js`.
+
 ## 20261215a · 2026-12-15 · Sin «Todos», nivel A1 por defecto y globos de ayuda (sin publicar)
 - Seba 2026-12-15: se quita la opción «Todos» del selector de nivel (barra, lista del celular y tarjeta de bienvenida). Nivel por defecto A1; un `pc_level` = «all» guardado por versiones anteriores pasa a A1. El selector de situaciones del kit no se toca.
 - Globos de ayuda (`js/tips.js`, nuevo): 4 consejos en la primera visita, uno por uno, después de cerrar la tarjeta de bienvenida; botón «Siguiente», «No volver a mostrar» (`pc_tips_off`) y botón «?» en el pie para verlos otra vez (`pc_tips_seen`). Tarjeta no modal con `role="dialog"`, foco en «Siguiente», Escape cierra, sin animaciones (respeta reduced-motion), sin avisos de compra. Textos en EN, ES y FR.
