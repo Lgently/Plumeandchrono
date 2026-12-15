@@ -13,7 +13,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--quill);outline-offs
 .back{display:inline-flex;align-items:center;min-height:40px;font:600 .88rem var(--sans);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--pencil);border-radius:10px;padding:0 14px}
 .back:hover{background:var(--ink);color:var(--card)}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
-.back.app{border-color:var(--ink)}
+.head{position:relative}
+.back.app{position:absolute;top:16px;right:16px;border-color:var(--ink)}
+@media(max-width:640px){.back.app{position:static;margin:0 0 14px auto;display:flex;width:max-content}}
 .head{margin:22px 0 22px;padding:26px 24px;background:var(--card);border:1px solid var(--pencil);border-radius:14px}
 h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap:balance}
 .head p{margin:0;color:var(--ink-soft);text-wrap:pretty}
