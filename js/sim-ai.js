@@ -31,19 +31,22 @@ const SimAI = (() => {
       <div class="flex flex-wrap items-center gap-2 mt-2"><button type="button" class="btn quill" id="simAiBtn">${esc(t('simAiBtn'))}</button><span class="pre-note" id="simAiMsg" role="status" aria-live="polite"></span></div>
       <div id="simAiOut" aria-live="polite">${result(rec)}</div></div>`;
   }
-  function bind(rec, redraw) {
+  /* persist(): saves a good result (scores present) in the device history, keyed to the exact text. A saved result is shown again without calling the function. */
+  function bind(rec, redraw, persist) {
     const b = $('simAiBtn'); if (!b) return;
     $('simAiOk').addEventListener('change', (e) => store.set('pc_ai_ok', e.target.checked));
     b.addEventListener('click', async () => {
       const code = $('simAiCode').value.trim(), msg = $('simAiMsg');
       if (!$('simAiOk').checked) { msg.textContent = t('simAiNeedConsent'); return; }
+      if (rec.ai && rec.ai.scores) { msg.textContent = t('simAiSaved'); return; }   // already graded for this text: nothing is sent, nothing is spent
       store.set('pc_ai_license', code); b.disabled = true; msg.textContent = t('simAiBusy');
       let r;
       try {
         const res = await fetch(SITE.simAI.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ license: code, itemId: rec.id, exam: rec.item.exam, text: rec.text, uiLang: lang }) });
         r = await res.json().catch(() => ({})); if (!res.ok) r = { error: r.error || 'other', remaining: r.remaining };
       } catch (e) { r = { error: 'net' }; }
-      rec.ai = r; if (typeof redraw === 'function') redraw();
+      rec.ai = r; if (r && r.scores && typeof persist === 'function') persist();
+      if (typeof redraw === 'function') redraw();
     });
   }
   return { enabled, html, bind, overall };
