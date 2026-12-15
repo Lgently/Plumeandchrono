@@ -7,7 +7,7 @@ Las situaciones siguen saliendo al azar para todos; quien tiene el código del k
 ## Qué hay hoy (verificado)
 - `loadScenario()` (js/mod-writing.js) sortea dentro de `Levels.pool('improv')` y evita repetir la última (`pc_imp_last`). La situación se ve solo después de «Empezar planificación».
 - Cambiar el selector «Nivel» recarga una situación; «Reiniciar» no. No existe botón «Otra situación» (`m2next` sin uso).
-- Banco EN: 20 A1 + 20 A2 (tono: neutral / informal / formal, ya con etiqueta). El banco no tiene título ni tema.
+- Banco EN: 20 A1 + 20 A2 (tono: neutral / informal / formal, ya con etiqueta). El banco tiene `theme` (p. ej. Introductions, Food) pero la app no lo muestra, y no tiene título; el título nuevo no sustituye al tema.
 - Kit: `Kit.edition('en', lvl)` da 'en-A1A2'; `Kit.has(ed)` dice si el código está cargado.
 
 ## Cómo funciona
