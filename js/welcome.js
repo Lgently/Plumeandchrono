@@ -35,8 +35,8 @@ const Welcome = (function () {
       <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
       <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
       <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
-      <div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>
-      <div class="w-step"><h3 class="w-h">${esc(t('wStep2'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>
+      ${PLANG.codes.length > 1 ? `<div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>` : ''}
+      <div class="w-step"><h3 class="w-h">${esc(PLANG.codes.length > 1 ? t('wStep2') : t('wStep2').replace(/^2\./, '1.'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>
       <p class="w-test">${test}</p>
       <button type="button" class="btn quill w-go" id="wStart">${esc(t('wStart'))}</button>
     </div>`;

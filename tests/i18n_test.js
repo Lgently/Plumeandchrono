@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-// Browser test for the interface languages (EN · ES · FR), independent of the practice language (FR · EN · ES).
+// Browser test for the interface languages (EN · ES · FR), independent of the practice language (English only since 2026-12-10).
 // Run from the repository root:
 //   node tests/i18n_test.js            (tests the site in the repository root)
 //   node tests/i18n_test.js <folder>   (tests another copy of the 5 files)
@@ -43,7 +43,7 @@ const leaks = (ui) => {
   const br = await chromium.launch();
   const open = async (ui, pl, w = 1024) => {
     const ctx = await br.newContext({ viewport: { width: w, height: 1000 } });
-    await ctx.addInitScript(([ui, pl]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
+    await ctx.addInitScript(([ui, pl]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_reading', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(300); p.ctx = ctx; return p;
   };
@@ -67,14 +67,14 @@ const leaks = (ui) => {
   };
   const shot = async (p, name) => { if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, name + '.png'), fullPage: true }); } };
 
-  const COMBOS = [['fr', 'fr'], ['fr', 'en'], ['fr', 'es'], ['en', 'fr'], ['es', 'fr']];
+  const COMBOS = [['fr', 'en'], ['es', 'en'], ['en', 'en']];   // interface x practice (practice is English only since 2026-12-10)
   for (const [ui, pl] of COMBOS) {
-    const tag = `ui ${ui} + practice ${pl}`, first = ui === 'fr' && pl === 'fr';
+    const tag = `ui ${ui} + practice ${pl}`, first = ui === 'fr';
     // ---------- home + Sprint ----------
     let p = await open(ui, pl);
     ok(`${tag}: html lang is the interface language`, await p.evaluate(() => document.documentElement.lang) === ui);
     ok(`${tag}: interface button pressed`, await p.evaluate((ui) => document.querySelector(`#langGroup [data-lang=${ui}]`).getAttribute('aria-pressed') === 'true', ui));
-    ok(`${tag}: practice language active`, await p.evaluate((pl) => PC_BANK.active === pl && document.querySelector(`[data-pcode=${pl}]`).getAttribute('aria-pressed') === 'true', pl));
+    ok(`${tag}: practice language active`, await p.evaluate((pl) => PC_BANK.active === pl  , pl));
     await check(p, ui, `${tag} Sprint`); if (first) await shot(p, '1-sprint');
     await p.evaluate(() => { const t = [...document.querySelectorAll('#source span')].map(s => s.textContent).join(''); const f = document.getElementById('field'); f.focus(); f.value = t; f.dispatchEvent(new Event('input', { bubbles: true })); });
     await p.waitForTimeout(300);
@@ -119,22 +119,21 @@ const leaks = (ui) => {
     await p.ctx.close();
   }
 
-  // ---------- persistence and independence ----------
+  // ---------- persistence ----------
   {
-    const p = await open('en', 'es');
+    const p = await open('en', 'en');
     await p.click('#langFR'); await p.waitForTimeout(250);
     ok('switching to FR changes the interface', await p.evaluate(() => document.documentElement.lang === 'fr' && document.getElementById('tab1').textContent.includes('Sprint de frappe')));
-    ok('switching the interface keeps the practice language', await p.evaluate(() => PC_BANK.active === 'es' && JSON.parse(localStorage.getItem('pc_plang')) === 'es'));
+    ok('switching the interface keeps the practice language', await p.evaluate(() => PC_BANK.active === 'en' && JSON.parse(localStorage.getItem('pc_plang')) === 'en'));
     await p.reload(); await p.waitForTimeout(350);
     ok('FR interface persists after reload', await p.evaluate(() => document.documentElement.lang === 'fr' && JSON.parse(localStorage.getItem('pc_lang')) === 'fr' && document.getElementById('langFR').getAttribute('aria-pressed') === 'true'));
-    ok('practice language persists after reload', await p.evaluate(() => PC_BANK.active === 'es'));
     await p.click('#langES'); await p.waitForTimeout(250);
-    ok('switching back to ES works', await p.evaluate(() => document.documentElement.lang === 'es' && PC_BANK.active === 'es'));
+    ok('switching back to ES works', await p.evaluate(() => document.documentElement.lang === 'es' && PC_BANK.active === 'en'));
     ok('no errors while switching', p.errs.length === 0, JSON.stringify(p.errs));
     await p.ctx.close();
   }
   // ---------- connector roles in French ----------
-  for (const pl of ['fr', 'en', 'es']) {
+  for (const pl of ['en']) {
     const p = await open('fr', pl);
     await p.click('#tab2'); await p.waitForTimeout(250); await p.click('#m2startBtn'); await p.waitForTimeout(250);
     const roles = await p.$$eval('#m2conns small', e => e.map(x => x.textContent.replace(/^·\s*/, '').trim()).filter(Boolean));
@@ -144,7 +143,7 @@ const leaks = (ui) => {
   }
   // ---------- header height with three interface buttons ----------
   for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
-    const p = await open(ui, 'fr', w);
+    const p = await open(ui, 'en', w);
     const r = await p.evaluate(() => ({ h: Math.round(document.querySelector('.masthead').getBoundingClientRect().height), sw: document.documentElement.scrollWidth }));
     ok(`header ${w} px ui-${ui} = ${h} px, no side scroll`, r.h === h && r.sw <= w, JSON.stringify(r));
     await p.ctx.close();

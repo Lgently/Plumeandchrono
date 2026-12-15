@@ -19,7 +19,7 @@ Modules[2] = (function Improv() {
     <div id="m2pre" class="work mt-4">
       <div class="conn-mode">
         <span class="eyebrow" data-i18n="m2connModeLabel"></span>
-        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button></div>
+        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button><button type="button" data-cmode="free" aria-pressed="false" data-i18n="m2modeFree"></button></div>
       </div>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
@@ -31,8 +31,8 @@ Modules[2] = (function Improv() {
     <div id="m2body" class="work" hidden>
       <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><span class="chip" id="m2tone" hidden></span></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
-      <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
-      <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
+      <div class="eyebrow mt-4" id="m2connLabelEl" data-i18n="m2connLabel"></div>
+      <p class="pre-note conn-why" id="m2connWhyEl" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
       <p class="conn-ex" id="m2connEx" aria-live="polite" hidden></p>
       <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow><div class="eyebrow" data-i18n="keysLabel"></div><div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint"></div></div>
@@ -65,7 +65,8 @@ Modules[2] = (function Improv() {
   let phase = 'ready';            // ready | plan | write | done
   /* Connector mode: 'random' (drawn, like the exam) or 'pick' (the learner chooses one to develop, one to contrast/close).
      pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
-  let cmode = store.get('pc_conn_mode', 'random') === 'pick' ? 'pick' : 'random', pools = null;
+  let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null;   // free = no required connectors (Seba 2026-12-10)
+  const isFree = () => cmode === 'free';
   const PKEY = practiceCode(PC_BANK.active);
   const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
   function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
@@ -86,7 +87,7 @@ Modules[2] = (function Improv() {
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
     pools = Levels.pools(lvlOf(scenario), scenario.kind);
-    conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
+    conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
     renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); paintTone();
     renderConns(editor.value); kindLabels();
@@ -102,7 +103,9 @@ Modules[2] = (function Improv() {
     const canPick = !!pools && !!scenario;
     if (cmode === 'pick' && !canPick) cmode = 'random';
     document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
-    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : 'm2modeHintRandom');
+    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom');
+    ['m2connLabelEl', 'm2connWhyEl', 'm2conns'].forEach(id => { $(id).hidden = isFree(); });
+    if (isFree()) { $('m2pick').hidden = true; conns = []; seen = [false, false]; exOpen = -1; return; }
     $('m2pick').hidden = cmode !== 'pick';
     if (cmode !== 'pick') return;
     const p = picks(), a = fillSelect($('m2pickDev'), pools[0], p.dev), b = fillSelect($('m2pickTurn'), pools[1], p.turn);
@@ -120,7 +123,7 @@ Modules[2] = (function Improv() {
     const m = b.dataset.cmode; if (m === cmode) return;
     cmode = m; store.set('pc_conn_mode', cmode);
     if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1; }
-    renderPick(); renderConns(editor.value);
+    renderPick(); renderConns(editor.value); reset();
   }));
   function renderConns(v) {
     const box = $('m2conns'); box.innerHTML = '';
@@ -159,7 +162,7 @@ Modules[2] = (function Improv() {
   const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');
   const kindKey = (base) => base + (isLetter() ? 'Letter' : isBasic() ? 'Basic' : '');
   function kindLabels() {
-    $('m2intro').textContent = t(kindKey('m2intro'));
+    $('m2intro').textContent = t(isFree() ? 'm2introFree' : kindKey('m2intro'));
     $('m2editorLabel').textContent = t(kindKey('m2editorLabel'));
   }
   function setLabels() {
@@ -200,10 +203,10 @@ Modules[2] = (function Improv() {
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
     accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
-    $('m2startBtn').disabled = !scenario || conns.length < 2;
+    $('m2startBtn').disabled = !scenario || (!isFree() && conns.length < 2);
   }
   function start() {
-    if (!scenario || conns.length < 2) return;
+    if (!scenario || (!isFree() && conns.length < 2)) return;
     Sound.unlock(); Sound.ding(); setBusy(true);
     phase = 'plan'; dur = PLAN; phaseT0 = performance.now(); lastSec = PLAN + 1;
     $('m2pre').hidden = true; $('m2body').hidden = false;
@@ -231,13 +234,14 @@ Modules[2] = (function Improv() {
     coach.critical(false);
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
-    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
+    const free = isFree(), fr = free ? ConnFree.scan(v, lvlOf(scenario), scenario.kind) : null;
+    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : [], suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
                 react: firstKeyAt === null ? null : Math.max(0, (firstKeyAt - phaseT0) / 1000),
                 secs: Math.min(WRITE, Math.max(0, fin((now - phaseT0) / 1000))) };
     const win = words >= scenario.goal && det.every(d => d.found);
     if (words === 0) { coach.mime('calm'); coach.say('empty'); }
-    else if (win) { coach.mime('victory'); coach.say('win'); }
-    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : 'close'); }
+    else if (win) { coach.mime('victory'); coach.say(free ? 'winFree' : 'win'); }
+    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : free ? 'closeFree' : 'close'); }
     setBusy(false); setLabels(); Results.show(2, lastRes);
   }
   /* ----- input ----- */

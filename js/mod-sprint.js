@@ -11,7 +11,7 @@ Modules[1] = (function TypingSprint() {
   const SP = () => Bank.list('sprint');
   let exIndex = (() => {                                  // saved by stable id; old saves (position only) still work
     const k = Bank.find('sprint', store.get('pc_ex_id', null)); if (k !== -1) return k;
-    const old = PRACTICE.code === 'fr' ? store.get('pc_ex', 0) : 0; return Number.isInteger(old) && old >= 0 && SP().length ? old % SP().length : 0;
+    const old = 0; return Number.isInteger(old) && old >= 0 && SP().length ? old % SP().length : 0;
   })();
   exIndex = Levels.keep('sprint', exIndex);
   let target = '', spans = [];
