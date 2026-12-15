@@ -58,9 +58,9 @@ Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
 | en_a1_03 | neutral | My job and schedule | Mi trabajo y mi horario | Mon travail et mes horaires | M2-A4 |
 | en_a1_04 | neutral | My favourite season | Mi estación favorita | Ma saison préférée | |
 | en_a1_05 | informal | My home | Mi casa | Mon logement | M1-A3 |
-| en_a1_06 | neutral | Missing English class | Falto a clase de inglés | Absent du cours d’anglais | M3-A2 (reserva) |
+| en_a1_06 | neutral | Missing English class | Faltar a clase de inglés | Absent du cours d’anglais | M3-A2 (reserva) |
 | en_a1_07 | neutral | My favourite dish | Mi plato favorito | Mon plat préféré | M2-A3 |
-| en_a1_08 | informal | A holiday postcard | Una postal de vacaciones | Une carte postale | |
+| en_a1_08 | informal | A holiday postcard | Una postal de vacaciones | Une carte postale de vacances | |
 | en_a1_09 | informal | A normal day | Un día normal | Une journée normale | M2-A1, M2-A2 |
 | en_a1_10 | neutral | Bus, car or bike | Bus, auto o bici | Bus, voiture ou vélo | M2-A3 |
 | en_a1_11 | informal | Shopping list | Lista de compras | Liste de courses | M3-A1 (reserva) |
@@ -70,7 +70,7 @@ Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
 | en_a1_15 | neutral | Pets | Mascotas | Animaux de compagnie | |
 | en_a1_16 | informal | Thanking a friend | Agradecer a un amigo | Remercier un ami | |
 | en_a1_17 | neutral | City or countryside | Ciudad o campo | Ville ou campagne | M5-A1 |
-| en_a1_18 | neutral | Joining a class | Un curso nuevo | Un nouveau cours | M1-A1 |
+| en_a1_18 | neutral | Joining a new class | Un curso nuevo | Un nouveau cours | M1-A1 |
 | en_a1_19 | neutral | My mornings | Mis mañanas | Mes matins | M2-A1 |
 | en_a1_20 | informal | Weather and clothes | Clima y ropa | Météo et vêtements | |
 
@@ -78,12 +78,12 @@ Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
 | ID | Tono | EN | ES | FR | Actividad del kit |
 |---|---|---|---|---|---|
 | en_a2_01 | neutral | Inviting a colleague | Invitar a un colega | Inviter un collègue | M6-A1 |
-| en_a2_02 | informal | Looking for a roommate | Busco compañero de casa | Je cherche un colocataire | |
+| en_a2_02 | informal | Looking for a roommate | Buscar compañero de casa | Chercher un colocataire | |
 | en_a2_03 | neutral | Big city or small town | Ciudad grande o pueblo | Grande ville ou village | M5-A1 |
 | en_a2_04 | formal | Asking for a visit | Pedir una visita | Demander une visite | M6-A2 |
 | en_a2_05 | neutral | Noisy neighbours | Vecinos ruidosos | Voisins bruyants | M4-A3 |
 | en_a2_06 | neutral | Home or office | Casa u oficina | Maison ou bureau | M5-A2 |
-| en_a2_07 | informal | First day in a new city | Primer día en una ciudad nueva | Premier jour dans une nouvelle ville | M4-A1 |
+| en_a2_07 | informal | First day in a new city | Primer día en ciudad nueva | Premier jour dans une nouvelle ville | M4-A1 |
 | en_a2_08 | formal | Damaged order | Pedido dañado | Commande endommagée | M4-A4 |
 | en_a2_09 | neutral | Cooking at home | Cocinar en casa | Cuisiner à la maison | |
 | en_a2_10 | neutral | Declining a dinner | Rechazar una cena | Refuser un dîner | M4-A2 |
@@ -94,8 +94,12 @@ Reglas: máximo 4-5 palabras, sin comillas curvas; ’ solo en EN/FR.
 | en_a2_15 | formal | Offering to volunteer | Ofrecerme de voluntario | Proposer du bénévolat | |
 | en_a2_16 | neutral | Children and screens | Niños y pantallas | Enfants et écrans | |
 | en_a2_17 | formal | Cancelling an appointment | Cancelar una cita | Annuler un rendez-vous | M4-A2, M6-A2 |
-| en_a2_18 | formal | Late for work | Llego tarde al trabajo | En retard au travail | M3-A2 |
+| en_a2_18 | formal | Late for work | Llegar tarde al trabajo | En retard au travail | M3-A2 |
 | en_a2_19 | neutral | Daily exercise | Ejercicio diario | Exercice quotidien | |
 | en_a2_20 | formal | Heating problem | Problema de calefacción | Problème de chauffage | M4-A3, M4-A4 |
 
 Notas para el auditor: (a) tono tomado del banco actual; (b) en_a2_01 y en_a2_02 invierten lo que uno esperaría («invitar a un colega» es neutral, «compañero de casa» es informal): confirmar contra el banco; (c) FR: «Je cherche un colocataire» es la única forma con sujeto, por naturalidad; unificar si se prefiere; (d) los títulos de A1 sin actividad del kit (04, 08, 15, 16, 20) quedan solo para práctica libre.
+
+## Auditoría externa de títulos (2026-12-15): aplicada
+Aplicados: a1_06 ES, a1_08 FR, a1_18 EN, a2_02 ES/FR, a2_07 ES, a2_18 ES.
+Con ajuste mío: a2_02 ES queda «Buscar compañero de casa» (no «piso», que es de España). a2_07 FR queda «Premier jour dans une nouvelle ville» (6 palabras, excepción al tope de 5): la versión corta «dans une ville» pierde «nueva». Pendiente de confirmar por Seba.
