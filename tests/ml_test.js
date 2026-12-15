@@ -92,7 +92,7 @@ let url, srv;
   await p.selectOption('#lvlSelect', 'A2');
   ok('phone list: level A2 chosen and saved', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_level')) === 'A2'
     && document.querySelector('#levelBar [data-level=A2]').getAttribute('aria-pressed') === 'true'));
-  ok('phone list: options in the interface language', await p.evaluate(() => document.getElementById('lvlSelect').options[0].textContent === 'Nivel: Todos'));
+  ok('phone list: options in the interface language', await p.evaluate(() => document.getElementById('lvlSelect').options[0].textContent === 'Nivel: A1'));
   await p.click('#field'); await p.keyboard.type('Le', { delay: 0 });
   ok('phone list: locked during a run', await p.evaluate(() => document.getElementById('lvlSelect').disabled));
   await p.ctx.close();
