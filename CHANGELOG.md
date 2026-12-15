@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## Sin versión de la app · 2026-12-14 · Catálogo de kits y kit impreso (PDF)
+- Catálogo (`landing/kits/`): Plume Exam Prep pasa a gris pizarra `#5B6573` (Training Kit sigue en azul tinta `#3B4A63`); los dos cuadernillos tienen el mismo tamaño; «Coming soon» es más chico y va debajo de la etiqueta del nombre, a la derecha. Archivos: `landing/kits/kits.css`, `landing/kits/index.html`.
+- Kit impreso (`kits-print/`, nuevo): tapa del Training Kit y del Exam Prep, página modelo de Writing con palabras clave traducidas, y `kit-print.css` reutilizable (Letter, márgenes 0,75 in). La tapa no lleva logo. Fuentes Lora e Inter incluidas en `kits-print/fonts/`.
+- `PRODUCT.md` nuevo (contexto de producto para Impeccable). La app no cambia: no hay nuevo `?v=`.
+
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
 - Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
 - Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.
