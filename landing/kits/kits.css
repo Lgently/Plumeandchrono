@@ -12,13 +12,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--quill);outline-offs
 .wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:62px 18px 28px}
 .back{display:inline-flex;align-items:center;min-height:40px;font:600 .88rem var(--sans);text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--pencil);border-radius:10px;padding:0 14px}
 .back:hover{background:var(--ink);color:var(--card)}
-.head{margin:22px 0 22px;padding:26px 24px;background:var(--card);border:1px solid var(--pencil);border-radius:14px;box-shadow:0 14px 28px -18px rgba(44,42,41,.5)}
+.head{margin:22px 0 22px;padding:26px 24px;background:var(--card);border:1px solid var(--pencil);border-radius:14px}
 h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap:balance}
 .head p{margin:0;color:var(--ink-soft);text-wrap:pretty}
 .grid{display:grid;gap:18px}
 /* Cuadernillo apaisado: tapa de color a la izquierda (con etiqueta) y hoja de papel liso a la derecha, unidas por una costura */
-.kit{--c:#3B4A63;display:grid;grid-template-columns:minmax(190px,34%) 1fr;border-radius:2px 22px 22px 2px;background:var(--card);box-shadow:0 16px 30px -18px rgba(44,42,41,.55),0 2px 0 var(--pencil);overflow:hidden;transition:transform .25s ease-out,box-shadow .25s ease-out}
-.kit:hover{transform:translateY(-2px);box-shadow:0 22px 34px -18px rgba(44,42,41,.55),0 2px 0 var(--pencil)}
+.kit{--c:#3B4A63;display:grid;grid-template-columns:minmax(190px,34%) 1fr;border-radius:2px 22px 22px 2px;background:var(--card);transition:transform .25s ease-out}
+.kit:hover{transform:translateY(-2px)}
 .kit-training{--c:#3B4A63}.kit-exam{--c:#8A5A44}
 /* Tapa: tela con grano y trama fina, costura hundida alrededor y etiqueta centrada con marco interior */
 .cover{position:relative;display:flex;align-items:center;justify-content:center;min-height:210px;padding:56px 22px 30px;color:#FAF8F5;
@@ -27,14 +27,14 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
   repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
   repeating-linear-gradient(90deg,rgba(0,0,0,.04) 0 1px,transparent 1px 3px),
   linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,0) 30%,rgba(0,0,0,.09)),var(--c);
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset -12px 0 14px -12px rgba(0,0,0,.5)}
+ border-radius:2px 0 0 2px;z-index:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset -12px 0 14px -12px rgba(0,0,0,.5),0 16px 26px -14px rgba(44,42,41,.6)}
 .cover::before{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(250,248,245,.34);border-radius:4px;pointer-events:none}
 .tag{position:absolute;top:22px;left:24px;font:600 .68rem var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#FAF8F5;border:1px solid rgba(250,248,245,.6);border-radius:999px;padding:3px 10px}
 .label{position:relative;width:100%;max-width:230px;text-align:center;background:linear-gradient(#F9F5EB,#EEE8D8);color:var(--c);border-radius:3px;padding:18px 18px 19px;
  box-shadow:0 4px 8px -3px rgba(0,0,0,.5),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(44,42,41,.2),inset 0 0 0 1px rgba(44,42,41,.24)}
 .label::after{content:"";position:absolute;inset:4px;border:1px solid var(--c);opacity:.45;border-radius:1px;pointer-events:none}
 .kit h2{margin:0;font:600 1.3rem/1.2 var(--serif);color:var(--c);text-wrap:balance}
-.leaf{position:relative;display:flex;flex-direction:column;gap:12px;padding:24px 26px 24px 36px}
+.leaf{position:relative;border-radius:0 22px 22px 0;display:flex;flex-direction:column;gap:12px;padding:24px 26px 24px 36px}
 .leaf::before{content:"";position:absolute;left:13px;top:16px;bottom:16px;border-left:2px dashed var(--pencil)}
 .leaf p{margin:0;text-wrap:pretty}
 .leaf h3{margin:4px 0 0;font:600 .8rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
@@ -49,7 +49,7 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 .foot{position:relative;z-index:1;background:var(--paper);padding:18px 20px 28px;text-align:center;font-size:.78rem;line-height:1.5}
 @media(max-width:640px){.wrap{padding-top:58px}.head{padding:20px 18px}.lang{top:8px;right:8px}
  .kit{grid-template-columns:1fr;border-radius:2px 22px 22px 2px}
- .cover{flex-direction:column;gap:12px;min-height:0;padding:14px 16px 16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -10px 12px -12px rgba(0,0,0,.45)}.cover::before{inset:7px}
+ .cover{flex-direction:column;gap:12px;min-height:0;padding:14px 16px 16px;border-radius:2px 22px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -10px 12px -12px rgba(0,0,0,.45),0 14px 24px -14px rgba(44,42,41,.6)}.cover::before{inset:7px}
  .tag{position:static}.label{padding:12px 14px 13px;max-width:260px}.kit h2{font-size:1.1rem}
- .leaf{padding:20px 16px 20px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
+ .leaf{padding:20px 16px 20px;border-radius:0 0 22px 2px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
 @media (prefers-reduced-motion: reduce){.kit,.kit:hover{transition:none;transform:none}}
