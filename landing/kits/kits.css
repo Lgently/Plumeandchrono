@@ -19,7 +19,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--quill);outline-offs
 .head{margin:22px 0 22px;padding:26px 24px;background:var(--card);border:1px solid var(--pencil);border-radius:14px}
 h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap:balance}
 .head p{margin:0;color:var(--ink-soft);text-wrap:pretty}
-.grid{display:grid;gap:18px}
+.grid{display:grid;gap:18px;grid-auto-rows:1fr}
 /* Cuadernillo apaisado: tapa de color a la izquierda (con etiqueta) y hoja de papel liso a la derecha, unidas por una costura */
 .kit{--c:#3B4A63;display:grid;grid-template-columns:minmax(190px,34%) 1fr;border-radius:2px 22px 22px 2px;background:var(--card);transition:transform .25s ease-out}
 .kit:hover{transform:translateY(-2px)}
@@ -43,6 +43,8 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 .leaf p{margin:0;text-wrap:pretty}
 .leaf h3{margin:4px 0 0;font:600 .8rem var(--sans);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
 .leaf ul{margin:0;padding-left:1.1rem}.leaf li{margin-bottom:6px}
+.leaf{display:flex;flex-direction:column}
+.leaf .cta{margin-top:auto;padding-top:10px}
 .cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:6px}
 .price{font:500 .8rem var(--sans);color:var(--ink-soft)}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--quill);background:var(--quill);color:var(--card);border-radius:10px;padding:10px 24px;min-height:46px;font:600 .92rem var(--sans);text-decoration:none;box-shadow:0 0 0 4px var(--quill-wash)}
