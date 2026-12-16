@@ -38,7 +38,7 @@ a{color:inherit}
 .levels{margin:0;font-size:.76rem;letter-spacing:.02em;color:var(--ink-soft)}
 
 /* Botón de inicio: píldora redondeada estilo iOS, más chica, con el azul de la app y un halo suave */
-.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:linear-gradient(#2A4CC0,#1E40AF);color:#fff;border-radius:999px;padding:0 26px;min-height:40px;font:600 .88rem var(--sans);letter-spacing:.01em;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px rgba(30,64,175,.6),0 0 0 3px var(--quill-wash)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--quill);color:#fff;border-radius:999px;padding:0 26px;min-height:40px;font:600 .88rem var(--sans);letter-spacing:.01em;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px -6px rgba(30,64,175,.6),0 0 0 3px var(--quill-wash)}
 .btn:hover{filter:brightness(1.08)}
 .btn:focus-visible,.kits:focus-visible,.foot a:focus-visible{outline:2px solid var(--quill);outline-offset:3px}
 
@@ -65,5 +65,6 @@ a{color:inherit}
 .seq .cta.in,.seq .kits.in{opacity:1;transform:none}
 .seq .cta:not(.in) .btn,.seq .kits:not(.in){visibility:hidden}
 
+@media(max-width:480px){.kits{flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:8px 16px;text-align:center}.kits small{flex-basis:100%;border:0;padding:0}}
 @media (prefers-reduced-motion: reduce){.wood,.page,.kits svg,.lang{transition:none}}
 @media(max-width:600px){.sheet{padding:14px 14px 32px;border-radius:22px}.screen{padding:26px 18px}.led{bottom:13px}.desc{font-size:1rem}.lang{top:8px;right:8px}.page{padding-top:50px}}
