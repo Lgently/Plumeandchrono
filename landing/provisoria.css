@@ -68,3 +68,5 @@ a{color:inherit}
 @media(max-width:480px){.kits{flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:8px 16px;text-align:center}.kits small{flex-basis:100%;border:0;padding:0}}
 @media (prefers-reduced-motion: reduce){.wood,.page,.kits svg,.lang{transition:none}}
 @media(max-width:600px){.sheet{padding:14px 14px 32px;border-radius:22px}.screen{padding:26px 18px}.led{bottom:13px}.desc{font-size:1rem}.lang{top:8px;right:8px}.page{padding-top:50px}}
+
+.by{margin:-14px 0 0;font:600 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);text-shadow:var(--float);text-align:center}
