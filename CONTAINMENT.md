@@ -1,6 +1,6 @@
 # Mapa de Contención · Plume & Chrono (Iteraciones 1 a 4)
 
-Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (16 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
 
 ## Estructura de archivos de la lógica (desde `?v=20261202b`)
 
@@ -23,7 +23,8 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
 | 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
-| 16 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
+| 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
+| 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
 
 Reglas de la estructura:
 - Son scripts clásicos sin build: comparten un mismo ámbito global (los `const` de un archivo se ven desde los demás, sin quedar en `window`). Por eso cada nombre de primer nivel se declara en **un solo archivo** y no puede repetir un nombre del navegador (`tests/structure_test.js` lo comprueba).

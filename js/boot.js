@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/boot.js · 16 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/boot.js · 17 de 17 en el orden de carga de index.html.
    Arranque (se carga último): aplicar idioma, botón de audio, pestañas, barra de niveles y arranque.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -28,6 +28,7 @@ function applyLang() {
   Results.onLang();
   safe(() => Feedback.onLang());
   safe(() => Welcome.onLang());
+  safe(() => Tips.onLang());
   safe(() => Levels.note());
   if (!$('boardSheet').hidden) Board.refresh();
 }
@@ -91,5 +92,6 @@ quiet(() => {
   const sb = document.querySelector('#mod3 .stickybar'); if (!sb || !window.ResizeObserver) return;
   new ResizeObserver(() => quiet(() => document.documentElement.style.setProperty('--m3-sticky', (sb.offsetHeight + 12) + 'px'))).observe(sb);
 });
-safe(() => Welcome.init());   // first visit: opens the welcome guide (texts follow the applyLang() below)
+safe(() => Welcome.init());
+safe(() => Tips.init());   // help tips after the welcome card (js/tips.js)   // first visit: opens the welcome guide (texts follow the applyLang() below)
 applyLang();

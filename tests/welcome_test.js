@@ -35,7 +35,7 @@ const server = http.createServer((req, res) => {
   ok('card has the beta tag, both steps, the test note and the CTA', await p.evaluate(() => { const s = document.getElementById('welcomeSheet').textContent;
     return /Public Beta · Testing Version/.test(s) && !/Choose the language/.test(s) && /1\. Choose your current level/.test(s) && /Give my feedback/.test(s) && /Start practicing →/.test(s); }));
   ok('no practice-language buttons (English only)', await p.evaluate(() => !document.querySelector('[data-wpl]')));
-  ok('levels All, A1, A2, B1, B2, Advanced', await p.evaluate(() => [...document.querySelectorAll('[data-wlv]')].map(b => b.textContent).join(',')) === 'All,A1,A2,B1,B2,Advanced');
+  ok('levels A1, A2, B1, B2, Advanced', await p.evaluate(() => [...document.querySelectorAll('[data-wlv]')].map(b => b.textContent).join(',')) === 'A1,A2,B1,B2,Advanced');
   ok('focus starts inside the card', await p.evaluate(() => document.getElementById('welcomeSheet').contains(document.activeElement)));
   for (let i = 0; i < 14; i++) await p.keyboard.press('Tab');
   ok('Tab keeps the focus inside the card', await p.evaluate(() => document.getElementById('welcomeSheet').contains(document.activeElement)));

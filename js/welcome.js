@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/welcome.js · 15 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/welcome.js · 15 de 17 en el orden de carga de index.html.
    Guía de bienvenida (Welcome).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -30,7 +30,7 @@ const Welcome = (function () {
     const ui = ['en', 'es', 'fr'].map(l => `<button type="button" data-wlang="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
     const pl = ['en', 'fr', 'es'].filter(c => PLANG.codes.indexOf(c) !== -1).map(c => { const nm = (PRACTICE_SHEETS[c].name || {})[lang] || c;
       return `<button type="button" class="w-opt w-pl" data-wpl="${c}" aria-pressed="${c === pick.pl}"><b>${c.toUpperCase()}</b><span>${esc(nm)}</span></button>`; }).join('');
-    const lv = ['all'].concat(LEVELS).map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
+    const lv = LEVELS.map(v => `<button type="button" class="w-opt w-lv" data-wlv="${v}" aria-pressed="${v === pick.lv}">${esc(Levels.label(v))}</button>`).join('');
     b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
       <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
       <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
