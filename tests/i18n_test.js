@@ -142,7 +142,7 @@ const leaks = (ui) => {
     await p.ctx.close();
   }
   // ---------- header height with three interface buttons ----------
-  for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
+  for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 158], [412, 158], [601, 173], [800, 173], [1280, 175]]) {
     const p = await open(ui, 'en', w);
     const r = await p.evaluate(() => ({ h: Math.round(document.querySelector('.masthead').getBoundingClientRect().height), sw: document.documentElement.scrollWidth }));
     ok(`header ${w} px ui-${ui} = ${h} px, no side scroll`, r.h === h && r.sw <= w, JSON.stringify(r));

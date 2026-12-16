@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261216a · 2026-12-16 · Identidad de la landing en la app (sin publicar)
+- Seba 2026-12-15/16: solo capa visual, sin tocar lógica, textos, modos ni banco. Paleta de la landing en `:root` (papel #F5F4F0, tarjeta #FBFAF7, línea #E4E2DC, tinta #1E1E1C, gris #6B6A65, acento azul tinta #3B4A63) y tiempo crítico en ámbar apagado #8A5F1E (contraste 5,1:1 sobre el papel).
+- Botón principal: píldora negra; secundario: píldora de borde fino. Áreas de toque de 44 px (en la cabecera con una capa invisible, para no cambiar su tamaño). Tarjetas planas.
+- Logo nuevo de la landing en la cabecera: fila de teclas P L U M E, reloj de arena como «&», C H R O N O (dos filas en celular). El texto «Plume & Chrono» queda solo para lectores de pantalla. El isotipo anterior se oculta en la cabecera.
+- Tarjeta del ejercicio con marco grafito tipo Kindle (`--bezel`, #2B2B29) y sombra suave y difusa; en tiempo crítico, filo ámbar por dentro. Fondo: madera marfil de la landing (`img/madera-marfil.jpg`).
+- Mascota fuera de la fila del coach en todos los módulos (solo CSS; el código de personajes sigue en `js/characters.js`). El globo de texto pierde la colita.
+- Cabecera más alta (158 px en celular, 173 px de 601 a 800 px, 175 px en 1280 px; antes 135 / 163 / 165) por el logo de teclas, el aire bajo el eslogan y los 44 px de pestañas y lista de nivel.
+- Archivos: `style.css`, `index.html` (versión `20261216a` y título de la cabecera), `img/madera-marfil.jpg` (nuevo), `tests/ml_test.js` e `tests/i18n_test.js` (altura de la cabecera).
+
 ## 20261215b · 2026-12-15 · Bienvenida para quien llega desde la lista de espera (sin publicar)
 - Seba 2026-12-15: Tally redirige a `https://plume.lifeandgently.com/?from=training-kit` o `?from=exam-prep` (cambio en los formularios pendiente de su OK). La tarjeta de bienvenida (`js/welcome.js`) se abre con un bloque de agradecimiento, aunque ya se haya cerrado antes, y quita `?from=` de la barra de direcciones con `history.replaceState`, así no se repite al recargar. Un valor desconocido no muestra nada. Textos en EN, ES y FR (`wThanksTitle`, `wThanks`); sin avisos de compra.
 - Archivos: `js/welcome.js`, `js/i18n.js`, `style.css`, `index.html` (versión `20261215b`), `tests/welcome_test.js`.

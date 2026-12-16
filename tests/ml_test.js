@@ -19,7 +19,7 @@ let url, srv;
   };
   // ---------- header height (Change B, v=20261120l): 135 px at 360/412 px (no tagline, levels as a native list),
   //            163 px at 601/800 px (visible "Practice" label, tighter chips), 165 px at 1280 px ----------
-  for (const pl of ['en']) for (const lang of ['en', 'es', 'fr']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
+  for (const pl of ['en']) for (const lang of ['en', 'es', 'fr']) for (const [w, h] of [[360, 158], [412, 158], [601, 173], [800, 173], [1280, 175]]) {
     const ctx = await b.newContext({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600, reducedMotion: 'reduce' });
     await ctx.addInitScript(([l, pl]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(l)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [lang, pl]);
     const q = await ctx.newPage(); await q.goto(url); await q.waitForTimeout(350);
