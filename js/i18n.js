@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/i18n.js · 2 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/i18n.js · 2 de 16 en el orden de carga de index.html.
    Textos de la interfaz en EN / ES / FR (I18N). Solo datos y funciones de texto; las pruebas leen este archivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

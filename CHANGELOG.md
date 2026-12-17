@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261217d · 2026-12-17 · Sin mascota (sin publicar)
+- Seba 2026-12-16/17: la mascota se quita de la app. Se borra `js/characters.js` (`CHAR_PARTS`, `charSVG()`, `mimeSVG()`, `practiceChar()`, `?char=`) y su línea en `index.html`; la fila del coach queda con burbuja y reloj. `Coach()` y Sprint siguen guardando el estado (calmo, escribiendo, crítico, victoria) para la lógica, sin dibujarlo. Se quita el CSS del mime y las reglas que lo ocultaban. El tiempo crítico se sigue viendo por el reloj, la barra y la tarjeta.
+- `js/` pasa de 17 a 16 archivos (se renumeran los encabezados y la tabla de `CONTAINMENT.md`). Ya no hay lógica de personajes que tocar.
+- Archivos: `js/characters.js` (borrado), `js/practice.js`, `js/mod-sprint.js`, `js/shell.js`, encabezados de `js/*.js`, `index.html` (versión `20261217d`), `style.css`, `CONTAINMENT.md`, `CLAUDE.md`, `DEPLOY.md`, `README.md`, `tests/ml_test.js`.
+
 ## 20261216a · 2026-12-16 · Identidad de la landing en la app (sin publicar)
 - Seba 2026-12-15/16: solo capa visual, sin tocar lógica, textos, modos ni banco. Paleta de la landing en `:root` (papel #F5F4F0, tarjeta #FBFAF7, línea #E4E2DC, tinta #1E1E1C, gris #6B6A65, acento azul tinta #3B4A63) y tiempo crítico en ámbar apagado #8A5F1E (contraste 5,1:1 sobre el papel).
 - Botón principal: píldora negra; secundario: píldora de borde fino. Áreas de toque de 44 px (en la cabecera con una capa invisible, para no cambiar su tamaño). Tarjetas planas.
@@ -38,7 +43,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Sin tocar a propósito: `js/ranking.js`, `js/config.js` (ranking oculto; `plang` fr/en/es por compatibilidad con datos guardados) y el campo interno `fr` de los conectores.
 - Archivos: `exercises.js`, `js/practice.js`, `js/characters.js`, `js/bank.js`, `js/welcome.js`, `js/mod-sprint.js`, `index.html` (versión), `tests/*`.
 
-## 20261217c · 2026-12-17 · Simulacro: palabras clave más precisas (sin publicar)
+## 20261217e · 2026-12-17 · Simulacro: palabras clave más precisas (sin publicar)
 - Auditoría cruzada de la tanda 4: el control de forma comparaba por subcadena y algunas palabras daban falsos positivos. Ajustadas en `en_sim_ig2_18` (sin `yes`/`no`; el punto ya no se cumple solo con repetir la consigna), `en_sim_ig1_16` (sin `now`), `en_sim_cp1_25` (sin `by`/`date`), `en_sim_ig2_16` y `en_sim_ig2_17` (`rest` por `rested` en ig2_16 y por `rest and well-being` en ig2_17, donde además se suma `well-being`). Tras la revisión de Seba: en ig2_18 el punto 1 usa frases de postura (`should restrict`, `a ban on`, `banning`, `i disagree`...) y no `ban` suelto (coincidía con «urban»/«bank») ni «i believe»/«in my opinion»; en cp1_25 se quita `by march` (fecha fija). Regenerados `js/sim-data.js`, `worker/items.mjs` y `worker/grade.bundle.mjs`. Archivos: `js/sim-data.js`, `worker/*`, `index.html` (versión).
 
 ## 20261217a · 2026-12-17 · Simulacro de escritura (módulo IV, apagado por defecto)

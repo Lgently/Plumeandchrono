@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/config.js · 6 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/config.js · 5 de 16 en el orden de carga de index.html.
    Configuración pública del sitio (SITE): kit, AdSense, Supabase, formulario de opiniones. Editar acá al salir en vivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';

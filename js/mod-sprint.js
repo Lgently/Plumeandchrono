@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-sprint.js · 11 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-sprint.js · 10 de 16 en el orden de carga de index.html.
    Modo I · Sprint de escritura (Modules[1]).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -23,12 +23,8 @@ Modules[1] = (function TypingSprint() {
   let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false, atEndSaid = false;
   const field = $('field');
 
-  /* ----- coach mime (the only mime that reacts) ----- */
-  $('mimeCoach').innerHTML = mimeSVG('c');
-  function setMime(state) {
-    mimeState = state;
-    const m = document.querySelector('#mimeCoach .mime'); if (m) m.setAttribute('data-state', state);
-  }
+  /* ----- coach state (nothing is drawn; the module logic reads it) ----- */
+  function setMime(state) { mimeState = state; }
   function say(key, warn) {
     lastSay = key;
     const b = $('bubble');
