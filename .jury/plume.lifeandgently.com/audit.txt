@@ -1,0 +1,38 @@
+FAIL  /privacy.html                 missing meta description
+FAIL  /terms.html                   missing meta description
+WARN  /                             meta description is 219 chars (aim 50-160)
+WARN  /                             no canonical link
+WARN  /                             missing og:image
+WARN  /                             1 em/en dash(es) in visible text (read as AI tell; rewrite)
+WARN  /privacy.html                 no canonical link
+WARN  /privacy.html                 missing og:title
+WARN  /privacy.html                 missing og:description
+WARN  /privacy.html                 missing og:image
+WARN  /privacy.html                 missing twitter:card
+WARN  /privacy.html                 no favicon link
+WARN  /privacy.html                 heading level skips h1 -> h3
+WARN  /terms.html                   no canonical link
+WARN  /terms.html                   missing og:title
+WARN  /terms.html                   missing og:description
+WARN  /terms.html                   missing og:image
+WARN  /terms.html                   missing twitter:card
+WARN  /terms.html                   no favicon link
+WARN  /terms.html                   heading level skips h1 -> h3
+WARN  site                          no robots.txt
+WARN  site                          no sitemap
+WARN  site                          no valid JSON-LD on any page (Person, Organization or WebSite)
+WARN  /                             ttf/otf font shipped: UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: 0QI8MX1D_JOuMw_hLdO6T2wV9KnW-MoFkqg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: 0QI8MX1D_JOuMw_hLdO6T2wV9KnW-PgFkqg.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: 0QI6MX1D_JOuGQbT0gvTJPa787weuyJG.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: 0QI6MX1D_JOuGQbT0gvTJPa787wsuyJG.ttf (use woff2)
+WARN  /                             ttf/otf font shipped: 0QI6MX1D_JOuGQbT0gvTJPa787zAvCJG.ttf (use woff2)
+WARN  /                             JS 420 KB gzipped (aim < 300 KB; lazy-load heavy libraries)
+WARN  /                             fonts 1929 KB (fewer weights, variable font, subset)
+
+3 pages crawled from https://plume.lifeandgently.com/
+heaviest page /: ~2365 KB | html 6 | JS 420 (gz) | CSS 11 (gz) | fonts 1929 | images 0
+2 FAIL, 32 WARN

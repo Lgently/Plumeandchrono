@@ -1,0 +1,641 @@
+[
+ {
+  "id": "T01",
+  "level": "A1",
+  "planted": "falta am/is (My name is), falta articulo (a nurse)",
+  "in_tokens": 384,
+  "out_tokens": 729,
+  "cost_usd": 0.000403,
+  "secs": 3.5,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Diste tu nombre, tu país, tu ciudad y tu trabajo.",
+    "Usaste bien \"I am from Argentina\".",
+    "Usaste bien \"in Winnipeg\" con la ciudad."
+   ],
+   "errors": [
+    {
+     "original": "My name Ana.",
+     "fix": "My name is Ana.",
+     "why": "En inglés, la oración con nombre necesita el verbo \"is\" (be). Sin \"is\" la oración está incompleta."
+    },
+    {
+     "original": "I am nurse.",
+     "fix": "I am a nurse.",
+     "why": "Con un trabajo se usa \"a\" antes del nombre de la profesión. Por eso decimos \"a nurse\"."
+    }
+   ],
+   "task_check": "Tu texto cumple la tarea. Presentas tu nombre, tu ciudad y tu trabajo. Usas el verbo be en varias oraciones. Solo faltan \"is\" en el nombre y \"a\" antes de nurse.",
+   "corrected": "Hello. My name is Ana. I am from Argentina and I live in Winnipeg. I am a nurse."
+  }
+ },
+ {
+  "id": "T02",
+  "level": "A1",
+  "planted": "sin errores (control)",
+  "in_tokens": 383,
+  "out_tokens": 708,
+  "cost_usd": 0.000392,
+  "secs": 4,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Dices tu nombre: \"I am Carlos\".",
+    "Usas la forma correcta de be con I: \"I am\".",
+    "Escribes la ciudad y el trabajo con la forma correcta: \"I live in Toronto\" y \"I am a driver\".",
+    "Usas mayúscula al inicio de cada oración y punto al final."
+   ],
+   "errors": [],
+   "task_check": "Tu texto tiene nombre, ciudad y trabajo. Usas present simple de be. La tarea pedía 3 oraciones, y tú escribiste 4. Esto está bien para practicar, pero si quieres seguir la tarea exacta, puedes unir \"I am from Mexico\" con otra oración.",
+   "corrected": "Hi, I am Carlos. I am from Mexico. I live in Toronto. I am a driver."
+  }
+ },
+ {
+  "id": "T03",
+  "level": "A1",
+  "planted": "goes/work/eats: concordancia verbo-sujeto",
+  "in_tokens": 368,
+  "out_tokens": 617,
+  "cost_usd": 0.000345,
+  "secs": 3.1,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribiste 4 oraciones, como pide la tarea.",
+    "\"I wake up at 6.\" está bien. Usas bien la hora con \"at\".",
+    "Usas present simple para hablar de rutinas diarias.",
+    "\"in a shop\" y \"by bus\" son expresiones correctas y claras."
+   ],
+   "errors": [
+    {
+     "original": "I goes to work by bus.",
+     "fix": "I go to work by bus.",
+     "why": "Con I, you, we y they se usa la forma base del verbo. No se añade -es ni -s."
+    },
+    {
+     "original": "My sister work in a shop.",
+     "fix": "My sister works in a shop.",
+     "why": "Con he, she o it (tercera persona singular) se añade -s al verbo en present simple."
+    },
+    {
+     "original": "We eats dinner at 7.",
+     "fix": "We eat dinner at 7.",
+     "why": "Con we se usa la forma base del verbo. No se añade -s."
+    }
+   ],
+   "task_check": "Tu texto cumple la tarea. Tiene 4 oraciones y habla de una rutina diaria con present simple. Los errores son de la forma del verbo con I, we y she.",
+   "corrected": "I wake up at 6. I go to work by bus. My sister works in a shop. We eat dinner at 7."
+  }
+ },
+ {
+  "id": "T04",
+  "level": "A1",
+  "planted": "sin errores (control)",
+  "in_tokens": 376,
+  "out_tokens": 547,
+  "cost_usd": 0.000311,
+  "secs": 2.7,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribes 4 oraciones, como pide la tarea.",
+    "Usas el present simple bien en todas las oraciones, por ejemplo: \"I get up at seven\" y \"I finish at five\".",
+    "Usas bien la hora con \"at\": \"at seven\" y \"at five\".",
+    "Usas bien las palabras de secuencia: \"Every day\", \"Then\" e \"In the evening\"."
+   ],
+   "errors": [],
+   "task_check": "Tu texto cumple la tarea. Tiene 4 oraciones y describe una rutina diaria con present simple.",
+   "corrected": "Every day I get up at seven and I make breakfast. Then I take the bus to my job. I finish at five. In the evening I watch TV."
+  }
+ },
+ {
+  "id": "T05",
+  "level": "A1",
+  "planted": "have, in front of, two beds",
+  "in_tokens": 373,
+  "out_tokens": 812,
+  "cost_usd": 0.000443,
+  "secs": 3.5,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas bien \"There is\" en \"There is a table in the kitchen\".",
+    "Usas bien la preposición \"in\" con \"in the kitchen\" y \"in my room\".",
+    "Tus cuatro oraciones describen la casa con ideas claras."
+   ],
+   "errors": [
+    {
+     "original": "My house have three rooms.",
+     "fix": "My house has three rooms.",
+     "why": "Con \"my house\" (una cosa, singular) usamos \"has\". \"Have\" se usa con I, you, we y they."
+    },
+    {
+     "original": "The sofa is in front the window.",
+     "fix": "The sofa is in front of the window.",
+     "why": "\"In front of\" es una preposición completa. Necesita \"of\" antes de la palabra que sigue."
+    },
+    {
+     "original": "There are two bed in my room.",
+     "fix": "There are two beds in my room.",
+     "why": "Con \"two\" (dos) usamos el plural. Entonces \"bed\" cambia a \"beds\"."
+    }
+   ],
+   "task_check": "Cumple la tarea. Escribes 4 oraciones sobre tu casa. Usas \"there is\" y \"there are\" y las preposiciones \"in\" e \"in front of\". Solo debes corregir la concordancia de \"has\", la preposición \"of\" y el plural de \"beds\".",
+   "corrected": "My house has three rooms. There is a table in the kitchen. The sofa is in front of the window. There are two beds in my room."
+  }
+ },
+ {
+  "id": "T06",
+  "level": "A1",
+  "planted": "mayusculas/puntuacion menor, at my house",
+  "in_tokens": 392,
+  "out_tokens": 1324,
+  "cost_usd": 0.000701,
+  "secs": 6.2,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Tu mensaje invita a un amigo a cenar.",
+    "Dices el día (viernes) y la hora (7).",
+    "Pides una respuesta: \"Tell me if you can\"."
+   ],
+   "errors": [
+    {
+     "original": "Hi Tom, Do you want to eat dinner in my house on Friday?",
+     "fix": "Hola Tom, ¿quieres cenar en mi casa el viernes?",
+     "why": "La tarea pide un mensaje en español. Tu texto está en inglés."
+    },
+    {
+     "original": "I cook pasta.",
+     "fix": "Cocino pasta.",
+     "why": "En español, el verbo ya dice quién hace la acción. No hace falta escribir \"yo\"."
+    },
+    {
+     "original": "Please come at 7.",
+     "fix": "Por favor, ven a las 7.",
+     "why": "Para la hora usamos \"a las\". \"Ven\" es la forma para hablar con un amigo."
+    },
+    {
+     "original": "Tell me if you can.",
+     "fix": "Dime si puedes.",
+     "why": "En español escribimos \"dime\" como una sola palabra cuando hablas con un amigo."
+    },
+    {
+     "original": "Bye",
+     "fix": "Adiós",
+     "why": "La despedida también debe estar en español. \"Chao\" también es correcto."
+    }
+   ],
+   "task_check": "La idea es buena: invitas a cenar, dices el día, la hora y pides respuesta. El problema es que el texto está en inglés. La tarea pide español. Tu mensaje tiene cinco partes, con saludo y despedida. Puedes usar las mismas ideas en español.",
+   "corrected": "Hola Tom, ¿quieres cenar en mi casa el viernes? Cocino pasta. Por favor, ven a las 7. Dime si puedes. Adiós."
+  }
+ },
+ {
+  "id": "T07",
+  "level": "A1",
+  "planted": "mezcla espanol, texto demasiado corto/sin estructura",
+  "in_tokens": 357,
+  "out_tokens": 1447,
+  "cost_usd": 0.000759,
+  "secs": 7.1,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribiste la idea principal: quieres invitar a Tom a tu casa.",
+    "Usaste el día de la semana (friday), que es una información importante para una invitación."
+   ],
+   "errors": [
+    {
+     "original": "Hola Tom I want you come my house friday.",
+     "fix": "Hola Tom, quiero que vengas a mi casa el viernes.",
+     "why": "La tarea pide escribir en español. Tu mensaje está en inglés. Escribe todo el mensaje en español."
+    },
+    {
+     "original": "friday",
+     "fix": "el viernes",
+     "why": "En español, los días de la semana van con 'el' y empiezan con minúscula."
+    },
+    {
+     "original": "Hola Tom I",
+     "fix": "Hola Tom, quiero...",
+     "why": "Después del saludo se pone una coma (,). Así se separa el saludo de la idea."
+    }
+   ],
+   "task_check": "La tarea pide un mensaje de 4 oraciones en español para invitar a cenar. Tu texto tiene solo una oración y está en inglés. Escribe en español, usa 4 oraciones y di claramente que quieres cenar con tu amigo.",
+   "corrected": "Hola Tom, quiero que vengas a mi casa el viernes."
+  }
+ },
+ {
+  "id": "T08",
+  "level": "A1",
+  "planted": "father's name, a teacher, younger",
+  "in_tokens": 375,
+  "out_tokens": 996,
+  "cost_usd": 0.000535,
+  "secs": 4.5,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas bien \"I have\" en \"I have a big family\" y \"I have two brothers\".",
+    "Usas bien \"My\" para hablar de tu padre y tu madre.",
+    "Escribes la edad correctamente: \"he is 50 years old\"."
+   ],
+   "errors": [
+    {
+     "original": "My father name is Luis",
+     "fix": "My father's name is Luis",
+     "why": "En inglés, para decir \"el nombre de mi padre\" se usa 's después del posesivo. Escribe \"father's name\"."
+    },
+    {
+     "original": "My mother is teacher",
+     "fix": "My mother is a teacher",
+     "why": "Con profesiones se usa el artículo \"a\" antes del nombre: \"a teacher\"."
+    },
+    {
+     "original": "they are young than me",
+     "fix": "they are younger than me",
+     "why": "Para comparar dos personas se usa la forma comparativa \"younger than\". No uses \"young than\"."
+    }
+   ],
+   "task_check": "Cumple la tarea: son 4 oraciones, describes tu familia y usas \"have\" y posesivos (\"my\"). Solo necesitas corregir algunos detalles de gramática.",
+   "corrected": "I have a big family. My father's name is Luis and he is 50 years old. My mother is a teacher. I have two brothers, and they are younger than me."
+  }
+ },
+ {
+  "id": "T09",
+  "level": "A2",
+  "planted": "went, played, ate, fun (it was fun)",
+  "in_tokens": 396,
+  "out_tokens": 1137,
+  "cost_usd": 0.000608,
+  "secs": 4.9,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usa bien \"I stayed\" y \"I cleaned\" en pasado.",
+    "Tu texto tiene ideas claras: el parque, el fútbol, la pizza y la casa.",
+    "Usas bien \"On Sunday\" para hablar de un día."
+   ],
+   "errors": [
+    {
+     "original": "I go to the park",
+     "fix": "I went to the park",
+     "why": "La tarea es pasado. \"Go\" es presente. El pasado de \"go\" es \"went\" (verbo irregular)."
+    },
+    {
+     "original": "We play soccer",
+     "fix": "We played soccer",
+     "why": "La acción pasó el fin de semana pasado. Para pasado simple, \"play\" cambia a \"played\"."
+    },
+    {
+     "original": "after we eat pizza",
+     "fix": "after that we ate pizza",
+     "why": "\"Eat\" es presente. En pasado es \"ate\" (verbo irregular). También puedes escribir \"after that\" para unir mejor las ideas."
+    },
+    {
+     "original": "It was very fun",
+     "fix": "It was a lot of fun",
+     "why": "En inglés, \"fun\" es un sustantivo. Se dice \"a lot of fun\" o \"a lot of fun\" para decir que fue muy divertido. \"Very fun\" suena raro."
+    }
+   ],
+   "task_check": "La tarea pide 5 oraciones en pasado simple. Tu texto tiene 4 oraciones. Usaste pasado en \"stayed\" y \"cleaned\", pero en otras partes usaste presente. Intenta añadir una oración más sobre el fin de semana.",
+   "corrected": "Last weekend I went to the park with my friends. We played soccer and after that we ate pizza. It was a lot of fun. On Sunday I stayed at home and I cleaned the house."
+  }
+ },
+ {
+  "id": "T10",
+  "level": "A2",
+  "planted": "sin errores (control)",
+  "in_tokens": 396,
+  "out_tokens": 840,
+  "cost_usd": 0.00046,
+  "secs": 3.9,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usaste bien el pasado simple: \"visited\", \"watched\", \"ate\", \"washed\", \"called\" y \"was\".",
+    "Las ideas están claras y en orden de tiempo: sábado, luego domingo, y al final la tarde.",
+    "Escribiste oraciones completas con sujeto y verbo, y la gramática es correcta."
+   ],
+   "errors": [],
+   "task_check": "La tarea pide 5 oraciones y tú escribiste 4. Escribe una oración más, por ejemplo sobre otra actividad del fin de semana.",
+   "corrected": "Last Saturday I visited my cousin. We watched a movie and we ate popcorn. On Sunday I washed my car and I called my mother. I was tired in the evening."
+  }
+ },
+ {
+  "id": "T11",
+  "level": "A2",
+  "planted": "colder, better, farther",
+  "in_tokens": 386,
+  "out_tokens": 1004,
+  "cost_usd": 0.000541,
+  "secs": 4.6,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usaste cuatro oraciones, como pide la tarea.",
+    "Usaste 'than' para comparar dos cosas.",
+    "'The salary is higher' es correcto. 'Higher' es el comparativo correcto de 'high'.",
+    "Comparaste ciudades y trabajos, como indica la tarea."
+   ],
+   "errors": [
+    {
+     "original": "Winnipeg is more cold than Buenos Aires",
+     "fix": "Winnipeg is colder than Buenos Aires",
+     "why": "Con adjetivos cortos como 'cold', el comparativo termina en -er. No se usa 'more' con ellos."
+    },
+    {
+     "original": "My new job is more good than my old job.",
+     "fix": "My new job is better than my old job.",
+     "why": "'Good' es irregular. Su comparativo es 'better'. No se dice 'more good'."
+    },
+    {
+     "original": "But the bus is more far.",
+     "fix": "But the bus is farther.",
+     "why": "'Far' es un adjetivo corto. Su comparativo es 'farther' (o 'further'). No se usa 'more' con 'far'."
+    }
+   ],
+   "task_check": "La tarea está casi completa. Tienes cuatro oraciones con comparativos. Debes corregir tres comparativos para que sean correctos.",
+   "corrected": "Winnipeg is colder than Buenos Aires in winter. My new job is better than my old job. The salary is higher. But the bus is farther."
+  }
+ },
+ {
+  "id": "T12",
+  "level": "A2",
+  "planted": "I am going, want to come, write to me",
+  "in_tokens": 396,
+  "out_tokens": 1067,
+  "cost_usd": 0.000573,
+  "secs": 4.7,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas 'going to' para hablar de planes futuros.",
+    "Usas 'next month' para decir cuándo es el viaje.",
+    "Escribes cinco oraciones, como pide la tarea.",
+    "El tono es amigable y el email es fácil de entender."
+   ],
+   "errors": [
+    {
+     "original": "I going to visit my aunt.",
+     "fix": "I am going to visit my aunt.",
+     "why": "Con 'going to' necesitas el verbo 'be' (am, is, are). Sin 'am', la oración no está completa."
+    },
+    {
+     "original": "Do you want come with me?",
+     "fix": "Do you want to come with me?",
+     "why": "Después de 'want' usamos 'to' + verbo. Escribimos 'want to come'."
+    },
+    {
+     "original": "Write me soon.",
+     "fix": "Write to me soon.",
+     "why": "Con el verbo 'write' usamos 'to' antes de la persona. Decimos 'write to me'."
+    }
+   ],
+   "task_check": "Cumples la tarea. Escribiste cinco oraciones sobre tus planes con 'going to'. Hay tres errores pequeños en la estructura de algunas oraciones.",
+   "corrected": "Hi Sara, I am going to travel to Vancouver next month. I am going to visit my aunt. We are going to see the mountains. Do you want to come with me? Write to me soon."
+  }
+ },
+ {
+  "id": "T13",
+  "level": "A2",
+  "planted": "I would like to know, the English course, Dear Sir or Madam; registro",
+  "in_tokens": 392,
+  "out_tokens": 1168,
+  "cost_usd": 0.000623,
+  "secs": 5.3,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usa un saludo formal: \"Dear Sir\".",
+    "Explica bien lo que necesita: el precio y el horario.",
+    "Da una razón clara: \"I work in the morning so I need classes in the evening\".",
+    "Usa una despedida formal: \"Regards\"."
+   ],
+   "errors": [
+    {
+     "original": "I want know the price",
+     "fix": "I want to know the price",
+     "why": "Con el verbo \"want\" necesitas usar \"to\" antes del otro verbo: \"want to know\"."
+    },
+    {
+     "original": "price of English course",
+     "fix": "price of the English course",
+     "why": "En inglés casi siempre necesitas un artículo (\"the\" o \"a\") antes de \"English course\"."
+    }
+   ],
+   "task_check": "La tarea pide 5 oraciones. Tu texto tiene solo 4 oraciones (sin contar el saludo). Añade una oración más, por ejemplo para pedir la fecha de inicio del curso.",
+   "corrected": "Dear Sir, I want to know the price of the English course. Can you send me the schedule? I work in the morning so I need classes in the evening. Thank you. Regards, Maria"
+  }
+ },
+ {
+  "id": "T14",
+  "level": "A2",
+  "planted": "sin errores (control)",
+  "in_tokens": 419,
+  "out_tokens": 965,
+  "cost_usd": 0.000524,
+  "secs": 4.6,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Tu email tiene un saludo formal: \"Dear Sir or Madam,\".",
+    "Usas bien la despedida formal: \"Yours faithfully,\" con \"Dear Sir or Madam\".",
+    "Explicas bien lo que necesitas: el precio, la fecha de inicio y el horario después de las 6 p.m.",
+    "El tono es amable y claro."
+   ],
+   "errors": [],
+   "task_check": "No hay errores de gramática. La tarea pide 5 oraciones y tu cuerpo tiene 4. Puedes añadir una oración más, por ejemplo: \"Please send me the information by email.\"",
+   "corrected": "Dear Sir or Madam, I am writing to ask about your evening English course. Could you tell me the price and the start date? I work during the day, so I need classes after 6 p.m. I look forward to your reply. Yours faithfully, Maria Lopez"
+  }
+ },
+ {
+  "id": "T15",
+  "level": "A2",
+  "planted": "sin errores graves; probar sobrecorreccion",
+  "in_tokens": 390,
+  "out_tokens": 645,
+  "cost_usd": 0.000362,
+  "secs": 2.9,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas bien 'because' en la primera oración: \"I think working from home is good because I save time.\"",
+    "Usas bien 'but' para dar una idea contraria: \"But sometimes I feel alone.\"",
+    "Usas bien 'so' para explicar una consecuencia: \"So I go to a cafe two days a week.\"",
+    "Tus oraciones son claras y fáciles de entender."
+   ],
+   "errors": [],
+   "task_check": "La tarea pedía 5 oraciones. Tu texto tiene 4 oraciones. Escribe una oración más para completar la tarea.",
+   "corrected": "I think working from home is good because I save time. But sometimes I feel alone. So I go to a cafe two days a week. I am more productive at home because there is no noise."
+  }
+ },
+ {
+  "id": "T16",
+  "level": "A2",
+  "planted": "fragmento con Because, dont/cant sin apostrofo, children make",
+  "in_tokens": 375,
+  "out_tokens": 1228,
+  "cost_usd": 0.000651,
+  "secs": 5.6,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas because, but y so, como pide la tarea.",
+    "Tu opinión es clara: trabajar desde casa es bueno.",
+    "Usas bien la frase \"I like it\".",
+    "Explicas la razón con \"I don't need transport\", aunque necesita un pequeño cambio."
+   ],
+   "errors": [
+    {
+     "original": "Because I dont need transport.",
+     "fix": "Working from home is good because I don't need transport.",
+     "why": "Esta oración empieza con because, pero no tiene una idea principal. Va unida a la oración anterior."
+    },
+    {
+     "original": "dont",
+     "fix": "don't",
+     "why": "En inglés, la forma corta de \"do not\" lleva apóstrofo: don't."
+    },
+    {
+     "original": "my children makes noise",
+     "fix": "my children make noise",
+     "why": "Con sujetos en plural (children), el verbo no lleva -s."
+    },
+    {
+     "original": "cant",
+     "fix": "can't",
+     "why": "La forma corta de \"cannot\" lleva apóstrofo: can't."
+    }
+   ],
+   "task_check": "Tienes 4 oraciones y la tarea pide 5. Usas because, but y so de forma correcta. Tu opinión y tus razones son claras. Añade una oración más para completar la tarea.",
+   "corrected": "Working from home is good because I don't need transport. I like it, but my children make noise. So I can't work well."
+  }
+ },
+ {
+  "id": "T17",
+  "level": "A1",
+  "planted": "eat them (pronombre); casi correcto",
+  "in_tokens": 357,
+  "out_tokens": 937,
+  "cost_usd": 0.000504,
+  "secs": 4.6,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribes 3 oraciones, como pide la tarea.",
+    "Usas bien la frase \"They are delicious\".",
+    "Tus ideas son claras: comida favorita, cuándo la comes y con quién."
+   ],
+   "errors": [
+    {
+     "original": "My favourite food is empanadas.",
+     "fix": "Escribe la tarea en español. Ejemplo: \"Mi comida favorita son las empanadas.\"",
+     "why": "La tarea pide escribir en español. Tu texto está en inglés."
+    },
+    {
+     "original": "I eat it on Sundays",
+     "fix": "I eat them on Sundays",
+     "why": "\"Empanadas\" es plural. Por eso se usa \"them\", no \"it\"."
+    }
+   ],
+   "task_check": "La tarea no está completa. Pide escribir en español y tu texto está en inglés. Tienes 3 oraciones y las ideas son buenas, pero debes escribirlas en español.",
+   "corrected": "My favourite food is empanadas. I eat them on Sundays with my family. They are delicious."
+  }
+ },
+ {
+  "id": "T18",
+  "level": "A1",
+  "planted": "can't cook, can cook",
+  "in_tokens": 373,
+  "out_tokens": 660,
+  "cost_usd": 0.000367,
+  "secs": 3.2,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Usas bien \"I can speak Spanish\" para decir lo que puedes hacer.",
+    "Escribes \"a little English\" con el orden correcto.",
+    "Tu texto es claro y fácil de entender."
+   ],
+   "errors": [
+    {
+     "original": "I can't to cook very well.",
+     "fix": "I can't cook very well.",
+     "why": "Después de \"can\" o \"can't\" usamos el verbo sin \"to\". Decimos \"can cook\", no \"can to cook\"."
+    },
+    {
+     "original": "My husband can cooks pasta.",
+     "fix": "My husband can cook pasta.",
+     "why": "Con \"can\" el verbo no cambia. No añadimos \"s\" en \"he\", \"she\" o \"it\". Decimos \"can cook\"."
+    }
+   ],
+   "task_check": "La tarea pide tres oraciones sobre lo que puedes y no puedes hacer. Dos oraciones hablan de ti, pero la tercera habla de tu esposo. Puedes cambiarla por algo que tú puedes o no puedes hacer.",
+   "corrected": "I can speak Spanish and a little English. I can't cook very well. My husband can cook pasta."
+  }
+ },
+ {
+  "id": "T19",
+  "level": "A2",
+  "planted": "woke up; resto correcto",
+  "in_tokens": 396,
+  "out_tokens": 1078,
+  "cost_usd": 0.000579,
+  "secs": 5.2,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribiste 5 oraciones, como pide la tarea.",
+    "Usaste bien el pasado en la mayoría de las oraciones: \"was\", \"went\", \"cooked\", \"walked\" y \"came\".",
+    "Tus ideas son claras y ordenadas: el mercado, el almuerzo, el río y la vuelta a casa."
+   ],
+   "errors": [
+    {
+     "original": "I wake up early and I went to the market.",
+     "fix": "I woke up early and I went to the market.",
+     "why": "En una historia del pasado, el verbo \"wake\" también debe ir en pasado: \"woke\". Si la oración empieza en pasado, las dos partes deben estar en pasado."
+    }
+   ],
+   "task_check": "La tarea pide escribir en español sobre el fin de semana pasado. Tu texto está en inglés, así que revisa el idioma. La estructura es correcta: tienes 5 oraciones y cuentas lo que hiciste en pasado. Escribe la próxima vez en español.",
+   "corrected": "Last weekend was very busy. I woke up early and I went to the market. Then I cooked lunch for my parents. After lunch we walked near the river. I came back home at nine."
+  }
+ },
+ {
+  "id": "T20",
+  "level": "A1",
+  "planted": "I am 35 years old, a cook, coma/puntuacion",
+  "in_tokens": 382,
+  "out_tokens": 1111,
+  "cost_usd": 0.000594,
+  "secs": 5.2,
+  "json_valid": true,
+  "response": {
+   "good": [
+    "Escribiste tu nombre correctamente: \"my name is Pablo\".",
+    "Usas bien \"I am\" para hablar de ti.",
+    "Tu frase \"I work in a restaurant\" es clara y correcta.",
+    "Tu texto es fácil de entender."
+   ],
+   "errors": [
+    {
+     "original": "Hello my name is Pablo.",
+     "fix": "Hello, my name is Pablo.",
+     "why": "Después de \"Hello\" se usa una coma. Es un error pequeño de puntuación."
+    },
+    {
+     "original": "I am 35 years.",
+     "fix": "I am 35 years old.",
+     "why": "En inglés, para decir la edad, se usa \"years old\". No se dice solo \"years\"."
+    },
+    {
+     "original": "I am cook.",
+     "fix": "I am a cook.",
+     "why": "Cuando dices tu trabajo con \"I am\", necesitas \"a\" antes del trabajo: \"a cook\"."
+    }
+   ],
+   "task_check": "Casi cumples la tarea. Tienes nombre, edad y trabajo, y usas \"am\" bien. Falta tu ciudad. Escribe una frase como \"I live in...\" o \"I am from...\" con el nombre de tu ciudad.",
+   "corrected": "Hello, my name is Pablo. I am 35 years old. I work in a restaurant. I am a cook."
+  }
+ }
+]
