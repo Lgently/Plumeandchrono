@@ -74,6 +74,7 @@ for (const { lang, mode, it } of items) {
   if (mode === 'connectors') {
     if (!Array.isArray(it.lv) || !it.lv.length) err('level', id, 'lv', 'needs a non-empty list of levels');
     else for (const v of it.lv) if (!LEVELS.includes(v)) err('level', id, 'lv', `"${v}" is not a level`);
+    if (!['informal', 'neutral', 'formal'].includes(it.tone)) err('connectors', id, 'tone', `connector tone must be informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
   }
 
   // ---------- 4. Written Expression ----------

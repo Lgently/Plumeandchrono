@@ -322,6 +322,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 #m2conns .chip.conn.open { border-color: var(--quill); box-shadow: 0 0 0 1px var(--quill) inset; }
 /* Improvisation: connector mode (Surprise / Choose) and the two pickers. Paper look, native selects, 44 px touch targets. */
 .conn-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.conn-mode .conn-tone-l { margin-left: 6px; }
 .conn-mode .pill-group button { min-height: 44px; padding: 6px 14px; font-size: .86rem; }
 .conn-pick { display: grid; gap: 10px; grid-template-columns: 1fr; max-width: 560px; }
 @media (min-width: 601px) { .conn-pick { grid-template-columns: 1fr 1fr; } }

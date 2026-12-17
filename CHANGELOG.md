@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261217e · 2026-12-17 · Conectores por tono (sin publicar)
+- Seba 2026-12-17: en Expresión escrita se elige el tono de los conectores (Cualquiera, Formal, Neutro, Informal). Cada uno de los 34 conectores tiene un solo `tone`; «neutral» sirve en cualquier registro y se muestra también dentro de Formal e Informal (15 formales, 5 informales, 14 neutrales).
+- Sorpresa: sortea solo del tono elegido; en Cualquiera sigue el tono de la consigna y, si no tiene tono, no filtra. Elegir: las listas van agrupadas por tono (formal / neutro / informal). Libre: oculto. Si un tono deja menos de 2 opciones en ese nivel, se muestran todos y aparece un aviso corto. La elección se guarda en `pc_conn_tone`.
+- Archivos: `exercises.js` (campo `tone`), `js/bank.js` (`Levels.pools/connectors/poolsTone`), `js/mod-writing.js`, `js/i18n.js` (EN/ES/FR), `style.css`, `tests/bank_check.js` (valida `tone`), `tests/tone_test.js` (nuevo, en `run_all.js`), `index.html` (versión `20261217e`).
+
 ## 20261217d · 2026-12-17 · Sin mascota (sin publicar)
 - Seba 2026-12-16/17: la mascota se quita de la app. Se borra `js/characters.js` (`CHAR_PARTS`, `charSVG()`, `mimeSVG()`, `practiceChar()`, `?char=`) y su línea en `index.html`; la fila del coach queda con burbuja y reloj. `Coach()` y Sprint siguen guardando el estado (calmo, escribiendo, crítico, victoria) para la lógica, sin dibujarlo. Se quita el CSS del mime y las reglas que lo ocultaban. El tiempo crítico se sigue viendo por el reloj, la barra y la tarjeta.
 - `js/` pasa de 17 a 16 archivos (se renumeran los encabezados y la tabla de `CONTAINMENT.md`). Ya no hay lógica de personajes que tocar.
