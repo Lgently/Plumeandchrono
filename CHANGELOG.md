@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261217f · 2026-12-17 · Simulacro: notas «Por qué funciona este modelo» en IELTS GT (sin publicar)
+- Ajustes tras la auditoría con otro modelo (Seba 2026-12-17): 12 mejoras de contenido, citas acortadas a fragmentos de 8–10 palabras que existen palabra por palabra, y «(N paragraphs)» en la línea de estructura de los ensayos.
+- Bajo el texto modelo, un bloque plegado con 4 líneas: una por punto de la consigna (párrafo + frase citada del modelo + qué hace) y una de estructura. Máximo 60 palabras por nota. Solo inglés (Exam Prep, decisión de Seba 2026-12-17); la traducción queda para una mejora futura. Solo el título y las etiquetas se ven en EN/ES/FR.
+- 38 notas, para las consignas de IELTS GT (`en_sim_ig1_01`–`19`, `en_sim_ig2_01`–`19`). CELPIP en una tanda aparte.
+- Datos: `notas_ielts.json` (en la carpeta de tandas) se une al generar `js/sim-data.js` (`tools/build_sim_data.js`, campo `note`); el worker no recibe las notas.
+- Prueba nueva `tests/notes_test.js` (entra en `tests/run_all.js`): cada IELTS GT tiene nota, las frases citadas existen palabra por palabra en el párrafo indicado y no pasan de 60 palabras. `tests/sim_test.js` comprueba el bloque en pantalla.
+- Archivos: `js/mod-sim.js`, `js/i18n.js`, `js/sim-data.js`, `style.css`, `tools/build_sim_data.js`, `tests/*`, `index.html` (versión).
+
 ## 20261217d · 2026-12-17 · Sin mascota (sin publicar)
 - Seba 2026-12-16/17: la mascota se quita de la app. Se borra `js/characters.js` (`CHAR_PARTS`, `charSVG()`, `mimeSVG()`, `practiceChar()`, `?char=`) y su línea en `index.html`; la fila del coach queda con burbuja y reloj. `Coach()` y Sprint siguen guardando el estado (calmo, escribiendo, crítico, victoria) para la lógica, sin dibujarlo. Se quita el CSS del mime y las reglas que lo ocultaban. El tiempo crítico se sigue viendo por el reloj, la barra y la tarjeta.
 - `js/` pasa de 17 a 16 archivos (se renumeran los encabezados y la tabla de `CONTAINMENT.md`). Ya no hay lógica de personajes que tocar.
