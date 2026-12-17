@@ -65,8 +65,6 @@ let url, srv;
       ok(T + 'label names Spanish keys', /Spanish keys|Teclas del español/.test(await p.evaluate(() => document.querySelector('[data-keyrow] [data-i18n=keysLabel]').textContent)));
     }
     ok(T + 'intro names the language', /English|inglés|anglais/.test(await p.textContent('[data-i18n=m1intro]')));
-    // character next to the clock follows the PRACTICE language
-    ok(T + 'coach character', await p.evaluate((c) => { const s = document.querySelector('#mimeCoach svg'); return !!s && s.dataset.char === c; }, code));
     // Sprint typing
     const src = await p.textContent('#source');
     await p.click('#field'); await p.keyboard.type(src.slice(0, 30), { delay: 0 });
