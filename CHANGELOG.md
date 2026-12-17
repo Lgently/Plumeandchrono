@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## Sin cambio de versión · 2026-12-17 · Privacidad: anuncios de Google, cookies y consentimiento UE/Reino Unido
+- `privacy.html` (EN/ES/FR): sección nueva «Ads and cookies» (hoy no hay anuncios; puede haberlos con Google AdSense más adelante; en el EEE, Reino Unido y Suiza se pedirá consentimiento antes de cookies publicitarias, con enlace para cambiarlo; opciones de desactivar personalizados). Se quitó la frase vieja de «Servicios que cargan la página». Fecha de actualización: 17 de diciembre de 2026.
+- Pendiente de revisión legal. El aviso de consentimiento y el enlace para cambiarlo todavía no existen en la app: hay que construirlos antes de activar AdSense.
+- No cambia `index.html` ni `?v=`. Archivos: `privacy.html`.
+
 ## 20261217f · 2026-12-17 · Simulacro: notas «Por qué funciona este modelo» en IELTS GT (sin publicar)
 - Ajustes tras la auditoría con otro modelo (Seba 2026-12-17): 12 mejoras de contenido, citas acortadas a fragmentos de 8–10 palabras que existen palabra por palabra, y «(N paragraphs)» en la línea de estructura de los ensayos.
 - Bajo el texto modelo, un bloque plegado con 4 líneas: una por punto de la consigna (párrafo + frase citada del modelo + qué hace) y una de estructura. Máximo 60 palabras por nota. Solo inglés (Exam Prep, decisión de Seba 2026-12-17); la traducción queda para una mejora futura. Solo el título y las etiquetas se ven en EN/ES/FR.
