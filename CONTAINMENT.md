@@ -20,7 +20,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 10 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
 | 11 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
 | 12 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
-| — | `js/sim-data.js` | `PC_SIM`: 60 consignas del simulacro de escritura (generado por `tools/build_sim_data.js`) | modo IV |
+| — | `js/sim-data.js` | `PC_SIM`: 92 consignas del simulacro de escritura, con notas «por qué funciona este modelo» en IELTS GT (generado por `tools/build_sim_data.js`) | modo IV |
 | — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
 | — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
 | 13 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
