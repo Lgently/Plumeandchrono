@@ -1,0 +1,123 @@
+[
+ {
+  "id": "T06",
+  "cost": 0.0005746,
+  "response": {
+   "good": [
+    "Escribes una invitación clara y amable.",
+    "Usas bien la pregunta 'Do you want to...?' para invitar.",
+    "Das la hora y pides una respuesta con 'Tell me if you can'."
+   ],
+   "errors": [
+    {
+     "original": "in my house",
+     "fix": "at my house",
+     "why": "Para hablar de la casa de alguien, en inglés usamos 'at my house'."
+    }
+   ],
+   "task_check": "Sí, cumple la tarea. Escribiste una invitación a cena con cuatro frases, para un amigo.",
+   "corrected": "Hi Tom, Do you want to eat dinner at my house on Friday? I cook pasta. Please come at 7. Tell me if you can. Bye"
+  }
+ },
+ {
+  "id": "T07",
+  "cost": 0.0009566,
+  "response": {
+   "good": [
+    "Tienes la idea de invitar a Tom a tu casa.",
+    "Usas 'I want' para decir lo que quieres.",
+    "Escribes el día de la semana, que es la información clave."
+   ],
+   "errors": [
+    {
+     "original": "Hola",
+     "fix": "Hi",
+     "why": "En inglés, para saludar a un amigo, usamos 'Hi'."
+    },
+    {
+     "original": "Tom I want",
+     "fix": "Tom, I want",
+     "why": "Después del nombre en el saludo, ponemos una coma."
+    },
+    {
+     "original": "I want you come",
+     "fix": "I want you to come",
+     "why": "Con 'want' + persona, necesitamos 'to' antes del verbo."
+    },
+    {
+     "original": "come my house friday",
+     "fix": "come to my house on Friday",
+     "why": "Con 'come' usamos 'to' antes del lugar, y con los días de la semana usamos 'on' y la mayúscula."
+    }
+   ],
+   "task_check": "La tarea pide 4 frases, pero tu texto tiene solo 1 frase. Añade más frases. También falta la palabra 'dinner' para decir que es una cena.",
+   "corrected": "Hi Tom, I want you to come to my house on Friday."
+  }
+ },
+ {
+  "id": "T13",
+  "cost": 0.0007637999999999999,
+  "response": {
+   "good": [
+    "Usted pide la información clara: el precio, el horario y las clases por la tarde.",
+    "Usa 'Dear Sir' al inicio, que es un saludo formal.",
+    "La frase 'I work in the morning so I need classes in the evening' explica bien su necesidad."
+   ],
+   "errors": [
+    {
+     "original": "I want know the price",
+     "fix": "I want to know the price",
+     "why": "Después de 'want' se usa 'to' antes del verbo. Escriba 'want to know'."
+    },
+    {
+     "original": "Regards, Maria",
+     "fix": "Yours sincerely, Maria",
+     "why": "En un correo formal con saludo 'Dear Sir', la despedida correcta es 'Yours sincerely'. 'Regards' es más informal."
+    }
+   ],
+   "task_check": "La tarea pide 5 frases y su texto tiene 4 frases. Sus ideas sí cumplen: pregunta por el precio, pide el horario y explica que necesita clases por la tarde.",
+   "corrected": "Dear Sir,\nI want to know the price of English course. Can you send me the schedule? I work in the morning so I need classes in the evening. Thank you.\nYours sincerely,\nMaria"
+  }
+ },
+ {
+  "id": "T17",
+  "cost": 0.0002542,
+  "response": {
+   "good": [
+    "Escribes tres frases, como pide la tarea.",
+    "Usas bien la estructura 'My favourite food is...'.",
+    "Tu texto es claro y fácil de entender.",
+    "Usas bien 'They are delicious' para hablar del sabor."
+   ],
+   "errors": [
+    {
+     "original": "I eat it on Sundays",
+     "fix": "I eat them on Sundays",
+     "why": "'Empanadas' es plural, así que el pronombre correcto es 'them'."
+    }
+   ],
+   "task_check": "La tarea está completa. Escribiste tres frases sobre tu comida favorita, como se pidió.",
+   "corrected": "My favourite food is empanadas. I eat them on Sundays with my family. They are delicious."
+  }
+ },
+ {
+  "id": "T19",
+  "cost": 0.0003638,
+  "response": {
+   "good": [
+    "Usaste el pasado simple en casi todas las frases.",
+    "Escribiste 5 frases, como pide la tarea.",
+    "Usaste bien 'went', 'cooked', 'walked' y 'came'."
+   ],
+   "errors": [
+    {
+     "original": "I wake up early",
+     "fix": "I woke up early",
+     "why": "La frase habla de un fin de semana pasado. Necesitas el pasado de 'wake', que es 'woke'."
+    }
+   ],
+   "task_check": "Cumples la tarea. Escribiste 5 frases sobre el fin de semana, en pasado simple. Solo debes revisar un verbo.",
+   "corrected": "Last weekend was very busy. I woke up early and I went to the market. Then I cooked lunch for my parents. After lunch we walked near the river. I came back home at nine."
+  }
+ }
+]
