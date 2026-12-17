@@ -9,7 +9,6 @@ Zero-build web app: plain HTML, Tailwind via CDN, vanilla JavaScript and the Web
 Five plain files (see below) with:
 
 - Kindle "paper and ink" look (Lora + Inter)
-- Mime-face SVG mascot with 4 states: calm, typing, critical (last 20 s), victory
 - EN | ES | FR interface switch (auto-detected, saved in `localStorage`); the practice language of the exercises (French, English or Spanish) is chosen separately and does not depend on the interface language
 - Exam audio made with Web Audio (ding, last-20-seconds tick-tock, alarm at 00:00), with an ON/OFF switch
 - Touch-friendly French accent bar that inserts at the cursor without closing the tablet keyboard
