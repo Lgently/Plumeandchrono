@@ -63,7 +63,7 @@ function showMod(n) {
   Timers.clearAll(); setBusy(false);                                   // no ghost clocks after a tab change
   currentMod = n;
   document.querySelectorAll('.tab').forEach(tb => tb.setAttribute('aria-selected', String(+tb.dataset.mod === n)));
-  [1, 2, 3].forEach(i => { $('mod' + i).hidden = i !== n; });
+  [1, 2, 3, 4].forEach(i => { $('mod' + i).hidden = i !== n; });
   safe(() => Modules[n] && Modules[n].mount());
 }
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => showMod(+tb.dataset.mod)));
@@ -84,6 +84,7 @@ quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = 
 quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACTICE.srcAria); });
 quiet(() => { $('tab3').hidden = !READING_ON; });   // Speed Reading off: no tab, no way to reach it
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
+quiet(() => { $('tab4').hidden = !Sim.visible(); });   // SITE.simulacro (js/config.js) or the private preview switch pc_sim_preview
 safe(() => Feedback.init());
 Levels.paint();
 Levels.note({ 1: 'sprint', 2: 'improv', 3: 'reading' }[currentMod]);
