@@ -642,6 +642,7 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
   .sim-prev summary { cursor: pointer; font-size: .9rem; color: var(--ink-soft); min-height: 36px; }
   .sim-text { white-space: pre-wrap; font-family: var(--serif); line-height: 1.65; padding: 12px 14px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--card); max-width: 78ch; }
   .sim-text.model { background: var(--quill-wash); }
+  .sim-why { font-size: .92rem; } .sim-why summary { cursor: pointer; min-height: 36px; color: var(--ink-soft); } .sim-why ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
   .sim-notice, .sim-timeup { padding: 10px 12px; border-radius: 10px; background: var(--seal-wash); font-size: .9rem; max-width: 78ch; margin: 0; }
   .sim-timeup { font-weight: 700; margin-bottom: 8px; }
   .sim-rows { list-style: none; margin: 0; padding: 0; max-width: 78ch; display: grid; gap: 6px; }
