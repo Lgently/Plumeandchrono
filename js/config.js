@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/config.js · 6 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/config.js · 6 de 17 en el orden de carga de index.html.
    Configuración pública del sitio (SITE): kit, AdSense, Supabase, formulario de opiniones. Editar acá al salir en vivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -12,6 +12,8 @@ const SITE = {
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
   ranking: false,       // Seba 2026-12-02: ranking hidden for now (header button and the Sprint results block). true shows it again; scores keep being saved on the device meanwhile.
+  reading: false,       // Seba 2026-12-10: Speed Reading (mode III) hidden for now; the project focuses on writing. true shows it again. Preview without publishing: localStorage pc_reading = 1.
+  aiPitch: false,       // Seba 2026-12-10: AI-DEPENDENT line at the end of the Free-connectors feedback (m2freeAi: 'the kit includes AI correction'). Turn ON only when the AI correction is live.
   simulacro: false,      // Seba 2026-12-03: writing exam simulation (tab IV). false = tab hidden for everybody. Opens with a kit code (pc_kit, English edition). Private preview on one device: localStorage pc_sim_preview = "1".
   simAI: { url: '' },    // AI correction of the exam simulation: URL of the Cloudflare function (worker/grade.mjs). Empty = off, shows 'coming soon'.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation

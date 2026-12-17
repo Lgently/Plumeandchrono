@@ -5,7 +5,40 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261203a · 2026-12-03 · SIN PUBLICAR · Simulacro de escritura (módulo IV, apagado por defecto)
+## 20261216a · 2026-12-16 · Identidad de la landing en la app (sin publicar)
+- Seba 2026-12-15/16: solo capa visual, sin tocar lógica, textos, modos ni banco. Paleta de la landing en `:root` (papel #F5F4F0, tarjeta #FBFAF7, línea #E4E2DC, tinta #1E1E1C, gris #6B6A65, acento azul tinta #3B4A63) y tiempo crítico en ámbar apagado #8A5F1E (contraste 5,1:1 sobre el papel).
+- Botón principal: píldora negra; secundario: píldora de borde fino. Áreas de toque de 44 px (en la cabecera con una capa invisible, para no cambiar su tamaño). Tarjetas planas.
+- Logo nuevo de la landing en la cabecera: fila de teclas P L U M E, reloj de arena como «&», C H R O N O (dos filas en celular). El texto «Plume & Chrono» queda solo para lectores de pantalla. El isotipo anterior se oculta en la cabecera.
+- Tarjeta del ejercicio con marco grafito tipo Kindle (`--bezel`, #2B2B29) y sombra suave y difusa; en tiempo crítico, filo ámbar por dentro. Fondo: madera marfil de la landing (`img/madera-marfil.jpg`).
+- Mascota fuera de la fila del coach en todos los módulos (solo CSS; el código de personajes sigue en `js/characters.js`). El globo de texto pierde la colita.
+- Cabecera más alta (158 px en celular, 173 px de 601 a 800 px, 175 px en 1280 px; antes 135 / 163 / 165) por el logo de teclas, el aire bajo el eslogan y los 44 px de pestañas y lista de nivel.
+- Archivos: `style.css`, `index.html` (versión `20261216a` y título de la cabecera), `img/madera-marfil.jpg` (nuevo), `tests/ml_test.js` e `tests/i18n_test.js` (altura de la cabecera).
+
+## 20261215b · 2026-12-15 · Bienvenida para quien llega desde la lista de espera (sin publicar)
+- Seba 2026-12-15: Tally redirige a `https://plume.lifeandgently.com/?from=training-kit` o `?from=exam-prep` (cambio en los formularios pendiente de su OK). La tarjeta de bienvenida (`js/welcome.js`) se abre con un bloque de agradecimiento, aunque ya se haya cerrado antes, y quita `?from=` de la barra de direcciones con `history.replaceState`, así no se repite al recargar. Un valor desconocido no muestra nada. Textos en EN, ES y FR (`wThanksTitle`, `wThanks`); sin avisos de compra.
+- Archivos: `js/welcome.js`, `js/i18n.js`, `style.css`, `index.html` (versión `20261215b`), `tests/welcome_test.js`.
+
+## 20261215a · 2026-12-15 · Sin «Todos», nivel A1 por defecto y globos de ayuda (sin publicar)
+- Seba 2026-12-15: se quita la opción «Todos» del selector de nivel (barra, lista del celular y tarjeta de bienvenida). Nivel por defecto A1; un `pc_level` = «all» guardado por versiones anteriores pasa a A1. El selector de situaciones del kit no se toca.
+- Globos de ayuda (`js/tips.js`, nuevo): 4 consejos en la primera visita, uno por uno, después de cerrar la tarjeta de bienvenida; botón «Siguiente», «No volver a mostrar» (`pc_tips_off`) y botón «?» en el pie para verlos otra vez (`pc_tips_seen`). Tarjeta no modal con `role="dialog"`, foco en «Siguiente», Escape cierra, sin animaciones (respeta reduced-motion), sin avisos de compra. Textos en EN, ES y FR.
+- Archivos: `js/bank.js`, `js/welcome.js`, `js/tips.js`, `js/boot.js`, `js/i18n.js`, `index.html` (versión `20261215a` y archivo nuevo), `style.css`, `CONTAINMENT.md`, `tests/tips_test.js` (nueva, en `run_all.js`), `tests/ml_test.js` y `tests/welcome_test.js` (ya no esperan «Todos»).
+
+## 20261214a · 2026-12-14 · Expresión escrita: modo Libre de conectores
+- Seba 2026-12-10/14: tercer botón «Libre» junto a Sorpresa y Elegir (Sorpresa sigue siendo el inicio; la elección se guarda en `pc_conn_mode`). En Libre no hay conectores obligatorios: se gana con la meta de palabras y se oculta el bloque de conectores.
+- Devolución en Libre (`ConnFree` en `js/review.js`, sin IA): conectores usados, de todo el banco, con las reglas de posición de siempre; hasta 3 pistas suaves («revisa»): falta de coma tras un conector al inicio, Because/Although/Whereas abriendo oración sin coma, mismo conector 3+ veces; hasta 2 sugerencias de tipos no usados con el nivel de la consigna y su ejemplo (solo textos de 15+ palabras). Aclara que no juzga el sentido ni es corrección con IA.
+- Aviso de IA (`m2freeAi`, «el kit incluye corrección con IA…», una vez por sesión) apagado con `SITE.aiPitch=false` en `js/config.js`. Frase dependiente de la IA: encender solo cuando la IA esté lista.
+- Textos nuevos en EN, ES y FR. Archivos: `js/mod-writing.js`, `js/review.js`, `js/results.js`, `js/i18n.js`, `js/config.js`, `index.html` (versión), `tests/free_test.js` (nueva, en `run_all.js`).
+
+## 20261210a · 2026-12-10 · Ejercicios de práctica solo en inglés (sin publicar)
+- Seba 2026-12-10: por ahora se practica solo en inglés. La interfaz sigue en EN | ES | FR sin cambios (i18n, legales, selector de interfaz).
+- Se borraron los bancos `fr` y `es` de `exercises.js` (quedan 300 ejercicios en inglés y 34 conectores con glosa en EN y ES), las fichas de práctica `fr` y `es` de `js/practice.js` y los personajes mimo y cronista de `js/characters.js`. `PLANG.codes` queda en `['en']`: el selector de idioma de práctica se oculta solo, y la tarjeta de bienvenida pasa a un solo paso (nivel, «1.»). Un `pc_plang` viejo con fr/es cae en inglés sin errores. Todo lo borrado se recupera del historial de git (commit 82f2b07).
+- Pruebas: `tests/bank_ids.json` queda solo con IDs `en` (excepción única a «solo crece»); `bank_check`, `ml`, `i18n`, `welcome`, `ranking` y `fixes` ajustadas a práctica en inglés con interfaz EN/ES/FR.
+- Lectura oculta (Seba 2026-12-10): nueva bandera `SITE.reading` en `js/config.js` (hoy `false`). Sin la pestaña III ni forma de abrir el modo; `showMod(3)` no hace nada; la lista «cambiar de modo» y la rotación «¿seguimos practicando?» van solo entre Sprint y Expresión escrita. El código de `js/mod-reading.js` y los textos de lectura quedan. `true` lo vuelve a mostrar; vista previa sin publicar: `localStorage.pc_reading = 1` (las pruebas la usan). Archivos: `js/config.js`, `js/boot.js`, `js/results.js`, `tests/ml_test.js`, `tests/i18n_test.js`.
+- Textos que nombraban la lectura y los idiomas de práctica: `wIntro` (EN, ES y FR) y la descripción/vista previa de `index.html` ahora hablan solo de expresión escrita en inglés. Archivos: `js/i18n.js`, `index.html`.
+- Sin tocar a propósito: `js/ranking.js`, `js/config.js` (ranking oculto; `plang` fr/en/es por compatibilidad con datos guardados) y el campo interno `fr` de los conectores.
+- Archivos: `exercises.js`, `js/practice.js`, `js/characters.js`, `js/bank.js`, `js/welcome.js`, `js/mod-sprint.js`, `index.html` (versión), `tests/*`.
+
+## 20261217a · 2026-12-17 · Simulacro de escritura (módulo IV, apagado por defecto)
 - Nueva pestaña IV «Simulacro de examen» con formato similar a CELPIP-General (correo 27 min y encuesta 26 min, 150–200 palabras) e IELTS General Training (carta 20 min, 150+; ensayo 40 min, 250+). Tres modos: escritura completa (dos tareas), tarea suelta y práctica libre (sin reloj, con pistas). El examen elegido se recuerda.
 - Resultado sin puntaje oficial: control de forma (palabras, tiempo, párrafos, saludo y cierre, puntos de la consigna, tono, conectores), autoevaluación de 4 criterios y texto modelo. Corrección con IA: marcada «próximamente».
 - Rotación por código: primero las consignas no hechas, luego la más antigua; si se repite, muestra el intento anterior (`pc_sim_hist`).
