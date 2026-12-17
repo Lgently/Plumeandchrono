@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261217g · 2026-12-17 · Conectores por tono (sin publicar)
+- Seba 2026-12-17: en Expresión escrita se elige el tono de los conectores (Cualquiera, Formal, Neutro, Informal). Cada uno de los 34 conectores tiene un solo `tone`; «neutral» sirve en cualquier registro y se muestra también dentro de Formal e Informal (15 formales, 5 informales, 14 neutrales).
+- Sorpresa: sortea solo del tono elegido; en Cualquiera sigue el tono de la consigna y, si no tiene tono, no filtra. Elegir: las listas van agrupadas por tono (formal / neutro / informal). Libre: oculto. Si un tono deja menos de 2 opciones en ese nivel, se muestran todos y aparece un aviso corto. La elección se guarda en `pc_conn_tone`.
+- Archivos: `exercises.js` (campo `tone`), `js/bank.js` (`Levels.pools/connectors/poolsTone`), `js/mod-writing.js`, `js/i18n.js` (EN/ES/FR), `style.css`, `tests/bank_check.js` (valida `tone`), `tests/tone_test.js` (nuevo, en `run_all.js`), `index.html` (versión `20261217g`).
+
 ## Sin cambio de versión · 2026-12-17 · Privacidad: anuncios de Google, cookies y consentimiento UE/Reino Unido
 - `privacy.html` (EN/ES/FR): sección nueva «Ads and cookies» (hoy no hay anuncios; puede haberlos con Google AdSense más adelante; en el EEE, Reino Unido y Suiza se pedirá consentimiento antes de cookies publicitarias, con enlace para cambiarlo; opciones de desactivar personalizados). Se quitó la frase vieja de «Servicios que cargan la página». Fecha de actualización: 17 de diciembre de 2026.
 - Pendiente de revisión legal. El aviso de consentimiento y el enlace para cambiarlo todavía no existen en la app: hay que construirlos antes de activar AdSense.

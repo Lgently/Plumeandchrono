@@ -20,6 +20,8 @@ Modules[2] = (function Improv() {
       <div class="conn-mode">
         <span class="eyebrow" data-i18n="m2connModeLabel"></span>
         <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button><button type="button" data-cmode="free" aria-pressed="false" data-i18n="m2modeFree"></button></div>
+        <span class="eyebrow conn-tone-l" id="m2toneLabel" data-i18n="m2connToneLabel"></span>
+        <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="neutral" aria-pressed="false" data-i18n="tone_neutral"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
       </div>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
@@ -65,8 +67,12 @@ Modules[2] = (function Improv() {
   let phase = 'ready';            // ready | plan | write | done
   /* Connector mode: 'random' (drawn, like the exam) or 'pick' (the learner chooses one to develop, one to contrast/close).
      pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
-  let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null;   // free = no required connectors (Seba 2026-12-10)
+  let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null, ctone = ((v) => Levels.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_conn_tone', '')), toneNote = false;   // free = no required connectors (Seba 2026-12-10)
   const isFree = () => cmode === 'free';
+  /* Register of the connectors. Chosen by the learner; on "Any" the Surprise draw follows the prompt's own tone when it has one
+     (no tone on the prompt = no filter). Neutral words show under every tone (Levels.toneOk). */
+  const promptTone = () => scenario && Levels.TONES.indexOf(scenario.tone) !== -1 ? scenario.tone : '';
+  const wantTone = () => ctone || (cmode === 'random' ? promptTone() : '');
   const PKEY = practiceCode(PC_BANK.active);
   const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
   function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
@@ -86,24 +92,38 @@ Modules[2] = (function Improv() {
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
-    pools = Levels.pools(lvlOf(scenario), scenario.kind);
-    conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
+    pools = poolsFor();
+    conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1;
     renderPick();
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
   /* ----- connector mode (Surprise / Choose) ----- */
+  /* Pools for Choose, by the chosen tone; a tone with no pair at this level falls back to everything and says so. */
+  function poolsFor() {
+    const P = Levels.poolsTone(lvlOf(scenario), scenario.kind, ctone);
+    toneNote = !!ctone && !!P && !P[2];
+    return P ? [P[0], P[1]] : null;
+  }
   function fillSelect(sel, list, want) {
     sel.innerHTML = '';
-    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`; sel.appendChild(o); });
+    const groups = {};   // one group per register: formal / neutral (fits any) / informal; the value stays the index in `list`
+    list.forEach((c, i) => {
+      const k = Levels.toneOf(c), o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`;
+      if (!groups[k]) { groups[k] = document.createElement('optgroup'); groups[k].label = t(k === 'neutral' ? 'm2toneGroupNeutral' : 'tone_' + k); }
+      groups[k].appendChild(o);
+    });
+    Levels.TONES.forEach(k => { if (groups[k]) sel.appendChild(groups[k]); });
     const k = Math.max(0, list.findIndex(c => c.fr === want)); sel.value = String(k); return list[k];
   }
   function renderPick() {
     const canPick = !!pools && !!scenario;
     if (cmode === 'pick' && !canPick) cmode = 'random';
     document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
-    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom');
+    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom') + (toneNote && !isFree() ? ' ' + t('m2toneFallback') : '');
+    document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === ctone)));
+    $('m2connToneGroup').hidden = $('m2toneLabel').hidden = isFree();
     ['m2connLabelEl', 'm2connWhyEl', 'm2conns'].forEach(id => { $(id).hidden = isFree(); });
     if (isFree()) { $('m2pick').hidden = true; conns = []; seen = [false, false]; exOpen = -1; return; }
     $('m2pick').hidden = cmode !== 'pick';
@@ -122,7 +142,17 @@ Modules[2] = (function Improv() {
     if (phase !== 'ready' || b.disabled) return;
     const m = b.dataset.cmode; if (m === cmode) return;
     cmode = m; store.set('pc_conn_mode', cmode);
-    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1; }
+    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1; }
+    renderPick(); renderConns(editor.value); reset();
+  }));
+  document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.addEventListener('click', () => {
+    if (phase !== 'ready') return;
+    const v = b.dataset.ctone; if (v === ctone) return;
+    ctone = v; store.set('pc_conn_tone', ctone);
+    if (scenario) {
+      pools = poolsFor();
+      if (cmode === 'random') { conns = Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1; }
+    }
     renderPick(); renderConns(editor.value); reset();
   }));
   function renderConns(v) {
