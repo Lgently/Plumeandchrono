@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218d · 2026-12-18 · Modo escritura con el teclado del celular (sin publicar)
+- Seba 2026-12-18: con el teclado abierto en el celular quedaban fuera la consigna y parte del campo. Ahora, en Sprint y en Expresión escrita (clase `.kb`, ya existente: pantalla táctil o angosta con el campo enfocado), la consigna queda fija arriba, el campo ocupa el resto de la altura visible (`100dvh`) y los botones pasan a una franja inferior con dos botones redondos de 44 px: reiniciar y terminar (y saltar la planificación en Expresión escrita). Se oculta encabezado, texto largo, teclas, estadísticas y la burbuja del entrenador. «Empezar» y «Texto nuevo» no aparecen en ese modo. Sin animaciones.
+- Fuera de ese modo (escritorio, tablet con el campo sin foco) nada cambia. Falta: prueba en celular y tablet de Seba, y la versión de dos columnas para pantallas anchas.
+- Archivos: `style.css`, `js/mod-sprint.js`, `js/mod-writing.js`, `index.html` (versión `20261218d` y clase `actions`), `CHANGELOG.md`.
+
 ## 20261218c · 2026-12-18 · Simulacro: tanda 5, 12 consignas CELPIP de Weekend 3 (total 104)
 - Seba 2026-12-18: 6 correos y 6 encuestas CELPIP nuevas, con texto modelo, de temas nuevos (vehiculos electricos, redes sociales, desperdicio de comida, habilidades tecnicas o interpersonales, plastico en envases, voluntariado escolar; consejos y dos reclamos). Auditadas por otro modelo y ajustadas (8 cambios). La pestana IV sigue apagada (`SITE.simulacro=false`).
 - Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js` (suma tanda5), `tests/sim_test.js` y `tests/ai_worker_test.js` (104), `index.html` (version `20261218c`).

@@ -338,7 +338,7 @@ Modules[1] = (function TypingSprint() {
   const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
   field.addEventListener('focus', () => {
     if (phase !== 'done') { strip.classList.add('active'); $('mod1').classList.toggle('kb', kbMode()); }
-    if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => field.scrollIntoView({ block: 'center', behavior: 'smooth' }), 320);
+    if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => field.scrollIntoView({ block: $('mod1').classList.contains('kb') ? 'start' : 'center', behavior: 'smooth' }), 320);
   });
   // No layout change on blur (a tap below the field must not move under the finger); the strip and compact text
   // are cleared on reset / finish instead.
@@ -347,7 +347,7 @@ Modules[1] = (function TypingSprint() {
   quiet(() => window.visualViewport && window.visualViewport.addEventListener('resize', () => {
     if (document.activeElement !== field || phase === 'done' || $('mod1').hidden) return;
     if (vvTimer !== null) Timers.stop(vvTimer);
-    vvTimer = Timers.after(() => { vvTimer = null; quiet(() => field.scrollIntoView({ block: 'center', behavior: 'auto' })); }, 120);
+    vvTimer = Timers.after(() => { vvTimer = null; quiet(() => field.scrollIntoView({ block: $('mod1').classList.contains('kb') ? 'start' : 'center', behavior: 'auto' })); }, 120);
   }));
 
   /* ----- French accent bar (shared service) ----- */

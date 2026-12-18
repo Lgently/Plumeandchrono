@@ -659,3 +659,23 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
   .sim-ai-scores { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; } .sim-ai-scores li { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--pencil); border-radius: 8px; padding: 6px 10px; background: var(--card); font-size: .9rem; }
   .sim-ai-h { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); margin: 12px 0 4px; } .sim-ai-list { margin: 0; padding-left: 1.1rem; font-size: .92rem; } .sim-ai-list q { font-family: var(--serif); color: var(--quill); }
 
+
+/* ===== Writing mode (touch keyboard open, v=20261218d): prompt pinned on top, the field takes the rest of the visible height
+   (100dvh follows the keyboard: viewport has interactive-widget=resizes-content), one slim bar of round buttons at the bottom.
+   Only Sprint (#mod1.kb) and Written Expression (#mod2.kb); .kb is set on focus on touch/narrow screens. No motion. */
+#mod1.kb > div:first-child, #mod1.kb .intro, #mod1.kb .coach, #mod1.kb .timebar, #mod1.kb .source, #mod1.kb #srcTitle, #mod1.kb [data-keyrow], #mod1.kb .accents, #mod1.kb .stats, #mod1.kb .chips,
+#mod2.kb > .eyebrow, #mod2.kb > h1, #mod2.kb .intro, #mod2.kb [data-keyrow], #mod2.kb .accents { display: none; }
+#mod1.kb .field, #mod2.kb #m2editor, #mod2.kb #m2notes { scroll-margin-top: 76px; }
+#mod1.kb .field { height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 120px; margin-top: 8px; }
+#mod2.kb #m2editor { height: calc(100vh - 230px); height: calc(100dvh - 230px); min-height: 120px; }
+#mod2.kb #m2notes { height: calc(100vh - 240px); height: calc(100dvh - 240px); min-height: 100px; }
+#mod1.kb .actions, #mod2.kb .actions { position: sticky; bottom: 0; z-index: 6; margin: 6px -18px 0; padding: 6px 18px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--pencil); justify-content: flex-end; flex-wrap: nowrap; gap: 10px; }
+#mod1.kb #startBtn, #mod1.kb #nextBtn { display: none; }
+#mod1.kb .actions .btn, #mod2.kb .actions .btn { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+#mod1.kb .actions .btn[hidden], #mod2.kb .actions .btn[hidden] { display: none; }
+#mod1.kb .actions .btn::before, #mod2.kb .actions .btn::before { font-size: 1.25rem; line-height: 1; }
+#mod1.kb #restartBtn::before, #mod2.kb #m2restartBtn::before { content: "\21BA"; }
+#mod1.kb #finishBtn::before, #mod2.kb #m2finishBtn::before { content: "\2713"; }
+#mod2.kb #m2skipBtn::before { content: "\00BB"; }
+#mod2.kb .stickybar .bubble { display: none; }
+#mod2.kb #m2editor, #mod2.kb #m2notes { scroll-margin-top: 132px; }

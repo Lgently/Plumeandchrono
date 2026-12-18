@@ -45,7 +45,7 @@ Modules[2] = (function Improv() {
         <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" id="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
         <textarea id="m2editor" class="field mt-2" lang="${PL}" rows="8" maxlength="3000" style="min-height:200px" ${NOASSIST}></textarea>
       </div>
-      <div class="flex flex-wrap gap-2 mt-3">
+      <div class="flex flex-wrap gap-2 mt-3 actions">
         <button type="button" class="btn quill" id="m2skipBtn" data-i18n="m2skip"></button>
         <button type="button" class="btn quill" id="m2finishBtn" data-i18n="m2finish" hidden></button>
         <button type="button" class="btn alt" id="m2restartBtn" data-i18n="restart"></button>
@@ -292,7 +292,7 @@ Modules[2] = (function Improv() {
     renderConns(v); setLabels();
     conns.forEach((c, i) => { const f = detect(v, c).found; if (f && !seen[i]) { seen[i] = true; if (coach.state !== 'critical') coach.say('found'); } if (!f) seen[i] = false; });
   });
-  editor.addEventListener('focus', () => { if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => editor.scrollIntoView({ block: 'center', behavior: 'smooth' }), 320); });
+  editor.addEventListener('focus', () => { if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => editor.scrollIntoView({ block: root.classList.contains('kb') ? 'start' : 'center', behavior: 'smooth' }), 320); });
 
   $('m2startBtn').addEventListener('click', start);
   $('m2skipBtn').addEventListener('click', () => toWrite('skip'));
