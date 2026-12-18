@@ -1,5 +1,5 @@
 const { chromium } = require('playwright');
-// Browser test for connectors by tone (formal / neutral / informal) in Written Expression. Run from the repository root:
+// Browser test for connectors by tone (informal / semiformal / formal) in Written Expression. Run from the repository root:
 //   node tests/tone_test.js
 // Prints PASS / FAIL per check, then DONE.
 const path = require('path');
@@ -18,25 +18,28 @@ const serve = require('./serve');
 
   // ---------- pure logic ----------
   const all = await p.evaluate(() => Bank.list('connectors').map(c => ({ w: c.fr, t: c.tone })));
-  ok('34 connectors, each with a valid tone', all.length === 34 && all.every(c => ['formal', 'neutral', 'informal'].includes(c.t)));
+  ok('34 connectors, each with a valid tone', all.length === 34 && all.every(c => ['formal', 'semiformal', 'informal'].includes(c.t)));
   const cnt = (k) => all.filter(c => c.t === k).length;
-  ok('split 15 formal / 5 informal / 14 neutral', cnt('formal') === 15 && cnt('informal') === 5 && cnt('neutral') === 14, `${cnt('formal')}/${cnt('informal')}/${cnt('neutral')}`);
+  ok('split 15 formal / 7 informal / 12 semiformal', cnt('formal') === 15 && cnt('informal') === 7 && cnt('semiformal') === 12, `${cnt('formal')}/${cnt('informal')}/${cnt('semiformal')}`);
   const lv = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  for (const tone of ['formal', 'informal', 'neutral']) {
+  for (const tone of ['formal', 'informal', 'semiformal']) {
     const r = await p.evaluate(([lvs, tn]) => {
       let bad = 0, none = 0;
       for (const l of lvs) for (const k of ['opinion', 'letter']) {
         const P = Levels.pools(l, k, tn);
         if (!P) { none++; continue; }
-        for (const c of P[0].concat(P[1])) { const t = Levels.toneOf(c); if (!(t === tn || t === 'neutral')) bad++; }
-        for (let i = 0; i < 60; i++) { const [a, c] = Levels.connectors(l, k, tn); if (!a || !c || [a, c].some(x => !(Levels.toneOf(x) === tn || Levels.toneOf(x) === 'neutral'))) bad++; }
+        for (const c of P[0].concat(P[1])) { const t = Levels.toneOf(c); if (!(t === tn || t === 'semiformal')) bad++; }
+        for (let i = 0; i < 60; i++) { const [a, c] = Levels.connectors(l, k, tn); if (!a || !c || [a, c].some(x => !(Levels.toneOf(x) === tn || Levels.toneOf(x) === 'semiformal'))) bad++; }
       }
       return { bad, none };
     }, [lv, tone]);
-    ok(`tone ${tone}: draws and pools only hold that tone plus neutral`, r.bad === 0, JSON.stringify(r));
+    ok(`tone ${tone}: draws and pools only hold that tone plus semiformal`, r.bad === 0, JSON.stringify(r));
   }
-  const nei = await p.evaluate(() => { const P = Levels.pools('B2', 'opinion', 'formal'); const n = P[0].concat(P[1]); return { neutral: n.some(c => Levels.toneOf(c) === 'neutral'), informal: n.some(c => Levels.toneOf(c) === 'informal') }; });
-  ok('formal shows neutral words and no informal ones', nei.neutral && !nei.informal, JSON.stringify(nei));
+  const nei = await p.evaluate(() => { const P = Levels.pools('B2', 'opinion', 'formal'); const n = P[0].concat(P[1]); return { semiformal: n.some(c => Levels.toneOf(c) === 'semiformal'), informal: n.some(c => Levels.toneOf(c) === 'informal') }; });
+  ok('formal shows semiformal words and no informal ones', nei.semiformal && !nei.informal, JSON.stringify(nei));
+  const a1w = await p.evaluate(() => { return ['opinion', 'letter'].flatMap(k => { const P = Levels.pools('A1', k, 'informal'); return P[0].concat(P[1]).map(c => c.fr); }); });
+  ok('A1 informal offers (opinion + letter) First, Then, Because, But, Next, After that', ['First', 'Then', 'Because', 'But', 'Next', 'After that'].every(w => a1w.includes(w)), a1w.join(','));
+  ok('Next / After that are informal, For instance is semiformal', await p.evaluate(() => { const g = (w) => Bank.list('connectors').find(c => c.fr === w).tone; return g('Next') === 'informal' && g('After that') === 'informal' && g('For instance') === 'semiformal'; }));
   const a1 = await p.evaluate(() => { const P = Levels.pools('A1', 'opinion', 'informal'); return P && P[0].length >= 1 && P[1].length >= 1; });
   ok('A1 informal still has a develop and a close connector', !!a1);
   const anyOk = await p.evaluate(() => lvlsOk = ['A1', 'A2', 'B1', 'B2', 'C1'].every(l => ['opinion', 'letter'].every(k => Levels.connectors(l, k, '').length === 2 && Levels.connectors(l, k).length === 2)));
@@ -47,7 +50,7 @@ const serve = require('./serve');
     Levels.toneOk = o; return { used: P && P[2], n: C.length };
   });
   ok('a tone with fewer than 2 options falls back to everything (never fails)', fb.used === '' && fb.n === 2, JSON.stringify(fb));
-  ok('connectors without a tone field count as neutral', await p.evaluate(() => Levels.toneOf({ fr: 'x', type: 'cause' }) === 'neutral' && Levels.toneOk({ fr: 'x' }, 'formal') && Levels.toneOk({ fr: 'x' }, 'informal')));
+  ok('connectors without a tone field count as semiformal', await p.evaluate(() => Levels.toneOf({ fr: 'x', type: 'cause' }) === 'semiformal' && Levels.toneOk({ fr: 'x' }, 'formal') && Levels.toneOk({ fr: 'x' }, 'informal')));
   await p.ctx.close();
 
   // ---------- UI ----------
@@ -56,7 +59,7 @@ const serve = require('./serve');
   ok('tone group has 4 buttons (Any + 3 tones)', await p.evaluate(() => document.querySelectorAll('#m2connToneGroup [data-ctone]').length === 4));
   ok('saved tone is pressed', await p.evaluate(() => document.querySelector('#m2connToneGroup [data-ctone="informal"]').getAttribute('aria-pressed') === 'true'));
   await p.click('#m2startBtn'); await p.waitForTimeout(150);
-  ok('Surprise with informal draws 2 informal/neutral connectors', await p.evaluate(() => { const w = [...document.querySelectorAll('#m2conns .chip b')].map(e => e.textContent); return w.length === 2 && w.every(x => { const c = Bank.list('connectors').find(k => k.fr === x); return c && ['informal', 'neutral'].includes(Levels.toneOf(c)); }); }));
+  ok('Surprise with informal draws 2 informal/semiformal connectors', await p.evaluate(() => { const w = [...document.querySelectorAll('#m2conns .chip b')].map(e => e.textContent); return w.length === 2 && w.every(x => { const c = Bank.list('connectors').find(k => k.fr === x); return c && ['informal', 'semiformal'].includes(Levels.toneOf(c)); }); }));
   await p.ctx.close();
 
   p = await open({ pc_conn_mode: JSON.stringify('pick') });

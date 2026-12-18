@@ -95,12 +95,12 @@ const Levels = {
     }
     return null;
   },
-  /* Register of a connector: formal / informal, or neutral (also when the bank has no tone: it fits every register).
-     A chosen tone shows its own words plus the neutral ones; no tone chosen = everything. */
-  TONES: ['formal', 'neutral', 'informal'],
-  toneOf(c) { return Levels.TONES.indexOf(c && c.tone) !== -1 ? c.tone : 'neutral'; },
+  /* Register of a connector: formal / informal, or semiformal (also when the bank has no tone: it fits every register).
+     A chosen tone shows its own words plus the semiformal ones; no tone chosen = everything. */
+  TONES: ['formal', 'semiformal', 'informal'],
+  toneOf(c) { return Levels.TONES.indexOf(c && c.tone) !== -1 ? c.tone : 'semiformal'; },
   toneOk(c, tone) { return !tone || Levels.toneOk0(c, tone); },
-  toneOk0(c, tone) { const k = Levels.toneOf(c); return k === tone || k === 'neutral'; },
+  toneOk0(c, tone) { const k = Levels.toneOf(c); return k === tone || k === 'semiformal'; },
   /* Pools for a tone, or the plain ones when that tone leaves no pair at this level (never fails): [develop, close, usedTone]. */
   poolsTone(level, kind, tone) {
     const P = tone ? Levels.pools(level, kind, tone) : null;
