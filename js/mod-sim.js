@@ -15,6 +15,10 @@ const Sim = {
     const k = store.get('pc_kit', {}); return String(store.get('pc_sim_preview', '')) === '1' || (k && typeof k === 'object' && Object.keys(k).some(e => /^en-/.test(e)));
   },
   words(s) { return (String(s || '').match(/\S+/g) || []).length; },
+  /* Short fingerprint of a text (FNV-1a, 32 bit): lets the saved AI result be reused only for the same text. */
+  fp(s) { let h = 2166136261; const x = String(s || ''); for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ':' + x.length; },
+  /* Inside the official word range (or past the minimum when there is no maximum)? */
+  inRange(n, lo, hi) { return n >= lo && (!hi || n <= hi); },
   /* Form check of one text. Never a score: each row is ok / warn / bad plus a message key. */
   check(it, text, secs, timed) {
     const rows = [], low = text.toLowerCase(), n = Sim.words(text);
@@ -46,14 +50,18 @@ Modules[4] = (function Simulation() {
   const root = $('mod4');
   const EXAMS = { celpip: ['simExamCp', ['email', 'survey']], ielts_gt: ['simExamIg', ['letter', 'essay']] };
   /* state: all private. screen: 'start' | 'task' | 'result' | 'full' */
-  let screen = 'start', exam = 'celpip', mode = 'full', kind = '', run = null, tick = 0, hintsOn = false;
+  let screen = 'start', exam = 'celpip', mode = 'full', kind = '', tone = '', run = null, tick = 0, hintsOn = false;
   const pref = () => store.get('pc_sim_pref', {}) || {};
   const hist = () => { const h = store.get('pc_sim_hist', {}); return h && typeof h === 'object' ? h : {}; };
   const items = () => (window.PC_SIM || []).filter(x => x.exam === exam);
+  /* Registers offered for this exam and task list, in a fixed order. The chosen one narrows the draw only when it leaves something to pick. */
+  const TONES = ['formal', 'semiformal', 'neutral', 'informal'];
+  const tonesFor = (kinds) => TONES.filter(tn => items().some(x => kinds.includes(x.kind) && x.tone === tn));
 
   /* Not-done-first rotation: the task type with the fewest attempts, then the oldest attempt, so a repeat only happens when all were used. */
   function pick(k) {
-    const h = hist(), pool = items().filter(x => x.kind === k && x.id !== (run && run.lastId));
+    const h = hist(); let pool = items().filter(x => x.kind === k && x.id !== (run && run.lastId));
+    if (tone) { const f = pool.filter(x => x.tone === tone); if (f.length) pool = f; }
     if (!pool.length) return null;
     const seen = (x) => (h[x.id] ? h[x.id].at : 0), min = Math.min(...pool.map(seen));
     const best = pool.filter(x => seen(x) === min);
@@ -74,9 +82,11 @@ Modules[4] = (function Simulation() {
   function showStart() {
     screen = 'start'; run = null; setBusy(false); Timers.clearAll();
     if (!Sim.unlocked()) return showLocked();
-    const p = pref(); exam = p.exam && EXAMS[p.exam] ? p.exam : exam; mode = p.mode || mode;
+    const p = pref(); exam = p.exam && EXAMS[p.exam] ? p.exam : exam; mode = p.mode || mode; tone = typeof p.tone === 'string' ? p.tone : tone;
     const kinds = EXAMS[exam][1];
     if (!kinds.includes(kind)) kind = kinds[0];
+    const tones = tonesFor(mode === 'full' ? kinds : [kind]);
+    if (!tones.includes(tone)) tone = '';
     const modes = [['full', 'simModeFull', 'simModeFullD'], ['task', 'simModeTask', 'simModeTaskD'], ['free', 'simModeFree', 'simModeFreeD']];
     frame(`${head()}
       <p class="intro work" data-i18n="simIntro"></p>
@@ -89,12 +99,15 @@ Modules[4] = (function Simulation() {
           <div class="eyebrow" data-i18n="simTaskLabel"></div>
           <div class="pill-group mt-2" role="group" id="simKind">${kinds.map(k => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(t('simK' + k))} · ${esc(t('simMinutes')(items().find(x => x.kind === k).minutes))}</button>`).join('')}</div>
         </div>
+        ${tones.length > 1 ? `<div id="simToneBox" class="mt-4"><div class="eyebrow" data-i18n="simToneLabel"></div>
+          <div class="pill-group mt-2" role="group" id="simTone">${['', ...tones].map(tn => `<button type="button" data-tone="${tn}" aria-pressed="${tn === tone}">${esc(t(tn ? 'simTone_' + tn : 'simToneAny'))}</button>`).join('')}</div></div>` : ''}
         <p class="pre-note mt-4">${esc(t('simB1'))} ${mode === 'free' ? '' : esc(t('simClockNote'))}</p>
         <div class="mt-3"><button type="button" class="btn quill" id="simStartBtn" data-i18n="simStart"></button></div>
       </div>${legal()}`);
     $('simExam').addEventListener('click', (e) => { const b = e.target.closest('[data-exam]'); if (!b) return; exam = b.dataset.exam; kind = ''; store.set('pc_sim_pref', Object.assign(pref(), { exam })); showStart(); });
     $('simModes').addEventListener('click', (e) => { const b = e.target.closest('[data-mode]'); if (!b) return; mode = b.dataset.mode; store.set('pc_sim_pref', Object.assign(pref(), { mode })); showStart(); });
     const kb = $('simKind'); if (kb) kb.addEventListener('click', (e) => { const b = e.target.closest('[data-kind]'); if (!b) return; kind = b.dataset.kind; showStart(); });
+    const tb = $('simTone'); if (tb) tb.addEventListener('click', (e) => { const b = e.target.closest('[data-tone]'); if (!b) return; tone = b.dataset.tone; store.set('pc_sim_pref', Object.assign(pref(), { tone })); showStart(); });
     $('simStartBtn').addEventListener('click', begin);
   }
 
@@ -146,10 +159,10 @@ Modules[4] = (function Simulation() {
         ${free ? `<button type="button" class="btn alt" id="simHints">${esc(t(hintsOn ? 'simHintsHide' : 'simHintsShow'))}</button>` : ''}
         <button type="button" class="btn alt" id="simLeave" data-i18n="simLeave"></button></div></div>${legal()}`);
     const f = $('simField');
-    f.addEventListener('input', () => { run.text = f.value; $('simWc').innerHTML = `${esc(t('simWords'))}: <b>${Sim.words(f.value)}</b>`; });
+    f.addEventListener('input', () => { run.text = f.value; paintWc(); });
     ['paste', 'drop', 'cut'].forEach(ev => f.addEventListener(ev, (e) => e.preventDefault()));
     f.addEventListener('beforeinput', (e) => { if (/^insertFromPaste|^insertFromDrop|^deleteByCut/.test(e.inputType || '')) e.preventDefault(); });
-    $('simWc').innerHTML = `${esc(t('simWords'))}: <b>${Sim.words(run.text)}</b>`;
+    paintWc();
     $('simDone').addEventListener('click', () => finish(false));
     $('simLeave').addEventListener('click', () => { if (!run.text.trim() || confirm(t('simLeaveAsk'))) showStart(); });
     const h = $('simHints'); if (h) h.addEventListener('click', () => { hintsOn = !hintsOn; root.querySelectorAll('[data-hint]').forEach(x => { x.hidden = !hintsOn; }); h.textContent = t(hintsOn ? 'simHintsHide' : 'simHintsShow'); });
@@ -172,11 +185,19 @@ Modules[4] = (function Simulation() {
   }
 
   /* ---------- result ---------- */
+  /* Word counter chip. Inside the official range it takes the quiet 'ok' look plus a check mark (not color alone); no animation. */
+  function paintWc() {
+    const w = $('simWc'); if (!w || !run) return; const n = Sim.words(run.text), ok = Sim.inRange(n, run.item.minWords, run.item.maxWords);
+    w.classList.toggle('ok', ok);
+    w.innerHTML = `${esc(t('simWords'))}: <b>${n}</b>${ok ? ` <span aria-hidden="true">✓</span><span class="sr-only">${esc(t('simInRange'))}</span>` : ''}`;
+  }
   function finish(timeUp) {
     if (!run || run.done) return; run.done = true; Timers.clearAll();
     const it = run.item, text = run.text, secs = run.startedAt ? Math.min(it.minutes * 60, (Date.now() - run.startedAt) / 1000) : 0;
     const rec = { id: it.id, item: it, text, words: Sim.words(text), secs, timeUp: !!timeUp, free: run.free, tUsed: timeUp ? it.minutes * 60 : secs, self: [0, 0, 0, 0] };
-    if (rec.words > 0) { const h = hist(); h[it.id] = { text, words: rec.words, at: Date.now() }; store.set('pc_sim_hist', h); }
+    const h = hist(), old = h[it.id], fp = Sim.fp(text);
+    rec.fp = fp; if (old && old.ai && old.fp === fp) rec.ai = old.ai;   // same text as the last attempt: its saved AI result is reused, never paid twice
+    if (rec.words > 0) { h[it.id] = { text, words: rec.words, at: Date.now(), fp }; if (rec.ai) h[it.id].ai = rec.ai; store.set('pc_sim_hist', h); }
     run.results.push(rec); run.lastId = it.id;
     screen = 'result'; setBusy(false); drawResult(rec, run.step < run.list.length - 1 ? 'next' : run.list.length > 1 ? 'full' : 'end');
   }
@@ -210,7 +231,7 @@ Modules[4] = (function Simulation() {
     const n = $('simNext'); if (n) n.addEventListener('click', () => { run.step++; openTask(); });
     $('simAgain').addEventListener('click', () => { run.step = 0; run.results = []; openTask(); });
     $('simBack').addEventListener('click', showStart);
-    SimAI.bind(rec, () => drawResult(rec, after));
+    SimAI.bind(rec, () => drawResult(rec, after), () => { const h = hist(); if (h[rec.id] && h[rec.id].fp === rec.fp) { h[rec.id].ai = Object.assign({}, rec.ai, { remaining: undefined }); store.set('pc_sim_hist', h); } });
     run.lastRec = rec;
   }
 

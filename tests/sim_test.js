@@ -109,6 +109,12 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   // language change on the result screen translates the form check
   await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
   ok('result is translated after a language change', await p.evaluate(() => /Cantidad de palabras/.test(document.getElementById('mod4').textContent)));
+  // range indicator and register filter (pure functions, then the start screen)
+  ok('range check: below, inside and above the official range', await p.evaluate(() => !Sim.inRange(149, 150, 200) && Sim.inRange(150, 150, 200) && Sim.inRange(200, 150, 200) && !Sim.inRange(201, 150, 200) && Sim.inRange(400, 250, 0) && !Sim.inRange(249, 250, 0)));
+  await p.evaluate(() => { Modules[4].onLang(); document.getElementById('simBack') && document.getElementById('simBack').click(); });
+  await p.waitForTimeout(150);
+  ok('register filter: offers the registers of the exam and narrows the draw', await p.evaluate(() => { const b = document.querySelectorAll('#simTone [data-tone]'); if (b.length < 3) return false; const f = document.querySelector('#simTone [data-tone="informal"]'); if (!f) return false; f.click(); return JSON.parse(localStorage.getItem('pc_sim_pref')).tone === 'informal' && document.querySelector('#simTone [data-tone="informal"]').getAttribute('aria-pressed') === 'true'; }));
+  await p.evaluate(() => { document.querySelector('#simTone [data-tone=""]').click(); });
   // 5. AI correction block (function simulated with page.route; no network, no key)
   p = await mk(() => { localStorage.setItem('pc_sim_preview', '1'); });
   await p.click('#tab4'); await p.click('#simStartBtn'); await p.click('#simGo'); await p.fill('#simField', 'Dear Sam,\n\n' + words(60) + '\n\nBest regards,\nA'); await p.click('#simDone'); await p.waitForTimeout(150);
@@ -125,6 +131,12 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   ok('code and consent are remembered on the device', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_ai_license')) === 'ABC-123-XYZ' && JSON.parse(localStorage.getItem('pc_ai_ok')) === true));
   await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
   ok('AI result is translated and kept after a language change', await p.evaluate(() => /Puntaje estimado: 7 \/ 12/.test(document.getElementById('simAiOut').textContent)));
+  // a graded text is saved with its fingerprint: pressing again sends nothing and spends nothing
+  sentBody = null; await p.click('#simAiBtn'); await p.waitForTimeout(300);
+  ok('graded text: second press sends nothing and says it is saved', sentBody === null && await p.evaluate(() => /ya fue corregido/.test(document.getElementById('simAiMsg').textContent)));
+  ok('graded result is stored in the history without the balance', await p.evaluate(() => { const h = JSON.parse(localStorage.getItem('pc_sim_hist')); const r = Object.values(h)[0]; return !!(r && r.fp && r.ai && r.ai.scores && !('remaining' in r.ai)); }));
+  // a new attempt with another text is a new correction: the error cases below run on it
+  await p.click('#simBack'); await p.click('#simStartBtn'); await p.click('#simGo'); await p.fill('#simField', 'Dear Sam,\n\n' + words(61) + '\n\nBest regards,\nB'); await p.click('#simDone'); await p.waitForTimeout(150);
   await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.fulfill({ status: 402, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: 'no_credits', remaining: 0 }) }));
   await p.click('#simAiBtn'); await p.waitForTimeout(400);
   ok('no credits: clear message, no score', await p.evaluate(() => /No te quedan correcciones/.test(document.getElementById('simAiOut').textContent) && !/Puntaje estimado/.test(document.getElementById('simAiOut').textContent)));
