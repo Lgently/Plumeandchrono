@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218h · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
+- Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
+- Archivos: `js/results.js`, `js/i18n.js`, `index.html` (versión `20261218h`), `CHANGELOG.md`.
+
 ## 20261218g · 2026-12-18 · Capa del kit: código de desbloqueo, guía de tono y pistas (sin publicar)
 - Seba 2026-12-18: la rama `claude/kit-desbloqueo` se pone al día con `main` (32 commits) y se publica como un solo cambio. Sin código configurado en `SITE.kitCodes` no hay formulario de código: nada gratis se bloquea, el kit solo suma.
 - Archivo nuevo `js/kit.js` (6 de 17): cada edición (hoy `en-A1A2`) trae un código impreso en el PDF; `SITE.kitCodes` guarda solo su SHA-256 y el desbloqueo queda en el dispositivo (`pc_kit`). La guía de tono usa los tres tonos de `main` (informal, semiformal, formal; antes «neutral»).
