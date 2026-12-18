@@ -38,7 +38,7 @@ const serve = require('./serve');
   ok('no top-level name shadows a built-in name of window', !clash.length, clash.join(','));
 
   const ctx = await br.newContext({ viewport: { width: 1024, height: 900 } });
-  await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); });
+  await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); });
   const p = await ctx.newPage(), errs = [], cons = [], miss = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') cons.push(m.text()); });
@@ -60,11 +60,11 @@ const serve = require('./serve');
   }
   // Tone of the Written Expression prompts (bank field `tone`, A1/A2): valid values everywhere it is set, every A1/A2 prompt has one,
   // and the chip next to the level shows it in the interface language.
-  const toneBad = await p.evaluate(() => ['fr', 'en', 'es'].flatMap(l => ((PC_BANK.langs[l] || {}).improv || []).filter(x => (x.tone !== undefined && ['neutral', 'formal', 'informal'].indexOf(x.tone) === -1) || ((x.level === 'A1' || x.level === 'A2') && !x.tone)).map(x => x.id)));
+  const toneBad = await p.evaluate(() => ['fr', 'en', 'es'].flatMap(l => ((PC_BANK.langs[l] || {}).improv || []).filter(x => (x.tone !== undefined && ['semiformal', 'formal', 'informal'].indexOf(x.tone) === -1) || ((x.level === 'A1' || x.level === 'A2') && !x.tone)).map(x => x.id)));
   ok('every A1/A2 Written Expression prompt has a valid tone', !toneBad.length, toneBad.join(','));
   for (const [ui, word] of [['en', 'Tone: '], ['es', 'Tono: '], ['fr', 'Ton : ']]) {
     const c2 = await br.newContext({ viewport: { width: 412, height: 900 } });
-    await c2.addInitScript((ui) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A2"'); }, ui);
+    await c2.addInitScript((ui) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A2"'); }, ui);
     const q = await c2.newPage(); await q.goto(srv.url); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300);
     const chip = await q.evaluate(() => { const e = document.getElementById('m2tone'); return e && !e.hidden ? e.textContent : ''; });
     ok(`tone chip shows in the ${ui} interface`, chip.startsWith(word) && chip.length > word.length, chip);
@@ -96,7 +96,7 @@ const serve = require('./serve');
   // English A1 prompt and text so whichever one is drawn has hints.
   for (const unlocked of [false, true]) {
     const c4 = await br.newContext({ viewport: { width: 412, height: 900 } });
-    await c4.addInitScript((u) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', '"es"'); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A1"'); if (u) localStorage.setItem('pc_kit', JSON.stringify({ 'en-A1A2': 1 })); }, unlocked);
+    await c4.addInitScript((u) => { localStorage.setItem('pc_reading', '1'); localStorage.setItem('pc_tips_off', 'true'); localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', '"es"'); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A1"'); if (u) localStorage.setItem('pc_kit', JSON.stringify({ 'en-A1A2': 1 })); }, unlocked);
     const q = await c4.newPage(); await q.goto(srv.url); await q.waitForTimeout(300);
     await q.evaluate(() => { const k = PC_KIT['en-A1A2']; PC_BANK.langs.en.improv.forEach(x => { k.writing[x.id] = k.writing.en_a1_01; }); PC_BANK.langs.en.reading.forEach(x => { k.reading[x.id] = k.reading.en_rd_a1_01; }); });
     await q.click('#tab2'); await q.waitForTimeout(200); await q.evaluate(() => Modules[2].next()); await q.click('#m2startBtn'); await q.waitForTimeout(150);

@@ -1,6 +1,6 @@
 # Mapa de Contención · Plume & Chrono (Iteraciones 1 a 4)
 
-Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido), `kit-data.js` (contenido de la capa del kit) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
 
 ## Estructura de archivos de la lógica (desde `?v=20261202b`)
 
@@ -11,19 +11,22 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 1 | `js/core.js` | `store` (localStorage seguro), `safe()`, `quiet()`, `fin()`, `Timers`, `Sound`, `esc()`, `NOASSIST`, `fmtClock()` | relojes fantasma, guardado, sonido que frena algo |
 | 2 | `js/i18n.js` | `I18N`: todos los textos de la interfaz EN / ES / FR | un texto que falta o sale en otro idioma |
 | 3 | `js/practice.js` | `PRACTICE_SHEETS`, `PRACTICE`, elección inicial del idioma de práctica, `Accents()`, `Coach()` | barra de tildes, reglas por idioma de práctica, consejos de gramática (`grammar`) |
-| 4 | `js/characters.js` | `CHAR_PARTS`, `charSVG()`, `mimeSVG()` | dibujo de los personajes |
-| 5 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
-| 6 | `js/config.js` | `SITE`: kit (enlaces y `kitCodes`), AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
-| 7 | `js/kit.js` | `KIT_GUIDE` (guía de tono por edición del kit), `Kit` (`hints()` lee `kit-data.js`: pistas y palabras clave por ejercicio; desbloqueo con el código del PDF, guardado en `pc_kit`; formulario del código) | capa del kit: globo del tono en Expresión escrita, código que no activa |
-| 8 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
-| 9 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
-| 10 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
-| 11 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |
-| 12 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
-| 13 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
-| 14 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
-| 15 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
-| 16 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
+| 4 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
+| 5 | `js/config.js` | `SITE`: kit, AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
+| 6 | `js/kit.js` | `KIT_GUIDE` (guía de tono por edición del kit), `Kit` (`hints()` lee `kit-data.js`: pistas y palabras clave por ejercicio; desbloqueo con el código del PDF, guardado en `pc_kit`; formulario del código) | capa del kit: globo del tono en Expresión escrita, pistas y código de desbloqueo |
+| 7 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
+| 8 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
+| 9 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
+| 10 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |
+| 11 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
+| 12 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
+| 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
+| — | `js/sim-data.js` | `PC_SIM`: 92 consignas del simulacro de escritura, con notas «por qué funciona este modelo» en IELTS GT (generado por `tools/build_sim_data.js`) | modo IV |
+| — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
+| — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
+| 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
+| 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
+| 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
 | 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
 
 Reglas de la estructura:
@@ -182,13 +185,11 @@ Qué probar en la tablet:
 | Responsabilidad | Dueño en el código | Qué previene |
 |---|---|---|
 | Isotipo | `<symbol id="pcMark">` al inicio del `<body>` de `index.html` (grilla de 32 × 32, una sola tinta con `currentColor`) y la misma figura como favicon SVG en `<head>` | Una sola fuente del dibujo: tecla redondeada con la corona de un cronómetro arriba y una plumilla en el centro. Sin `keyframes` ni transiciones |
-| Dónde se ve el isotipo | Favicon y firma del pie (`.colo-brand`, 32 px) | El encabezado no cambia de altura: a 360 px sigue en 192 px. El personaje calmo sigue siendo la cara del encabezado |
-| Personaje por idioma de práctica | `practiceChar()` en `app.js` lee `PC_BANK.active` (hoy `fr`). `charSVG(uid, who)` dibuja `fr` (mimo), `en` (prócer con peluca empolvada) o `es` (cronista con cuaderno en el bolsillo de la chaqueta) | El personaje sigue al idioma que se practica, nunca a `pc_lang`: cambiar EN/ES en la interfaz no lo redibuja |
-| Estructura común | `CHAR_PARTS` (solo capas de vestuario: `ch-back`, `ch-collar`, `ch-top`, `ch-marks`) | Los tres comparten `viewBox="0 0 64 64"`, `stroke="currentColor"`, `.ring`, la cara, la nariz y las capas `.st-calm`, `.st-typing`, `.st-critical`, `.st-victory`. El CSS y `Coach()` no distinguen personajes |
-| Un solo punto de entrada | `mimeSVG(uid)` = `charSVG(uid, practiceChar())` | Encabezado, Sprint, Improvisación y Lectura muestran siempre el mismo personaje |
+| Dónde se ve el isotipo | Favicon y firma del pie (`.colo-brand`, 32 px) | El encabezado no cambia de altura: a 360 px sigue en 192 px. |
+| Personajes | Eliminados el 2026-12-17 (`js/characters.js` borrado). La fila del coach (`Coach()` en `js/practice.js` y el bloque de Sprint) solo tiene burbuja y reloj; el estado `calm / typing / critical / victory` sigue en la lógica de cada módulo, sin dibujo | Nadie debe volver a llamar a `mimeSVG()`, `charSVG()` ni `practiceChar()`. El aviso de tiempo crítico se ve por el color del reloj, de la barra y de la tarjeta |
 | Contención | Sin cambios en `Timers.clearAll()`, en los IDs ni en `#adSlot` (oculto, sigue en el DOM) ni en el Plume Writing Kit | El personaje del encabezado no tiene transición de opacidad (`#mimeHeader .mime .st { transition: none }`). En crítico, el aro de los relojes solo cambia de color; nada tiembla. `prefers-reduced-motion` sigue anulando las transiciones |
 
-**Vista previa sin tocar el banco:** agrega `?char=en` o `?char=es` a la dirección para ver ese personaje (solo cambia el dibujo; los ejercicios siguen en francés). Para activar inglés o español de verdad, se llena `langs.en` o `langs.es` en `exercises.js` y se cambia `PC_BANK.active`; el personaje cambia solo.
+**Nota histórica:** `?char=en` / `?char=es` ya no existen (se quitó el código de personajes).
 
 Qué revisar en la tablet:
 - **360 px (vertical):** el encabezado mide lo mismo que antes; el personaje del encabezado (40 px) está en calma y no cambia al escribir. El de junto al reloj sí cambia (escribiendo, últimos 20 s con aro ámbar sin temblor, victoria). Al pie, el isotipo de 32 px se lee como tecla con corona y plumilla.

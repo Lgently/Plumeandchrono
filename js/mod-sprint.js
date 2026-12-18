@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-sprint.js · 12 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-sprint.js · 11 de 17 en el orden de carga de index.html.
    Modo I · Sprint de escritura (Modules[1]).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -11,7 +11,7 @@ Modules[1] = (function TypingSprint() {
   const SP = () => Bank.list('sprint');
   let exIndex = (() => {                                  // saved by stable id; old saves (position only) still work
     const k = Bank.find('sprint', store.get('pc_ex_id', null)); if (k !== -1) return k;
-    const old = PRACTICE.code === 'fr' ? store.get('pc_ex', 0) : 0; return Number.isInteger(old) && old >= 0 && SP().length ? old % SP().length : 0;
+    const old = 0; return Number.isInteger(old) && old >= 0 && SP().length ? old % SP().length : 0;
   })();
   exIndex = Levels.keep('sprint', exIndex);
   let target = '', spans = [];
@@ -23,12 +23,8 @@ Modules[1] = (function TypingSprint() {
   let hintCooldown = 0, mimeState = 'calm', lastSay = 'ready', suspect = false, atEndSaid = false;
   const field = $('field');
 
-  /* ----- coach mime (the only mime that reacts) ----- */
-  $('mimeCoach').innerHTML = mimeSVG('c');
-  function setMime(state) {
-    mimeState = state;
-    const m = document.querySelector('#mimeCoach .mime'); if (m) m.setAttribute('data-state', state);
-  }
+  /* ----- coach state (nothing is drawn; the module logic reads it) ----- */
+  function setMime(state) { mimeState = state; }
   function say(key, warn) {
     lastSay = key;
     const b = $('bubble');
@@ -342,7 +338,7 @@ Modules[1] = (function TypingSprint() {
   const kbMode = () => quiet(() => window.matchMedia('(pointer: coarse), (max-width: 820px)').matches, false);
   field.addEventListener('focus', () => {
     if (phase !== 'done') { strip.classList.add('active'); $('mod1').classList.toggle('kb', kbMode()); }
-    if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => field.scrollIntoView({ block: 'center', behavior: 'smooth' }), 320);
+    if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => field.scrollIntoView({ block: $('mod1').classList.contains('kb') ? 'start' : 'center', behavior: 'smooth' }), 320);
   });
   // No layout change on blur (a tap below the field must not move under the finger); the strip and compact text
   // are cleared on reset / finish instead.
@@ -351,7 +347,7 @@ Modules[1] = (function TypingSprint() {
   quiet(() => window.visualViewport && window.visualViewport.addEventListener('resize', () => {
     if (document.activeElement !== field || phase === 'done' || $('mod1').hidden) return;
     if (vvTimer !== null) Timers.stop(vvTimer);
-    vvTimer = Timers.after(() => { vvTimer = null; quiet(() => field.scrollIntoView({ block: 'center', behavior: 'auto' })); }, 120);
+    vvTimer = Timers.after(() => { vvTimer = null; quiet(() => field.scrollIntoView({ block: $('mod1').classList.contains('kb') ? 'start' : 'center', behavior: 'auto' })); }, 120);
   }));
 
   /* ----- French accent bar (shared service) ----- */

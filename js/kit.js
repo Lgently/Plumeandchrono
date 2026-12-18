@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/kit.js · 7 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/kit.js · 6 de 17 en el orden de carga de index.html.
    Capa del kit: desbloqueo con el código del Plume Training Kit y la guía de tono de Expresión escrita.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -10,7 +10,7 @@
    Nothing free is ever locked: the kit only adds. No codes configured = no code form (the kit is not on sale yet). */
 const KIT_GUIDE = {
   'en-A1A2': {
-    neutral: {
+    semiformal: {
       open: ['Hello,', 'Hi Sam,', 'Good afternoon,'], close: ['Thanks,', 'Kind regards,'],
       opinion: { open: ['I think ...', 'In my opinion, ...'], close: ['So, ...', 'That is why ...'] },   // opinions: no greeting, a first and a last line
       who: { en: 'For co-workers, neighbours, teachers and classmates, and for every opinion.', es: 'Para compañeros de trabajo, vecinos, profesores y compañeros de clase, y para todas las opiniones.', fr: 'Pour les collègues, les voisins, les professeurs et les camarades de classe, et pour toutes les opinions.' },
