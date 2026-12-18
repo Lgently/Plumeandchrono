@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218b · 2026-12-18 · Simulacro: rango de palabras, registro y resultado de IA guardado (sin publicar)
+- Seba 2026-12-18: probado en tablet. Detalle de los tres ajustes en la entrada del simulacro (20261203a, «Tres ajustes»). La pestaña IV sigue apagada (`SITE.simulacro=false`) y la IA sin desplegar.
+- Archivos: `index.html` (versión `20261218b` en todas las líneas), `js/mod-sim.js`, `js/sim-ai.js`, `js/i18n.js`, `tests/sim_test.js`.
+
 ## 20261218a · 2026-12-18 · Tonos: Informal, Semiformal, Formal (sin publicar)
 - Seba 2026-12-17: «neutro» se reemplaza por «semiformal», como se enseña en clase. Los tres tonos son Informal, Semiformal y Formal, en los conectores y en el chip de tono de las consignas de Expresión escrita (EN `semiformal`, FR `semi-formel`).
 - Datos: en `exercises.js`, `tone: "neutral"` pasa a `"semiformal"` (22 consignas A1–A2 y los conectores). Conectores: 7 informales (suma Next y After that), 12 semiformales (suma For instance) y 15 formales. El semiformal se sigue mostrando también dentro de Formal e Informal.
