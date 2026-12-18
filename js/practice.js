@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/practice.js · 3 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/practice.js · 3 de 17 en el orden de carga de index.html.
    Ficha por idioma de práctica (PRACTICE_SHEETS, PRACTICE), elección inicial del idioma, barra de teclas Accents() y Coach().
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
