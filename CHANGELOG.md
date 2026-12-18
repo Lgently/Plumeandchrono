@@ -9,6 +9,10 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Seba 2026-12-18: 4 correos y 4 encuestas CELPIP con modelo, de los temas de Weekend 3 que la tanda 5 habia dejado afuera (estudios, reserva online, cobro sin uso, paquete danado; trabajo desde casa, reparar o comprar, huerta en casa, espacios verdes). La pestana IV sigue apagada (`SITE.simulacro=false`).
 - Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js`, `tests/sim_test.js` y `tests/ai_worker_test.js` (112), `index.html` (version `20261218f`).
 
+## 20261218f · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
+- Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
+- Archivos: `js/results.js`, `js/i18n.js`, `index.html` (versión `20261218f`), `CHANGELOG.md`.
+
 ## 20261218e · 2026-12-18 · Ayuda con apartado resaltado (sin publicar)
 - Al mostrar un globo de ayuda, el resto de la pantalla se oscurece con un velo semitransparente y el apartado señalado queda nítido; el globo se coloca junto al apartado (debajo o encima, según el espacio). Tocar el velo cierra la ayuda; el botón «?» del pie la vuelve a abrir. Solo transición corta de opacidad (sin @keyframes), apagada con prefers-reduced-motion. Textos sin cambios.
 - Archivos: `js/tips.js`, `style.css`, `index.html` (versión `20261218e` en todas las líneas), `CHANGELOG.md`, pruebas (siembran `pc_tips_off`, porque el velo ahora es modal).
