@@ -21,7 +21,7 @@ Modules[2] = (function Improv() {
         <span class="eyebrow" data-i18n="m2connModeLabel"></span>
         <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button><button type="button" data-cmode="free" aria-pressed="false" data-i18n="m2modeFree"></button></div>
         <span class="eyebrow conn-tone-l" id="m2toneLabel" data-i18n="m2connToneLabel"></span>
-        <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="neutral" aria-pressed="false" data-i18n="tone_neutral"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
+        <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="semiformal" aria-pressed="false" data-i18n="tone_semiformal"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
       </div>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
@@ -70,7 +70,7 @@ Modules[2] = (function Improv() {
   let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null, ctone = ((v) => Levels.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_conn_tone', '')), toneNote = false;   // free = no required connectors (Seba 2026-12-10)
   const isFree = () => cmode === 'free';
   /* Register of the connectors. Chosen by the learner; on "Any" the Surprise draw follows the prompt's own tone when it has one
-     (no tone on the prompt = no filter). Neutral words show under every tone (Levels.toneOk). */
+     (no tone on the prompt = no filter). Semiformal words show under every tone (Levels.toneOk). */
   const promptTone = () => scenario && Levels.TONES.indexOf(scenario.tone) !== -1 ? scenario.tone : '';
   const wantTone = () => ctone || (cmode === 'random' ? promptTone() : '');
   const PKEY = practiceCode(PC_BANK.active);
@@ -108,10 +108,10 @@ Modules[2] = (function Improv() {
   }
   function fillSelect(sel, list, want) {
     sel.innerHTML = '';
-    const groups = {};   // one group per register: formal / neutral (fits any) / informal; the value stays the index in `list`
+    const groups = {};   // one group per register: formal / semiformal (fits any) / informal; the value stays the index in `list`
     list.forEach((c, i) => {
       const k = Levels.toneOf(c), o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`;
-      if (!groups[k]) { groups[k] = document.createElement('optgroup'); groups[k].label = t(k === 'neutral' ? 'm2toneGroupNeutral' : 'tone_' + k); }
+      if (!groups[k]) { groups[k] = document.createElement('optgroup'); groups[k].label = t(k === 'semiformal' ? 'm2toneGroupSemi' : 'tone_' + k); }
       groups[k].appendChild(o);
     });
     Levels.TONES.forEach(k => { if (groups[k]) sel.appendChild(groups[k]); });
@@ -185,7 +185,7 @@ Modules[2] = (function Improv() {
   /* Tone of the prompt (bank field `tone`, A1/A2 for now): a chip next to the level, in the interface language. No tone = no chip. */
   function paintTone() {
     const el = $('m2tone'); if (!el) return;
-    const tone = scenario && ['neutral', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
+    const tone = scenario && ['semiformal', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
     el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
   }
   /* A1/A2 opinions ask for a short, complete opinion (not "the first stage of a longer text"): own wording, same in EN / ES / FR. */
