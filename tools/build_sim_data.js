@@ -6,7 +6,7 @@ const KEEP = ['id', 'exam', 'task', 'kind', 'tone', 'topic', 'minutes', 'minWord
 const items = [];
 // Notas pedagogicas (opcionales, solo en ingles): notas_ielts.json = { id: { pts: [[parrafo, frase del modelo, texto] x3], st: estructura } }
 let NOTES = {}; try { NOTES = JSON.parse(fs.readFileSync(path.join(src, 'notas_ielts.json'), 'utf8')); } catch (e) { /* sin notas */ }
-for (const f of ['tanda1', 'tanda2', 'tanda3', 'tanda4']) for (const it of JSON.parse(fs.readFileSync(path.join(src, f + '.json'), 'utf8'))) {
+for (const f of ['tanda1', 'tanda2', 'tanda3', 'tanda4', 'tanda5']) for (const it of JSON.parse(fs.readFileSync(path.join(src, f + '.json'), 'utf8'))) {
   const o = {}; for (const k of KEEP) if (it[k] !== undefined && it[k] !== null) o[k] = it[k];
   if (NOTES[it.id]) o.note = NOTES[it.id];
   items.push(o);
