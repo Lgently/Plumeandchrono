@@ -5,6 +5,29 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218a · 2026-12-18 · Tonos: Informal, Semiformal, Formal (sin publicar)
+- Seba 2026-12-17: «neutro» se reemplaza por «semiformal», como se enseña en clase. Los tres tonos son Informal, Semiformal y Formal, en los conectores y en el chip de tono de las consignas de Expresión escrita (EN `semiformal`, FR `semi-formel`).
+- Datos: en `exercises.js`, `tone: "neutral"` pasa a `"semiformal"` (22 consignas A1–A2 y los conectores). Conectores: 7 informales (suma Next y After that), 12 semiformales (suma For instance) y 15 formales. El semiformal se sigue mostrando también dentro de Formal e Informal.
+- Archivos: `exercises.js`, `js/bank.js`, `js/mod-writing.js`, `js/i18n.js`, `tests/bank_check.js`, `tests/structure_test.js`, `tests/tone_test.js`, `index.html` (versión `20261218a`). El Simulacro no cambia (usa sus propios tonos).
+
+## 20261217g · 2026-12-17 · Conectores por tono (sin publicar)
+- Seba 2026-12-17: en Expresión escrita se elige el tono de los conectores (Cualquiera, Formal, Neutro, Informal). Cada uno de los 34 conectores tiene un solo `tone`; «neutral» sirve en cualquier registro y se muestra también dentro de Formal e Informal (15 formales, 5 informales, 14 neutrales).
+- Sorpresa: sortea solo del tono elegido; en Cualquiera sigue el tono de la consigna y, si no tiene tono, no filtra. Elegir: las listas van agrupadas por tono (formal / neutro / informal). Libre: oculto. Si un tono deja menos de 2 opciones en ese nivel, se muestran todos y aparece un aviso corto. La elección se guarda en `pc_conn_tone`.
+- Archivos: `exercises.js` (campo `tone`), `js/bank.js` (`Levels.pools/connectors/poolsTone`), `js/mod-writing.js`, `js/i18n.js` (EN/ES/FR), `style.css`, `tests/bank_check.js` (valida `tone`), `tests/tone_test.js` (nuevo, en `run_all.js`), `index.html` (versión `20261217g`).
+
+## Sin cambio de versión · 2026-12-17 · Privacidad: anuncios de Google, cookies y consentimiento UE/Reino Unido
+- `privacy.html` (EN/ES/FR): sección nueva «Ads and cookies» (hoy no hay anuncios; puede haberlos con Google AdSense más adelante; en el EEE, Reino Unido y Suiza se pedirá consentimiento antes de cookies publicitarias, con enlace para cambiarlo; opciones de desactivar personalizados). Se quitó la frase vieja de «Servicios que cargan la página». Fecha de actualización: 17 de diciembre de 2026.
+- Pendiente de revisión legal. El aviso de consentimiento y el enlace para cambiarlo todavía no existen en la app: hay que construirlos antes de activar AdSense.
+- No cambia `index.html` ni `?v=`. Archivos: `privacy.html`.
+
+## 20261217f · 2026-12-17 · Simulacro: notas «Por qué funciona este modelo» en IELTS GT (sin publicar)
+- Ajustes tras la auditoría con otro modelo (Seba 2026-12-17): 12 mejoras de contenido, citas acortadas a fragmentos de 8–10 palabras que existen palabra por palabra, y «(N paragraphs)» en la línea de estructura de los ensayos.
+- Bajo el texto modelo, un bloque plegado con 4 líneas: una por punto de la consigna (párrafo + frase citada del modelo + qué hace) y una de estructura. Máximo 60 palabras por nota. Solo inglés (Exam Prep, decisión de Seba 2026-12-17); la traducción queda para una mejora futura. Solo el título y las etiquetas se ven en EN/ES/FR.
+- 38 notas, para las consignas de IELTS GT (`en_sim_ig1_01`–`19`, `en_sim_ig2_01`–`19`). CELPIP en una tanda aparte.
+- Datos: `notas_ielts.json` (en la carpeta de tandas) se une al generar `js/sim-data.js` (`tools/build_sim_data.js`, campo `note`); el worker no recibe las notas.
+- Prueba nueva `tests/notes_test.js` (entra en `tests/run_all.js`): cada IELTS GT tiene nota, las frases citadas existen palabra por palabra en el párrafo indicado y no pasan de 60 palabras. `tests/sim_test.js` comprueba el bloque en pantalla.
+- Archivos: `js/mod-sim.js`, `js/i18n.js`, `js/sim-data.js`, `style.css`, `tools/build_sim_data.js`, `tests/*`, `index.html` (versión).
+
 ## 20261217d · 2026-12-17 · Sin mascota (sin publicar)
 - Seba 2026-12-16/17: la mascota se quita de la app. Se borra `js/characters.js` (`CHAR_PARTS`, `charSVG()`, `mimeSVG()`, `practiceChar()`, `?char=`) y su línea en `index.html`; la fila del coach queda con burbuja y reloj. `Coach()` y Sprint siguen guardando el estado (calmo, escribiendo, crítico, victoria) para la lógica, sin dibujarlo. Se quita el CSS del mime y las reglas que lo ocultaban. El tiempo crítico se sigue viendo por el reloj, la barra y la tarjeta.
 - `js/` pasa de 17 a 16 archivos (se renumeran los encabezados y la tabla de `CONTAINMENT.md`). Ya no hay lógica de personajes que tocar.
@@ -42,6 +65,9 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Textos que nombraban la lectura y los idiomas de práctica: `wIntro` (EN, ES y FR) y la descripción/vista previa de `index.html` ahora hablan solo de expresión escrita en inglés. Archivos: `js/i18n.js`, `index.html`.
 - Sin tocar a propósito: `js/ranking.js`, `js/config.js` (ranking oculto; `plang` fr/en/es por compatibilidad con datos guardados) y el campo interno `fr` de los conectores.
 - Archivos: `exercises.js`, `js/practice.js`, `js/characters.js`, `js/bank.js`, `js/welcome.js`, `js/mod-sprint.js`, `index.html` (versión), `tests/*`.
+
+## 20261217e · 2026-12-17 · Simulacro: palabras clave más precisas (sin publicar)
+- Auditoría cruzada de la tanda 4: el control de forma comparaba por subcadena y algunas palabras daban falsos positivos. Ajustadas en `en_sim_ig2_18` (sin `yes`/`no`; el punto ya no se cumple solo con repetir la consigna), `en_sim_ig1_16` (sin `now`), `en_sim_cp1_25` (sin `by`/`date`), `en_sim_ig2_16` y `en_sim_ig2_17` (`rest` por `rested` en ig2_16 y por `rest and well-being` en ig2_17, donde además se suma `well-being`). Tras la revisión de Seba: en ig2_18 el punto 1 usa frases de postura (`should restrict`, `a ban on`, `banning`, `i disagree`...) y no `ban` suelto (coincidía con «urban»/«bank») ni «i believe»/«in my opinion»; en cp1_25 se quita `by march` (fecha fija). Regenerados `js/sim-data.js`, `worker/items.mjs` y `worker/grade.bundle.mjs`. Archivos: `js/sim-data.js`, `worker/*`, `index.html` (versión).
 
 ## 20261217a · 2026-12-17 · Simulacro de escritura (módulo IV, apagado por defecto)
 - Nueva pestaña IV «Simulacro de examen» con formato similar a CELPIP-General (correo 27 min y encuesta 26 min, 150–200 palabras) e IELTS General Training (carta 20 min, 150+; ensayo 40 min, 250+). Tres modos: escritura completa (dos tareas), tarea suelta y práctica libre (sin reloj, con pistas). El examen elegido se recuerda.

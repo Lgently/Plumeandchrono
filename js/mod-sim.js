@@ -71,6 +71,11 @@ Modules[4] = (function Simulation() {
   function frame(inner) { root.innerHTML = inner; root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); }); }
   const head = () => `<div class="eyebrow" data-i18n="simEyebrow"></div>
     <h1 class="h-serif" style="font-size:1.55rem;margin:2px 0 0" data-i18n="simTitle"></h1>`;
+  // Teaching note under the model answer (optional, English only): one line per point + one for the structure. Data: it.note (tools/build_sim_data.js).
+  function noteHtml(it) {
+    const n = it && it.note; if (!n) return '';
+    return `<details class="sim-why mt-2"><summary>${esc(t('simNoteTitle'))}</summary><ul lang="en">${n.pts.map((r, i) => `<li><strong>${esc(t('simNotePt')(i + 1, r[0]))}</strong>: <q>${esc(r[1])}</q> — ${esc(r[2])}</li>`).join('')}<li><strong>${esc(t('simNoteStruct'))}</strong>: ${esc(n.st)}</li></ul></details>`;
+  }
   const legal = () => `<p class="sim-legal">${esc(t('simLegal'))}</p>`;
 
   /* ---------- start screen ---------- */
@@ -213,7 +218,7 @@ Modules[4] = (function Simulation() {
         <p class="sim-avg mt-2" id="simAvg">${esc(sum)}</p>
         <h3 class="eyebrow mt-4">${esc(t('simYouWrote'))}</h3><div class="sim-text" lang="en">${esc(rec.text) || '—'}</div>
         <button type="button" class="btn alt mt-4" id="simModelBtn" aria-expanded="false">${esc(t('simModelShow'))}</button>
-        <div id="simModel" hidden class="mt-2"><p class="pre-note">${esc(t('simModelNote'))}</p><div class="sim-text model" lang="en">${esc(it ? it.model : '')}</div></div>
+        <div id="simModel" hidden class="mt-2"><p class="pre-note">${esc(t('simModelNote'))}</p><div class="sim-text model" lang="en">${esc(it ? it.model : '')}</div>${noteHtml(it)}</div>
         ${SimAI.html(rec)}
         <div class="flex flex-wrap gap-2 mt-4">${nextBtn}<button type="button" class="btn ${after === 'next' ? 'alt' : 'quill'}" id="simAgain">${esc(t('simAgain'))}</button><button type="button" class="btn alt" id="simBack">${esc(t('simBack'))}</button></div>
       </div>${legal()}`);

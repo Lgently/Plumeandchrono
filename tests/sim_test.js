@@ -60,6 +60,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   await p.click('[data-crit="0"] [data-n="3"]'); for (const i of [1, 2, 3]) await p.click(`[data-crit="${i}"] [data-n="4"]`);
   ok('self-assessment average', await p.evaluate(() => /3\.8 \/ 4/.test(document.getElementById('simAvg').textContent)));
   ok('model answer toggles', await p.evaluate(() => { document.getElementById('simModelBtn').click(); return !document.getElementById('simModel').hidden && document.querySelector('.sim-text.model').textContent.length > 300; }));
+  ok('teaching note shows under the model of an IELTS GT prompt, closed by default, with 4 lines', await p.evaluate(() => { const d = document.querySelector('#simModel details.sim-why'); const it = window.PC_SIM.find(x => document.querySelector('.sim-text.model').textContent === x.model); if (!it) return false; if (it.exam !== 'ielts_gt') return !d; return !!d && !d.open && d.querySelectorAll('li').length === 4; }));
   await p.click('#simNext'); await p.waitForTimeout(200);
   ok('next task is the survey (26:00) with options A and B', await p.evaluate(() => document.getElementById('simClock').textContent === '26:00' && /Option A/.test(document.querySelector('.sim-prompt').textContent)));
   // times up: shrink the clock

@@ -74,15 +74,16 @@ for (const { lang, mode, it } of items) {
   if (mode === 'connectors') {
     if (!Array.isArray(it.lv) || !it.lv.length) err('level', id, 'lv', 'needs a non-empty list of levels');
     else for (const v of it.lv) if (!LEVELS.includes(v)) err('level', id, 'lv', `"${v}" is not a level`);
+    if (!['informal', 'semiformal', 'formal'].includes(it.tone)) err('connectors', id, 'tone', `connector tone must be informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
   }
 
   // ---------- 4. Written Expression ----------
   if (mode === 'improv') {
     if (it.kind !== 'letter' && it.kind !== 'opinion') err('improv', id, 'kind', `"${it.kind}" must be letter or opinion`);
     if (!Number.isInteger(it.goal) || it.goal <= 0) err('improv', id, 'goal', `goal must be a whole number above 0 (is ${JSON.stringify(it.goal)})`);
-    // tone (A1–A2 prompts, base of the kit route): informal, neutral or formal; A1 has no formal prompt
-    if ((it.level === 'A1' || it.level === 'A2') && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `A1–A2 prompts need tone informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
-    else if (it.tone !== undefined && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `tone must be informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
+    // tone (A1–A2 prompts, base of the kit route): informal, semiformal or formal; A1 has no formal prompt
+    if ((it.level === 'A1' || it.level === 'A2') && !['informal', 'semiformal', 'formal'].includes(it.tone)) err('improv', id, 'tone', `A1–A2 prompts need tone informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
+    else if (it.tone !== undefined && !['informal', 'semiformal', 'formal'].includes(it.tone)) err('improv', id, 'tone', `tone must be informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
     if (it.level === 'A1' && it.tone === 'formal') err('improv', id, 'tone', 'A1 has no formal prompts (formal starts at A2)');
   }
 
