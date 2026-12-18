@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/results.js · 9 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/results.js · 8 de 16 en el orden de carga de index.html.
    Ventana de resultados compartida (Results): cada modo solo le pasa un payload.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
