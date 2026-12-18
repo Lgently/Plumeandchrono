@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218g · 2026-12-18 · Capa del kit: código de desbloqueo, guía de tono y pistas (sin publicar)
+- Seba 2026-12-18: la rama `claude/kit-desbloqueo` se pone al día con `main` (32 commits) y se publica como un solo cambio. Sin código configurado en `SITE.kitCodes` no hay formulario de código: nada gratis se bloquea, el kit solo suma.
+- Archivo nuevo `js/kit.js` (6 de 17): cada edición (hoy `en-A1A2`) trae un código impreso en el PDF; `SITE.kitCodes` guarda solo su SHA-256 y el desbloqueo queda en el dispositivo (`pc_kit`). La guía de tono usa los tres tonos de `main` (informal, semiformal, formal; antes «neutral»).
+- Expresión escrita: el chip «Tono» abre un globo; con el kit: para quién es, cómo empezar y cerrar y un consejo. Con el kit también hay botón «Pista» (hasta 3, con ejemplo en inglés) y «Palabras clave», y en Lectura una pista por pregunta. Resultados: la tarjeta dice «Kit activado en este dispositivo».
+- `kit-data.js` (nuevo, generado por `tools/build_kit_data.js`): pistas y palabras clave auditadas de los 80 ejercicios EN A1–A2.
+- Al ponerla al día: sin `js/characters.js` (ya borrado en `main`), encabezados renumerados («N de 17»), `?v=20261218g` en todas las líneas de `index.html`.
+- Archivos: `js/kit.js`, `kit-data.js`, `tools/build_kit_data.js`, `js/mod-writing.js`, `js/mod-reading.js`, `js/results.js`, `js/config.js`, `js/i18n.js`, `style.css`, `index.html`, `CONTAINMENT.md`, `CLAUDE.md`, `DEPLOY.md`, `tests/structure_test.js`.
+
 ## 20261218f · 2026-12-18 · Simulacro: tanda 6, 8 consignas CELPIP mas de Weekend 3 (total 112) (sin publicar)
 - Seba 2026-12-18: 4 correos y 4 encuestas CELPIP con modelo, de los temas de Weekend 3 que la tanda 5 habia dejado afuera (estudios, reserva online, cobro sin uso, paquete danado; trabajo desde casa, reparar o comprar, huerta en casa, espacios verdes). La pestana IV sigue apagada (`SITE.simulacro=false`).
 - Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js`, `tests/sim_test.js` y `tests/ai_worker_test.js` (112), `index.html` (version `20261218f`).

@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-writing.js · 11 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-writing.js · 12 de 17 en el orden de carga de index.html.
    Modo II · Expresión escrita (Modules[2], clave interna improv).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -31,8 +31,11 @@ Modules[2] = (function Improv() {
       <div class="flex flex-wrap items-center gap-3 mt-3">
         <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button></div></div>
     <div id="m2body" class="work" hidden>
-      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><span class="chip" id="m2tone" hidden></span></div>
+      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><button type="button" class="chip tone-chip" id="m2tone" aria-expanded="false" aria-controls="m2toneGuide" hidden></button></div>
+      <div class="kit-bubble mt-2" id="m2toneGuide" aria-live="polite" hidden></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
+      <div class="kit-help mt-2" id="m2help" hidden><div class="flex flex-wrap gap-2"><button type="button" class="btn alt kit-help-btn" id="m2hintBtn" aria-controls="m2helpBox"></button><button type="button" class="btn alt kit-help-btn" id="m2glossBtn" aria-controls="m2helpBox" aria-expanded="false"></button></div>
+        <div class="kit-bubble mt-2" id="m2helpBox" aria-live="polite" hidden></div></div>
       <div class="eyebrow mt-4" id="m2connLabelEl" data-i18n="m2connLabel"></div>
       <p class="pre-note conn-why" id="m2connWhyEl" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
@@ -76,6 +79,10 @@ Modules[2] = (function Improv() {
   const PKEY = practiceCode(PC_BANK.active);
   const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
   function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
+  let toneOpen = false, hintN = 0, glossOpen = false;   // kit layer: tone bubble open, hints shown (0-3), key words open
+  $('m2hintBtn').addEventListener('click', () => { hintN++; glossOpen = false; paintHelp(); });
+  $('m2glossBtn').addEventListener('click', () => { glossOpen = !glossOpen; paintHelp(); });
+  $('m2tone').addEventListener('click', () => { toneOpen = !toneOpen; paintTone(); });
   let scenario = null, conns = [], seen = [], lastId = store.get('pc_imp_last', null), exOpen = -1;   // lastId: stable id of the last scenario (not repeated next)   // exOpen: chip whose one-line example is shown
   let phaseT0 = 0, dur = PLAN, timerId = null, lastSec = PLAN, firstKeyAt = null, lastRes = null;
 
@@ -87,7 +94,7 @@ Modules[2] = (function Improv() {
   function loadScenario() {
     const P = Levels.pool('improv').list;
     if (!P.length) {                                  // no bank at all: friendly notice, start is disabled in reset()
-      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; paintTone();
+      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; toneOpen = false; paintTone();
       renderConns(''); Levels.note('improv'); return;
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
@@ -95,7 +102,7 @@ Modules[2] = (function Improv() {
     pools = poolsFor();
     conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1;
     renderPick();
-    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); paintTone();
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; hintN = 0; glossOpen = false; paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
@@ -183,10 +190,44 @@ Modules[2] = (function Improv() {
      argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
   const isLetter = () => !!scenario && scenario.kind === 'letter';
   /* Tone of the prompt (bank field `tone`, A1/A2 for now): a chip next to the level, in the interface language. No tone = no chip. */
+  /* Kit layer (js/kit.js): when a kit edition covers this practice language and level, the chip opens a bubble.
+     With the kit unlocked it shows who the tone is for, how to start and finish, and one tip; without it, one line about the kit
+     (and the code form once the kit is on sale). The chip itself stays free for everyone. */
   function paintTone() {
-    const el = $('m2tone'); if (!el) return;
+    const el = $('m2tone'), box = $('m2toneGuide'); if (!el || !box) return;
     const tone = scenario && ['semiformal', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
     el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
+    const ed = tone ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '';
+    el.disabled = !ed; if (!ed) toneOpen = false;
+    paintHelp();
+    el.title = ed ? t('kitToneMore') : '';
+    el.classList.toggle('open', toneOpen); el.setAttribute('aria-expanded', String(toneOpen));
+    if (!toneOpen) { box.hidden = true; box.innerHTML = ''; return; }
+    const g0 = Kit.guide(ed, tone), g = g0 && !isLetter() && g0.opinion ? Object.assign({}, g0, g0.opinion) : g0, pick = (o) => (o && (o[lang] || o.en)) || '';
+    box.innerHTML = Kit.has(ed) && g
+      ? `<p class="kb-title">${esc(t('kitToneTitle')(t('tone_' + tone)))}</p>
+        <p>${esc(pick(g.who))}</p>
+        <p><span class="k">${esc(t('kitOpen'))}:</span> <span class="s" lang="${PL}">${g.open.map(esc).join(' · ')}</span></p>
+        <p><span class="k">${esc(t('kitClose'))}:</span> <span class="s" lang="${PL}">${g.close.map(esc).join(' · ')}</span></p>
+        <p class="kb-tip">${esc(pick(g.tip))}</p>`
+      : `<p>${esc(t('kitToneLocked'))}</p>${Kit.onSale(ed) ? Kit.form('m2kit') : `<p class="kit-fine">${esc(t('kitPrep'))}</p>`}`;
+    box.hidden = false;
+    quiet(() => { const c = el.getBoundingClientRect(), r = box.getBoundingClientRect(); box.style.setProperty('--tail', Math.max(14, Math.round(c.left - r.left + c.width / 2 - 7)) + 'px'); });   // bubble tail under the chip
+    Kit.bindForm('m2kit', () => paintTone());
+  }
+  /* Kit layer: hints (one more on each tap, up to 3) and key words of this prompt, only with the kit unlocked (kit-data.js). */
+  function paintHelp() {
+    const wrap = $('m2help'), box = $('m2helpBox'); if (!wrap || !box) return;
+    const ed = scenario ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '', h = ed && Kit.has(ed) ? Kit.hints(ed, 'writing', scenario.id) : null;
+    wrap.hidden = !h; if (!h) { box.hidden = true; box.innerHTML = ''; return; }
+    const n = Math.min(hintN, h.hints.length), gl = Array.isArray(h.glossary) ? h.glossary : [];
+    const hb = $('m2hintBtn'); hb.textContent = n === 0 ? t('kitHintBtn') : `${t('kitHintMore')} (${n}/${h.hints.length})`; hb.disabled = n >= h.hints.length;
+    hb.setAttribute('aria-expanded', String(n > 0 && !glossOpen));
+    const gb = $('m2glossBtn'); gb.textContent = t('kitGlossBtn'); gb.hidden = !gl.length; gb.setAttribute('aria-expanded', String(glossOpen)); gb.classList.toggle('open', glossOpen);
+    if (glossOpen) box.innerHTML = `<ul class="kit-gloss">${gl.map(g => `<li><b lang="${PL}">${esc(g.w)}</b> · ${esc(Kit.say(g))}</li>`).join('')}</ul>`;
+    else if (n) box.innerHTML = `<ol class="kit-hints">${h.hints.slice(0, n).map(x => `<li>${esc(Kit.say(x))}${x.ex ? `<br><span class="s" lang="${PL}">${esc(x.ex)}</span>` : ''}</li>`).join('')}</ol>`;
+    else box.innerHTML = '';
+    box.hidden = !box.innerHTML;
   }
   /* A1/A2 opinions ask for a short, complete opinion (not "the first stage of a longer text"): own wording, same in EN / ES / FR. */
   const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');

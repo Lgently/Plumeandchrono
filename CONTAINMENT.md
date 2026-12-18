@@ -1,6 +1,6 @@
 # Mapa de Contención · Plume & Chrono (Iteraciones 1 a 4)
 
-Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (16 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
+Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica repartida en `js/` (17 archivos, ver abajo). Si `exercises.js` o `audio.js` fallan al cargar, la app sigue funcionando (con aviso o en silencio).
 
 ## Estructura de archivos de la lógica (desde `?v=20261202b`)
 
@@ -13,20 +13,21 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 3 | `js/practice.js` | `PRACTICE_SHEETS`, `PRACTICE`, elección inicial del idioma de práctica, `Accents()`, `Coach()` | barra de tildes, reglas por idioma de práctica, consejos de gramática (`grammar`) |
 | 4 | `js/shell.js` | `$()`, `lang`, `t()`, `connGloss()`, `Modules`, `currentMod`, `busy` / `setBusy()` | idioma de interfaz, bloqueo durante una prueba |
 | 5 | `js/config.js` | `SITE`: kit, AdSense, Supabase, formulario de opiniones | enlaces externos y claves (vacías en el repo) |
-| 6 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
-| 7 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
-| 8 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
-| 9 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |
-| 10 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
-| 11 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
-| 12 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
+| 6 | `js/kit.js` | `KIT_GUIDE` (guía de tono por edición del kit), `Kit` (`hints()` lee `kit-data.js`: pistas y palabras clave por ejercicio; desbloqueo con el código del PDF, guardado en `pc_kit`; formulario del código) | capa del kit: globo del tono en Expresión escrita, pistas y código de desbloqueo |
+| 7 | `js/ranking.js` | `Board` (top 10 personal), `Profanity`, `nickError()`, `LB` (ranking semanal, `LocalStore` / `SupabaseStore`), `LBView` | ranking y seudónimos. Se enciende y apaga con `SITE.ranking` en `js/config.js` (apagado desde `20261202c`) |
+| 8 | `js/review.js` | `ConnMatch`, `ImprovReview`, `WritingCoach` (correcciones después de la prueba) | devolución de Expresión escrita |
+| 9 | `js/results.js` | `Results` (ventana de resultados de los tres modos) | pantalla de resultados |
+| 10 | `js/bank.js` | `Bank`, `Levels`, `PROBLEMS`, `PLANG` (selector de idioma de práctica) | ejercicios que no aparecen, niveles |
+| 11 | `js/mod-sprint.js` | `Modules[1]`: Sprint de escritura | modo I |
+| 12 | `js/mod-writing.js` | `Modules[2]`: Expresión escrita (clave interna `improv`) | modo II |
+| 13 | `js/mod-reading.js` | `Modules[3]`: Lectura | modo III |
 | — | `js/sim-data.js` | `PC_SIM`: 92 consignas del simulacro de escritura, con notas «por qué funciona este modelo» en IELTS GT (generado por `tools/build_sim_data.js`) | modo IV |
 | — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
 | — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
-| 13 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
-| 14 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
-| 15 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
-| 16 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
+| 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
+| 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
+| 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
+| 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
 
 Reglas de la estructura:
 - Son scripts clásicos sin build: comparten un mismo ámbito global (los `const` de un archivo se ven desde los demás, sin quedar en `window`). Por eso cada nombre de primer nivel se declara en **un solo archivo** y no puede repetir un nombre del navegador (`tests/structure_test.js` lo comprueba).
