@@ -27,6 +27,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 14 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
 | 15 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
 | 16 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
+| 17 | `js/consent.js` | `Consent` (carga AdSense y el CMP de Google solo si `SITE.ads.client` tiene id; botón «Opciones de anuncios» del pie) | aviso de consentimiento y anuncios. Con `SITE.ads.client` vacío no hace nada ni pide nada a Google |
 
 Reglas de la estructura:
 - Son scripts clásicos sin build: comparten un mismo ámbito global (los `const` de un archivo se ven desde los demás, sin quedar en `window`). Por eso cada nombre de primer nivel se declara en **un solo archivo** y no puede repetir un nombre del navegador (`tests/structure_test.js` lo comprueba).

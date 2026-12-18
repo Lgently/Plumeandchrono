@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218c · 2026-12-18 · Aviso de consentimiento de anuncios, apagado (sin publicar)
+- Seba 2026-12-18: base para AdSense con el CMP de Google (Funding Choices), como promete `privacy.html` para EEE, Reino Unido y Suiza. Con `SITE.ads.client` vacío no carga nada de Google ni cambia el pie. Con un id (`ca-pub-...`) carga Funding Choices y `adsbygoogle.js` y muestra el botón «Opciones de anuncios» (EN/ES/FR) que reabre la decisión. El mensaje se configura en la cuenta de AdSense.
+- `privacy.html` no se toca hasta activar anuncios (hoy dice que no hay).
+- Archivos: `js/consent.js` (nuevo), `index.html` (botón en el pie, script, versión `20261218c`), `js/i18n.js`, `CONTAINMENT.md`, `CLAUDE.md`, `tests/consent_test.js`.
+
 ## 20261218b · 2026-12-18 · Simulacro: rango de palabras, registro y resultado de IA guardado (sin publicar)
 - Seba 2026-12-18: probado en tablet. Detalle de los tres ajustes en la entrada del simulacro (20261203a, «Tres ajustes»). La pestaña IV sigue apagada (`SITE.simulacro=false`) y la IA sin desplegar.
 - Archivos: `index.html` (versión `20261218b` en todas las líneas), `js/mod-sim.js`, `js/sim-ai.js`, `js/i18n.js`, `tests/sim_test.js`.

@@ -30,7 +30,7 @@
   };
 </script>
 <!-- ASSET VERSION: when you upload new files, change v= on these 4 lines (same value everywhere) so tablets do not mix old and new files. -->
-<link rel="stylesheet" href="style.css?v=20261218b">
+<link rel="stylesheet" href="style.css?v=20261218c">
 </head>
 <body>
 <!-- ============ BRAND MARK (isotipo) ============ -->
@@ -187,7 +187,7 @@
       <div class="fb-actions"><a class="btn alt fb-open" id="fbLink" data-fb="footer" href="https://tally.so/r/jePzJa" target="_blank" rel="noopener" data-i18n="fbOpen">Give my feedback</a></div>
       <p class="fb-meta" data-i18n="fbNote">Opens a short form in a new tab. Email is optional.</p>
     </section>
-    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="tipsBtn" aria-label="Show the help tips again"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="tipsBtn">Tips</span></button></p>
+    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="adsChoicesBtn" data-i18n="adsChoices" hidden>Ad choices</button><span aria-hidden="true" id="adsChoicesDot" hidden> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="tipsBtn" aria-label="Show the help tips again"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="tipsBtn">Tips</span></button></p>
   </div>
 </footer>
 
@@ -214,28 +214,29 @@
 <div class="scrim welcome-scrim" id="welcomeSheet" hidden></div>
 
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
-<script src="exercises.js?v=20261218b"></script>
-<script src="audio.js?v=20261218b"></script>
+<script src="exercises.js?v=20261218c"></script>
+<script src="audio.js?v=20261218c"></script>
 <!-- App logic split by module (js/, load order matters: see CONTAINMENT.md). -->
-<script src="js/core.js?v=20261218b"></script>
-<script src="js/i18n.js?v=20261218b"></script>
-<script src="js/practice.js?v=20261218b"></script>
-<script src="js/shell.js?v=20261218b"></script>
-<script src="js/config.js?v=20261218b"></script>
-<script src="js/ranking.js?v=20261218b"></script>
-<script src="js/review.js?v=20261218b"></script>
-<script src="js/results.js?v=20261218b"></script>
-<script src="js/bank.js?v=20261218b"></script>
-<script src="js/mod-sprint.js?v=20261218b"></script>
-<script src="js/mod-writing.js?v=20261218b"></script>
-<script src="js/mod-reading.js?v=20261218b"></script>
-<script src="js/sim-data.js?v=20261218b"></script>
-<script src="js/sim-ai.js?v=20261218b"></script>
-<script src="js/mod-sim.js?v=20261218b"></script>
-<script src="js/feedback.js?v=20261218b"></script>
-<script src="js/welcome.js?v=20261218b"></script>
-<script src="js/tips.js?v=20261218b"></script>
-<script src="js/boot.js?v=20261218b"></script>
+<script src="js/core.js?v=20261218c"></script>
+<script src="js/i18n.js?v=20261218c"></script>
+<script src="js/practice.js?v=20261218c"></script>
+<script src="js/shell.js?v=20261218c"></script>
+<script src="js/config.js?v=20261218c"></script>
+<script src="js/ranking.js?v=20261218c"></script>
+<script src="js/review.js?v=20261218c"></script>
+<script src="js/results.js?v=20261218c"></script>
+<script src="js/bank.js?v=20261218c"></script>
+<script src="js/mod-sprint.js?v=20261218c"></script>
+<script src="js/mod-writing.js?v=20261218c"></script>
+<script src="js/mod-reading.js?v=20261218c"></script>
+<script src="js/sim-data.js?v=20261218c"></script>
+<script src="js/sim-ai.js?v=20261218c"></script>
+<script src="js/mod-sim.js?v=20261218c"></script>
+<script src="js/feedback.js?v=20261218c"></script>
+<script src="js/welcome.js?v=20261218c"></script>
+<script src="js/tips.js?v=20261218c"></script>
+<script src="js/consent.js?v=20261218c"></script>
+<script src="js/boot.js?v=20261218c"></script>
 <!-- ============ VISIT STATISTICS (Cloudflare Web Analytics) ============ -->
 <!-- Anonymous counts only: no cookies, no localStorage, no consent banner needed (see privacy.html, "Visit statistics"). Dashboard: Cloudflare > Analytics & Logs > Web Analytics. -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b64f142838ce432ca7b3e2cb4eb4f8fe"}'></script>
