@@ -38,7 +38,7 @@ const serve = require('./serve');
   const nei = await p.evaluate(() => { const P = Levels.pools('B2', 'opinion', 'formal'); const n = P[0].concat(P[1]); return { semiformal: n.some(c => Levels.toneOf(c) === 'semiformal'), informal: n.some(c => Levels.toneOf(c) === 'informal') }; });
   ok('formal shows semiformal words and no informal ones', nei.semiformal && !nei.informal, JSON.stringify(nei));
   const a1w = await p.evaluate(() => { return ['opinion', 'letter'].flatMap(k => { const P = Levels.pools('A1', k, 'informal'); return P[0].concat(P[1]).map(c => c.fr); }); });
-  ok('A1 informal offers (opinion + letter) First, Then, Because, But, Next, After that', ['First', 'Then', 'Because', 'But', 'Next', 'After that'].every(w => a1w.includes(w)), a1w.join(','));
+  ok('A1 informal offers (opinion + letter) First, Then, Because, But, Next (After that starts at A2)', ['First', 'Then', 'Because', 'But', 'Next'].every(w => a1w.includes(w)), a1w.join(','));
   ok('Next / After that are informal, For instance is semiformal', await p.evaluate(() => { const g = (w) => Bank.list('connectors').find(c => c.fr === w).tone; return g('Next') === 'informal' && g('After that') === 'informal' && g('For instance') === 'semiformal'; }));
   const a1 = await p.evaluate(() => { const P = Levels.pools('A1', 'opinion', 'informal'); return P && P[0].length >= 1 && P[1].length >= 1; });
   ok('A1 informal still has a develop and a close connector', !!a1);
