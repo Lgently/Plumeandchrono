@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
   const b = await chromium.launch();
   const open = async (w = 1024, seed = {}, opt = {}) => {
     const ctx = await b.newContext(Object.assign({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600 }, opt));
+    seed = Object.assign({ pc_tips_off: 'true' }, seed);   // the help veil is modal: keep it out of the welcome-card tests
     await ctx.addInitScript((seed) => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); for (const k in seed) localStorage.setItem(k, seed[k]); } }, seed);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(350); p.early = await p.evaluate(() => !document.getElementById('welcomeSheet').hidden);

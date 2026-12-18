@@ -10,7 +10,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
 
 (async () => {
   const srv = await serve(dir), br = await chromium.launch();
-  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); return p; };
+  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); return p; };
 
   // 1. default: switch off
   let p = await mk();

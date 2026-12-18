@@ -38,7 +38,7 @@ const serve = require('./serve');
   ok('no top-level name shadows a built-in name of window', !clash.length, clash.join(','));
 
   const ctx = await br.newContext({ viewport: { width: 1024, height: 900 } });
-  await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); });
+  await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); });
   const p = await ctx.newPage(), errs = [], cons = [], miss = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') cons.push(m.text()); });
@@ -64,7 +64,7 @@ const serve = require('./serve');
   ok('every A1/A2 Written Expression prompt has a valid tone', !toneBad.length, toneBad.join(','));
   for (const [ui, word] of [['en', 'Tone: '], ['es', 'Tono: '], ['fr', 'Ton : ']]) {
     const c2 = await br.newContext({ viewport: { width: 412, height: 900 } });
-    await c2.addInitScript((ui) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A2"'); }, ui);
+    await c2.addInitScript((ui) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A2"'); }, ui);
     const q = await c2.newPage(); await q.goto(srv.url); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300);
     const chip = await q.evaluate(() => { const e = document.getElementById('m2tone'); return e && !e.hidden ? e.textContent : ''; });
     ok(`tone chip shows in the ${ui} interface`, chip.startsWith(word) && chip.length > word.length, chip);
