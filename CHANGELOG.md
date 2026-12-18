@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261218c · 2026-12-18 · Simulacro: tanda 5, 12 consignas CELPIP de Weekend 3 (total 104)
+- Seba 2026-12-18: 6 correos y 6 encuestas CELPIP nuevas, con texto modelo, de temas nuevos (vehiculos electricos, redes sociales, desperdicio de comida, habilidades tecnicas o interpersonales, plastico en envases, voluntariado escolar; consejos y dos reclamos). Auditadas por otro modelo y ajustadas (8 cambios). La pestana IV sigue apagada (`SITE.simulacro=false`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js` (suma tanda5), `tests/sim_test.js` y `tests/ai_worker_test.js` (104), `index.html` (version `20261218c`).
+
 ## 20261218b · 2026-12-18 · Simulacro: rango de palabras, registro y resultado de IA guardado (sin publicar)
 - Seba 2026-12-18: probado en tablet. Detalle de los tres ajustes en la entrada del simulacro (20261203a, «Tres ajustes»). La pestaña IV sigue apagada (`SITE.simulacro=false`) y la IA sin desplegar.
 - Archivos: `index.html` (versión `20261218b` en todas las líneas), `js/mod-sim.js`, `js/sim-ai.js`, `js/i18n.js`, `tests/sim_test.js`.
