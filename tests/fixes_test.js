@@ -12,7 +12,7 @@ const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefin
   const b = await chromium.launch();
   const open = async (pl, ui, w = 1024) => {
     const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
-    await ctx.addInitScript(([pl, ui]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, ui]);
+    await ctx.addInitScript(([pl, ui]) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); }, [pl, ui]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(350); p.ctx = ctx; return p;
   };

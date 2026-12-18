@@ -5,9 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261218e · 2026-12-18 · Simulacro: tanda 6, 8 consignas CELPIP mas de Weekend 3 (total 112) (sin publicar)
+## 20261218f · 2026-12-18 · Simulacro: tanda 6, 8 consignas CELPIP mas de Weekend 3 (total 112) (sin publicar)
 - Seba 2026-12-18: 4 correos y 4 encuestas CELPIP con modelo, de los temas de Weekend 3 que la tanda 5 habia dejado afuera (estudios, reserva online, cobro sin uso, paquete danado; trabajo desde casa, reparar o comprar, huerta en casa, espacios verdes). La pestana IV sigue apagada (`SITE.simulacro=false`).
-- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js`, `tests/sim_test.js` y `tests/ai_worker_test.js` (112), `index.html` (version `20261218e`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js`, `tests/sim_test.js` y `tests/ai_worker_test.js` (112), `index.html` (version `20261218f`).
+
+## 20261218e · 2026-12-18 · Ayuda con apartado resaltado (sin publicar)
+- Al mostrar un globo de ayuda, el resto de la pantalla se oscurece con un velo semitransparente y el apartado señalado queda nítido; el globo se coloca junto al apartado (debajo o encima, según el espacio). Tocar el velo cierra la ayuda; el botón «?» del pie la vuelve a abrir. Solo transición corta de opacidad (sin @keyframes), apagada con prefers-reduced-motion. Textos sin cambios.
+- Archivos: `js/tips.js`, `style.css`, `index.html` (versión `20261218e` en todas las líneas), `CHANGELOG.md`, pruebas (siembran `pc_tips_off`, porque el velo ahora es modal).
 
 ## 20261218d · 2026-12-18 · Modo escritura con el teclado del celular (sin publicar)
 - Seba 2026-12-18: con el teclado abierto en el celular quedaban fuera la consigna y parte del campo. Ahora, en Sprint y en Expresión escrita (clase `.kb`, ya existente: pantalla táctil o angosta con el campo enfocado), la consigna queda fija arriba, el campo ocupa el resto de la altura visible (`100dvh`) y los botones pasan a una franja inferior con dos botones redondos de 44 px: reiniciar y terminar (y saltar la planificación en Expresión escrita). Se oculta encabezado, texto largo, teclas, estadísticas y la burbuja del entrenador. «Empezar» y «Texto nuevo» no aparecen en ese modo. Sin animaciones.
