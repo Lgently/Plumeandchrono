@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261219a · 2026-12-19 · Frase del modo Sorpresa con referencia a examen y vida cotidiana (sin publicar)
+- Seba 2026-12-19: la ayuda del botón «Sorpresa» en Expresión escrita pasa a «Dos conectores de tu nivel, como en el examen y en la vida cotidiana.» (EN y FR equivalentes). Solo texto; la lógica no cambia.
+- Archivos: `js/i18n.js` (`m2modeHintRandom`), `index.html` (versión `20261219a`), `CHANGELOG.md`.
+
 ## 20261218h · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
 - Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
 - Archivos: `js/results.js`, `js/i18n.js`, `index.html` (versión `20261218h`), `CHANGELOG.md`.
