@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261219a · 2026-12-19 · Privacidad: aviso de la corrección con IA (sin publicar)
+- Seba 2026-12-19: sección nueva «Corrección con IA» en `privacy.html` (EN, ES, FR; anclas `#ai`, `#ai-es`, `#ai-fr`): qué se envía y qué no, que no se guarda, proveedor en EE. UU., cómo dejar de usarla. Frase nueva en «Tus opciones» y fecha «Última actualización» 19-dic-2026. La IA sigue apagada (`SITE.aiPitch=false`); no cambia código ni `?v=`.
+- Borrador legal: pendiente de revisión de abogado/contador (retención del proveedor, logs del Worker, Ley 25). Texto fuente: `legales/PROPUESTA_privacidad_IA_v2.md`.
+- Archivos: `privacy.html`, `CHANGELOG.md`.
+
 ## 20261218h · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
 - Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
 - Archivos: `js/results.js`, `js/i18n.js`, `index.html` (versión `20261218h`), `CHANGELOG.md`.
