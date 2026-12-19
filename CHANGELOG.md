@@ -5,9 +5,18 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261219a · 2026-12-19 · Mi progreso: historial local, racha y últimos 14 días (sin publicar)
+## 20261219b · 2026-12-19 · Mi progreso: historial local, racha y últimos 14 días
 - Seba 2026-12-19 aprobó la mejora 1 del análisis de CLB Compass. Cada Sprint y cada Expresión escrita terminados dejan una línea (fecha local y números, sin textos) en `pc_hist` (máx. 400). Botón «Mi progreso» en el pie: racha de días, días de esta semana, prácticas, palabras escritas, mejor puntaje de tipeo y barras de 14 días. «Borrar mi progreso» con doble toque. Solo en este dispositivo; sin servidor, sin animación, sin avisos de compra.
-- Textos nuevos en EN, ES y FR. Archivos: `js/progress.js` (nuevo, antes de `js/boot.js`), `js/results.js` (una línea), `js/boot.js` (`onLang`), `js/i18n.js`, `index.html` (botón, hoja y versión `20261219a`), `style.css`, `CONTAINMENT.md`, `tests/progress_test.js` (nueva, en `run_all.js`).
+- Textos nuevos en EN, ES y FR. Archivos: `js/progress.js` (nuevo, antes de `js/boot.js`), `js/results.js` (una línea), `js/boot.js` (`onLang`), `js/i18n.js`, `index.html` (botón, hoja y versión `20261219b`), `style.css`, `CONTAINMENT.md`, `tests/progress_test.js` (nueva, en `run_all.js`).
+
+## sin versión nueva · 2026-12-19 · Privacidad: aviso de la corrección con IA
+- Seba 2026-12-19: sección nueva «Corrección con IA» en `privacy.html` (EN, ES, FR; anclas `#ai`, `#ai-es`, `#ai-fr`): qué se envía y qué no, que no se guarda, proveedor en EE. UU., cómo dejar de usarla. Frase nueva en «Tus opciones» y fecha «Última actualización» 19-dic-2026. La IA sigue apagada (`SITE.aiPitch=false`); no cambia código ni `?v=`.
+- Borrador legal: pendiente de revisión de abogado/contador (retención del proveedor, logs del Worker, Ley 25). Texto fuente: `legales/PROPUESTA_privacidad_IA_v2.md`.
+- Archivos: `privacy.html`, `CHANGELOG.md`.
+
+## 20261219a · 2026-12-19 · Frase del modo Sorpresa con referencia a examen y vida cotidiana (sin publicar)
+- Seba 2026-12-19: la ayuda del botón «Sorpresa» en Expresión escrita pasa a «Dos conectores de tu nivel, como en el examen y en la vida cotidiana.» (EN y FR equivalentes). Solo texto; la lógica no cambia.
+- Archivos: `js/i18n.js` (`m2modeHintRandom`), `index.html` (versión `20261219a`), `CHANGELOG.md`.
 
 ## 20261218h · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
 - Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
