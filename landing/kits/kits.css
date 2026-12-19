@@ -60,3 +60,4 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
  .leaf{padding:20px 16px 20px;border-radius:0 0 22px 2px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
 @media (prefers-reduced-motion: reduce){.kit,.kit:hover{transition:none;transform:none}}
 @media(max-width:640px){.note{padding:0 6px;margin-top:24px}.back.app{margin-top:16px}}
+@media(max-width:640px){.back.app{min-height:34px;padding:0 18px;font-size:.8rem;bottom:max(12px,env(safe-area-inset-bottom))}}
