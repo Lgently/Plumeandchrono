@@ -27,6 +27,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
 | 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
 | 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
+| 16b | `js/progress.js` | `Progress` (historial local `pc_hist`, racha, hoja «Mi progreso» del pie; `Results.show` lo llama dentro de `safe()`) | racha o totales mal contados, hoja que no abre |
 | 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
 
 Reglas de la estructura:

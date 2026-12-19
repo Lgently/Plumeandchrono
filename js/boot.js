@@ -29,6 +29,7 @@ function applyLang() {
   safe(() => Feedback.onLang());
   safe(() => Welcome.onLang());
   safe(() => Tips.onLang());
+  safe(() => Progress.onLang());
   safe(() => Levels.note());
   if (!$('boardSheet').hidden) Board.refresh();
 }
