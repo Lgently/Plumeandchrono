@@ -11,6 +11,7 @@ const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
     setBusy(false);
+    safe(() => Progress.record(n, payload));   // local history (js/progress.js); never blocks the results
     Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));

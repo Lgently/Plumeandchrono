@@ -715,3 +715,12 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 #mod2.kb #m2skipBtn::before { content: "\00BB"; }
 #mod2.kb .stickybar .bubble { display: none; }
 #mod2.kb #m2editor, #mod2.kb #m2notes { scroll-margin-top: 132px; }
+
+/* ---- My progress (js/progress.js): no animation ---- */
+.prog-goal { margin: 0; font-weight: 600; }
+.prog-goal.done { color: var(--ink); }
+.prog-bars { display: flex; align-items: flex-end; gap: 4px; height: 72px; margin-top: 6px; }
+.prog-bar { flex: 1; background: var(--pencil); border-radius: 3px; }
+.prog-bar.on { background: #3B4A63; }
+.prog-note, .prog-empty { font-size: .85rem; margin: 12px 0 8px; opacity: .85; }
+#progBtn, #progReset { min-height: 44px; }
