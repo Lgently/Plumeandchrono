@@ -14,7 +14,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--quill);outline-offs
 .back:hover{background:var(--ink);color:var(--card)}
 .topbar{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 .head{position:relative}
-.back.app{display:flex;position:sticky;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));margin:18px 0 0 auto;width:max-content;min-height:46px;padding:0 22px;background:var(--ink);color:var(--card);border-color:var(--ink);box-shadow:0 10px 24px -8px rgba(44,42,41,.55)}
+.back.app{display:flex;position:sticky;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));margin:-46px 0 0 auto;width:max-content;min-height:46px;padding:0 22px;background:var(--ink);color:var(--card);border-color:var(--ink);box-shadow:0 10px 24px -8px rgba(44,42,41,.55)}
 .back.app:hover{background:var(--quill);border-color:var(--quill)}
 .head{margin:22px 0 22px;padding:26px 24px;background:var(--card);border:1px solid var(--pencil);border-radius:14px}
 h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap:balance}
@@ -51,7 +51,7 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 .btn:hover{filter:brightness(1.08)}
 .btn[aria-disabled="true"]{background:var(--card);color:var(--ink-soft);border-color:var(--pencil);box-shadow:none;cursor:not-allowed;filter:none}
 .pending{font:600 .78rem var(--sans);color:#8A4B00;background:#FFF3DC;border:1px dashed #C98A2E;border-radius:8px;padding:4px 10px}
-.note{margin:22px 4px 0;font-size:.82rem;color:var(--ink)}
+.note{margin:30px 0 0;padding:0 190px 0 6px;font-size:.82rem;line-height:1.55;color:var(--ink);text-wrap:pretty}
 .foot{position:relative;z-index:1;background:var(--paper);padding:18px 20px 28px;text-align:center;font-size:.78rem;line-height:1.5}
 @media(max-width:640px){.wrap{padding-top:58px}.head{padding:20px 18px}.lang{top:8px;right:8px}
  .kit{grid-template-columns:1fr;border-radius:2px 22px 22px 2px}
@@ -59,3 +59,4 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
  .label{padding:12px 14px 13px;max-width:260px}.kit h2{font-size:1.1rem}
  .leaf{padding:20px 16px 20px;border-radius:0 0 22px 2px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
 @media (prefers-reduced-motion: reduce){.kit,.kit:hover{transition:none;transform:none}}
+@media(max-width:640px){.note{padding:0 6px;margin-top:24px}.back.app{margin-top:16px}}
