@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/boot.js · 17 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/boot.js · 18 de 17 en el orden de carga de index.html.
    Arranque (se carga último): aplicar idioma, botón de audio, pestañas, barra de niveles y arranque.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -29,6 +29,7 @@ function applyLang() {
   safe(() => Feedback.onLang());
   safe(() => Welcome.onLang());
   safe(() => Tips.onLang());
+  safe(() => Progress.onLang());
   safe(() => Levels.note());
   if (!$('boardSheet').hidden) Board.refresh();
 }
@@ -63,7 +64,7 @@ function showMod(n) {
   Timers.clearAll(); setBusy(false);                                   // no ghost clocks after a tab change
   currentMod = n;
   document.querySelectorAll('.tab').forEach(tb => tb.setAttribute('aria-selected', String(+tb.dataset.mod === n)));
-  [1, 2, 3].forEach(i => { $('mod' + i).hidden = i !== n; });
+  [1, 2, 3, 4].forEach(i => { $('mod' + i).hidden = i !== n; });
   safe(() => Modules[n] && Modules[n].mount());
 }
 document.querySelectorAll('.tab').forEach(tb => tb.addEventListener('click', () => showMod(+tb.dataset.mod)));
@@ -84,6 +85,7 @@ quiet(() => document.querySelectorAll('[data-plang]').forEach(el => { el.lang = 
 quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACTICE.srcAria); });
 quiet(() => { $('tab3').hidden = !READING_ON; });   // Speed Reading off: no tab, no way to reach it
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
+quiet(() => { $('tab4').hidden = !Sim.visible(); });   // SITE.simulacro (js/config.js) or the private preview switch pc_sim_preview
 safe(() => Feedback.init());
 Levels.paint();
 Levels.note({ 1: 'sprint', 2: 'improv', 3: 'reading' }[currentMod]);

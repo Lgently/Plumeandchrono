@@ -1,17 +1,17 @@
 /* Plume & Chrono · style.css · paper-and-ink look, one calm column, tablet first */
   /* Layout: one calm column like a page of a notebook; header band, the sprint "page", footer colophon. */
   :root {
-    --paper: #F4F1EA;   /* fondo pergamino */
-    --card: #FAF8F5;    /* papel claro */
-    --pencil: #DCD6C8;  /* trazo de lápiz */
-    --ink: #2C2A29;     /* tinta cálida */
-    --ink-soft: #6B655C;
-    --quill: #1E40AF;   /* azul estilográfica */
-    --quill-wash: #E4E8F4;
-    --seal: #B45309;    /* lacre / tiempo crítico */
-    --seal-wash: #F6E7D6;
-    --ok: #2C2A29;
-    --pending: #9A9387;
+    --paper: #F5F4F0;   /* landing: paper */
+    --card: #FBFAF7;    /* landing: card */
+    --pencil: #E4E2DC;  /* landing: line */
+    --ink: #1E1E1C;     /* landing: ink */
+    --ink-soft: #6B6A65; /* landing: muted */
+    --quill: #3B4A63;   /* landing: ink-blue accent */
+    --quill-wash: #E6E9EF;
+    --seal: #8A5F1E;    /* muted amber, time-critical (5.1:1 on paper) */
+    --seal-wash: #F0E8D6;
+    --ok: #1E1E1C;
+    --pending: #706F69;
     --serif: 'Lora', Georgia, 'Times New Roman', serif;
     --sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     color-scheme: light;
@@ -52,7 +52,7 @@
 
   /* Page card */
   .page { background: var(--card); border: 1px solid var(--pencil); border-radius: 14px; }
-  .page.critical { border-color: var(--seal); box-shadow: 0 0 0 3px var(--seal-wash); }
+  .page.critical { border-color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal); }
   .eyebrow { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); }
   .h-serif { font-family: var(--serif); font-weight: 600; text-wrap: balance; }
 
@@ -99,7 +99,7 @@
   .key:disabled { opacity: .45; }
 
   /* Writing field */
-  .field { width: 100%; font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; color: var(--ink); background: #FFFDF9; border: 1px solid var(--pencil); border-radius: 10px; padding: 12px 14px; resize: none; min-height: 96px; outline: none; }
+  .field { width: 100%; font-family: var(--serif); font-size: 1.15rem; line-height: 1.6; color: var(--ink); background: var(--card); border: 1px solid var(--pencil); border-radius: 10px; padding: 12px 14px; resize: none; min-height: 96px; outline: none; }
   .field:focus { border-color: var(--quill); box-shadow: 0 0 0 3px var(--quill-wash); }
   .field[readonly] { background: var(--paper); color: var(--ink-soft); }
   .field::placeholder { color: var(--pending); font-style: italic; }
@@ -117,15 +117,6 @@
   table.board td { padding: 7px 8px; border-bottom: 1px dashed var(--pencil); }
   table.board tr.mine td { color: var(--quill); font-weight: 600; }
   table.board td.r { text-align: right; } table.board th.r { text-align: right; }
-
-  /* Mime */
-  .mime { display: block; color: var(--ink); }
-  .mime .st { opacity: 0; transition: opacity .18s ease; }
-  .mime[data-state="calm"] .st-calm,
-  .mime[data-state="typing"] .st-typing,
-  .mime[data-state="critical"] .st-critical,
-  .mime[data-state="victory"] .st-victory { opacity: 1; }
-  .mime[data-state="critical"] .ring { stroke: var(--seal); }
 
   /* Modal */
   .scrim { position: fixed; inset: 0; background: rgba(44,42,41,.35); z-index: 40; display: flex; align-items: flex-end; justify-content: center; padding: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
@@ -207,7 +198,6 @@
   @media (max-width: 720px), (max-height: 760px) {
     .stickybar { padding: 8px 18px; }
     .stickybar .coach { gap: 10px; }
-    #m2Mime, #m3Mime { width: 46px !important; height: 46px !important; }
     .stickybar .bubble { min-height: 0; padding: 6px 10px; font-size: .82rem; line-height: 1.3; }
     .stickybar .clock { font-size: 1.7rem; }
     .stickybar .clock-label { font-size: .62rem; }
@@ -239,7 +229,7 @@
   .corr.bad { border-color: var(--seal); }
   .corr-line { font-size: .92rem; margin-top: 4px; }
   .corr .why { margin-top: 6px; }
-  .input { width: 100%; font-family: var(--sans); font-size: 1rem; color: var(--ink); background: #FFFDF9; border: 1px solid var(--pencil); border-radius: 10px; padding: 10px 14px; min-height: 46px; outline: none; }
+  .input { width: 100%; font-family: var(--sans); font-size: 1rem; color: var(--ink); background: var(--card); border: 1px solid var(--pencil); border-radius: 10px; padding: 10px 14px; min-height: 46px; outline: none; }
   .input:focus { border-color: var(--quill); box-shadow: 0 0 0 3px var(--quill-wash); }
   .lb-form { display: grid; gap: 6px; max-width: 460px; border: 1px solid var(--pencil); border-radius: 12px; padding: 14px; background: var(--paper); }
   .lb-qual { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--quill); }
@@ -297,7 +287,7 @@
 
   /* ===== Improv results: the learner's draft, soft marks and remarks ===== */
   .draft { font-family: var(--serif); font-size: 1.05rem; line-height: 1.75; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere;
-    background: #FFFDF9; border: 1px solid var(--pencil); border-radius: 10px; padding: 12px 14px; max-width: 100%; max-height: 52vh; overflow-y: auto; }
+    background: var(--card); border: 1px solid var(--pencil); border-radius: 10px; padding: 12px 14px; max-width: 100%; max-height: 52vh; overflow-y: auto; }
   .draft mark { color: inherit; border-radius: 3px; }
   .draft mark.mk-conn { background: var(--quill-wash); padding: 0 2px; }
   .draft mark.mk-conn.warn { box-shadow: inset 0 -2px 0 var(--seal); }
@@ -332,6 +322,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 #m2conns .chip.conn.open { border-color: var(--quill); box-shadow: 0 0 0 1px var(--quill) inset; }
 /* Improvisation: connector mode (Surprise / Choose) and the two pickers. Paper look, native selects, 44 px touch targets. */
 .conn-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.conn-mode .conn-tone-l { margin-left: 6px; }
 .conn-mode .pill-group button { min-height: 44px; padding: 6px 14px; font-size: .86rem; }
 .conn-pick { display: grid; gap: 10px; grid-template-columns: 1fr; max-width: 560px; }
 @media (min-width: 601px) { .conn-pick { grid-template-columns: 1fr 1fr; } }
@@ -361,7 +352,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .mast-tools { flex-wrap: nowrap; gap: 6px; width: 100%; }
   .masthead .ghost-btn { padding: 4px 10px; min-height: 36px; font-size: .78rem; gap: 6px; white-space: nowrap; }
   .masthead .pill-group button { padding: 4px 10px; min-height: 32px; }
-  .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; overflow: visible; margin-top: 4px; }
+  .tabs { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; overflow: visible; margin-top: 4px; }
   .tab { justify-content: center; text-align: center; padding: 9px 4px 8px; min-height: 42px; font-size: .84rem; gap: 0; white-space: normal; line-height: 1.2; }
   .tab .num { display: none; }
   .levelbar { flex-wrap: nowrap; gap: 6px; padding: 4px 0 8px; overflow-x: auto; scrollbar-width: none; }
@@ -371,13 +362,11 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .levelbar .lvl { padding: 3px 8px; font-size: .78rem; white-space: nowrap; min-height: 34px; }
 }
 
-/* ===== Brand mark (isotipo) and characters per practice language ===== */
+/* ===== Brand mark (isotipo) ===== */
 /* The mark is one ink (currentColor) on a 32 x 32 grid: 32 px in the colophon, favicon in <head>. No keyframes. */
 .pc-mark { display: block; flex: none; color: var(--ink); }
 .colo-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink); font-size: .85rem; }
 .colo-brand b { font-family: var(--serif); font-weight: 600; }
-/* Characters: same skeleton for fr / en / es (data-char). Only the clock characters change data-state;
-   the header one stays calm. The critical ring only changes colour: no shake, no scale. */
 
 /* ===== Header row stays put when switching EN <-> ES =====
    Audio and Ranking always show their short label (the long one stays in the DOM as aria-label) and have a fixed width,
@@ -396,7 +385,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .masthead #audioBtn.icon-btn { width: 36px; height: 36px; min-height: 36px; }
 }
 
-/* Header logo: the brand mark (isotipo), static, one ink. The characters live only next to the clocks. */
+/* Header logo: the brand mark (isotipo), static, one ink.  */
 .brand-mark { flex: none; color: var(--ink); align-self: center; position: relative; top: -2px; }
 /* Optical centring: the key body sits a little below the middle of the 32 x 32 grid (the crown is thin), so the mark
    is lifted 2 px to centre the key on the two brand lines ("Plume & Chrono" + "by Life and Gently"). */
@@ -479,6 +468,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-title { margin: 0; font-weight: inherit; display: flex; flex-direction: column; }
 .w-hello { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--ink-soft); line-height: 1.2; }
 .w-brand .brand-name { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.w-thanks { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--pencil); border-radius: 6px; background: rgba(0,0,0,.03); }
+.w-thanks .w-h { margin: 0; }
+.w-thanks p { margin: 4px 0 0; font-size: .88rem; line-height: 1.45; color: var(--ink); }
 .w-intro { margin: 6px 0 0; color: var(--ink-soft); font-size: .88rem; line-height: 1.45; }
 .w-step { margin-top: 12px; }
 .w-h { margin: 0 0 6px; font-family: var(--serif); font-weight: 600; font-size: .95rem; color: var(--ink); }
@@ -534,7 +526,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 #mod3:has(#m3pre:not([hidden])) .stickybar .chips { display: none; }
 /* Short screens (tablet in landscape, phone browsers with toolbars): the text to copy, the field and Start fit in the first screen. */
 @media (max-height: 800px) and (min-width: 601px) {
-  #mod1 .coach #mimeCoach { width: 52px !important; height: 52px !important; }
   #mod1 .coach .bubble { min-height: 40px; padding: 8px 12px; font-size: .88rem; }
   #mod1 .coach .clock { font-size: 2rem; }
   #mod1 .timebar { margin-top: 8px; }
@@ -572,13 +563,164 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .rv-card:focus, .rv-card:focus-visible { outline: none; }
 /* Floating windows: a soft, wide shadow so the card seems to hover over the page. */
 .sheet.welcome, .rv-card { box-shadow: 0 2px 6px rgba(20,18,17,.10), 0 18px 48px -8px rgba(20,18,17,.35), 0 40px 90px -20px rgba(20,18,17,.30); }
+/* Kit layer (js/kit.js): the tone chip of Written Expression opens a speech bubble (guide with the kit, a short note without it). No animation. */
+.chip.tone-chip { min-height: 0; padding: 1px 9px; font: inherit; font-size: .72rem; font-weight: 600; color: var(--ink); text-transform: none; letter-spacing: 0; background: transparent; }
+.chip.tone-chip:not(:disabled) { cursor: pointer; border-style: dashed; -webkit-tap-highlight-color: transparent; }
+.chip.tone-chip:not(:disabled)::after { content: ' ▸'; color: var(--quill); }
+.chip.tone-chip.open { border-style: solid; border-color: var(--quill); color: var(--quill); background: var(--quill-wash); }
+.chip.tone-chip.open::after { content: ' ▾'; }
+.chip.tone-chip:disabled { opacity: 1; cursor: default; color: inherit; }
+.kit-bubble { position: relative; margin-top: 12px; max-width: 62ch; padding: 10px 14px; border: 1px solid var(--quill); border-radius: 16px; background: var(--quill-wash); color: var(--ink); font-size: .9rem; line-height: 1.5; }
+.kit-bubble::before { content: ''; position: absolute; top: -7px; left: var(--tail, 26px); width: 12px; height: 12px; background: var(--quill-wash); border-left: 1px solid var(--quill); border-top: 1px solid var(--quill); transform: rotate(45deg); }
+.kit-bubble p { margin: 0 0 6px; } .kit-bubble p:last-child { margin-bottom: 0; }
+.kit-bubble .kb-title { font-family: var(--serif); font-weight: 600; font-size: 1rem; }
+.kit-bubble .k { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
+.kit-bubble .s { font-family: var(--serif); }
+.kit-bubble .kb-tip { font-style: italic; }
+.kit-code { display: grid; gap: 6px; margin-top: 8px; }
+.kit-code-label { font-size: .85rem; font-weight: 600; }
+.kit-code-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.kit-code-input { min-height: 44px; min-width: 0; flex: 1 1 12rem; max-width: 18rem; padding: 6px 10px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; letter-spacing: .04em; }
+.kit-code-msg { font-size: .82rem; min-height: 1em; }
+.kit-code-msg.bad { color: var(--seal); } .kit-code-msg.good { color: var(--quill); }
+.kit-have { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; color: var(--quill); }
+.kit-help-btn { min-height: 40px; font-size: .88rem; }
+.kit-help-btn.open { border-color: var(--quill); color: var(--quill); }
+.kit-hints, .kit-gloss { margin: 0; padding-left: 20px; }
+.kit-hints li, .kit-gloss li { margin: 0 0 6px; } .kit-hints li:last-child, .kit-gloss li:last-child { margin-bottom: 0; }
+.kit-gloss { list-style: none; padding-left: 0; }
+.kit-gloss b { font-family: var(--serif); font-weight: 600; }
+.kit-hint-btn { display: inline-flex; align-items: center; width: auto; max-width: max-content; align-self: flex-start; margin: 4px 0 2px; min-height: 36px; padding: 2px 12px; border: 1px dashed var(--quill); border-radius: 999px; background: transparent; color: var(--quill); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.kit-hint-btn[aria-expanded="true"] { border-style: solid; background: var(--quill-wash); }
+.kit-qhint { margin: 8px 0 6px; font-size: .86rem; }
+.kit-qhint::before { left: 22px; }
 
 /* Help tips (js/tips.js): one non-modal card at the bottom, the target gets an outline. No animation. */
-.tip-box { position: fixed; left: 0; right: 0; bottom: 0; z-index: 44; display: flex; justify-content: center; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.tip-box { position: fixed; left: 0; right: 0; bottom: 0; z-index: 46; display: flex; justify-content: center; padding: 12px; padding-bottom: max(12px, env(safe-area-inset-bottom, 0px)); pointer-events: none; }
 .tip-box[hidden] { display: none; }
 .tip-card { pointer-events: auto; width: min(100%, 440px); background: var(--card); color: var(--ink); border: 1px solid var(--ink); border-radius: 14px; padding: 14px 16px; box-shadow: 0 6px 24px rgba(28,26,25,.28); }
 .tip-count { margin: 0 0 4px; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); }
 .tip-text { margin: 0 0 12px; font-size: .95rem; }
 .tip-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 .tip-off { border: 0; background: transparent; font: inherit; font-size: .85rem; color: var(--quill); text-decoration: underline; text-underline-offset: 3px; padding: 10px 2px; min-height: 44px; cursor: pointer; }
-.tip-target { outline: 3px solid var(--quill); outline-offset: 4px; border-radius: 8px; }
+.tip-target { border-radius: 8px; }
+/* Help veil: a click catcher plus a spotlight box over the target; its huge shadow dims the rest, the target stays sharp. Opacity transition only. */
+.tip-veil { position: fixed; inset: 0; z-index: 44; background: transparent; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
+.tip-spot { position: fixed; z-index: 45; pointer-events: none; border-radius: 10px; box-shadow: 0 0 0 200vmax rgba(28,26,25,.62); outline: 2px solid #fff; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s; }
+.tip-veil.on, .tip-spot.on { opacity: 1; visibility: visible; }
+@media (prefers-reduced-motion: reduce) { .tip-veil, .tip-spot { transition: none; } }
+
+/* ===== Landing identity: visual layer only. Tokens above come from landing/landing.css. No keyframe animations. ===== */
+/* Buttons: primary = black pill, secondary = thin-border pill. 44 px touch targets. */
+.btn { border-radius: 999px; min-height: 44px; padding: 10px 22px; background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.quill { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.btn.alt { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.btn.btn-sm { min-height: 44px; }
+.copy-btn, .w-opt, .qc-btn, .conn-select { min-height: 44px; }
+/* Header controls keep their compact size (the header height budget is tested); their tap area grows to 44 px with an invisible layer. */
+.pill-group button, .ghost-btn, .lvl, .plang-btn, #audioBtn, #boardBtn { position: relative; }
+.pill-group button::after, .ghost-btn::after, .lvl::after, .plang-btn::after, #audioBtn::after, #boardBtn::after { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
+.copy-btn { border-radius: 999px; padding: 4px 14px; }
+.rv-close { width: 44px; height: 44px; }
+.btn:focus-visible, .ghost-btn:focus-visible, .lvl:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Cards: flat paper, a hairline instead of shadows. */
+.page, .rv-card, .sheet.welcome { background: var(--card); border: 1px solid var(--pencil); border-radius: 14px; box-shadow: none; }
+
+/* Header logo: the landing keycap row (P L U M E, hourglass as the "&", C H R O N O). Markup in .brand-name; the old isotipo box is hidden. */
+.masthead #brandMark { display: none !important; }
+.brand-name { line-height: 0; }
+.lk-row { --s: 28px; display: flex; flex-wrap: nowrap; gap: calc(var(--s) * .12); }
+.lk-line { display: contents; }
+.lk { width: var(--s); height: var(--s); border-radius: calc(var(--s) * .16); background: linear-gradient(#E9E8E3, #D3D2CC);
+  box-shadow: 0 calc(var(--s) * .07) 0 #9E9D97; display: grid; place-items: center; font: 600 calc(var(--s) * .56)/1 var(--serif); font-style: normal; color: var(--ink); }
+.lk-amp svg { width: 62%; height: 62%; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 600px) { .lk-row { --s: 22px; display: block; } .lk-line { display: flex; gap: calc(var(--s) * .12); } .lk-line + .lk-line { margin-top: calc(var(--s) * .22); } }
+
+/* The coach row has the speech bubble and the clock only (no mascot). */
+.coach { grid-template-columns: 1fr auto; }
+.bubble::before { display: none; }
+@media (max-width: 560px) { .coach { grid-template-columns: 1fr; } }
+
+/* Exercise card: a Kindle bezel (graphite frame) around the paper screen. */
+:root { --bezel: #2B2B29; }
+.page { border: 10px solid var(--bezel); border-radius: 22px; }
+.page.critical { border-color: var(--bezel); box-shadow: inset 0 0 0 2px var(--seal); }
+@media (max-width: 600px) { .page { border-width: 7px; border-radius: 18px; } }
+
+/* Background: the ivory wood of the landing (clean texture, no objects). */
+html, body { background: #EDEAE2 url(img/madera-marfil.jpg) center / cover fixed no-repeat; }
+.masthead { background: transparent; border-bottom-color: rgba(30,30,28,.14); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+footer a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 6px; }
+.w-ui button::after { display: none; }
+.masthead .brand-tag { margin-top: 8px; }
+@media (max-width: 600px) { .masthead .brand-tag { margin-top: 0; } }
+.masthead .brand-tag { margin-top: 14px; }
+/* Soft diffuse shadow under the bezel: the card rests on the desk. */
+.page { box-shadow: 0 14px 36px -6px rgba(60,50,35,.34), 0 3px 10px rgba(60,50,35,.16); }
+.page.critical { box-shadow: inset 0 0 0 2px var(--seal), 0 14px 36px -6px rgba(60,50,35,.34), 0 3px 10px rgba(60,50,35,.16); }
+
+/* Audit: tabs and level list reach 44 px of height on the phone too. */
+.tab, .lvl-select { min-height: 44px; }
+  /* ---- Module IV · exam simulation (js/mod-sim.js) ---- */
+  .sim-block { border: 1px solid var(--pencil); border-radius: 12px; background: var(--card); padding: 16px; margin-top: 14px; max-width: 78ch; }
+  .sim-modes { display: grid; gap: 8px; }
+  .sim-mode { text-align: left; border: 1px solid var(--pencil); background: var(--paper); border-radius: 10px; padding: 10px 14px; min-height: 52px; display: flex; flex-direction: column; gap: 2px; color: var(--ink); }
+  .sim-mode span { font-size: .84rem; color: var(--ink-soft); }
+  .sim-mode[aria-checked="true"] { border-color: var(--quill); background: var(--quill-wash); box-shadow: inset 3px 0 0 var(--quill); }
+  .sim-legal { margin: 18px 0 0; font-size: .74rem; color: var(--ink-soft); max-width: 78ch; }
+  .sim-clock { font-family: var(--serif); font-size: 1.6rem; font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+  .sim-clock.hot { color: var(--seal); }
+  .sim-prompt { font-family: var(--serif); font-size: 1.08rem; line-height: 1.65; padding: 14px 16px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--paper); max-width: 78ch; }
+  .sim-prompt p { margin: 0 0 8px; } .sim-points, .sim-opts { margin: 0 0 8px; padding-left: 1.2rem; }
+  .sim-extra { color: var(--ink-soft); font-size: .95rem; } .sim-hint { font-family: var(--sans); font-size: .82rem; color: var(--quill); }
+  .sim-prev summary { cursor: pointer; font-size: .9rem; color: var(--ink-soft); min-height: 36px; }
+  .sim-text { white-space: pre-wrap; font-family: var(--serif); line-height: 1.65; padding: 12px 14px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--card); max-width: 78ch; }
+  .sim-text.model { background: var(--quill-wash); }
+  .sim-why { font-size: .92rem; } .sim-why summary { cursor: pointer; min-height: 36px; color: var(--ink-soft); } .sim-why ul { margin: 6px 0 0; padding-left: 1.1rem; display: grid; gap: 4px; }
+  .sim-notice, .sim-timeup { padding: 10px 12px; border-radius: 10px; background: var(--seal-wash); font-size: .9rem; max-width: 78ch; margin: 0; }
+  .sim-timeup { font-weight: 700; margin-bottom: 8px; }
+  .sim-rows { list-style: none; margin: 0; padding: 0; max-width: 78ch; display: grid; gap: 6px; }
+  .sim-row { display: grid; grid-template-columns: 22px auto 1fr; gap: 4px 8px; align-items: baseline; padding: 8px 10px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--card); font-size: .9rem; }
+  .sim-row.warn, .sim-row.bad { border-color: var(--seal); background: var(--seal-wash); }
+  .sim-row.info { display: block; } .sim-mark { font-weight: 700; } .sim-row.ok .sim-mark { color: var(--quill); } .sim-row.warn .sim-mark, .sim-row.bad .sim-mark { color: var(--seal); }
+  .sim-pts { list-style: none; margin: 6px 0 4px; padding: 0; display: grid; gap: 4px; } .sim-pts .ok .sim-mark { color: var(--quill); } .sim-pts .warn .sim-mark { color: var(--seal); }
+  .sim-pstat, .sim-note { font-size: .8rem; color: var(--ink-soft); }
+  .sim-self { display: grid; gap: 8px; max-width: 78ch; } .sim-self-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: .9rem; }
+  .sim-avg { font-weight: 600; margin: 0; } .sim-ai { border: 1px dashed var(--pencil); border-radius: 10px; padding: 10px 12px; max-width: 78ch; font-size: .9rem; }
+  .sim-bar .chip.on { background: var(--ink); color: var(--card); border-color: var(--ink); }
+  .sim-ai-row { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; } .sim-ai-consent { display: flex; gap: 8px; align-items: flex-start; margin-top: 8px; font-size: .85rem; color: var(--ink-soft); } .sim-ai-consent input { margin-top: 3px; min-width: 20px; min-height: 20px; }
+  .sim-ai-err { color: var(--seal); margin: 8px 0 0; font-size: .9rem; } .sim-ai-res { margin-top: 12px; } .sim-ai-overall { font-size: 1.05rem; margin: 8px 0; }
+  .sim-ai-scores { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; } .sim-ai-scores li { display: flex; justify-content: space-between; gap: 12px; border: 1px solid var(--pencil); border-radius: 8px; padding: 6px 10px; background: var(--card); font-size: .9rem; }
+  .sim-ai-h { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--ink-soft); margin: 12px 0 4px; } .sim-ai-list { margin: 0; padding-left: 1.1rem; font-size: .92rem; } .sim-ai-list q { font-family: var(--serif); color: var(--quill); }
+
+
+/* ===== Writing mode (touch keyboard open, v=20261218d): prompt pinned on top, the field takes the rest of the visible height
+   (100dvh follows the keyboard: viewport has interactive-widget=resizes-content), one slim bar of round buttons at the bottom.
+   Only Sprint (#mod1.kb) and Written Expression (#mod2.kb); .kb is set on focus on touch/narrow screens. No motion. */
+#mod1.kb > div:first-child, #mod1.kb .intro, #mod1.kb .coach, #mod1.kb .timebar, #mod1.kb .source, #mod1.kb #srcTitle, #mod1.kb [data-keyrow], #mod1.kb .accents, #mod1.kb .stats, #mod1.kb .chips,
+#mod2.kb > .eyebrow, #mod2.kb > h1, #mod2.kb .intro, #mod2.kb [data-keyrow], #mod2.kb .accents { display: none; }
+#mod1.kb .field, #mod2.kb #m2editor, #mod2.kb #m2notes { scroll-margin-top: 76px; }
+#mod1.kb .field { height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 120px; margin-top: 8px; }
+#mod2.kb #m2editor { height: calc(100vh - 230px); height: calc(100dvh - 230px); min-height: 120px; }
+#mod2.kb #m2notes { height: calc(100vh - 240px); height: calc(100dvh - 240px); min-height: 100px; }
+#mod1.kb .actions, #mod2.kb .actions { position: sticky; bottom: 0; z-index: 6; margin: 6px -18px 0; padding: 6px 18px calc(6px + env(safe-area-inset-bottom, 0px)); background: var(--card); border-top: 1px solid var(--pencil); justify-content: flex-end; flex-wrap: nowrap; gap: 10px; }
+#mod1.kb #startBtn, #mod1.kb #nextBtn { display: none; }
+#mod1.kb .actions .btn, #mod2.kb .actions .btn { width: 44px; min-width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; font-size: 0; display: inline-flex; align-items: center; justify-content: center; }
+#mod1.kb .actions .btn[hidden], #mod2.kb .actions .btn[hidden] { display: none; }
+#mod1.kb .actions .btn::before, #mod2.kb .actions .btn::before { font-size: 1.25rem; line-height: 1; }
+#mod1.kb #restartBtn::before, #mod2.kb #m2restartBtn::before { content: "\21BA"; }
+#mod1.kb #finishBtn::before, #mod2.kb #m2finishBtn::before { content: "\2713"; }
+#mod2.kb #m2skipBtn::before { content: "\00BB"; }
+#mod2.kb .stickybar .bubble { display: none; }
+#mod2.kb #m2editor, #mod2.kb #m2notes { scroll-margin-top: 132px; }
+
+/* ---- My progress (js/progress.js): no animation ---- */
+.prog-goal { margin: 0; font-weight: 600; }
+.prog-goal.done { color: var(--ink); }
+.prog-bars { display: flex; align-items: flex-end; gap: 4px; height: 72px; margin-top: 6px; }
+.prog-bar { flex: 1; background: var(--pencil); border-radius: 3px; }
+.prog-bar.on { background: #3B4A63; }
+.prog-note, .prog-empty { font-size: .85rem; margin: 12px 0 8px; opacity: .85; }
+#progBtn, #progReset { min-height: 44px; }

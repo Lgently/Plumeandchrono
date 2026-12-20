@@ -18,6 +18,7 @@ const server = http.createServer((req, res) => {
   const b = await chromium.launch();
   const open = async (w = 1024, seed = {}, opt = {}) => {
     const ctx = await b.newContext(Object.assign({ viewport: { width: w, height: 800 }, hasTouch: w < 900, isMobile: w < 600 }, opt));
+    seed = Object.assign({ pc_tips_off: 'true' }, seed);   // the help veil is modal: keep it out of the welcome-card tests
     await ctx.addInitScript((seed) => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); for (const k in seed) localStorage.setItem(k, seed[k]); } }, seed);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(350); p.early = await p.evaluate(() => !document.getElementById('welcomeSheet').hidden);
@@ -123,6 +124,33 @@ const server = http.createServer((req, res) => {
     ok(`${w} px ui-${ui}: no page errors`, p.errs.length === 0, JSON.stringify(p.errs));
     await p.ctx.close();
   }
+  // ---------- waitlist redirect: /?from=training-kit | exam-prep ----------
+  const fromVisit = async (q, seed, lg) => {
+    const ctx = await b.newContext({ viewport: { width: 1024, height: 800 }, locale: lg || 'en-US' });
+    await ctx.addInitScript((seed) => { if (!sessionStorage.getItem('s')) { sessionStorage.setItem('s', '1'); for (const k in seed) localStorage.setItem(k, seed[k]); } }, seed || {});
+    const pg = await ctx.newPage(); pg.errs = []; pg.on('pageerror', e => pg.errs.push(e.message));
+    await pg.goto(url + q); await pg.waitForTimeout(3200); pg.ctx = ctx; return pg;
+  };
+  p = await fromVisit('?from=training-kit', { pc_onboarding_done: '1', pc_onboarding_at: String(Date.now()) });
+  s = await text(p);
+  ok('from=training-kit: card opens even if closed before', await shown(p));
+  ok('from=training-kit: thank-you block with the product name', /Thank you, you are on the list!/.test(s) && /when Plume Training Kit is ready/.test(s) && /free practice/.test(s), s.replace(/\s+/g, ' ').slice(0, 300));
+  ok('from=training-kit: parameter removed from the address bar', await p.evaluate(() => location.search === ''));
+  ok('from=training-kit: no page errors', p.errs.length === 0, JSON.stringify(p.errs));
+  await p.click('#wStart'); await p.reload(); await p.waitForTimeout(3200);
+  ok('reload after closing: no card, no thank-you', !(await shown(p)));
+  await p.ctx.close();
+  p = await fromVisit('?from=exam-prep');
+  ok('from=exam-prep: names Plume Exam Prep', /when Plume Exam Prep is ready/.test(await text(p)));
+  await p.ctx.close();
+  p = await fromVisit('?from=exam-prep', { pc_lang: JSON.stringify('fr') });
+  s = await text(p);
+  ok('from=exam-prep in French: texts in French', /Merci, vous êtes sur la liste/.test(s) && /Plume Exam Prep sera prêt/.test(s), s.replace(/\s+/g, ' ').slice(0, 200));
+  await p.ctx.close();
+  p = await fromVisit('?from=es_cualquiera', { pc_onboarding_done: '1', pc_onboarding_at: String(Date.now()) });
+  ok('unknown from value: no card, no thank-you, parameter removed', !(await shown(p)) && await p.evaluate(() => location.search === ''));
+  await p.ctx.close();
+
   await b.close(); server.close();
   console.log('DONE');
 })();

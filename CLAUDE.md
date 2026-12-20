@@ -5,7 +5,7 @@ App web de calentamiento diario para exámenes de francés en computadora (estil
 ## Stack y reglas
 
 - **Sin build.** HTML, CSS y JavaScript puro. Tailwind se carga por CDN. No agregues npm, bundlers ni compiladores.
-- Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica en `js/` (16 archivos, uno por responsabilidad; `js/boot.js` va último), además de `index.html` y `style.css`. La tabla de qué hay en cada archivo está en `CONTAINMENT.md`.
+- Orden de carga fijo: `exercises.js` (datos), `audio.js` (sonido) y la lógica en `js/` (17 archivos, uno por responsabilidad; `js/boot.js` va último), además de `index.html` y `style.css`. La tabla de qué hay en cada archivo está en `CONTAINMENT.md`.
 - Cada nombre de primer nivel de `js/` se declara en un solo archivo (comparten ámbito global). Lo nuevo va en un archivo propio de `js/`, cargado antes de `js/boot.js`.
 - Sin frameworks. Usa la API del DOM y Web Audio API tal como están.
 - Cada módulo sigue el contrato `Modules[n] = { mount(), unmount(), onLang() }`. No lee ni escribe el estado de otro módulo.

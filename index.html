@@ -54,7 +54,7 @@
       <div class="flex items-center gap-3">
         <div id="brandMark" class="brand-mark" style="width:44px;height:44px;"><svg class="pc-mark" width="100%" height="100%" role="img" aria-label="Plume &amp; Chrono"><use href="#pcMark"/></svg></div>
         <div>
-          <div class="brand-name">Plume <em>&amp;</em> Chrono</div>
+          <div class="brand-name"><span class="sr-only">Plume &amp; Chrono</span><span class="lk-row" aria-hidden="true"><span class="lk-line"><i class="lk">P</i><i class="lk">L</i><i class="lk">U</i><i class="lk">M</i><i class="lk">E</i><i class="lk lk-amp"><svg viewBox="0 0 24 24"><path d="M6 3.5h12M6 20.5h12M8 3.5c0 5 4 6 4 8.5s-4 3.5-4 8.5M16 3.5c0 5-4 6-4 8.5s4 3.5 4 8.5"/></svg></i></span><span class="lk-line"><i class="lk">C</i><i class="lk">H</i><i class="lk">R</i><i class="lk">O</i><i class="lk">N</i><i class="lk">O</i></span></span></div>
           <div class="brand-tag" data-i18n="tagline">Write with rhythm. Improvise with ease.</div>
         </div>
       </div>
@@ -74,6 +74,7 @@
       <button type="button" class="tab" role="tab" id="tab1" aria-selected="true" data-mod="1"><span class="num">I</span><span class="lbl-long" data-i18n="tab1">Typing Sprint</span><span class="lbl-short" data-i18n="tab1s">Sprint</span></button>
       <button type="button" class="tab" role="tab" id="tab2" aria-selected="false" data-mod="2"><span class="num">II</span><span class="lbl-long" data-i18n="tab2">Written Expression</span><span class="lbl-short" data-i18n="tab2s">Writing</span></button>
       <button type="button" class="tab" role="tab" id="tab3" aria-selected="false" data-mod="3"><span class="num">III</span><span class="lbl-long" data-i18n="tab3">Speed Reading</span><span class="lbl-short" data-i18n="tab3s">Reading</span></button>
+      <button type="button" class="tab" role="tab" id="tab4" aria-selected="false" data-mod="4" hidden><span class="num">IV</span><span class="lbl-long" data-i18n="tab4">Exam Simulation</span><span class="lbl-short" data-i18n="tab4s">Exam</span></button>
     </nav>
     <div class="levelbar" id="levelBar" role="group" aria-labelledby="lvlLabel">
       <!-- Practice language (what you practise: FR · EN · ES): round buttons before the level selector. Not the interface language (EN | ES, top right). -->
@@ -108,9 +109,8 @@
     </div>
     <p class="work intro" data-i18n="m1intro">Copy the French text exactly.</p>
 
-    <!-- Coach: reactive mime + bubble + clock (the header mime stays calm) -->
+    <!-- Coach: bubble + clock -->
     <div class="coach">
-      <div id="mimeCoach" style="width:68px;height:68px;" aria-hidden="true"></div>
       <div class="bubble" id="bubble" aria-live="polite">…</div>
       <div class="clock-wrap">
         <div class="clock-label" data-i18n="time">Time</div>
@@ -143,7 +143,7 @@
     <label for="field" class="sr-only" data-i18n="fieldLabel">Your copy</label>
     <textarea id="field" class="field mt-3" lang="fr" data-plang rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text" writingsuggestions="false" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" placeholder="Tap here and type…"></textarea>
 
-    <div class="flex flex-wrap gap-2 mt-3">
+    <div class="flex flex-wrap gap-2 mt-3 actions">
       <button type="button" class="btn quill" id="startBtn" data-i18n="start">Start</button>
       <button type="button" class="btn quill" id="finishBtn" data-i18n="finishRun" hidden>Finish</button>
       <button type="button" class="btn alt" id="restartBtn" data-i18n="restart">Restart</button>
@@ -169,6 +169,7 @@
   <!-- ============ MODULES 2 & 3 (built by their own scripts) ============ -->
   <section id="mod2" class="page" hidden style="padding: 18px;"></section>
   <section id="mod3" class="page" hidden style="padding: 18px;"></section>
+  <section id="mod4" class="page" hidden style="padding: 18px;"></section>
   <div id="resultsView" hidden></div>
 </main>
 
@@ -186,9 +187,22 @@
       <div class="fb-actions"><a class="btn alt fb-open" id="fbLink" data-fb="footer" href="https://tally.so/r/jePzJa" target="_blank" rel="noopener" data-i18n="fbOpen">Give my feedback</a></div>
       <p class="fb-meta" data-i18n="fbNote">Opens a short form in a new tab. Email is optional.</p>
     </section>
-    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="tipsBtn" aria-label="Show the help tips again"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="tipsBtn">Tips</span></button></p>
+    <p class="legal-links"><a href="privacy.html" data-i18n="privacyLink">Privacy</a><span aria-hidden="true"> · </span><a href="terms.html" data-i18n="termsLink">Terms</a><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="guideBtn" aria-label="Open the welcome guide"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="wGuide">Guide</span></button><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="tipsBtn" aria-label="Show the help tips again"><span class="guide-q" aria-hidden="true">?</span><span data-i18n="tipsBtn">Tips</span></button><span aria-hidden="true"> · </span><button type="button" class="guide-link" id="progBtn" aria-label="Open my progress"><span class="guide-q" aria-hidden="true">&#9776;</span><span data-i18n="progBtn">My progress</span></button></p>
   </div>
 </footer>
+
+<!-- ============ MY PROGRESS (js/progress.js; local history only) ============ -->
+<div class="scrim" id="progSheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="progTitle">
+    <div class="flex items-start justify-between gap-3">
+      <div><div class="eyebrow" data-i18n="progEyebrow">On this device</div><h2 class="h-serif" id="progTitle" data-i18n="progBtn" style="font-size:1.35rem;margin:2px 0 0">My progress</h2></div>
+      <button type="button" class="copy-btn" id="progClose" style="min-height:44px" data-i18n="close">Close</button>
+    </div>
+    <div id="progBody" class="mt-3"></div>
+    <p class="prog-note" data-i18n="progNote">Saved only on this device. Clearing the browser data erases it.</p>
+    <button type="button" class="copy-btn" id="progReset" style="min-height:44px">Erase my progress</button>
+  </div>
+</div>
 
 <!-- ============ LEADERBOARD SHEET ============ -->
 <div class="scrim" id="boardSheet" hidden>
@@ -215,13 +229,14 @@
 <!-- Load order matters: data first, then audio, then the app (all relative paths, no build step). -->
 <script src="exercises.js?v=20261220a"></script>
 <script src="audio.js?v=20261220a"></script>
+<script src="kit-data.js?v=20261220a"></script>
 <!-- App logic split by module (js/, load order matters: see CONTAINMENT.md). -->
 <script src="js/core.js?v=20261220a"></script>
 <script src="js/i18n.js?v=20261220a"></script>
 <script src="js/practice.js?v=20261220a"></script>
-<script src="js/characters.js?v=20261220a"></script>
 <script src="js/shell.js?v=20261220a"></script>
 <script src="js/config.js?v=20261220a"></script>
+<script src="js/kit.js?v=20261220a"></script>
 <script src="js/ranking.js?v=20261220a"></script>
 <script src="js/review.js?v=20261220a"></script>
 <script src="js/results.js?v=20261220a"></script>
@@ -229,9 +244,13 @@
 <script src="js/mod-sprint.js?v=20261220a"></script>
 <script src="js/mod-writing.js?v=20261220a"></script>
 <script src="js/mod-reading.js?v=20261220a"></script>
+<script src="js/sim-data.js?v=20261220a"></script>
+<script src="js/sim-ai.js?v=20261220a"></script>
+<script src="js/mod-sim.js?v=20261220a"></script>
 <script src="js/feedback.js?v=20261220a"></script>
 <script src="js/welcome.js?v=20261220a"></script>
 <script src="js/tips.js?v=20261220a"></script>
+<script src="js/progress.js?v=20261220a"></script>
 <script src="js/boot.js?v=20261220a"></script>
 <!-- ============ VISIT STATISTICS (Cloudflare Web Analytics) ============ -->
 <!-- Anonymous counts only: no cookies, no localStorage, no consent banner needed (see privacy.html, "Visit statistics"). Dashboard: Cloudflare > Analytics & Logs > Web Analytics. -->

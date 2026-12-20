@@ -10,7 +10,7 @@ const serve = require('./serve');
   const srv = await serve(dir), b = await chromium.launch();
   const open = async (seed = {}) => {
     const ctx = await b.newContext({ viewport: { width: 1024, height: 900 } });
-    await ctx.addInitScript((s) => { localStorage.setItem('pc_onboarding_done', '1'); if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, seed);
+    await ctx.addInitScript((s) => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); if (!sessionStorage.getItem('f')) { sessionStorage.setItem('f', '1'); for (const k in s) localStorage.setItem(k, s[k]); } }, seed);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(srv.url); await p.waitForTimeout(300); p.ctx = ctx; return p;
   };

@@ -43,7 +43,7 @@ const leaks = (ui) => {
   const br = await chromium.launch();
   const open = async (ui, pl, w = 1024) => {
     const ctx = await br.newContext({ viewport: { width: w, height: 1000 } });
-    await ctx.addInitScript(([ui, pl]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_reading', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
+    await ctx.addInitScript(([ui, pl]) => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); localStorage.setItem('pc_reading', '1'); localStorage.setItem('pc_lang', JSON.stringify(ui)); localStorage.setItem('pc_plang', JSON.stringify(pl)); sessionStorage.setItem('seeded', '1'); } }, [ui, pl]);
     const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message));
     await p.goto(url); await p.waitForTimeout(300); p.ctx = ctx; return p;
   };
@@ -142,7 +142,7 @@ const leaks = (ui) => {
     await p.ctx.close();
   }
   // ---------- header height with three interface buttons ----------
-  for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 135], [412, 135], [601, 163], [800, 163], [1280, 165]]) {
+  for (const ui of ['en', 'es', 'fr']) for (const [w, h] of [[360, 158], [412, 158], [601, 173], [800, 173], [1280, 175]]) {
     const p = await open(ui, 'en', w);
     const r = await p.evaluate(() => ({ h: Math.round(document.querySelector('.masthead').getBoundingClientRect().height), sw: document.documentElement.scrollWidth }));
     ok(`header ${w} px ui-${ui} = ${h} px, no side scroll`, r.h === h && r.sw <= w, JSON.stringify(r));
