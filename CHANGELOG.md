@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261220a · 2026-12-20 · Aviso de independencia con CELPIP e IELTS (sin publicar)
+- Seba 2026-12-20: el aviso del pie (`legal`) ahora dice que Plume & Chrono no está afiliada ni avalada por CELPIP, IELTS ni otra entidad examinadora, y que las consignas siguen solo un formato similar. Se mantiene lo de CCIP, France Éducation international e IRCC y los puntajes orientativos. EN, ES y FR.
+- Archivos: `js/i18n.js`, `index.html` (versión `20261220a`), `CHANGELOG.md`. Landing y /kits/ no se tocan.
+
 ## 20261215a · 2026-12-15 · Sin «Todos», nivel A1 por defecto y globos de ayuda (sin publicar)
 - Seba 2026-12-15: se quita la opción «Todos» del selector de nivel (barra, lista del celular y tarjeta de bienvenida). Nivel por defecto A1; un `pc_level` = «all» guardado por versiones anteriores pasa a A1. El selector de situaciones del kit no se toca.
 - Globos de ayuda (`js/tips.js`, nuevo): 4 consejos en la primera visita, uno por uno, después de cerrar la tarjeta de bienvenida; botón «Siguiente», «No volver a mostrar» (`pc_tips_off`) y botón «?» en el pie para verlos otra vez (`pc_tips_seen`). Tarjeta no modal con `role="dialog"`, foco en «Siguiente», Escape cierra, sin animaciones (respeta reduced-motion), sin avisos de compra. Textos en EN, ES y FR.
