@@ -17,6 +17,15 @@ const Sim = {
   words(s) { return (String(s || '').match(/\S+/g) || []).length; },
   /* Short fingerprint of a text (FNV-1a, 32 bit): lets the saved AI result be reused only for the same text. */
   fp(s) { let h = 2166136261; const x = String(s || ''); for (let i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36) + ':' + x.length; },
+  /* Suggested time split [plan, write, check] in minutes (guide S7). Only a guide: the official limit stays one clock per task.
+     Without a table row: 15% / 65% / 20% of the task minutes (check = the rest). */
+  split(it) {
+    const T = { 'celpip1': [4, 18, 5], 'celpip2': [4, 17, 5], 'ielts1': [4, 13, 3], 'ielts2': [5, 28, 7] };
+    const r = T[String(it.exam) + String(it.task)]; if (r && r[0] + r[1] + r[2] === it.minutes) return r;
+    const a = Math.max(1, Math.round(it.minutes * 0.15)), b = Math.round(it.minutes * 0.65); return [a, b, Math.max(1, it.minutes - a - b)];
+  },
+  /* Which part (0 plan, 1 write, 2 check) the elapsed seconds fall in. */
+  phase(sp, elapsed) { return elapsed < sp[0] * 60 ? 0 : elapsed < (sp[0] + sp[1]) * 60 ? 1 : 2; },
   /* Inside the official word range (or past the minimum when there is no maximum)? */
   inRange(n, lo, hi) { return n >= lo && (!hi || n <= hi); },
   /* Form check of one text. Never a score: each row is ok / warn / bad plus a message key. */
@@ -143,7 +152,8 @@ Modules[4] = (function Simulation() {
       <div class="stickybar sim-bar"><div class="flex items-center justify-between gap-3 flex-wrap">
         <div><span class="chip on">${esc(tag)}</span> <span class="chip">${esc(t('simK' + it.kind))}</span> <span class="chip">${esc(t('simTarget')(it.minWords, it.maxWords))}</span></div>
         <div class="flex items-center gap-3"><span class="chip" id="simWc">${esc(t('simWords'))}: <b>0</b></span>
-          ${free ? '' : `<span class="sim-clock" id="simClock" aria-live="off">${fmtClock(run.left)}</span>`}</div></div></div>
+          ${free ? '' : `<span class="sim-clock" id="simClock" aria-live="off">${fmtClock(run.left)}</span>`}</div></div>
+        ${free ? '' : `<p class="sim-split" id="simSplit">${esc(t('simSplit')(...Sim.split(it)))} <b id="simNow"></b></p>`}</div>
       <div class="sim-prompt work mt-4" lang="en">
         <p>${esc(it.situation)}</p><p><b>${esc(it.task_line)}</b></p>${opts}${pts}
         <p class="sim-extra">${esc(it.wordsLine)}${it.extraLine ? ' ' + esc(it.extraLine) : ''}</p>
@@ -179,9 +189,17 @@ Modules[4] = (function Simulation() {
       if (!run || run.done) return;
       run.left = Math.max(0, run.item.minutes * 60 - (Date.now() - run.startedAt) / 1000);
       const c = $('simClock'); if (c) { c.textContent = fmtClock(run.left); c.classList.toggle('hot', run.left <= 60); }
+      paintNow();
       if (run.left <= 0) finish(true);
     }, 250);
     const c = $('simClock'); if (c) c.textContent = fmtClock(run.left);
+    paintNow();
+  }
+  /* "Now: Plan / Write / Check": guide only, written from the existing tick; it is touched only when the part changes. */
+  function paintNow() {
+    const n = $('simNow'); if (!n || !run || !run.startedAt) return;
+    const ph = Sim.phase(Sim.split(run.item), (Date.now() - run.startedAt) / 1000);
+    if (n.dataset.ph !== String(ph)) { n.dataset.ph = String(ph); n.textContent = t(['simNowPlan', 'simNowWrite', 'simNowCheck'][ph]); }
   }
 
   /* ---------- result ---------- */

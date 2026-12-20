@@ -46,6 +46,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   await p.click('#simStartBtn'); await p.waitForTimeout(200);
   ok('full run opens task 1 of 2 (email, 27:00), field locked until Start', await p.evaluate(() => document.getElementById('simClock').textContent === '27:00' && document.getElementById('simField').disabled && /1/.test(document.querySelector('.sim-bar .chip').textContent)));
   await p.click('#simGo'); await p.waitForTimeout(1300);
+  ok('time split guide: 4/18/5 line and Now label (task 1)', await p.evaluate(() => /Plan 4 · Write 18 · Check 5/.test(document.getElementById('simSplit').textContent) && /Now: Plan/.test(document.getElementById('simNow').textContent)));
   ok('clock runs after Start', await p.evaluate(() => document.getElementById('simClock').textContent !== '27:00' && !document.getElementById('simField').disabled));
   const paste = await p.evaluate(() => { const f = document.getElementById('simField'); const e = new Event('paste', { cancelable: true, bubbles: true }); f.dispatchEvent(e); return e.defaultPrevented; });
   ok('paste is blocked', paste);
