@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261220b · 2026-12-20 · Simulacro: reparto de tiempo sugerido
+- Seba 2026-12-20 («solo guía»): bajo el reloj del simulacro, una línea con el reparto sugerido (CELPIP T1 4/18/5, T2 4/17/5; IELTS T1 4/13/3, T2 5/28/7; otro: 15% / 65% / 20%) y una etiqueta «Ahora: Planificar / Escribir / Revisar» que cambia dentro del tick existente (sin relojes, eventos, sonido ni animación nuevos). No bloquea el cuadro de texto; el límite oficial sigue siendo un solo reloj. Sin línea en modo Libre.
+- Textos nuevos en EN, ES y FR. Archivos: `js/mod-sim.js`, `js/i18n.js`, `style.css`, `index.html` (versión `20261220b`), `tests/sim_test.js`, `CHANGELOG.md`.
+
 ## 20261220a · 2026-12-20 · Aviso de independencia con CELPIP e IELTS
 - Seba 2026-12-20: el aviso del pie (`legal`) ahora dice que Plume & Chrono no está afiliada ni avalada por CELPIP, IELTS ni otra entidad examinadora, y que las consignas siguen solo un formato similar. Se mantiene lo de CCIP, France Éducation international e IRCC y los puntajes orientativos. EN, ES y FR.
 - Archivos: `js/i18n.js`, `index.html` (versión `20261220a`), `CHANGELOG.md`. Landing y /kits/ no se tocan.
