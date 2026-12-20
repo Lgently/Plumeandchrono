@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261220a · 2026-12-20 · Aviso de independencia con CELPIP e IELTS
+- Seba 2026-12-20: el aviso del pie (`legal`) ahora dice que Plume & Chrono no está afiliada ni avalada por CELPIP, IELTS ni otra entidad examinadora, y que las consignas siguen solo un formato similar. Se mantiene lo de CCIP, France Éducation international e IRCC y los puntajes orientativos. EN, ES y FR.
+- Archivos: `js/i18n.js`, `index.html` (versión `20261220a`), `CHANGELOG.md`. Landing y /kits/ no se tocan.
+
 ## 20261219b · 2026-12-19 · Mi progreso: historial local, racha y últimos 14 días
 - Seba 2026-12-19 aprobó la mejora 1 del análisis de CLB Compass. Cada Sprint y cada Expresión escrita terminados dejan una línea (fecha local y números, sin textos) en `pc_hist` (máx. 400). Botón «Mi progreso» en el pie: racha de días, días de esta semana, prácticas, palabras escritas, mejor puntaje de tipeo y barras de 14 días. «Borrar mi progreso» con doble toque. Solo en este dispositivo; sin servidor, sin animación, sin avisos de compra.
 - Textos nuevos en EN, ES y FR. Archivos: `js/progress.js` (nuevo, antes de `js/boot.js`), `js/results.js` (una línea), `js/boot.js` (`onLang`), `js/i18n.js`, `index.html` (botón, hoja y versión `20261219b`), `style.css`, `CONTAINMENT.md`, `tests/progress_test.js` (nueva, en `run_all.js`).
