@@ -120,7 +120,7 @@ window.PC_KIT = {
       "es": "Di qué te gusta del trabajo y despídete.",
       "en": "Say what you like about the job and say goodbye.",
       "fr": "Dites ce que vous aimez au travail et prenez congé.",
-      "ex": "I like my team because everyone is helpful. See you!"
+      "ex": "I like my team because everyone is helpful. Thank you, and have a good day!"
      }
     ],
     "glossary": [
@@ -1356,7 +1356,7 @@ window.PC_KIT = {
       "es": "Expresa tu opinión sobre cocinar en casa al comienzo.",
       "en": "State your opinion about cooking at home at the start.",
       "fr": "Donnez votre avis sur le fait de cuisiner à la maison.",
-      "ex": "I think cooking at home is very important for health and budget."
+      "ex": "I think cooking at home is very important for your health and your budget."
      },
      {
       "es": "Explica el motivo y da un ejemplo sencillo.",
@@ -1842,7 +1842,7 @@ window.PC_KIT = {
       "es": "Añade dos razones sencillas y un ejemplo de tu vida.",
       "en": "Add two simple reasons and one example from your life.",
       "fr": "Ajoutez deux raisons simples et un exemple de votre vie.",
-      "ex": "It helps energy and mood. For example, I walk for twenty minutes after work."
+      "ex": "It is good for your energy and mood. For example, I walk for twenty minutes after work."
      },
      {
       "es": "Cierra con una oración breve que apoye tu idea.",
@@ -2606,9 +2606,9 @@ window.PC_KIT = {
       "fr": "Cherchez le montant dans la troisième phrase sur le premier appartement."
      },
      {
-      "es": "Lee la séptima oración después de Please confirm.",
-      "en": "Read the seventh sentence after Please confirm.",
-      "fr": "Lisez la septième phrase après Please confirm."
+      "es": "Busca la oración que empieza con Please confirm.",
+      "en": "Find the sentence that starts with Please confirm.",
+      "fr": "Cherchez la phrase qui commence par Please confirm."
      }
     ]
    },

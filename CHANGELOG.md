@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261221b · 2026-12-21 · Kit: ajustes de pistas de la auditoría semanal
+- Seba 2026-12-21: ejemplos más naturales en las pistas de en_a2_19 y en_a2_09, tono semiformal en en_a1_03 (cierre sin «See you!») y pista 3 de en_rd_a2_16 sin ordinal («Busca la oración que empieza con Please confirm»). Solo se ve con el kit activado.
+- Archivos: `kit-data.js` (regenerado con `tools/build_kit_data.js`), `index.html` (versión `20261221b`), `CHANGELOG.md`.
+
 ## Sin versión de la app · 2026-12-14 · Catálogo de kits y kit impreso (PDF)
 - Catálogo (`landing/kits/`): Plume Exam Prep pasa a gris pizarra `#5B6573` (Training Kit sigue en azul tinta `#3B4A63`); los dos cuadernillos tienen el mismo tamaño; «Coming soon» es más chico y va debajo de la etiqueta del nombre, a la derecha. Archivos: `landing/kits/kits.css`, `landing/kits/index.html`.
 - Kit impreso (`kits-print/`, nuevo): tapa del Training Kit y del Exam Prep, página modelo de Writing con palabras clave traducidas, y `kit-print.css` reutilizable (Letter, márgenes 0,75 in). La tapa no lleva logo. Fuentes Lora e Inter incluidas en `kits-print/fonts/`.
