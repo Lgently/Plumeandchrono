@@ -118,7 +118,7 @@ function apply(l){
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});
 }
 apply(pick());
-[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');apply(l);try{localStorage.setItem('pc_lang',JSON.stringify(l))}catch(e){}})});
+[].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');try{localStorage.setItem('pc_lang',JSON.stringify(l))}catch(e){}if(d.classList.contains('seq')){location.reload();return}apply(l);})});
 
 var go=document.getElementById('go');
 go.addEventListener('click',function(e){
@@ -128,16 +128,34 @@ go.addEventListener('click',function(e){
 });
 if(reduce)return;
 d.classList.add('seq');
-var pain=document.querySelector('.pain'),h1=document.getElementById('hook'),desc=document.querySelector('.desc'),stage=document.querySelector('.stage'),cta=document.querySelector('.cta'),kits=document.querySelector('.kits');
-function on(el){el.classList.add('in')}
-setTimeout(function(){on(pain)},300);
-setTimeout(function(){pain.classList.remove('in');
-  /* la bienvenida nace centrada en la hoja: se desplaza lo que falta para el centro, sin transicion */
+var pain=document.querySelector(".pain"),p1=document.querySelector(".pain-1"),p2=document.querySelector(".pain-2"),h1=document.getElementById("hook"),desc=document.querySelector(".desc"),stage=document.querySelector(".stage"),cta=document.querySelector(".cta"),kits=document.querySelector(".kits");
+function on(el){el.classList.add("in")}
+/* Maquina de escribir: el texto completo queda para lectores de pantalla (.sr-only); las letras visibles van en spans aria-hidden */
+function prep(el){
+  var full=el.textContent,chars=[],sr=document.createElement("span");sr.className="sr-only";sr.textContent=full;
+  (function walk(n){[].slice.call(n.childNodes).forEach(function(k){
+    if(k.nodeType===3){var f=document.createDocumentFragment();k.nodeValue.split(/(\s+)/).forEach(function(tok){
+      if(!tok)return;if(/^\s+$/.test(tok)){f.appendChild(document.createTextNode(" "));return}
+      var w=document.createElement("span");w.className="w";w.setAttribute("aria-hidden","true");
+      tok.split("").forEach(function(ch){var s=document.createElement("span");s.className="c";s.textContent=ch;w.appendChild(s);chars.push(s)});f.appendChild(w)});
+      k.parentNode.replaceChild(f,k)}
+    else if(k.nodeType===1)walk(k)})})(el);
+  el.insertBefore(sr,el.firstChild);return chars;
+}
+function type(chars,ms,done){var i=0;(function next(){if(i<chars.length){chars[i++].classList.add("on");setTimeout(next,ms)}else if(done)done()})()}
+var c1=prep(p1),ch=prep(h1);
+/* El dolor hace lo mismo que la bienvenida: la primera frase nace centrada, sube a su lugar y entonces aparece la segunda */
+var dp=Math.round((p2.offsetHeight+14)/2);
+p1.style.transition="none";p1.style.transform="translateY("+dp+"px)";void p1.offsetWidth;p1.style.transition="";
+setTimeout(function(){on(pain);type(c1,38,function(){setTimeout(step2,500)})},300);
+function step2(){p1.style.transform="translateY(0)";on(p2);setTimeout(step3,4200)}
+function step3(){pain.classList.remove("in");setTimeout(step4,700)}
+function step4(){
   var dy=Math.max(0,(stage.offsetHeight-h1.offsetHeight)/2);
-  h1.style.transition='none';h1.style.transform='translateY('+dy+'px)';void h1.offsetWidth;h1.style.transition='';
-  on(h1);},4200);
-setTimeout(function(){h1.style.transform='translateY(0)';on(desc)},6300);
-setTimeout(function(){on(cta);on(kits)},8000);
+  h1.style.transition="none";h1.style.transform="translateY("+dy+"px)";void h1.offsetWidth;h1.style.transition="";
+  on(h1);type(ch,45,function(){setTimeout(step5,500)});
+}
+function step5(){h1.style.transform="translateY(0)";on(desc);setTimeout(function(){on(cta);on(kits)},1700)}
 })();
 </script>
 </body>

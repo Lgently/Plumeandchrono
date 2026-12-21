@@ -61,8 +61,10 @@ a{color:inherit}
 .foot a{display:inline-block;padding:4px 2px}
 
 /* Secuencia: solo con JS y movimiento permitido. La hoja reserva el espacio, sin saltos de layout. */
-.seq .pain{position:absolute;inset:0;display:grid;place-items:center;align-content:center;opacity:0;transition:opacity .6s ease}
+.seq .pain{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s ease}
 .seq .pain.in{opacity:1}
+.seq .pain-1{transition:transform .8s ease}
+.seq .pain-2{opacity:0;transition:opacity .7s ease}.seq .pain-2.in{opacity:1}
 .seq .welcome h1{opacity:0;transition:opacity .6s ease,transform .8s ease}
 .seq .welcome h1.in{opacity:1}
 .seq .desc{opacity:0;transition:opacity .7s ease}.seq .desc.in{opacity:1}
@@ -73,3 +75,9 @@ a{color:inherit}
 @media(max-width:480px){.kits{flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:8px 16px;text-align:center}.kits small{flex-basis:100%;border:0;padding:0}}
 @media(max-width:600px){.sheet{padding:14px 14px 32px;border-radius:22px}.screen{padding:26px 18px}.led{bottom:13px}.desc{font-size:1rem}.lang{top:8px;right:8px}.page{padding-top:50px}.stage{min-height:17rem}}
 @media (prefers-reduced-motion: reduce){.wood,.page,.lang{transition:none}}
+
+/* Efecto maquina de escribir: cada letra es un span que se enciende de a una (JS + transicion) */
+.w{display:inline-block;white-space:nowrap}
+.c{opacity:0;transition:opacity .12s linear}
+.c.on{opacity:1}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
