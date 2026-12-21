@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/results.js · 9 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/results.js · 9 de 17 en el orden de carga de index.html.
    Ventana de resultados compartida (Results): cada modo solo le pasa un payload.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -11,6 +11,7 @@ const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
     setBusy(false);
+    safe(() => Progress.record(n, payload));   // local history (js/progress.js); never blocks the results
     Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
@@ -33,8 +34,7 @@ const Results = {
   body(n, p) {
     if (n === 1) {
       const w = Math.round(p.wpm), a = Math.round(p.acc), s = Math.round(p.score), prog = p.total ? Math.round((Math.min(p.reached != null ? p.reached : p.typed, p.total) / p.total) * 100) : 0;
-      return `<div class="rv-hero"><div class="result-score">${s}</div><div class="formula">${esc(t('rvFormula')(w, accShown(p.acc), s))}</div></div>
-        <p class="rv-note score-explain">${esc(t('rvScoreExplain'))}</p>
+      return `<div class="rv-hero"><div class="result-score">${s}</div></div>
         <p class="practice-note" id="rvPractice">${esc(t('rvPracticeNote'))}</p>
         <div class="stats auto mt-4">
           <div class="stat"><div class="k">${esc(t('wpm'))}</div><div class="v">${w}</div></div>
@@ -46,23 +46,22 @@ const Results = {
           <span class="chip ${p.nAccent ? 'hot' : ''}">${esc(t('eAccent'))} · <b>${p.nAccent}</b></span>
           <span class="chip ${p.nSpace ? 'soft' : ''}">${esc(t(p.qc ? 'eSpaceQc' : 'eSpace'))} · <b>${p.nSpace}</b></span>
           <span class="chip">${esc(t('eOther'))} · <b>${p.nOther}</b></span></div>
-        <p class="rv-note">${esc(t(p.qc ? 'rvAccNoteQc' : 'rvAccNote'))}</p>
         ${Array.isArray(p.fixes) && p.fixes.length ? `<section class="fixes mt-4" aria-labelledby="rvFixT"><h3 class="fix-h" id="rvFixT">${esc(t('rvFixTitle'))}</h3><p class="fix-lead">${esc(t('rvFixLead'))}</p><ul class="fix-list">${p.fixes.map(f => `<li><span class="fix-pair"><span class="fix-got" lang="${PL}">${f.got ? esc(f.got) : '—'}</span> <span aria-hidden="true">→</span> <b class="fix-want" lang="${PL}">${esc(f.want)}</b></span><span class="fix-why">${esc(f.why)}</span></li>`).join('')}</ul></section>` : ''}
         ${p.typed === 0 ? `<div class="flag mt-3">${esc(t('rvZero'))}</div>` : ''}`;
     }
     if (n === 2) {
       const pct = p.goal ? Math.min(100, Math.round((p.words / p.goal) * 100)) : 0;
-      const used = p.det.filter(d => d.found).length;
+      const used = p.free ? p.used.length : p.det.filter(d => d.found).length;
       const secs = Math.round(p.secs), time = `${Math.floor(secs / 60)} min ${secs % 60} s`;
       return `<div class="stats auto mt-3">
           <div class="stat"><div class="k">${esc(t('m2resWords'))}</div><div class="v">${p.words}<small> / ${p.goal}</small></div></div>
-          <div class="stat"><div class="k">${esc(t('m2resConn'))}</div><div class="v">${used}/2</div></div>
+          <div class="stat"><div class="k">${esc(t('m2resConn'))}</div><div class="v">${used}${p.free ? '' : '/2'}</div></div>
           <div class="stat"><div class="k">${esc(t('m2resTime'))}</div><div class="v" style="font-size:1.05rem">${esc(time)}</div></div>
         </div>
         <div class="goalbar mt-3" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <p class="rv-note">${esc(p.words >= p.goal ? t('m2goalMet') : t('m2goalShort')(p.goal - p.words))}</p>
-        <div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
-        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>
+        ${p.free ? Results.free(p) : `<div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
+        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>`}
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
         ${Results.coach(p)}
         ${Results.draft(p)}
@@ -80,6 +79,18 @@ const Results = {
         ${it.chosen === it.correct ? '' : `<div class="corr-line">${esc(t('rvRight'))}: <span lang="${PL}"><b>${letters[it.correct]}. ${esc(it.o[it.correct])}</b></span></div>`}
         <div class="why" lang="${PL}">${esc(it.why)}</div></div>`).join('')}`;
   },
+  free(p) {                                // Free mode only: connectors found in the whole bank + soft hints + up to 2 suggestions (ConnFree). Automatic review, not AI.
+    const used = Array.isArray(p.used) ? p.used : [], hints = Array.isArray(p.hints) ? p.hints : [], sug = Array.isArray(p.suggest) ? p.suggest : [];
+    const q = (w) => lang === 'en' ? `"${w}"` : `« ${w} »`;
+    const hint = (h) => h.kind === 'comma' ? t('m2freeHintComma')(q(h.w)) : h.kind === 'sub' ? t('m2freeHintSub')(q(h.w)) : t('m2freeHintRepeat')(q(h.w), h.n);
+    const pitch = typeof SITE !== 'undefined' && SITE.aiPitch && !Results.aiPitchShown && p.words > 0;   // AI-DEPENDENT line: off until the AI correction is live (SITE.aiPitch); once per session
+    if (pitch) Results.aiPitchShown = true;
+    return `<section class="fixes wfb mt-4" id="rvFree" aria-labelledby="rvFreeT"><h3 class="fix-h" id="rvFreeT">${esc(t('m2freeLabel'))}</h3>
+      ${used.length ? `<div class="chips mt-2">${used.map(c => `<span class="chip conn ok">✓ <b lang="${PL}">${esc(c.fr)}</b></span>`).join('')}</div>` : `<p class="rv-note">${esc(t('m2freeNone'))}</p>`}
+      ${hints.length ? `<ul class="obs mt-2">${hints.map(h => `<li>${esc(hint(h))}</li>`).join('')}</ul>` : ''}
+      ${sug.length ? `<div class="wfb-row mt-2"><b>${esc(t('m2freeTry'))}</b><ul class="obs mt-1">${sug.map(c => `<li><b lang="${PL}">${esc(c.fr)}</b> · ${esc(connGloss(c))}${c.ex ? ` <span lang="${PL}">${esc(c.ex)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
+      <p class="rv-note">${esc(t('m2freeNote'))}${pitch ? ' ' + esc(t('m2freeAi')) : ''}</p></section>`;
+  },
   coach(p) {                               // Written Expression only: one thing that went well + at most 2 next steps (WritingCoach)
     const fb = WritingCoach.analyze(p); if (!fb) return '';
     return `<section class="fixes wfb mt-4" id="rvCoach" aria-labelledby="rvCoachT"><h3 class="fix-h" id="rvCoachT">${esc(t('m2coLabel'))}</h3>
@@ -88,7 +99,7 @@ const Results = {
       ${fb.gram && fb.gram.length ? `<div class="wfb-row" id="rvGram"><b>${esc(t('m2grLabel'))}</b><ul class="obs mt-1">${fb.gram.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="wfb-note">${esc(t('m2grNote'))}</p></div>` : ''}</section>`;
   },
   draft(p) {                               // Improv only: the learner's own text, softly marked, plus up to 3 remarks
-    const text = String(p.text || ''), rv = ImprovReview.analyze(text, p.conns, p.det);
+    const text = String(p.text || ''), rv = p.free ? ImprovReview.analyze(text, p.used || [], (p.used || []).map(() => ({ found: true }))) : ImprovReview.analyze(text, p.conns, p.det);
     if (!text.trim()) return `<div class="eyebrow mt-5">${esc(t('m2draftLabel'))}</div><p class="rv-note">${esc(t('m2draftEmpty'))}</p>`;
     return `<div class="flex flex-wrap items-center justify-between gap-2 mt-5"><div class="eyebrow">${esc(t('m2draftLabel'))}</div>
         <button type="button" class="btn alt btn-sm" id="rvCopyDraft">${esc(t('m2copy'))}</button></div>
@@ -124,6 +135,9 @@ const Results = {
       : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
           ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
           : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`;
+    // Kit layer (js/kit.js): the card says when the kit is unlocked on this device, or offers the code form once the kit is on sale.
+    const kitEd = Kit.edition(PRACTICE.code, p.level || Levels.cur), have = `<p class="kit-have mt-3">✓ ${esc(t('kitHave'))}</p>`;
+    const mine = kitEd && Kit.has(kitEd) ? have : Kit.onSale(kitEd) ? `<div id="rvKitCode">${Kit.form('rvKitC')}</div>` : '';
     // Plume Training Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
     const kit = n === 2
       ? `<aside class="kit kit-full mt-5" id="rvKit">
@@ -132,16 +146,16 @@ const Results = {
         <h3 class="h-serif" style="font-size:1.25rem;margin:2px 0 6px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitText')(plangName()))}</p>
         <ul class="kit-points">${t('kitPoints').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>
+        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>${mine}
       </aside>`
       : `<aside class="kit kit-compact mt-6" id="rvKit">
         <div class="eyebrow">${esc(t('kitEyebrow'))}</div>
         <h3 class="h-serif" style="font-size:1.1rem;margin:2px 0 4px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
-        <div class="flex flex-wrap items-center gap-3">${cta}</div>
+        <div class="flex flex-wrap items-center gap-3">${cta}</div>${mine}
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
-    const others = [1, 2, 3].filter(m => m !== n);
+    const others = [1, 2, 3].filter(m => m !== n && (m !== 3 || READING_ON));
     view.innerHTML = `<div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
       <button type="button" class="rv-close" id="rvClose" aria-label="${esc(t('close'))}" title="${esc(t('close'))}"><span aria-hidden="true">×</span></button>
       <div class="eyebrow">${esc(t('rvEyebrow'))}${p.level ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(p.level))}</span>` : ''}</div>
@@ -163,6 +177,7 @@ const Results = {
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    Kit.bindForm('rvKitC', () => { const b = $('rvKitCode'); if (b) b.innerHTML = have; });
     Results.bindGo(n);
     Results.ads();
     if (n === 1) Results.board(p);
@@ -171,7 +186,7 @@ const Results = {
   /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Written Expression → Reading → Sprint,
      same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line
      (when Feedback.countResult() allowed it: 2nd result on, 5 days apart) or a short goodbye. */
-  goMode(n) { return n % 3 + 1; },
+  goMode(n) { const m = n % 3 + 1; return m === 3 && !READING_ON ? 1 : m; },
   goBox(n, c, kitReady) {
     if (c.stage === 'ask') {
       const m = Results.goMode(n), lv = LEVELS.indexOf(Levels.cur) !== -1 ? ` · ${esc(Levels.full(Levels.cur))}` : '';

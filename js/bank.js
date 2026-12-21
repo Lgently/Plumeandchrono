@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/bank.js · 10 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/bank.js · 10 de 17 en el orden de carga de index.html.
    Banco y niveles (Bank, Levels, PROBLEMS) leídos de exercises.js, y selector de idioma de práctica (PLANG).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -60,14 +60,13 @@ const Bank = {
   idAt(mode, i) { const x = Bank.list(mode)[i]; return x && x.id ? x.id : null; }
 };
 const Levels = {
-  cur: (() => { const v = store.get('pc_level', 'all'); return v === 'all' || LEVELS.indexOf(v) !== -1 ? v : 'all'; })(),
+  cur: (() => { const v = store.get('pc_level', 'A1'); return LEVELS.indexOf(v) !== -1 ? v : 'A1'; })(),   // default A1; a saved "all" (old versions) becomes A1
   mode: null,
-  set(v) { Levels.cur = (v === 'all' || LEVELS.indexOf(v) !== -1) ? v : 'all'; store.set('pc_level', Levels.cur); },
-  label(code) { return code === 'all' ? t('lvlAll') : code === 'C1' ? t('lvlC1') : code; },       // C1 is shown as Advanced / Avanzado
+  set(v) { Levels.cur = LEVELS.indexOf(v) !== -1 ? v : 'A1'; store.set('pc_level', Levels.cur); },
+  label(code) { return code === 'C1' ? t('lvlC1') : code; },       // C1 is shown as Advanced / Avanzado
   full(code) { return code === 'C1' ? 'C1 · ' + t('lvlC1') : code; },
   pool(mode) {
     const all = Bank.list(mode).map((item, i) => ({ item, i }));
-    if (Levels.cur === 'all') return { list: all, fallback: false };
     const f = all.filter(x => lvlOf(x.item) === Levels.cur);
     return f.length ? { list: f, fallback: false } : { list: all, fallback: all.length > 0 };
   },
@@ -86,8 +85,8 @@ const Levels = {
   },
   /* The two pools a pair is drawn from: [develop, contrast/close] for this prompt kind, closest level first
      (exact level, then ±1, then any). null when the bank has no such types (old banks). */
-  pools(level, kind) {
-    const all = Bank.list('connectors'), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
+  pools(level, kind, tone) {
+    const all = Bank.list('connectors').filter(c => Levels.toneOk(c, tone)), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
     const li = LEVELS.indexOf(level), lvIn = (c, f) => Array.isArray(c.lv) && c.lv.some(f);
     const tiers = [(c) => lvIn(c, (v) => v === level), (c) => li !== -1 && lvIn(c, (v) => Math.abs(LEVELS.indexOf(v) - li) <= 1 && LEVELS.indexOf(v) !== -1), () => true];
     for (const inTier of tiers) {
@@ -96,8 +95,21 @@ const Levels = {
     }
     return null;
   },
-  connectors(level, kind) {
-    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.pools(level, kind);
+  /* Register of a connector: formal / informal, or semiformal (also when the bank has no tone: it fits every register).
+     A chosen tone shows its own words plus the semiformal ones; no tone chosen = everything. */
+  TONES: ['formal', 'semiformal', 'informal'],
+  toneOf(c) { return Levels.TONES.indexOf(c && c.tone) !== -1 ? c.tone : 'semiformal'; },
+  toneOk(c, tone) { return !tone || Levels.toneOk0(c, tone); },
+  toneOk0(c, tone) { const k = Levels.toneOf(c); return k === tone || k === 'semiformal'; },
+  /* Pools for a tone, or the plain ones when that tone leaves no pair at this level (never fails): [develop, close, usedTone]. */
+  poolsTone(level, kind, tone) {
+    const P = tone ? Levels.pools(level, kind, tone) : null;
+    if (P) return [P[0], P[1], tone];
+    const Q = Levels.pools(level, kind);
+    return Q ? [Q[0], Q[1], ''] : null;
+  },
+  connectors(level, kind, tone) {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.poolsTone(level, kind, tone);
     if (P) return [pick(P[0]), pick(P[1])];
     return Levels.anyPair(level);                  // old banks without these types: any two of different type
   },
@@ -125,11 +137,11 @@ const Levels = {
   }
 };
 
-/* =================== PRACTICE-LANGUAGE SELECTOR (FR · EN · ES), independent of the interface language (pc_lang) ===================
+/* =================== PRACTICE-LANGUAGE SELECTOR (English only for now), independent of the interface language (pc_lang) ===================
    Changing it: stops every clock, stores the choice (pc_plang), points PC_BANK.active at the new bank and reloads the page, so the sheet
    (character, key bar, accent rules, connectors), the bank and every module restart clean from one single source. It is locked while a run is in progress. */
 const PLANG = {
-  codes: ['fr', 'en', 'es'].filter(practiceReady),
+  codes: ['en'].filter(practiceReady),
   set(code) {
     if (busy || PLANG.codes.indexOf(code) === -1 || code === PRACTICE.code) return;
     Timers.clearAll();

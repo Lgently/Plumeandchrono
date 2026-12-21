@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/mod-writing.js · 12 de 16 en el orden de carga de index.html.
+/* Plume & Chrono · js/mod-writing.js · 12 de 17 en el orden de carga de index.html.
    Modo II · Expresión escrita (Modules[2], clave interna improv).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -19,7 +19,9 @@ Modules[2] = (function Improv() {
     <div id="m2pre" class="work mt-4">
       <div class="conn-mode">
         <span class="eyebrow" data-i18n="m2connModeLabel"></span>
-        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button></div>
+        <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button><button type="button" data-cmode="free" aria-pressed="false" data-i18n="m2modeFree"></button></div>
+        <span class="eyebrow conn-tone-l" id="m2toneLabel" data-i18n="m2connToneLabel"></span>
+        <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="semiformal" aria-pressed="false" data-i18n="tone_semiformal"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
       </div>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
@@ -29,10 +31,13 @@ Modules[2] = (function Improv() {
       <div class="flex flex-wrap items-center gap-3 mt-3">
         <button type="button" class="btn quill" id="m2startBtn" data-i18n="m2start"></button></div></div>
     <div id="m2body" class="work" hidden>
-      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><span class="chip" id="m2tone" hidden></span></div>
+      <div class="eyebrow mt-4 flex items-center gap-2"><span data-i18n="m2scenarioLabel"></span><span class="chip lvl" id="m2lvl"></span><button type="button" class="chip tone-chip" id="m2tone" aria-expanded="false" aria-controls="m2toneGuide" hidden></button></div>
+      <div class="kit-bubble mt-2" id="m2toneGuide" aria-live="polite" hidden></div>
       <div class="prompt mt-2" id="m2prompt" lang="${PL}"></div>
-      <div class="eyebrow mt-4" data-i18n="m2connLabel"></div>
-      <p class="pre-note conn-why" data-i18n="m2connWhy"></p>
+      <div class="kit-help mt-2" id="m2help" hidden><div class="flex flex-wrap gap-2"><button type="button" class="btn alt kit-help-btn" id="m2hintBtn" aria-controls="m2helpBox"></button><button type="button" class="btn alt kit-help-btn" id="m2glossBtn" aria-controls="m2helpBox" aria-expanded="false"></button></div>
+        <div class="kit-bubble mt-2" id="m2helpBox" aria-live="polite" hidden></div></div>
+      <div class="eyebrow mt-4" id="m2connLabelEl" data-i18n="m2connLabel"></div>
+      <p class="pre-note conn-why" id="m2connWhyEl" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
       <p class="conn-ex" id="m2connEx" aria-live="polite" hidden></p>
       <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow><div class="eyebrow" data-i18n="keysLabel"></div><div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint"></div></div>
@@ -43,7 +48,7 @@ Modules[2] = (function Improv() {
         <div class="flex items-center justify-between gap-2 mt-4"><div class="eyebrow" id="m2editorLabel"></div><span class="chip" id="m2count">0</span></div>
         <textarea id="m2editor" class="field mt-2" lang="${PL}" rows="8" maxlength="3000" style="min-height:200px" ${NOASSIST}></textarea>
       </div>
-      <div class="flex flex-wrap gap-2 mt-3">
+      <div class="flex flex-wrap gap-2 mt-3 actions">
         <button type="button" class="btn quill" id="m2skipBtn" data-i18n="m2skip"></button>
         <button type="button" class="btn quill" id="m2finishBtn" data-i18n="m2finish" hidden></button>
         <button type="button" class="btn alt" id="m2restartBtn" data-i18n="restart"></button>
@@ -65,10 +70,19 @@ Modules[2] = (function Improv() {
   let phase = 'ready';            // ready | plan | write | done
   /* Connector mode: 'random' (drawn, like the exam) or 'pick' (the learner chooses one to develop, one to contrast/close).
      pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
-  let cmode = store.get('pc_conn_mode', 'random') === 'pick' ? 'pick' : 'random', pools = null;
+  let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null, ctone = ((v) => Levels.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_conn_tone', '')), toneNote = false;   // free = no required connectors (Seba 2026-12-10)
+  const isFree = () => cmode === 'free';
+  /* Register of the connectors. Chosen by the learner; on "Any" the Surprise draw follows the prompt's own tone when it has one
+     (no tone on the prompt = no filter). Semiformal words show under every tone (Levels.toneOk). */
+  const promptTone = () => scenario && Levels.TONES.indexOf(scenario.tone) !== -1 ? scenario.tone : '';
+  const wantTone = () => ctone || (cmode === 'random' ? promptTone() : '');
   const PKEY = practiceCode(PC_BANK.active);
   const picks = () => { const all = store.get('pc_conn_pick', {}); return (all && typeof all === 'object' && all[PKEY]) || {}; };
   function savePick(dev, turn) { const all = store.get('pc_conn_pick', {}); const o = all && typeof all === 'object' ? all : {}; o[PKEY] = { dev, turn }; store.set('pc_conn_pick', o); }
+  let toneOpen = false, hintN = 0, glossOpen = false;   // kit layer: tone bubble open, hints shown (0-3), key words open
+  $('m2hintBtn').addEventListener('click', () => { hintN++; glossOpen = false; paintHelp(); });
+  $('m2glossBtn').addEventListener('click', () => { glossOpen = !glossOpen; paintHelp(); });
+  $('m2tone').addEventListener('click', () => { toneOpen = !toneOpen; paintTone(); });
   let scenario = null, conns = [], seen = [], lastId = store.get('pc_imp_last', null), exOpen = -1;   // lastId: stable id of the last scenario (not repeated next)   // exOpen: chip whose one-line example is shown
   let phaseT0 = 0, dur = PLAN, timerId = null, lastSec = PLAN, firstKeyAt = null, lastRes = null;
 
@@ -80,29 +94,45 @@ Modules[2] = (function Improv() {
   function loadScenario() {
     const P = Levels.pool('improv').list;
     if (!P.length) {                                  // no bank at all: friendly notice, start is disabled in reset()
-      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; paintTone();
+      scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; toneOpen = false; paintTone();
       renderConns(''); Levels.note('improv'); return;
     }
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
-    pools = Levels.pools(lvlOf(scenario), scenario.kind);
-    conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1;
+    pools = poolsFor();
+    conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1;
     renderPick();
-    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); paintTone();
+    $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; hintN = 0; glossOpen = false; paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
   }
   /* ----- connector mode (Surprise / Choose) ----- */
+  /* Pools for Choose, by the chosen tone; a tone with no pair at this level falls back to everything and says so. */
+  function poolsFor() {
+    const P = Levels.poolsTone(lvlOf(scenario), scenario.kind, ctone);
+    toneNote = !!ctone && !!P && !P[2];
+    return P ? [P[0], P[1]] : null;
+  }
   function fillSelect(sel, list, want) {
     sel.innerHTML = '';
-    list.forEach((c, i) => { const o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`; sel.appendChild(o); });
+    const groups = {};   // one group per register: formal / semiformal (fits any) / informal; the value stays the index in `list`
+    list.forEach((c, i) => {
+      const k = Levels.toneOf(c), o = document.createElement('option'); o.value = String(i); o.textContent = `${c.fr} · ${connGloss(c)}`;
+      if (!groups[k]) { groups[k] = document.createElement('optgroup'); groups[k].label = t(k === 'semiformal' ? 'm2toneGroupSemi' : 'tone_' + k); }
+      groups[k].appendChild(o);
+    });
+    Levels.TONES.forEach(k => { if (groups[k]) sel.appendChild(groups[k]); });
     const k = Math.max(0, list.findIndex(c => c.fr === want)); sel.value = String(k); return list[k];
   }
   function renderPick() {
     const canPick = !!pools && !!scenario;
     if (cmode === 'pick' && !canPick) cmode = 'random';
     document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
-    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : 'm2modeHintRandom');
+    $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom') + (toneNote && !isFree() ? ' ' + t('m2toneFallback') : '');
+    document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === ctone)));
+    $('m2connToneGroup').hidden = $('m2toneLabel').hidden = isFree();
+    ['m2connLabelEl', 'm2connWhyEl', 'm2conns'].forEach(id => { $(id).hidden = isFree(); });
+    if (isFree()) { $('m2pick').hidden = true; conns = []; seen = [false, false]; exOpen = -1; return; }
     $('m2pick').hidden = cmode !== 'pick';
     if (cmode !== 'pick') return;
     const p = picks(), a = fillSelect($('m2pickDev'), pools[0], p.dev), b = fillSelect($('m2pickTurn'), pools[1], p.turn);
@@ -119,8 +149,18 @@ Modules[2] = (function Improv() {
     if (phase !== 'ready' || b.disabled) return;
     const m = b.dataset.cmode; if (m === cmode) return;
     cmode = m; store.set('pc_conn_mode', cmode);
-    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind); seen = [false, false]; exOpen = -1; }
-    renderPick(); renderConns(editor.value);
+    if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1; }
+    renderPick(); renderConns(editor.value); reset();
+  }));
+  document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.addEventListener('click', () => {
+    if (phase !== 'ready') return;
+    const v = b.dataset.ctone; if (v === ctone) return;
+    ctone = v; store.set('pc_conn_tone', ctone);
+    if (scenario) {
+      pools = poolsFor();
+      if (cmode === 'random') { conns = Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1; }
+    }
+    renderPick(); renderConns(editor.value); reset();
   }));
   function renderConns(v) {
     const box = $('m2conns'); box.innerHTML = '';
@@ -150,16 +190,50 @@ Modules[2] = (function Improv() {
      argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
   const isLetter = () => !!scenario && scenario.kind === 'letter';
   /* Tone of the prompt (bank field `tone`, A1/A2 for now): a chip next to the level, in the interface language. No tone = no chip. */
+  /* Kit layer (js/kit.js): when a kit edition covers this practice language and level, the chip opens a bubble.
+     With the kit unlocked it shows who the tone is for, how to start and finish, and one tip; without it, one line about the kit
+     (and the code form once the kit is on sale). The chip itself stays free for everyone. */
   function paintTone() {
-    const el = $('m2tone'); if (!el) return;
-    const tone = scenario && ['neutral', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
+    const el = $('m2tone'), box = $('m2toneGuide'); if (!el || !box) return;
+    const tone = scenario && ['semiformal', 'formal', 'informal'].indexOf(scenario.tone) !== -1 ? scenario.tone : '';
     el.hidden = !tone; el.textContent = tone ? t('toneLabel') + ' ' + t('tone_' + tone) : '';
+    const ed = tone ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '';
+    el.disabled = !ed; if (!ed) toneOpen = false;
+    paintHelp();
+    el.title = ed ? t('kitToneMore') : '';
+    el.classList.toggle('open', toneOpen); el.setAttribute('aria-expanded', String(toneOpen));
+    if (!toneOpen) { box.hidden = true; box.innerHTML = ''; return; }
+    const g0 = Kit.guide(ed, tone), g = g0 && !isLetter() && g0.opinion ? Object.assign({}, g0, g0.opinion) : g0, pick = (o) => (o && (o[lang] || o.en)) || '';
+    box.innerHTML = Kit.has(ed) && g
+      ? `<p class="kb-title">${esc(t('kitToneTitle')(t('tone_' + tone)))}</p>
+        <p>${esc(pick(g.who))}</p>
+        <p><span class="k">${esc(t('kitOpen'))}:</span> <span class="s" lang="${PL}">${g.open.map(esc).join(' · ')}</span></p>
+        <p><span class="k">${esc(t('kitClose'))}:</span> <span class="s" lang="${PL}">${g.close.map(esc).join(' · ')}</span></p>
+        <p class="kb-tip">${esc(pick(g.tip))}</p>`
+      : `<p>${esc(t('kitToneLocked'))}</p>${Kit.onSale(ed) ? Kit.form('m2kit') : `<p class="kit-fine">${esc(t('kitPrep'))}</p>`}`;
+    box.hidden = false;
+    quiet(() => { const c = el.getBoundingClientRect(), r = box.getBoundingClientRect(); box.style.setProperty('--tail', Math.max(14, Math.round(c.left - r.left + c.width / 2 - 7)) + 'px'); });   // bubble tail under the chip
+    Kit.bindForm('m2kit', () => paintTone());
+  }
+  /* Kit layer: hints (one more on each tap, up to 3) and key words of this prompt, only with the kit unlocked (kit-data.js). */
+  function paintHelp() {
+    const wrap = $('m2help'), box = $('m2helpBox'); if (!wrap || !box) return;
+    const ed = scenario ? Kit.edition(PRACTICE.code, lvlOf(scenario)) : '', h = ed && Kit.has(ed) ? Kit.hints(ed, 'writing', scenario.id) : null;
+    wrap.hidden = !h; if (!h) { box.hidden = true; box.innerHTML = ''; return; }
+    const n = Math.min(hintN, h.hints.length), gl = Array.isArray(h.glossary) ? h.glossary : [];
+    const hb = $('m2hintBtn'); hb.textContent = n === 0 ? t('kitHintBtn') : `${t('kitHintMore')} (${n}/${h.hints.length})`; hb.disabled = n >= h.hints.length;
+    hb.setAttribute('aria-expanded', String(n > 0 && !glossOpen));
+    const gb = $('m2glossBtn'); gb.textContent = t('kitGlossBtn'); gb.hidden = !gl.length; gb.setAttribute('aria-expanded', String(glossOpen)); gb.classList.toggle('open', glossOpen);
+    if (glossOpen) box.innerHTML = `<ul class="kit-gloss">${gl.map(g => `<li><b lang="${PL}">${esc(g.w)}</b> · ${esc(Kit.say(g))}</li>`).join('')}</ul>`;
+    else if (n) box.innerHTML = `<ol class="kit-hints">${h.hints.slice(0, n).map(x => `<li>${esc(Kit.say(x))}${x.ex ? `<br><span class="s" lang="${PL}">${esc(x.ex)}</span>` : ''}</li>`).join('')}</ol>`;
+    else box.innerHTML = '';
+    box.hidden = !box.innerHTML;
   }
   /* A1/A2 opinions ask for a short, complete opinion (not "the first stage of a longer text"): own wording, same in EN / ES / FR. */
   const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');
   const kindKey = (base) => base + (isLetter() ? 'Letter' : isBasic() ? 'Basic' : '');
   function kindLabels() {
-    $('m2intro').textContent = t(kindKey('m2intro'));
+    $('m2intro').textContent = t(isFree() ? 'm2introFree' : kindKey('m2intro'));
     $('m2editorLabel').textContent = t(kindKey('m2editorLabel'));
   }
   function setLabels() {
@@ -200,10 +274,10 @@ Modules[2] = (function Improv() {
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
     accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
-    $('m2startBtn').disabled = !scenario || conns.length < 2;
+    $('m2startBtn').disabled = !scenario || (!isFree() && conns.length < 2);
   }
   function start() {
-    if (!scenario || conns.length < 2) return;
+    if (!scenario || (!isFree() && conns.length < 2)) return;
     Sound.unlock(); Sound.ding(); setBusy(true);
     phase = 'plan'; dur = PLAN; phaseT0 = performance.now(); lastSec = PLAN + 1;
     $('m2pre').hidden = true; $('m2body').hidden = false;
@@ -231,13 +305,14 @@ Modules[2] = (function Improv() {
     coach.critical(false);
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
-    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
+    const free = isFree(), fr = free ? ConnFree.scan(v, lvlOf(scenario), scenario.kind) : null;
+    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : [], suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
                 react: firstKeyAt === null ? null : Math.max(0, (firstKeyAt - phaseT0) / 1000),
                 secs: Math.min(WRITE, Math.max(0, fin((now - phaseT0) / 1000))) };
     const win = words >= scenario.goal && det.every(d => d.found);
     if (words === 0) { coach.mime('calm'); coach.say('empty'); }
-    else if (win) { coach.mime('victory'); coach.say('win'); }
-    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : 'close'); }
+    else if (win) { coach.mime('victory'); coach.say(free ? 'winFree' : 'win'); }
+    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : free ? 'closeFree' : 'close'); }
     setBusy(false); setLabels(); Results.show(2, lastRes);
   }
   /* ----- input ----- */
@@ -258,7 +333,7 @@ Modules[2] = (function Improv() {
     renderConns(v); setLabels();
     conns.forEach((c, i) => { const f = detect(v, c).found; if (f && !seen[i]) { seen[i] = true; if (coach.state !== 'critical') coach.say('found'); } if (!f) seen[i] = false; });
   });
-  editor.addEventListener('focus', () => { if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => editor.scrollIntoView({ block: 'center', behavior: 'smooth' }), 320); });
+  editor.addEventListener('focus', () => { if (window.matchMedia('(pointer: coarse)').matches) Timers.after(() => editor.scrollIntoView({ block: root.classList.contains('kb') ? 'start' : 'center', behavior: 'smooth' }), 320); });
 
   $('m2startBtn').addEventListener('click', start);
   $('m2skipBtn').addEventListener('click', () => toWrite('skip'));

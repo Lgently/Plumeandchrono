@@ -14,7 +14,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const IDS_FILE = path.join(__dirname, 'bank_ids.json');
 const KNOWN_FILE = path.join(__dirname, 'bank_known.json');
-const LANGS = ['fr', 'en', 'es'];
+const LANGS = ['en'];   // practice banks: English only since 2026-12-10 (fr and es banks removed; the interface still has EN | ES | FR)
 const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
 const MODES = ['sprint', 'improv', 'connectors', 'reading'];
 const ID_MODES = ['sprint', 'improv', 'reading'];           // modes whose items carry a stable id
@@ -74,15 +74,16 @@ for (const { lang, mode, it } of items) {
   if (mode === 'connectors') {
     if (!Array.isArray(it.lv) || !it.lv.length) err('level', id, 'lv', 'needs a non-empty list of levels');
     else for (const v of it.lv) if (!LEVELS.includes(v)) err('level', id, 'lv', `"${v}" is not a level`);
+    if (!['informal', 'semiformal', 'formal'].includes(it.tone)) err('connectors', id, 'tone', `connector tone must be informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
   }
 
   // ---------- 4. Written Expression ----------
   if (mode === 'improv') {
     if (it.kind !== 'letter' && it.kind !== 'opinion') err('improv', id, 'kind', `"${it.kind}" must be letter or opinion`);
     if (!Number.isInteger(it.goal) || it.goal <= 0) err('improv', id, 'goal', `goal must be a whole number above 0 (is ${JSON.stringify(it.goal)})`);
-    // tone (A1–A2 prompts, base of the kit route): informal, neutral or formal; A1 has no formal prompt
-    if ((it.level === 'A1' || it.level === 'A2') && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `A1–A2 prompts need tone informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
-    else if (it.tone !== undefined && !['informal', 'neutral', 'formal'].includes(it.tone)) err('improv', id, 'tone', `tone must be informal, neutral or formal (is ${JSON.stringify(it.tone)})`);
+    // tone (A1–A2 prompts, base of the kit route): informal, semiformal or formal; A1 has no formal prompt
+    if ((it.level === 'A1' || it.level === 'A2') && !['informal', 'semiformal', 'formal'].includes(it.tone)) err('improv', id, 'tone', `A1–A2 prompts need tone informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
+    else if (it.tone !== undefined && !['informal', 'semiformal', 'formal'].includes(it.tone)) err('improv', id, 'tone', `tone must be informal, semiformal or formal (is ${JSON.stringify(it.tone)})`);
     if (it.level === 'A1' && it.tone === 'formal') err('improv', id, 'tone', 'A1 has no formal prompts (formal starts at A2)');
   }
 
@@ -207,9 +208,9 @@ knownHits.forEach(x => console.log('KNOWN ' + line(x)));
 warns.forEach(x => console.log('WARN ' + line(x)));
 
 console.log(`\nBank: ${items.length} items, ${nIds} ids (${Object.keys(frozen).length} frozen).`);
-console.log('Counts per level (FR / EN / ES):');
+console.log('Counts per level (EN):');
 for (const m of ID_MODES) console.log(`  ${m.padEnd(8)} ` + LEVELS.map(lv => `${lv} ${LANGS.map(l => ((count[m] || {})[lv] || {})[l] || 0).join('/')}`).join('  '));
-console.log(`  connectors FR ${BANK.langs.fr.connectors.length} · EN ${BANK.langs.en.connectors.length} · ES ${BANK.langs.es.connectors.length}`);
+console.log(`  connectors EN ${BANK.langs.en.connectors.length}`);
 console.log(`Summary: ${errors.length} error(s), ${knownHits.length} known, ${warns.length} warning(s).`);
 console.log('DONE');
 process.exit(errors.length ? 1 : 0);

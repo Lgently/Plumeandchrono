@@ -10,6 +10,140 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Kit impreso (`kits-print/`, nuevo): tapa del Training Kit y del Exam Prep, página modelo de Writing con palabras clave traducidas, y `kit-print.css` reutilizable (Letter, márgenes 0,75 in). La tapa no lleva logo. Fuentes Lora e Inter incluidas en `kits-print/fonts/`.
 - `PRODUCT.md` nuevo (contexto de producto para Impeccable). La app no cambia: no hay nuevo `?v=`.
 
+## 20261221a · 2026-12-21 · Simulacro: ajustes de la auditoría de cruce de la tanda 5 (sin publicar)
+- Seba 2026-12-21: cp1_31 reenfocada (el tercer punto pide qué hacer después de la entrevista, para no repetir cp1_16), cp2_29 con la opción B más clara (límite diario que cada usuario puede desactivar en los ajustes) y cp2_33 con frase de cierre. La pestaña IV sigue apagada (`SITE.simulacro=false`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `index.html` (versión `20261221a`), `CHANGELOG.md`.
+
+## 20261220a · 2026-12-20 · Aviso de independencia con CELPIP e IELTS
+- Seba 2026-12-20: el aviso del pie (`legal`) ahora dice que Plume & Chrono no está afiliada ni avalada por CELPIP, IELTS ni otra entidad examinadora, y que las consignas siguen solo un formato similar. Se mantiene lo de CCIP, France Éducation international e IRCC y los puntajes orientativos. EN, ES y FR.
+- Archivos: `js/i18n.js`, `index.html` (versión `20261220a`), `CHANGELOG.md`. Landing y /kits/ no se tocan.
+
+## 20261219b · 2026-12-19 · Mi progreso: historial local, racha y últimos 14 días
+- Seba 2026-12-19 aprobó la mejora 1 del análisis de CLB Compass. Cada Sprint y cada Expresión escrita terminados dejan una línea (fecha local y números, sin textos) en `pc_hist` (máx. 400). Botón «Mi progreso» en el pie: racha de días, días de esta semana, prácticas, palabras escritas, mejor puntaje de tipeo y barras de 14 días. «Borrar mi progreso» con doble toque. Solo en este dispositivo; sin servidor, sin animación, sin avisos de compra.
+- Textos nuevos en EN, ES y FR. Archivos: `js/progress.js` (nuevo, antes de `js/boot.js`), `js/results.js` (una línea), `js/boot.js` (`onLang`), `js/i18n.js`, `index.html` (botón, hoja y versión `20261219b`), `style.css`, `CONTAINMENT.md`, `tests/progress_test.js` (nueva, en `run_all.js`).
+
+## sin versión nueva · 2026-12-19 · Privacidad: aviso de la corrección con IA
+- Seba 2026-12-19: sección nueva «Corrección con IA» en `privacy.html` (EN, ES, FR; anclas `#ai`, `#ai-es`, `#ai-fr`): qué se envía y qué no, que no se guarda, proveedor en EE. UU., cómo dejar de usarla. Frase nueva en «Tus opciones» y fecha «Última actualización» 19-dic-2026. La IA sigue apagada (`SITE.aiPitch=false`); no cambia código ni `?v=`.
+- Borrador legal: pendiente de revisión de abogado/contador (retención del proveedor, logs del Worker, Ley 25). Texto fuente: `legales/PROPUESTA_privacidad_IA_v2.md`.
+- Archivos: `privacy.html`, `CHANGELOG.md`.
+
+## 20261219a · 2026-12-19 · Frase del modo Sorpresa con referencia a examen y vida cotidiana (sin publicar)
+- Seba 2026-12-19: la ayuda del botón «Sorpresa» en Expresión escrita pasa a «Dos conectores de tu nivel, como en el examen y en la vida cotidiana.» (EN y FR equivalentes). Solo texto; la lógica no cambia.
+- Archivos: `js/i18n.js` (`m2modeHintRandom`), `index.html` (versión `20261219a`), `CHANGELOG.md`.
+
+## 20261218h · 2026-12-18 · Resultados del Sprint sin textos explicativos (sin publicar)
+- Seba 2026-12-18: en los resultados del Sprint se quitan los textos aclaratorios: la línea de fórmula («PPM × (precisión / 100)² = puntaje»), la nota «velocidad × precisión al cuadrado» y la nota «Precisión = correctos ÷ (correctos + errores)» (con su variante de Quebec). El puntaje y los números siguen igual; la lógica no cambia. Se borran también las 4 claves de texto sin uso en EN, ES y FR.
+- Archivos: `js/results.js`, `js/i18n.js`, `index.html` (versión `20261218h`), `CHANGELOG.md`.
+
+## 20261218g · 2026-12-18 · Capa del kit: código de desbloqueo, guía de tono y pistas (sin publicar)
+- Seba 2026-12-18: la rama `claude/kit-desbloqueo` se pone al día con `main` (32 commits) y se publica como un solo cambio. Sin código configurado en `SITE.kitCodes` no hay formulario de código: nada gratis se bloquea, el kit solo suma.
+- Archivo nuevo `js/kit.js` (6 de 17): cada edición (hoy `en-A1A2`) trae un código impreso en el PDF; `SITE.kitCodes` guarda solo su SHA-256 y el desbloqueo queda en el dispositivo (`pc_kit`). La guía de tono usa los tres tonos de `main` (informal, semiformal, formal; antes «neutral»).
+- Expresión escrita: el chip «Tono» abre un globo; con el kit: para quién es, cómo empezar y cerrar y un consejo. Con el kit también hay botón «Pista» (hasta 3, con ejemplo en inglés) y «Palabras clave», y en Lectura una pista por pregunta. Resultados: la tarjeta dice «Kit activado en este dispositivo».
+- `kit-data.js` (nuevo, generado por `tools/build_kit_data.js`): pistas y palabras clave auditadas de los 80 ejercicios EN A1–A2.
+- Al ponerla al día: sin `js/characters.js` (ya borrado en `main`), encabezados renumerados («N de 17»), `?v=20261218g` en todas las líneas de `index.html`.
+- Archivos: `js/kit.js`, `kit-data.js`, `tools/build_kit_data.js`, `js/mod-writing.js`, `js/mod-reading.js`, `js/results.js`, `js/config.js`, `js/i18n.js`, `style.css`, `index.html`, `CONTAINMENT.md`, `CLAUDE.md`, `DEPLOY.md`, `tests/structure_test.js`.
+
+## 20261218f · 2026-12-18 · Simulacro: tanda 6, 8 consignas CELPIP mas de Weekend 3 (total 112) (sin publicar)
+- Seba 2026-12-18: 4 correos y 4 encuestas CELPIP con modelo, de los temas de Weekend 3 que la tanda 5 habia dejado afuera (estudios, reserva online, cobro sin uso, paquete danado; trabajo desde casa, reparar o comprar, huerta en casa, espacios verdes). La pestana IV sigue apagada (`SITE.simulacro=false`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js`, `tests/sim_test.js` y `tests/ai_worker_test.js` (112), `index.html` (version `20261218f`).
+
+## 20261218e · 2026-12-18 · Ayuda con apartado resaltado (sin publicar)
+- Al mostrar un globo de ayuda, el resto de la pantalla se oscurece con un velo semitransparente y el apartado señalado queda nítido; el globo se coloca junto al apartado (debajo o encima, según el espacio). Tocar el velo cierra la ayuda; el botón «?» del pie la vuelve a abrir. Solo transición corta de opacidad (sin @keyframes), apagada con prefers-reduced-motion. Textos sin cambios.
+- Archivos: `js/tips.js`, `style.css`, `index.html` (versión `20261218e` en todas las líneas), `CHANGELOG.md`, pruebas (siembran `pc_tips_off`, porque el velo ahora es modal).
+
+## 20261218d · 2026-12-18 · Modo escritura con el teclado del celular (sin publicar)
+- Seba 2026-12-18: con el teclado abierto en el celular quedaban fuera la consigna y parte del campo. Ahora, en Sprint y en Expresión escrita (clase `.kb`, ya existente: pantalla táctil o angosta con el campo enfocado), la consigna queda fija arriba, el campo ocupa el resto de la altura visible (`100dvh`) y los botones pasan a una franja inferior con dos botones redondos de 44 px: reiniciar y terminar (y saltar la planificación en Expresión escrita). Se oculta encabezado, texto largo, teclas, estadísticas y la burbuja del entrenador. «Empezar» y «Texto nuevo» no aparecen en ese modo. Sin animaciones.
+- Fuera de ese modo (escritorio, tablet con el campo sin foco) nada cambia. Falta: prueba en celular y tablet de Seba, y la versión de dos columnas para pantallas anchas.
+- Archivos: `style.css`, `js/mod-sprint.js`, `js/mod-writing.js`, `index.html` (versión `20261218d` y clase `actions`), `CHANGELOG.md`.
+
+## 20261218c · 2026-12-18 · Simulacro: tanda 5, 12 consignas CELPIP de Weekend 3 (total 104)
+- Seba 2026-12-18: 6 correos y 6 encuestas CELPIP nuevas, con texto modelo, de temas nuevos (vehiculos electricos, redes sociales, desperdicio de comida, habilidades tecnicas o interpersonales, plastico en envases, voluntariado escolar; consejos y dos reclamos). Auditadas por otro modelo y ajustadas (8 cambios). La pestana IV sigue apagada (`SITE.simulacro=false`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `tools/build_sim_data.js` (suma tanda5), `tests/sim_test.js` y `tests/ai_worker_test.js` (104), `index.html` (version `20261218c`).
+
+## 20261218b · 2026-12-18 · Simulacro: rango de palabras, registro y resultado de IA guardado (sin publicar)
+- Seba 2026-12-18: probado en tablet. Detalle de los tres ajustes en la entrada del simulacro (20261203a, «Tres ajustes»). La pestaña IV sigue apagada (`SITE.simulacro=false`) y la IA sin desplegar.
+- Archivos: `index.html` (versión `20261218b` en todas las líneas), `js/mod-sim.js`, `js/sim-ai.js`, `js/i18n.js`, `tests/sim_test.js`.
+
+## 20261218a · 2026-12-18 · Tonos: Informal, Semiformal, Formal (sin publicar)
+- Seba 2026-12-17: «neutro» se reemplaza por «semiformal», como se enseña en clase. Los tres tonos son Informal, Semiformal y Formal, en los conectores y en el chip de tono de las consignas de Expresión escrita (EN `semiformal`, FR `semi-formel`).
+- Datos: en `exercises.js`, `tone: "neutral"` pasa a `"semiformal"` (22 consignas A1–A2 y los conectores). Conectores: 7 informales (suma Next y After that), 12 semiformales (suma For instance) y 15 formales. El semiformal se sigue mostrando también dentro de Formal e Informal.
+- Archivos: `exercises.js`, `js/bank.js`, `js/mod-writing.js`, `js/i18n.js`, `tests/bank_check.js`, `tests/structure_test.js`, `tests/tone_test.js`, `index.html` (versión `20261218a`). El Simulacro no cambia (usa sus propios tonos).
+
+## 20261217g · 2026-12-17 · Conectores por tono (sin publicar)
+- Seba 2026-12-17: en Expresión escrita se elige el tono de los conectores (Cualquiera, Formal, Neutro, Informal). Cada uno de los 34 conectores tiene un solo `tone`; «neutral» sirve en cualquier registro y se muestra también dentro de Formal e Informal (15 formales, 5 informales, 14 neutrales).
+- Sorpresa: sortea solo del tono elegido; en Cualquiera sigue el tono de la consigna y, si no tiene tono, no filtra. Elegir: las listas van agrupadas por tono (formal / neutro / informal). Libre: oculto. Si un tono deja menos de 2 opciones en ese nivel, se muestran todos y aparece un aviso corto. La elección se guarda en `pc_conn_tone`.
+- Archivos: `exercises.js` (campo `tone`), `js/bank.js` (`Levels.pools/connectors/poolsTone`), `js/mod-writing.js`, `js/i18n.js` (EN/ES/FR), `style.css`, `tests/bank_check.js` (valida `tone`), `tests/tone_test.js` (nuevo, en `run_all.js`), `index.html` (versión `20261217g`).
+
+## Sin cambio de versión · 2026-12-17 · Privacidad: anuncios de Google, cookies y consentimiento UE/Reino Unido
+- `privacy.html` (EN/ES/FR): sección nueva «Ads and cookies» (hoy no hay anuncios; puede haberlos con Google AdSense más adelante; en el EEE, Reino Unido y Suiza se pedirá consentimiento antes de cookies publicitarias, con enlace para cambiarlo; opciones de desactivar personalizados). Se quitó la frase vieja de «Servicios que cargan la página». Fecha de actualización: 17 de diciembre de 2026.
+- Pendiente de revisión legal. El aviso de consentimiento y el enlace para cambiarlo todavía no existen en la app: hay que construirlos antes de activar AdSense.
+- No cambia `index.html` ni `?v=`. Archivos: `privacy.html`.
+
+## 20261217f · 2026-12-17 · Simulacro: notas «Por qué funciona este modelo» en IELTS GT (sin publicar)
+- Ajustes tras la auditoría con otro modelo (Seba 2026-12-17): 12 mejoras de contenido, citas acortadas a fragmentos de 8–10 palabras que existen palabra por palabra, y «(N paragraphs)» en la línea de estructura de los ensayos.
+- Bajo el texto modelo, un bloque plegado con 4 líneas: una por punto de la consigna (párrafo + frase citada del modelo + qué hace) y una de estructura. Máximo 60 palabras por nota. Solo inglés (Exam Prep, decisión de Seba 2026-12-17); la traducción queda para una mejora futura. Solo el título y las etiquetas se ven en EN/ES/FR.
+- 38 notas, para las consignas de IELTS GT (`en_sim_ig1_01`–`19`, `en_sim_ig2_01`–`19`). CELPIP en una tanda aparte.
+- Datos: `notas_ielts.json` (en la carpeta de tandas) se une al generar `js/sim-data.js` (`tools/build_sim_data.js`, campo `note`); el worker no recibe las notas.
+- Prueba nueva `tests/notes_test.js` (entra en `tests/run_all.js`): cada IELTS GT tiene nota, las frases citadas existen palabra por palabra en el párrafo indicado y no pasan de 60 palabras. `tests/sim_test.js` comprueba el bloque en pantalla.
+- Archivos: `js/mod-sim.js`, `js/i18n.js`, `js/sim-data.js`, `style.css`, `tools/build_sim_data.js`, `tests/*`, `index.html` (versión).
+
+## 20261217d · 2026-12-17 · Sin mascota (sin publicar)
+- Seba 2026-12-16/17: la mascota se quita de la app. Se borra `js/characters.js` (`CHAR_PARTS`, `charSVG()`, `mimeSVG()`, `practiceChar()`, `?char=`) y su línea en `index.html`; la fila del coach queda con burbuja y reloj. `Coach()` y Sprint siguen guardando el estado (calmo, escribiendo, crítico, victoria) para la lógica, sin dibujarlo. Se quita el CSS del mime y las reglas que lo ocultaban. El tiempo crítico se sigue viendo por el reloj, la barra y la tarjeta.
+- `js/` pasa de 17 a 16 archivos (se renumeran los encabezados y la tabla de `CONTAINMENT.md`). Ya no hay lógica de personajes que tocar.
+- Archivos: `js/characters.js` (borrado), `js/practice.js`, `js/mod-sprint.js`, `js/shell.js`, encabezados de `js/*.js`, `index.html` (versión `20261217d`), `style.css`, `CONTAINMENT.md`, `CLAUDE.md`, `DEPLOY.md`, `README.md`, `tests/ml_test.js`.
+
+## 20261216a · 2026-12-16 · Identidad de la landing en la app (sin publicar)
+- Seba 2026-12-15/16: solo capa visual, sin tocar lógica, textos, modos ni banco. Paleta de la landing en `:root` (papel #F5F4F0, tarjeta #FBFAF7, línea #E4E2DC, tinta #1E1E1C, gris #6B6A65, acento azul tinta #3B4A63) y tiempo crítico en ámbar apagado #8A5F1E (contraste 5,1:1 sobre el papel).
+- Botón principal: píldora negra; secundario: píldora de borde fino. Áreas de toque de 44 px (en la cabecera con una capa invisible, para no cambiar su tamaño). Tarjetas planas.
+- Logo nuevo de la landing en la cabecera: fila de teclas P L U M E, reloj de arena como «&», C H R O N O (dos filas en celular). El texto «Plume & Chrono» queda solo para lectores de pantalla. El isotipo anterior se oculta en la cabecera.
+- Tarjeta del ejercicio con marco grafito tipo Kindle (`--bezel`, #2B2B29) y sombra suave y difusa; en tiempo crítico, filo ámbar por dentro. Fondo: madera marfil de la landing (`img/madera-marfil.jpg`).
+- Mascota fuera de la fila del coach en todos los módulos (solo CSS; el código de personajes sigue en `js/characters.js`). El globo de texto pierde la colita.
+- Cabecera más alta (158 px en celular, 173 px de 601 a 800 px, 175 px en 1280 px; antes 135 / 163 / 165) por el logo de teclas, el aire bajo el eslogan y los 44 px de pestañas y lista de nivel.
+- Archivos: `style.css`, `index.html` (versión `20261216a` y título de la cabecera), `img/madera-marfil.jpg` (nuevo), `tests/ml_test.js` e `tests/i18n_test.js` (altura de la cabecera).
+
+## 20261215b · 2026-12-15 · Bienvenida para quien llega desde la lista de espera (sin publicar)
+- Seba 2026-12-15: Tally redirige a `https://plume.lifeandgently.com/?from=training-kit` o `?from=exam-prep` (cambio en los formularios pendiente de su OK). La tarjeta de bienvenida (`js/welcome.js`) se abre con un bloque de agradecimiento, aunque ya se haya cerrado antes, y quita `?from=` de la barra de direcciones con `history.replaceState`, así no se repite al recargar. Un valor desconocido no muestra nada. Textos en EN, ES y FR (`wThanksTitle`, `wThanks`); sin avisos de compra.
+- Archivos: `js/welcome.js`, `js/i18n.js`, `style.css`, `index.html` (versión `20261215b`), `tests/welcome_test.js`.
+
+## 20261215a · 2026-12-15 · Sin «Todos», nivel A1 por defecto y globos de ayuda (sin publicar)
+- Seba 2026-12-15: se quita la opción «Todos» del selector de nivel (barra, lista del celular y tarjeta de bienvenida). Nivel por defecto A1; un `pc_level` = «all» guardado por versiones anteriores pasa a A1. El selector de situaciones del kit no se toca.
+- Globos de ayuda (`js/tips.js`, nuevo): 4 consejos en la primera visita, uno por uno, después de cerrar la tarjeta de bienvenida; botón «Siguiente», «No volver a mostrar» (`pc_tips_off`) y botón «?» en el pie para verlos otra vez (`pc_tips_seen`). Tarjeta no modal con `role="dialog"`, foco en «Siguiente», Escape cierra, sin animaciones (respeta reduced-motion), sin avisos de compra. Textos en EN, ES y FR.
+- Archivos: `js/bank.js`, `js/welcome.js`, `js/tips.js`, `js/boot.js`, `js/i18n.js`, `index.html` (versión `20261215a` y archivo nuevo), `style.css`, `CONTAINMENT.md`, `tests/tips_test.js` (nueva, en `run_all.js`), `tests/ml_test.js` y `tests/welcome_test.js` (ya no esperan «Todos»).
+
+## 20261214a · 2026-12-14 · Expresión escrita: modo Libre de conectores
+- Seba 2026-12-10/14: tercer botón «Libre» junto a Sorpresa y Elegir (Sorpresa sigue siendo el inicio; la elección se guarda en `pc_conn_mode`). En Libre no hay conectores obligatorios: se gana con la meta de palabras y se oculta el bloque de conectores.
+- Devolución en Libre (`ConnFree` en `js/review.js`, sin IA): conectores usados, de todo el banco, con las reglas de posición de siempre; hasta 3 pistas suaves («revisa»): falta de coma tras un conector al inicio, Because/Although/Whereas abriendo oración sin coma, mismo conector 3+ veces; hasta 2 sugerencias de tipos no usados con el nivel de la consigna y su ejemplo (solo textos de 15+ palabras). Aclara que no juzga el sentido ni es corrección con IA.
+- Aviso de IA (`m2freeAi`, «el kit incluye corrección con IA…», una vez por sesión) apagado con `SITE.aiPitch=false` en `js/config.js`. Frase dependiente de la IA: encender solo cuando la IA esté lista.
+- Textos nuevos en EN, ES y FR. Archivos: `js/mod-writing.js`, `js/review.js`, `js/results.js`, `js/i18n.js`, `js/config.js`, `index.html` (versión), `tests/free_test.js` (nueva, en `run_all.js`).
+
+## 20261210a · 2026-12-10 · Ejercicios de práctica solo en inglés (sin publicar)
+- Seba 2026-12-10: por ahora se practica solo en inglés. La interfaz sigue en EN | ES | FR sin cambios (i18n, legales, selector de interfaz).
+- Se borraron los bancos `fr` y `es` de `exercises.js` (quedan 300 ejercicios en inglés y 34 conectores con glosa en EN y ES), las fichas de práctica `fr` y `es` de `js/practice.js` y los personajes mimo y cronista de `js/characters.js`. `PLANG.codes` queda en `['en']`: el selector de idioma de práctica se oculta solo, y la tarjeta de bienvenida pasa a un solo paso (nivel, «1.»). Un `pc_plang` viejo con fr/es cae en inglés sin errores. Todo lo borrado se recupera del historial de git (commit 82f2b07).
+- Pruebas: `tests/bank_ids.json` queda solo con IDs `en` (excepción única a «solo crece»); `bank_check`, `ml`, `i18n`, `welcome`, `ranking` y `fixes` ajustadas a práctica en inglés con interfaz EN/ES/FR.
+- Lectura oculta (Seba 2026-12-10): nueva bandera `SITE.reading` en `js/config.js` (hoy `false`). Sin la pestaña III ni forma de abrir el modo; `showMod(3)` no hace nada; la lista «cambiar de modo» y la rotación «¿seguimos practicando?» van solo entre Sprint y Expresión escrita. El código de `js/mod-reading.js` y los textos de lectura quedan. `true` lo vuelve a mostrar; vista previa sin publicar: `localStorage.pc_reading = 1` (las pruebas la usan). Archivos: `js/config.js`, `js/boot.js`, `js/results.js`, `tests/ml_test.js`, `tests/i18n_test.js`.
+- Textos que nombraban la lectura y los idiomas de práctica: `wIntro` (EN, ES y FR) y la descripción/vista previa de `index.html` ahora hablan solo de expresión escrita en inglés. Archivos: `js/i18n.js`, `index.html`.
+- Sin tocar a propósito: `js/ranking.js`, `js/config.js` (ranking oculto; `plang` fr/en/es por compatibilidad con datos guardados) y el campo interno `fr` de los conectores.
+- Archivos: `exercises.js`, `js/practice.js`, `js/characters.js`, `js/bank.js`, `js/welcome.js`, `js/mod-sprint.js`, `index.html` (versión), `tests/*`.
+
+## 20261217e · 2026-12-17 · Simulacro: palabras clave más precisas (sin publicar)
+- Auditoría cruzada de la tanda 4: el control de forma comparaba por subcadena y algunas palabras daban falsos positivos. Ajustadas en `en_sim_ig2_18` (sin `yes`/`no`; el punto ya no se cumple solo con repetir la consigna), `en_sim_ig1_16` (sin `now`), `en_sim_cp1_25` (sin `by`/`date`), `en_sim_ig2_16` y `en_sim_ig2_17` (`rest` por `rested` en ig2_16 y por `rest and well-being` en ig2_17, donde además se suma `well-being`). Tras la revisión de Seba: en ig2_18 el punto 1 usa frases de postura (`should restrict`, `a ban on`, `banning`, `i disagree`...) y no `ban` suelto (coincidía con «urban»/«bank») ni «i believe»/«in my opinion»; en cp1_25 se quita `by march` (fecha fija). Regenerados `js/sim-data.js`, `worker/items.mjs` y `worker/grade.bundle.mjs`. Archivos: `js/sim-data.js`, `worker/*`, `index.html` (versión).
+
+## 20261217a · 2026-12-17 · Simulacro de escritura (módulo IV, apagado por defecto)
+- Nueva pestaña IV «Simulacro de examen» con formato similar a CELPIP-General (correo 27 min y encuesta 26 min, 150–200 palabras) e IELTS General Training (carta 20 min, 150+; ensayo 40 min, 250+). Tres modos: escritura completa (dos tareas), tarea suelta y práctica libre (sin reloj, con pistas). El examen elegido se recuerda.
+- Resultado sin puntaje oficial: control de forma (palabras, tiempo, párrafos, saludo y cierre, puntos de la consigna, tono, conectores), autoevaluación de 4 criterios y texto modelo. Corrección con IA: marcada «próximamente».
+- Rotación por código: primero las consignas no hechas, luego la más antigua; si se repite, muestra el intento anterior (`pc_sim_hist`).
+- 60 consignas con texto modelo en `js/sim-data.js`, generado por `tools/build_sim_data.js` desde las tandas auditadas (15 por examen y tipo). Textos de interfaz en EN/ES/FR (`js/i18n.js`).
+- Interruptor: `SITE.simulacro` en `js/config.js` (false = pestaña oculta). Con el interruptor encendido se abre con un código de kit en inglés (`pc_kit`, lo escribe `js/kit.js`, todavía en la rama del kit). Vista previa privada en un dispositivo: `localStorage.pc_sim_preview = "1"`.
+- Tareas siempre en inglés; la barra de nivel y el idioma de práctica no aplican y se ocultan en este módulo.
+- Pestañas en celular: la grilla pasa a columnas automáticas (4 pestañas caben en una fila); `tests/ml_test.js` ignora pestañas ocultas.
+- Pruebas nuevas: `tests/sim_test.js` (datos, interruptor, bloqueo, corrida completa, reloj, idioma, repetición). Entra en `tests/run_all.js`.
+- Archivos: `js/mod-sim.js`, `js/sim-data.js`, `tools/build_sim_data.js`, `js/boot.js`, `js/config.js`, `js/i18n.js`, `index.html` (pestaña, sección, scripts y versión), `style.css`, `tests/*`.
+- Corrección con IA (APAGADA, sin desplegar): `worker/grade.mjs` (función de Cloudflare: licencia en KV, tope diario, consigna tomada del servidor, texto del usuario tratado como datos, no cobra si falla o la salida es inválida, no guarda textos) y `js/sim-ai.js` (botón, consentimiento de envío, código de IA, resultado con aviso «no es el puntaje real»). `SITE.simAI.url` vacío = «próximamente». Pruebas: `tests/ai_worker_test.js` (sin red) y `tests/sim_test.js`. Detalle de cómo encenderla: `worker/README.md`.
+- Consignas agregadas (sin tocar las 60 originales): 32 nuevas, IDs `_16` en adelante, inspiradas en los temas de CELPIP Weekend 4 y reescritas con contexto y redacción propios: 12 correos (consejo, queja, pedido, invitación), 12 encuestas (8 temas de Writing + 4 de «comparar y persuadir» de Speaking), 4 cartas (experiencias personales) y 4 ensayos (opinión). Total 92. Quedan fuera los temas de Speaking que no encajan en escritura (describir una escena, predecir, situación inusual). Tanda 4 en `/mnt/project-files/simulacro-escritura/`.
+- Auditoría de la tanda 4 (2026-12-17), ajustes aplicados: `en_sim_ig2_17` cambia de tema (semana laboral de 4 días, modelo nuevo); `cp2_27` suaviza la frase del tren; `cp1_19` saludo «Dear Mr. Harris»; `cp1_20` con montos ($65 vs $118); `ig1_18` y `cp2_21` retoques de inglés; palabras clave ampliadas en `ig2_16`, `ig2_19` e `ig1_17`. Regenerados `js/sim-data.js`, `worker/items.mjs` y `worker/grade.bundle.mjs`. Suite completa en verde.
+- Tres ajustes (2026-12-15, pasados sobre main el 2026-12-17, sin publicar): (1) contador de palabras con aspecto «ok» discreto y ✓ al entrar en el rango oficial (`Sim.inRange`, `paintWc`); (2) filtro por registro (Cualquiera / Formal / Semiformal / Neutro / Informal) en la pantalla de inicio, guardado en `pc_sim_pref.tone` (solo ofrece registros que existen para ese examen y tarea; si el elegido no deja consignas, sortea sin filtro); (3) el resultado de IA correcto se guarda en `pc_sim_hist` con huella del texto (`Sim.fp`) y se reutiliza sin llamar a la función ni gastar crédito; no se guardan errores ni el saldo. Archivos: `js/mod-sim.js`, `js/sim-ai.js`, `js/i18n.js`.
+- Pendiente antes de publicar: fusionar la rama del kit (código de desbloqueo), prueba en tablet, revisión de código y OK de Seba.
+
 ## 20261202f · 2026-12-02 · Validador automático del banco de ejercicios
 - Nuevo `tests/bank_check.js` (sin navegador, un segundo): revisa `exercises.js` sin modificarlo. Falla si hay IDs repetidos o mal formados, si un ID de la lista congelada (`tests/bank_ids.json`, 900 IDs) desaparece o cambia de idioma, modo o nivel, si falta un campo obligatorio, si un nivel no es A1–C1, si una Lectura no tiene 3 preguntas con 4 opciones distintas y una respuesta correcta, si una consigna A1–A2 no tiene tono válido, si hay comillas curvas, si un Sprint EN tiene caracteres fuera de ASCII y ’, o si hay espacios dobles, caracteres invisibles o puntuación mal espaciada. Imprime los conteos por idioma y nivel. `tests/bank_known.json` guarda los problemas encontrados que esperan corrección (hoy vacío).
 - Corre como paso propio en GitHub Actions, antes de instalar Playwright, y dentro de `tests/run_all.js`. Cómo usarlo: `CLAUDE.md`, sección Pruebas.
