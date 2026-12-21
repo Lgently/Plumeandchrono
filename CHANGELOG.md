@@ -5,6 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261221a · 2026-12-21 · Simulacro: ajustes de la auditoría de cruce de la tanda 5 (sin publicar)
+- Seba 2026-12-21: cp1_31 reenfocada (el tercer punto pide qué hacer después de la entrevista, para no repetir cp1_16), cp2_29 con la opción B más clara (límite diario que cada usuario puede desactivar en los ajustes) y cp2_33 con frase de cierre. La pestaña IV sigue apagada (`SITE.simulacro=false`).
+- Archivos: `js/sim-data.js` y `worker/items.mjs` (generados), `index.html` (versión `20261221a`), `CHANGELOG.md`.
+
 ## 20261220a · 2026-12-20 · Aviso de independencia con CELPIP e IELTS
 - Seba 2026-12-20: el aviso del pie (`legal`) ahora dice que Plume & Chrono no está afiliada ni avalada por CELPIP, IELTS ni otra entidad examinadora, y que las consignas siguen solo un formato similar. Se mantiene lo de CCIP, France Éducation international e IRCC y los puntajes orientativos. EN, ES y FR.
 - Archivos: `js/i18n.js`, `index.html` (versión `20261220a`), `CHANGELOG.md`. Landing y /kits/ no se tocan.
