@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## Dominio · 2026-12-22 · La app pasa a app.lifeandgently.com (sin cambio de ?v=)
+- Seba 2026-12-22 (opción B): la app se sirve en `app.lifeandgently.com`; `plume.lifeandgently.com` queda para la landing y el catálogo (Cloudflare). DNS de lifeandgently.com movido a Cloudflare.
+- Cambia: `CNAME` (a `app.lifeandgently.com`), `ALLOWED_ORIGIN` en `worker/wrangler.toml` y `worker/license.wrangler.toml` (el Worker de licencias hay que actualizarlo también en Cloudflare), nota en `DEPLOY.md`. No cambia ningún archivo de la app, por eso no se toca `?v=`.
+- Aviso: el localStorage no pasa de un dominio a otro; quien usó la app en `plume.` empieza de cero en `app.`.
+
 ## 20261222a · 2026-12-22 · Kit: desbloqueo por clave de licencia de Gumroad (apagado, sin publicar)
 - Seba 2026-12-21 («opción fuerte», plataforma Gumroad): cada compra trae su propia clave de licencia. La app la valida en una función de Cloudflare (`worker/license.mjs`, no desplegada) que pregunta a Gumroad sin subir el contador de usos, rechaza compras reembolsadas o con contracargo y limita a 3 dispositivos por clave (KV con hash de la clave e ids al azar; no guarda email ni nombre). En la app, la clave queda en el dispositivo y se vuelve a comprobar como mucho cada 30 días; solo un rechazo claro (reembolso o clave inválida) cierra el desbloqueo, un fallo de red nunca.
 - Simulacro: los botones del formato pasan de «Tipo CELPIP / Tipo IELTS GT» a «Formato CELPIP / Formato IELTS GT» (EN «CELPIP format», FR «Format CELPIP»); Seba 2026-12-21. Sigue siendo un formato, no el examen. La pestaña IV sigue oculta.
