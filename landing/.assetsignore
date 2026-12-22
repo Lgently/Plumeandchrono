@@ -1,0 +1,7 @@
+.assetsignore
+*.md
+provisoria.html
+provisoria.css
+landing.css
+ref/*
+!ref/madera-marfil.jpg
