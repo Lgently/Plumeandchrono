@@ -5,7 +5,7 @@ compatibility_date = "2026-11-01"
 
 [vars]
 MODEL = "claude-haiku-5-5"
-ALLOWED_ORIGIN = "https://plume.lifeandgently.com"
+ALLOWED_ORIGIN = "https://app.lifeandgently.com"
 DAILY_CAP = "10"
 
 [[kv_namespaces]]

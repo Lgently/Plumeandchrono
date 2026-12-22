@@ -5,7 +5,7 @@ main = "license.mjs"
 compatibility_date = "2026-11-01"
 
 [vars]
-ALLOWED_ORIGIN = "https://plume.lifeandgently.com"
+ALLOWED_ORIGIN = "https://app.lifeandgently.com"
 MAX_DEVICES = "3"
 # Mapa de productos de Gumroad -> edicion que abren. Los ids de producto no son secretos, pero se cargan al desplegar (no estan en el repo):
 # wrangler deploy -c license.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'
