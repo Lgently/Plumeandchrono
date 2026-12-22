@@ -7,7 +7,9 @@
 /* Each kit edition (practice language + level band, e.g. 'en-A1A2') prints one code inside the PDF.
    SITE.kitCodes[edition] lists the SHA-256 of the accepted codes (normalised: letters and digits only, upper case),
    so the page never holds the code itself. An unlock is stored on the device (pc_kit = { edition: time }).
-   Nothing free is ever locked: the kit only adds. No codes configured = no code form (the kit is not on sale yet). */
+   Nothing free is ever locked: the kit only adds. No codes configured = no code form (the kit is not on sale yet).
+   With SITE.licenseEndpoint set (worker/license.mjs), the key printed in the purchase email (Gumroad) is checked on the server instead:
+   the device keeps the key (pc_kit_lic) to re-check it at most every 30 days; a refund closes the unlock, a network failure never does. */
 const KIT_GUIDE = {
   'en-A1A2': {
     semiformal: {
@@ -33,6 +35,16 @@ const Kit = (() => {
   const KEY = 'pc_kit';
   const read = () => { const s = store.get(KEY, {}); return s && typeof s === 'object' ? s : {}; };
   const norm = (c) => String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const remote = () => !!(SITE.licenseEndpoint && String(SITE.licenseEndpoint).indexOf('https://') === 0), LIC = 'pc_kit_lic', DEV = 'pc_dev', RECHECK = 30 * 864e5;
+  let why = '';   // last refusal: 'bad' | 'refunded' | 'limit' | 'net'
+  const device = () => { let d = store.get(DEV, ''); if (!/^[A-Za-z0-9_-]{8,64}$/.test(d || '')) { const a = new Uint8Array(12); crypto.getRandomValues(a); d = [...a].map(b => b.toString(16).padStart(2, '0')).join(''); store.set(DEV, d); } return d; };
+  /* Asks the license function. Resolves { ok, edition } or { ok:false, why }. */
+  async function ask(key) {
+    let res; try { res = await fetch(SITE.licenseEndpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key, device: device() }) }); } catch (e) { return { ok: false, why: 'net' }; }
+    let d = null; try { d = await res.json(); } catch (e) { /* no body */ }
+    if (res.ok && d && d.ok && d.edition) return { ok: true, edition: String(d.edition) };
+    return { ok: false, why: res.status === 402 ? 'refunded' : res.status === 409 ? 'limit' : res.status === 404 ? 'bad' : 'net' };
+  }
   const codes = (ed) => ((SITE.kitCodes || {})[ed] || []).filter(h => /^[0-9a-f]{64}$/.test(h));
   async function sha(s) {
     const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
@@ -43,7 +55,9 @@ const Kit = (() => {
     /* Edition that covers this practice language and level, or '' when no kit exists for it yet. */
     edition(plang, lvl) { const ed = plang + '-' + band(lvl); return band(lvl) && KIT_GUIDE[ed] ? ed : ''; },
     has(ed) { return !!ed && !!read()[ed]; },
-    onSale(ed) { return !!ed && codes(ed).length > 0; },
+    onSale(ed) { return !!ed && (remote() ? !!KIT_GUIDE[ed] : codes(ed).length > 0); },
+    /* Why the last unlock failed (to pick the message). */
+    why() { return why; },
     guide(ed, tone) { return (KIT_GUIDE[ed] || {})[tone] || null; },
     /* Hints and glossary of one exercise (kit-data.js). kind: 'writing' | 'reading'. Null when the edition or the exercise has none. */
     hints(ed, kind, id) { const d = ((window.PC_KIT || {})[ed] || {})[kind] || {}; const h = id && d[id]; return h && Array.isArray(h.hints) && h.hints.length ? h : null; },
@@ -51,11 +65,24 @@ const Kit = (() => {
     say(o) { return (o && (o[lang] || o.en)) || ''; },
     /* Resolves to the edition the code opens ('' = wrong code). */
     async unlock(code) {
+      if (remote()) {
+        const key = String(code || '').trim(); if (key.length < 8) { why = 'bad'; return ''; }
+        const r = await ask(key); why = r.ok ? '' : r.why; if (!r.ok) return '';
+        const s = read(); s[r.edition] = Date.now(); store.set(KEY, s); store.set(LIC, { key, ed: r.edition, at: Date.now() }); return r.edition;
+      }
       const c = norm(code); if (c.length < 6 || !(window.crypto && crypto.subtle)) return '';
       const h = await sha(c);
       const ed = Object.keys(SITE.kitCodes || {}).find(e => codes(e).indexOf(h) !== -1) || '';
       if (ed) { const s = read(); s[ed] = Date.now(); store.set(KEY, s); }
       return ed;
+    },
+    /* Re-checks the stored key when the last check is older than 30 days (called once at start). Only a clear refusal closes the unlock. */
+    async recheck() {
+      if (!remote()) return;
+      const l = store.get(LIC, null); if (!l || !l.key || !l.ed || Date.now() - (Number(l.at) || 0) < RECHECK) return;
+      const r = await ask(l.key);
+      if (r.ok) { l.at = Date.now(); store.set(LIC, l); return; }
+      if (r.why === 'refunded' || r.why === 'bad') { const s = read(); delete s[l.ed]; store.set(KEY, s); store.set(LIC, null); }
     },
     /* Code form, shared by the tone guide and the results card. id: unique prefix for the ids of this copy. */
     form(id) {
@@ -72,7 +99,7 @@ const Kit = (() => {
         const msg = $(id + 'Msg'), v = $(id + 'Input').value;
         Kit.unlock(v).then((ed) => {
           if (!msg || !msg.isConnected) return;
-          if (!ed) { msg.textContent = t('kitCodeBad'); msg.className = 'kit-code-msg bad'; return; }
+          if (!ed) { const w = Kit.why(); msg.textContent = t(w === 'net' ? 'kitCodeNet' : w === 'refunded' ? 'kitCodeRefund' : w === 'limit' ? 'kitCodeLimit' : 'kitCodeBad'); msg.className = 'kit-code-msg bad'; return; }
           msg.textContent = t('kitCodeOk'); msg.className = 'kit-code-msg good';
           safe(() => done && done(ed));
         }, () => { if (msg && msg.isConnected) { msg.textContent = t('kitCodeBad'); msg.className = 'kit-code-msg bad'; } });
