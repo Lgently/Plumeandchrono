@@ -95,5 +95,6 @@ quiet(() => {
   new ResizeObserver(() => quiet(() => document.documentElement.style.setProperty('--m3-sticky', (sb.offsetHeight + 12) + 'px'))).observe(sb);
 });
 safe(() => Welcome.init());
+safe(() => Kit.recheck());   // re-checks the kit license at most every 30 days; no-op while SITE.licenseEndpoint is empty (js/kit.js)
 safe(() => Tips.init());   // help tips after the welcome card (js/tips.js)   // first visit: opens the welcome guide (texts follow the applyLang() below)
 applyLang();
