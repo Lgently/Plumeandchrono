@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261223a · 2026-12-23 · Kit: encender el desbloqueo por clave de Gumroad
+
+- Seba 2026-12-23 («ok para encender»): `SITE.licenseEndpoint` apunta a la función de Cloudflare `plume-license` (ya desplegada y probada: clave válida 200, límite de 3 dispositivos 409, compra revocada 404). Ahora el kit pide la clave de licencia del email de compra; sin clave válida no se desbloquea nada.
+- Productos de Gumroad: Exam Prep sigue despublicado (publicar cuando el PDF y la revisión estén listos). Training Kit no publicado todavía. Sin cambios visibles para quien no compró.
+- Archivos: `js/config.js` (una línea), `index.html` (`?v=20261223a`), `CHANGELOG.md`.
+- Pendiente de publicar: ver el mapa visual https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq (actualizar al fusionar).
+
 ## Dominio · 2026-12-22 · La app pasa a app.lifeandgently.com (sin cambio de ?v=)
 - Seba 2026-12-22 (opción B): la app se sirve en `app.lifeandgently.com`; `plume.lifeandgently.com` queda para la landing y el catálogo (Cloudflare). DNS de lifeandgently.com movido a Cloudflare.
 - Cambia: `CNAME` (a `app.lifeandgently.com`), `ALLOWED_ORIGIN` en `worker/wrangler.toml` y `worker/license.wrangler.toml` (el Worker de licencias hay que actualizarlo también en Cloudflare), nota en `DEPLOY.md`. No cambia ningún archivo de la app, por eso no se toca `?v=`.
