@@ -16,7 +16,7 @@ const SITE = {
   reading: false,       // Seba 2026-12-10: Speed Reading (mode III) hidden for now; the project focuses on writing. true shows it again. Preview without publishing: localStorage pc_reading = 1.
   aiPitch: false,       // Seba 2026-12-10: AI-DEPENDENT line at the end of the Free-connectors feedback (m2freeAi: 'the kit includes AI correction'). Turn ON only when the AI correction is live.
   simulacro: false,      // Seba 2026-12-03: writing exam simulation (tab IV). false = tab hidden for everybody. Opens with a kit code (pc_kit, English edition). Private preview on one device: localStorage pc_sim_preview = "1".
-  licenseEndpoint: '',   // Seba 2026-12-21: URL of the license function (worker/license.mjs, Cloudflare). Empty = kit codes of kitCodes; with a URL the kit opens with the Gumroad license key from the purchase email. Not public until the function is deployed.
+  licenseEndpoint: 'https://plume-license.lifeandgently.workers.dev/',   // Seba 2026-12-21: URL of the license function (worker/license.mjs, Cloudflare). Empty = kit codes of kitCodes; with a URL the kit opens with the Gumroad license key from the purchase email. Not public until the function is deployed.
   simAI: { url: '' },    // AI correction of the exam simulation: URL of the Cloudflare function (worker/grade.mjs). Empty = off, shows 'coming soon'.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
   feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.

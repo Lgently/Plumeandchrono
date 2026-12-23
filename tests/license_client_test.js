@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 // Kit unlock with the license function (js/kit.js + SITE.licenseEndpoint). The function is simulated with a route: no network, no keys.
-// Checks: off by default; a good key unlocks and is kept; refused keys show the right message; a network failure never closes an unlock;
+// Checks: on in the repository; a good key unlocks and is kept; refused keys show the right message; a network failure never closes an unlock;
 // the 30-day re-check keeps a valid key, closes a refunded one and ignores a network failure. Run: node tests/license_client_test.js
 const ok = (n, c, x) => console.log((c ? 'PASS ' : 'FAIL ') + n + (x !== undefined && !c ? ' ' + x : ''));
 const serve = require('./serve'), path = require('path');
@@ -20,7 +20,7 @@ const EP = 'https://license.test/check', GOOD = 'ABCD1234-ABCD1234-ABCD1234-ABCD
     route.fulfill({ status: out.s, headers: hdr, body: JSON.stringify(out.o) });
   });
   const q = await ctx.newPage(); await q.goto(srv.url); await q.waitForTimeout(300);
-  ok('off by default: licenseEndpoint is empty in the repository', await q.evaluate(() => SITE.licenseEndpoint === ''));
+  ok('on in the repository: licenseEndpoint is the license function (Seba 2026-12-23)', await q.evaluate(() => SITE.licenseEndpoint === 'https://plume-license.lifeandgently.workers.dev/'));
   await q.evaluate((ep) => { SITE.licenseEndpoint = ep; }, EP);
   ok('with an endpoint the kit is on sale for English A1', await q.evaluate(() => Kit.onSale('en-A1A2') && Kit.edition('en', 'A1') === 'en-A1A2'));
   const tryKey = (key) => q.evaluate((k) => Kit.unlock(k).then((ed) => ({ ed, why: Kit.why(), kit: localStorage.getItem('pc_kit'), lic: localStorage.getItem('pc_kit_lic'), dev: localStorage.getItem('pc_dev') })), key);

@@ -76,6 +76,8 @@ const serve = require('./serve');
     const c3 = await br.newContext({ viewport: { width: 412, height: 900 } });
     await c3.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_onboarding_at', String(Date.now())); localStorage.setItem('pc_lang', '"es"'); localStorage.setItem('pc_plang', '"en"'); localStorage.setItem('pc_level', '"A1"'); });
     const q = await c3.newPage(); await q.goto(srv.url); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300); await q.click('#m2startBtn'); await q.waitForTimeout(150);
+    // This block tests the legacy code path (SITE.kitCodes), which runs only while SITE.licenseEndpoint is empty: clear it for these checks.
+    await q.evaluate(() => { SITE.licenseEndpoint = ''; });
     ok('kit: no codes in the repository', await q.evaluate(() => Object.keys(SITE.kitCodes || {}).every(k => !(SITE.kitCodes[k] || []).length)));
     ok('kit: the tone chip can be opened for English A1', await q.evaluate(() => !document.getElementById('m2tone').disabled));
     await q.click('#m2tone'); await q.waitForTimeout(100);
