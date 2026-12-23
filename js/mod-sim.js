@@ -55,7 +55,7 @@ Modules[4] = (function Simulation() {
   const hist = () => { const h = store.get('pc_sim_hist', {}); return h && typeof h === 'object' ? h : {}; };
   const items = () => (window.PC_SIM || []).filter(x => x.exam === exam);
   /* Registers offered for this exam and task list, in a fixed order. The chosen one narrows the draw only when it leaves something to pick. */
-  const TONES = ['formal', 'semiformal', 'neutral', 'informal'];
+  const TONES = ['formal', 'semiformal', 'informal'];   // Seba 2026-12-23: neutral sale del selector de registro (las tareas neutral siguen en «Cualquiera»)
   const tonesFor = (kinds) => TONES.filter(tn => items().some(x => kinds.includes(x.kind) && x.tone === tn));
 
   /* Not-done-first rotation: the task type with the fewest attempts, then the oldest attempt, so a repeat only happens when all were used. */
