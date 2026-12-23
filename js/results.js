@@ -137,6 +137,9 @@ const Results = {
         : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
           ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
           : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`);
+    // Kit layer (js/kit.js): the card says when the kit is unlocked on this device, or offers the code form once the kit is on sale.
+    const kitEd = Kit.edition(PRACTICE.code, p.level || Levels.cur), have = `<p class="kit-have mt-3">✓ ${esc(t('kitHave'))}</p>`;
+    const mine = kitEd && Kit.has(kitEd) ? have : Kit.onSale(kitEd) ? `<div id="rvKitCode">${Kit.form('rvKitC')}</div>` : '';
     // Plume Training Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
     const kit = n === 2
       ? `<aside class="kit kit-full mt-5" id="rvKit">
