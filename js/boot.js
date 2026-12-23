@@ -86,6 +86,7 @@ quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACT
 quiet(() => { $('tab3').hidden = !READING_ON; });   // Speed Reading off: no tab, no way to reach it
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
 quiet(() => { $('tab4').hidden = !Sim.visible(); });   // SITE.simulacro (js/config.js) or the private preview switch pc_sim_preview
+quiet(() => { const n = document.querySelector('#tab4 .num'); if (n) n.textContent = READING_ON ? 'IV' : 'III'; });   // Roman numeral follows the tabs shown: without Reading, the simulator is III
 safe(() => Feedback.init());
 Levels.paint();
 Levels.note({ 1: 'sprint', 2: 'improv', 3: 'reading' }[currentMod]);
