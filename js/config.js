@@ -8,6 +8,7 @@
    supabase: fill url + anonKey to move the weekly ranking from localStorage to a Supabase table (schema below). */
 const SITE = {
   kit: { en: '', es: '', fr: '' },
+  kitCatalog: 'https://plume.lifeandgently.com/kits/',   // catalogo de kits: la pantalla de resultados lo ofrece mientras SITE.kit esta vacio. Vacio = vuelve el aviso viejo.
   kitCodes: {},         // capa del kit: { 'en-A1A2': ['<sha256 del código normalizado>'] }. Vacío = sin formulario de código (el kit no está a la venta). Ver js/kit.js.
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },

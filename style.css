@@ -142,6 +142,7 @@
   .go-q { margin: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; }
   .go-next { margin: 0 0 10px; font-size: .86rem; color: var(--ink-soft); }
   .go-bye { margin: 0; font-family: var(--serif); color: var(--ink-soft); }
+  .fb-line { margin: 0; font-size: .85rem; } .fb-line a { color: var(--ink-soft); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
   .fb-nudge .go-kit { margin: 6px 0 0; font-family: var(--sans); font-size: .82rem; }
   .kit-notify { font-size: .86rem; font-weight: 600; color: var(--quill); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 

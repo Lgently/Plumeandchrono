@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261223b · 2026-12-23 · Resultados: feedback discreto y kit hacia el catálogo
+
+- Seba 2026-12-23: la tarjeta «How did it go?» pasa a una sola línea opcional; se quita el aviso duplicado «Notify me» (llevaba al formulario de opiniones, no a la lista de espera). Mientras `SITE.kit` esté vacío, el botón de la tarjeta del kit lleva al catálogo (`SITE.kitCatalog`); si queda vacío, vuelve el aviso anterior.
+- Archivos: `js/config.js`, `js/results.js`, `js/i18n.js`, `style.css`, `index.html` (`?v=20261223b`), `CHANGELOG.md`. Pendiente: mapa visual.
+
 ## 20261223a · 2026-12-23 · Kit: encender el desbloqueo por clave de Gumroad
 
 - Seba 2026-12-23 («ok para encender»): `SITE.licenseEndpoint` apunta a la función de Cloudflare `plume-license` (ya desplegada y probada: clave válida 200, límite de 3 dispositivos 409, compra revocada 404). Ahora el kit pide la clave de licencia del email de compra; sin clave válida no se desbloquea nada.
