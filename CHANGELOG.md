@@ -5,6 +5,9 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261223c · 2026-12-23 · Simulador: sin «Neutral» en el selector de registro
+El selector de registro ofrece Formal, Semiformal e Informal. Las tareas neutral siguen disponibles con «Cualquiera». Archivos: js/mod-sim.js, index.html (?v=).
+
 ## 20261223b · 2026-12-23 · Simulador: número de pestaña según las visibles
 Cuando Lectura está apagada, el Simulador se muestra como III (antes decía IV aunque no hubiera III). Archivos: js/boot.js, index.html (?v=). Pruebas: node --check; pendiente run_all en CI.
 
