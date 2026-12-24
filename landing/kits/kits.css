@@ -23,7 +23,7 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 /* Cuadernillo apaisado: tapa de color a la izquierda (con etiqueta) y hoja de papel liso a la derecha, unidas por una costura */
 .kit{--c:#3B4A63;display:grid;grid-template-columns:minmax(190px,34%) 1fr;border-radius:2px 22px 22px 2px;background:var(--card);transition:transform .25s ease-out}
 .kit:hover{transform:translateY(-2px)}
-.kit-training{--c:#3B4A63;--sp:#5B6573}.kit-exam{--c:#5B6573;--sp:#8A5A44}
+.kit-training{--c:#3B4A63;--sp:#5B6573}.kit-exam{--c:#5B6573;--sp:#5B6573}
 /* Tapa igual a la de los PDF: hoja marfil con rayas, lomo de color a la izquierda (sin texto), marco punteado, etiqueta marfil, pastilla de idioma y pie */
 .cover{position:relative;display:grid;grid-template-columns:15% 1fr;min-height:340px;color:var(--ink);overflow:hidden;border-radius:2px 0 0 2px;z-index:1;border:1px solid var(--sp);border-right:0;
  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='36'><g fill='none' stroke='%23E3D9C0' stroke-width='1'><path d='M0 6 C60 2 120 10 240 5'/><path d='M0 15 C70 19 150 11 240 16'/><path d='M0 24 C50 21 140 28 240 23'/><path d='M0 33 C80 30 160 36 240 32'/></g></svg>") 0 0/240px 36px,#F3EEE0;
