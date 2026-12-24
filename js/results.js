@@ -132,9 +132,11 @@ const Results = {
     const url = SITE.kit[lang] || '', ready = /^https:\/\//.test(url);
     const cta = ready
       ? `<a class="btn quill kit-cta" href="${esc(url)}" target="_blank" rel="noopener sponsored">${esc(t('kitCta'))}</a>`
-      : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
+      : (/^https:\/\//.test(SITE.kitCatalog || '')
+        ? `<a class="btn alt kit-cta" href="${esc(SITE.kitCatalog)}" target="_blank" rel="noopener">${esc(t('kitCatalogCta'))}</a>`
+        : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
           ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
-          : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`;
+          : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`);
     // Kit layer (js/kit.js): the card says when the kit is unlocked on this device, or offers the code form once the kit is on sale.
     const kitEd = Kit.edition(PRACTICE.code, p.level || Levels.cur), have = `<p class="kit-have mt-3">✓ ${esc(t('kitHave'))}</p>`;
     const mine = kitEd && Kit.has(kitEd) ? have : Kit.onSale(kitEd) ? `<div id="rvKitCode">${Kit.form('rvKitC')}</div>` : '';
@@ -196,10 +198,7 @@ const Results = {
         <button type="button" class="fb-later" id="rvGoNo">${esc(t('goNo'))}</button></div></div>`;
     }
     if (c.stage === 'closed' && c.nudge) {
-      return `<div class="fb-nudge" id="rvNudge"><p>${esc(t('nudgeQ'))}</p>
-        <div class="flex flex-wrap items-center gap-3"><a class="btn alt" id="rvNudgeYes" href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeYes'))}</a>
-        <button type="button" class="fb-later" id="rvNudgeNo">${esc(t('nudgeNo'))}</button></div>
-        ${kitReady ? '' : `<p class="go-kit"><a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a> <span class="kit-fine">· ${esc(t('kitTitle'))}</span></p>`}</div>`;
+      return `<p class="fb-line" id="rvNudge"><a href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeLine'))}</a></p>`;
     }
     if (c.stage === 'closed') return `<p class="go-bye" role="status">${esc(t('goBye'))}</p>`;
     return '';
@@ -218,7 +217,6 @@ const Results = {
     if ($('rvGoNo')) $('rvGoNo').onclick = () => { c.stage = 'closed'; paint(); const f = box.querySelector('a, button, .go-bye'); if (f && f.focus) quiet(() => f.focus({ preventScroll: true })); };
     if ($('rvNudge')) {
       const off = () => { Feedback.snooze(); c.nudge = false; paint(); };
-      $('rvNudgeNo').onclick = off;
       box.querySelectorAll('a[data-fb]').forEach(a => a.addEventListener('click', () => Timers.after(off, 0)));
     }
   },
