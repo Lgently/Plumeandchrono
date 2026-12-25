@@ -117,6 +117,7 @@ function apply(l){
   [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){var k=el.getAttribute('data-i18n');if(k==='a1'||k==='a2'||k==='a3')el.innerHTML=t[k];else el.textContent=t[k]});
   document.querySelector('.lang').setAttribute('aria-label',t.aria);
   [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});
+  var g=document.getElementById('go');if(g)g.href='https://app.lifeandgently.com/?lang='+l;
 }
 apply(pick());
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');try{localStorage.setItem('pc_lang',JSON.stringify(l))}catch(e){}if(d.classList.contains('seq')){location.reload();return}apply(l);})});
