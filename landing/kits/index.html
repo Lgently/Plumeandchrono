@@ -121,7 +121,8 @@ function apply(l){var t=T[l];document.documentElement.lang=l;document.title=t.ti
   [].forEach.call(document.querySelectorAll('[data-i18n]'),function(e){var k=e.getAttribute('data-i18n');if(t[k]!=null)e.textContent=t[k]});
   document.getElementById('m-desc').setAttribute('content',t.desc);document.getElementById('m-ogt').setAttribute('content',t.title);document.getElementById('m-ogd').setAttribute('content',t.desc);
   document.querySelector('.lang').setAttribute('aria-label',t.aria);
-  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')})}
+  [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-l')===l?'true':'false')});
+  var g=document.querySelector('a.back.app');if(g)g.href='https://app.lifeandgently.com/?lang='+l}
 [].forEach.call(document.querySelectorAll('.lang button'),function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');apply(l);try{localStorage.setItem('pc_lang',JSON.stringify(l))}catch(e){}})});
 [].forEach.call(document.querySelectorAll('.btn[aria-disabled="true"]'),function(a){a.addEventListener('click',function(e){e.preventDefault()})});
 apply(pick());
