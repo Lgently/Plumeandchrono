@@ -32,7 +32,7 @@ a{color:inherit}
 .stage{position:relative;display:flex;flex-direction:column;gap:20px;min-height:13.5rem;justify-content:center}
 .pain{margin:0;text-wrap:balance}
 .pain-1{display:block;font:600 clamp(1.3rem,4.2vw,1.65rem)/1.28 var(--serif)}
-.pain-2{display:block;margin-top:14px;font:500 1rem/1.5 var(--sans);color:var(--ink-soft)}
+.pain-2{margin:14px 0 0;font:500 1rem/1.5 var(--sans);color:var(--ink-soft);text-wrap:pretty}
 .welcome h1{margin:0 0 14px;font:600 clamp(1.55rem,4.8vw,2.1rem)/1.15 var(--serif);text-wrap:balance;text-shadow:var(--float)}
 .desc{margin:0;font:500 1.05rem/1.55 var(--sans);text-wrap:pretty;text-shadow:var(--float)}
 .cta{display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -64,7 +64,6 @@ a{color:inherit}
 /* Secuencia: solo con JS y movimiento permitido. La hoja reserva el espacio, sin saltos de layout. */
 .seq .pain{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s ease}
 .seq .pain.in{opacity:1}
-.seq .pain-1{transition:transform .8s ease}
 .seq .pain-2{opacity:0;transition:opacity .7s ease}.seq .pain-2.in{opacity:1}
 .seq .welcome h1{opacity:0;transition:opacity .6s ease,transform .8s ease}
 .seq .welcome h1.in{opacity:1}

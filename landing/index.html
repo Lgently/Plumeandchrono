@@ -46,10 +46,11 @@
   <section class="sheet" aria-labelledby="hook">
   <div class="screen">
     <div class="stage">
-      <p class="pain"><span class="pain-1" data-i18n="pain">You go blank when it’s time to communicate your ideas.</span><span class="pain-2" data-i18n="pain2">Agile English writing practice to gain ease at work and in daily life, and to arrive at your exam with confidence.</span></p>
+      <p class="pain"><span class="pain-1" data-i18n="pain">You go blank when it’s time to communicate your ideas.</span></p>
       <div class="welcome">
         <h1 id="hook"><span data-i18n="hello">Welcome to</span> <span class="nm">Plume &amp; Chrono</span></h1>
         <p class="desc" data-i18n="desc">A typing sprint and timed written expression, with feedback. No sign-up.</p>
+        <p class="pain-2" data-i18n="pain2">Agile English writing practice to gain ease at work and in daily life, and to arrive at your exam with confidence.</p>
       </div>
     </div>
     <div class="cta">
@@ -144,19 +145,15 @@ function prep(el){
 }
 function type(chars,ms,done){var i=0;(function next(){if(i<chars.length){chars[i++].classList.add("on");setTimeout(next,ms)}else if(done)done()})()}
 var c1=prep(p1),ch=prep(h1);
-/* El dolor hace lo mismo que la bienvenida: la primera frase nace centrada, sube a su lugar y entonces aparece la segunda */
-var dp=Math.round((p2.offsetHeight+14)/2);
-p1.style.transition="none";p1.style.transform="translateY("+dp+"px)";void p1.offsetWidth;p1.style.transition="";
-setTimeout(function(){on(pain);type(c1,38,function(){setTimeout(step2,500)})},300);
-/* la frase que sigue entra recien cuando el gancho termino de subir (transicion de 0,8 s) */
-function step2(){p1.style.transform="translateY(0)";setTimeout(function(){on(p2);setTimeout(step3,4000)},900)}
+setTimeout(function(){on(pain);type(c1,38,function(){setTimeout(step3,2200)})},300);
+/* orden: gancho de dolor solo, luego la bienvenida; sube y entran las frases chicas de a una, la segunda cuando la primera ya se leyo */
 function step3(){pain.classList.remove("in");setTimeout(step4,700)}
 function step4(){
   var dy=Math.max(0,(stage.offsetHeight-h1.offsetHeight)/2);
   h1.style.transition="none";h1.style.transform="translateY("+dy+"px)";void h1.offsetWidth;h1.style.transition="";
   on(h1);type(ch,45,function(){setTimeout(step5,500)});
 }
-function step5(){h1.style.transform="translateY(0)";setTimeout(function(){on(desc);setTimeout(function(){on(cta);on(kits)},1700)},900)}
+function step5(){h1.style.transform="translateY(0)";setTimeout(function(){on(desc);setTimeout(function(){on(p2);setTimeout(function(){on(cta);on(kits)},1700)},1700)},900)}
 })();
 </script>
 </body>
