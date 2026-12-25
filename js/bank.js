@@ -85,8 +85,8 @@ const Levels = {
   },
   /* The two pools a pair is drawn from: [develop, contrast/close] for this prompt kind, closest level first
      (exact level, then ±1, then any). null when the bank has no such types (old banks). */
-  pools(level, kind) {
-    const all = Bank.list('connectors'), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
+  pools(level, kind, tone) {
+    const all = Bank.list('connectors').filter(c => Levels.toneOk(c, tone)), [DEV, TURN] = Levels.PAIRS[kind] || Levels.PAIRS.opinion;
     const li = LEVELS.indexOf(level), lvIn = (c, f) => Array.isArray(c.lv) && c.lv.some(f);
     const tiers = [(c) => lvIn(c, (v) => v === level), (c) => li !== -1 && lvIn(c, (v) => Math.abs(LEVELS.indexOf(v) - li) <= 1 && LEVELS.indexOf(v) !== -1), () => true];
     for (const inTier of tiers) {
@@ -95,8 +95,21 @@ const Levels = {
     }
     return null;
   },
-  connectors(level, kind) {
-    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.pools(level, kind);
+  /* Register of a connector: formal / informal, or semiformal (also when the bank has no tone: it fits every register).
+     A chosen tone shows its own words plus the semiformal ones; no tone chosen = everything. */
+  TONES: ['formal', 'semiformal', 'informal'],
+  toneOf(c) { return Levels.TONES.indexOf(c && c.tone) !== -1 ? c.tone : 'semiformal'; },
+  toneOk(c, tone) { return !tone || Levels.toneOk0(c, tone); },
+  toneOk0(c, tone) { const k = Levels.toneOf(c); return k === tone || k === 'semiformal'; },
+  /* Pools for a tone, or the plain ones when that tone leaves no pair at this level (never fails): [develop, close, usedTone]. */
+  poolsTone(level, kind, tone) {
+    const P = tone ? Levels.pools(level, kind, tone) : null;
+    if (P) return [P[0], P[1], tone];
+    const Q = Levels.pools(level, kind);
+    return Q ? [Q[0], Q[1], ''] : null;
+  },
+  connectors(level, kind, tone) {
+    const pick = (a) => a[Math.floor(Math.random() * a.length)], P = Levels.poolsTone(level, kind, tone);
     if (P) return [pick(P[0]), pick(P[1])];
     return Levels.anyPair(level);                  // old banks without these types: any two of different type
   },

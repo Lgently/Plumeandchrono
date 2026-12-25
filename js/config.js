@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/config.js · 6 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/config.js · 5 de 17 en el orden de carga de index.html.
    Configuración pública del sitio (SITE): kit, AdSense, Supabase, formulario de opiniones. Editar acá al salir en vivo.
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -8,12 +8,17 @@
    supabase: fill url + anonKey to move the weekly ranking from localStorage to a Supabase table (schema below). */
 const SITE = {
   kit: { en: '', es: '', fr: '' },
+  kitCatalog: 'https://plume.lifeandgently.com/kits/',   // catalogo de kits: la pantalla de resultados lo ofrece mientras SITE.kit esta vacio. Vacio = vuelve el aviso viejo.
+  kitCodes: {},         // capa del kit: { 'en-A1A2': ['<sha256 del código normalizado>'] }. Vacío = sin formulario de código (el kit no está a la venta). Ver js/kit.js.
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
   ranking: false,       // Seba 2026-12-02: ranking hidden for now (header button and the Sprint results block). true shows it again; scores keep being saved on the device meanwhile.
   reading: false,       // Seba 2026-12-10: Speed Reading (mode III) hidden for now; the project focuses on writing. true shows it again. Preview without publishing: localStorage pc_reading = 1.
   aiPitch: false,       // Seba 2026-12-10: AI-DEPENDENT line at the end of the Free-connectors feedback (m2freeAi: 'the kit includes AI correction'). Turn ON only when the AI correction is live.
+  simulacro: true,       // Seba 2026-12-24: writing exam simulation (tab IV) visible to everybody. Without a kit the tab explains how to open it; a kit key (pc_kit, English edition) opens it. false = tab hidden.
+  licenseEndpoint: 'https://plume-license.lifeandgently.workers.dev/',   // Seba 2026-12-21: URL of the license function (worker/license.mjs, Cloudflare). Empty = kit codes of kitCodes; with a URL the kit opens with the Gumroad license key from the purchase email. Not public until the function is deployed.
+  simAI: { url: '' },    // AI correction of the exam simulation: URL of the Cloudflare function (worker/grade.mjs). Empty = off, shows 'coming soon'.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
   feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.
 };

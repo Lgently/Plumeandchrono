@@ -1,4 +1,4 @@
-/* Plume & Chrono · js/shell.js · 5 de 17 en el orden de carga de index.html.
+/* Plume & Chrono · js/shell.js · 4 de 17 en el orden de carga de index.html.
    Base de la app: $(), idioma de interfaz (lang, t), glosas de conectores, registro de módulos (Modules, currentMod), busy / setBusy().
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -26,8 +26,7 @@ const CONN_GLOSS_FR = { 'addition': 'ajout', 'cause': 'cause', 'concession': 'co
   'reinforce': 'renforcement', 'reinforcing an argument': 'renforcer un argument', 'sequence': 'enchaînement', 'changing the topic': 'changer de sujet', 'introduce a topic': 'introduire un sujet' };
 const connGloss = (c) => !c ? '' : lang === 'fr' ? (CONN_GLOSS_FR[c.en] || c.en || '') : (c[lang] || '');
 
-/* Header: the brand mark (#brandMark, static SVG in index.html) is the logo. No character is drawn in the header;
-   characters appear only next to the clocks (Sprint coach and Coach() in II and III) and follow practiceChar(). */
+/* Header: the brand mark (#brandMark, static SVG in index.html) is the logo. There are no characters in the app. */
 
 /* Module registry. A module is { mount(), unmount(), onLang() } and owns its own state and DOM ids.
    The shell never reads a module's variables; it only calls these three hooks, wrapped in safe(). */

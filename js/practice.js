@@ -157,19 +157,18 @@ function Accents(box, getField, canInsert, onFull) {
   return { setDisabled(d) { box.querySelectorAll('.key').forEach(k => { k.disabled = !!d; }); } };
 }
 
-/* Coach: markup + controller for the reactive mime next to a module's clock. One per module (prefix p). */
+/* Coach: markup + controller for the speech bubble and the clock of a module. One per module (prefix p). The state (calm / typing / critical / victory) is kept for the module logic; nothing is drawn for it. */
 function coachHTML(p) {
-  return `<div class="coach"><div id="${p}Mime" style="width:68px;height:68px;" aria-hidden="true"></div>
+  return `<div class="coach">
     <div class="bubble" id="${p}Bubble" aria-live="polite">…</div>
     <div class="clock-wrap"><div class="clock-label" id="${p}ClockLabel"></div><div class="clock" id="${p}Clock">0:00</div></div></div>
     <div class="timebar mt-3" id="${p}Bar"><i id="${p}Fill"></i></div>`;
 }
 function Coach(p, sayKey, cardId) {
-  $(p + 'Mime').innerHTML = mimeSVG(p);
   let state = 'calm', last = 'ready', lastWarn = false;
   const api = {
     get state() { return state; },
-    mime(s) { state = s; const m = document.querySelector('#' + p + 'Mime .mime'); if (m) m.setAttribute('data-state', s); },
+    mime(s) { state = s; },
     say(key, warn) { last = key; lastWarn = !!warn; api.refresh(); },
     refresh() { const b = $(p + 'Bubble'); b.textContent = (I18N[lang][sayKey] || {})[last] || ''; b.classList.toggle('warn', lastWarn); },
     clock(sec) { $(p + 'Clock').textContent = fmtClock(sec); },

@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-15T01:01:23.655Z",
+        "reason": "Brief y app de Plume & Chrono fijan Lora + Inter como identidad (papel Kindle)"
+      }
+    ]
+  }
+}

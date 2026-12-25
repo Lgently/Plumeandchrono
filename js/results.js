@@ -11,6 +11,7 @@ const Results = {
   cur: null, tok: 0, submitted: {},
   show(n, payload) {
     setBusy(false);
+    safe(() => Progress.record(n, payload));   // local history (js/progress.js); never blocks the results
     Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
@@ -33,8 +34,7 @@ const Results = {
   body(n, p) {
     if (n === 1) {
       const w = Math.round(p.wpm), a = Math.round(p.acc), s = Math.round(p.score), prog = p.total ? Math.round((Math.min(p.reached != null ? p.reached : p.typed, p.total) / p.total) * 100) : 0;
-      return `<div class="rv-hero"><div class="result-score">${s}</div><div class="formula">${esc(t('rvFormula')(w, accShown(p.acc), s))}</div></div>
-        <p class="rv-note score-explain">${esc(t('rvScoreExplain'))}</p>
+      return `<div class="rv-hero"><div class="result-score">${s}</div></div>
         <p class="practice-note" id="rvPractice">${esc(t('rvPracticeNote'))}</p>
         <div class="stats auto mt-4">
           <div class="stat"><div class="k">${esc(t('wpm'))}</div><div class="v">${w}</div></div>
@@ -46,7 +46,6 @@ const Results = {
           <span class="chip ${p.nAccent ? 'hot' : ''}">${esc(t('eAccent'))} · <b>${p.nAccent}</b></span>
           <span class="chip ${p.nSpace ? 'soft' : ''}">${esc(t(p.qc ? 'eSpaceQc' : 'eSpace'))} · <b>${p.nSpace}</b></span>
           <span class="chip">${esc(t('eOther'))} · <b>${p.nOther}</b></span></div>
-        <p class="rv-note">${esc(t(p.qc ? 'rvAccNoteQc' : 'rvAccNote'))}</p>
         ${Array.isArray(p.fixes) && p.fixes.length ? `<section class="fixes mt-4" aria-labelledby="rvFixT"><h3 class="fix-h" id="rvFixT">${esc(t('rvFixTitle'))}</h3><p class="fix-lead">${esc(t('rvFixLead'))}</p><ul class="fix-list">${p.fixes.map(f => `<li><span class="fix-pair"><span class="fix-got" lang="${PL}">${f.got ? esc(f.got) : '—'}</span> <span aria-hidden="true">→</span> <b class="fix-want" lang="${PL}">${esc(f.want)}</b></span><span class="fix-why">${esc(f.why)}</span></li>`).join('')}</ul></section>` : ''}
         ${p.typed === 0 ? `<div class="flag mt-3">${esc(t('rvZero'))}</div>` : ''}`;
     }
@@ -133,9 +132,14 @@ const Results = {
     const url = SITE.kit[lang] || '', ready = /^https:\/\//.test(url);
     const cta = ready
       ? `<a class="btn quill kit-cta" href="${esc(url)}" target="_blank" rel="noopener sponsored">${esc(t('kitCta'))}</a>`
-      : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
+      : (/^https:\/\//.test(SITE.kitCatalog || '')
+        ? `<a class="btn alt kit-cta" href="${esc(SITE.kitCatalog)}" target="_blank" rel="noopener">${esc(t('kitCatalogCta'))}</a>`
+        : `<span class="kit-status" role="status"><span class="dot" aria-hidden="true"></span>${esc(t('kitPrep'))}</span>${Feedback.ready()
           ? `<a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a>`
-          : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`;
+          : `<span class="kit-fine">${esc(t('kitPrepNote'))}</span>`}`);
+    // Kit layer (js/kit.js): the card says when the kit is unlocked on this device, or offers the code form once the kit is on sale.
+    const kitEd = Kit.edition(PRACTICE.code, p.level || Levels.cur), have = `<p class="kit-have mt-3">✓ ${esc(t('kitHave'))}</p>`;
+    const mine = kitEd && Kit.has(kitEd) ? have : Kit.onSale(kitEd) ? `<div id="rvKitCode">${Kit.form('rvKitC')}</div>` : '';
     // Plume Training Kit: full card right after a writing practice (Improv), compact card after Sprint / Reading
     const kit = n === 2
       ? `<aside class="kit kit-full mt-5" id="rvKit">
@@ -144,13 +148,13 @@ const Results = {
         <h3 class="h-serif" style="font-size:1.25rem;margin:2px 0 6px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitText')(plangName()))}</p>
         <ul class="kit-points">${t('kitPoints').map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>
+        <div class="flex flex-wrap items-center gap-3 mt-3">${cta}${ready ? `<span class="kit-fine">${esc(t('kitFine'))}</span>` : ''}</div>${mine}
       </aside>`
       : `<aside class="kit kit-compact mt-6" id="rvKit">
         <div class="eyebrow">${esc(t('kitEyebrow'))}</div>
         <h3 class="h-serif" style="font-size:1.1rem;margin:2px 0 4px">${esc(t('kitTitle'))}</h3>
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
-        <div class="flex flex-wrap items-center gap-3">${cta}</div>
+        <div class="flex flex-wrap items-center gap-3">${cta}</div>${mine}
       </aside>`;
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
     const others = [1, 2, 3].filter(m => m !== n && (m !== 3 || READING_ON));
@@ -175,6 +179,7 @@ const Results = {
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
+    Kit.bindForm('rvKitC', () => { const b = $('rvKitCode'); if (b) b.innerHTML = have; });
     Results.bindGo(n);
     Results.ads();
     if (n === 1) Results.board(p);
@@ -193,10 +198,7 @@ const Results = {
         <button type="button" class="fb-later" id="rvGoNo">${esc(t('goNo'))}</button></div></div>`;
     }
     if (c.stage === 'closed' && c.nudge) {
-      return `<div class="fb-nudge" id="rvNudge"><p>${esc(t('nudgeQ'))}</p>
-        <div class="flex flex-wrap items-center gap-3"><a class="btn alt" id="rvNudgeYes" href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeYes'))}</a>
-        <button type="button" class="fb-later" id="rvNudgeNo">${esc(t('nudgeNo'))}</button></div>
-        ${kitReady ? '' : `<p class="go-kit"><a class="kit-notify" href="${esc(Feedback.url('kit'))}" data-fb="kit" target="_blank" rel="noopener">${esc(t('kitNotify'))}</a> <span class="kit-fine">· ${esc(t('kitTitle'))}</span></p>`}</div>`;
+      return `<p class="fb-line" id="rvNudge"><a href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeLine'))}</a></p>`;
     }
     if (c.stage === 'closed') return `<p class="go-bye" role="status">${esc(t('goBye'))}</p>`;
     return '';
@@ -215,7 +217,6 @@ const Results = {
     if ($('rvGoNo')) $('rvGoNo').onclick = () => { c.stage = 'closed'; paint(); const f = box.querySelector('a, button, .go-bye'); if (f && f.focus) quiet(() => f.focus({ preventScroll: true })); };
     if ($('rvNudge')) {
       const off = () => { Feedback.snooze(); c.nudge = false; paint(); };
-      $('rvNudgeNo').onclick = off;
       box.querySelectorAll('a[data-fb]').forEach(a => a.addEventListener('click', () => Timers.after(off, 0)));
     }
   },

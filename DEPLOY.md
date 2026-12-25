@@ -1,7 +1,7 @@
 # Publicar Plume & Chrono (GitHub Pages) y probar en la tablet
 
 ## Archivos publicados (en la raíz del repositorio)
-- La app: `index.html`, `style.css`, `exercises.js`, `audio.js` y la carpeta `js/` (16 archivos).
+- La app: `index.html`, `style.css`, `exercises.js`, `audio.js` y la carpeta `js/` (17 archivos).
 - Páginas legales: `privacy.html`, `terms.html` (enlazadas desde el pie).
 - No se publican como parte de la app: `tests/`, `README.md`, `CLAUDE.md`, `CONTAINMENT.md`, `CHANGELOG.md` y este archivo (están en el repositorio, pero la app no los usa).
 
@@ -10,7 +10,7 @@ La app se sirve con **GitHub Pages desde la rama `main`**. No hay build ni subid
 1. Los cambios se hacen en una rama y se revisan en un PR. Nada se fusiona en `main` sin el OK explícito de Seba.
 2. Antes de fusionar, el valor de `?v=` en todas las líneas de `index.html` (`style.css`, `exercises.js`, `audio.js` y cada archivo de `js/`) debe ser el mismo en todas y distinto del que ya está publicado (`tests/structure_test.js` controla que sea el mismo). Sumá la entrada en `CHANGELOG.md`. Así la tablet no mezcla archivos viejos y nuevos.
 3. Después del merge, abrí la URL de GitHub Pages del repositorio (Settings > Pages) en la tablet y recorré el checklist de abajo.
-4. Dominio propio: Hostinger solo tiene el dominio (DNS). Para usar un subdominio se agrega un registro CNAME en Hostinger y el dominio en Settings > Pages. No se suben archivos a Hostinger.
+4. Dominio propio (desde 2026-12-22 la app vive en app.lifeandgently.com; plume.lifeandgently.com es la landing, en Cloudflare, y el DNS de lifeandgently.com está en Cloudflare). Hostinger solo tiene registrado el dominio. Para usar un subdominio se agrega un registro CNAME en Hostinger y el dominio en Settings > Pages. No se suben archivos a Hostinger.
 
 ## Antes de publicar
 - `js/config.js`, bloque `SITE`: completar `kit.en` / `kit.es` / `kit.fr` (enlaces https del Plume Training Kit), `ads.client` / `ads.slot` (AdSense) y, si querés ranking en vivo, `supabase.url` / `supabase.anonKey`. Para el feedback por endpoint: `feedbackEndpoint`.
