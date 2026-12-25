@@ -7,7 +7,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 ## 20261224b · 2026-12-24 · Simulacro: pestaña visible para todos, se abre con el kit
 
-- Seba 2026-12-24: la pestaña «Simulacro de examen» se ve siempre (`SITE.simulacro: true`). Sin kit, muestra qué incluye, el enlace al catálogo y el campo de la clave; con la clave de cualquier kit de inglés se abre el simulacro. Antes, activar un kit no la mostraba.
+- Seba 2026-12-24: la pestaña IV pasa a llamarse «Exam Prep» en los tres idiomas (antes «Simulacro de examen») y se ve siempre (`SITE.simulacro: true`). Sin kit, muestra qué incluye, el enlace al catálogo y el campo de la clave; con la clave de cualquier kit de inglés se abre el simulacro. Antes, activar un kit no la mostraba.
 - Textos del aviso nuevos en EN, ES y FR (decían «código impreso en el Training Kit»). En celular, las filas de opciones largas pasan a dos líneas y el campo de la clave ya no se sale a 320 px. La tarea abre desde arriba, con la consigna a la vista.
 - La corrección con IA sigue apagada.
 - Archivos: `js/config.js`, `js/mod-sim.js`, `js/i18n.js`, `style.css`, `index.html` (`?v=20261224b`), `tests/sim_test.js`. Pendiente al publicar: mapa visual.
