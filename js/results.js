@@ -156,6 +156,7 @@ const Results = {
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
         <div class="flex flex-wrap items-center gap-3">${cta}</div>${mine}
       </aside>`;
+    const support = SITE.supportUrl ? `<aside class="support-note mt-6"><p style="margin:0 0 8px;max-width:60ch">${esc(t('supportText'))}</p><a class="btn alt" href="${esc(SITE.supportUrl)}" target="_blank" rel="noopener">${esc(t('supportBtn'))}</a></aside>` : '';
     const adsOn = !!(SITE.ads.client && SITE.ads.slot);
     const others = [1, 2, 3].filter(m => m !== n && (m !== 3 || READING_ON));
     view.innerHTML = `<div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
@@ -173,6 +174,7 @@ const Results = {
       </div>
       <div id="rvGo" class="mt-5">${Results.goBox(n, c, ready)}</div>
       ${n === 2 ? '' : kit}
+      ${support}
       <div class="ad-wrap mt-6${adsOn ? '' : ' ads-off'}" id="adWrap" ${adsOn ? '' : 'hidden aria-hidden="true"'}><div class="ad-label">${esc(t('adLabel'))}</div>
         <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div></div>`;
     $('rvClose').onclick = () => Results.close();

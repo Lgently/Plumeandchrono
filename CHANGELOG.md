@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261225b · 2026-12-25 · Aviso de aporte libre en resultados (oculto)
+
+- Seba 2026-12-25: aviso en la pantalla de resultados («Plume es gratis. Si te sirvió, tu aporte nos ayuda a seguir mejorando la app. No es obligatorio y no cambia nada de lo que ya podés usar.») con botón al producto de aporte libre de Gumroad (mínimo 5 USD, borrador). EN y FR traducidos, por revisar.
+- Sin efecto visible: `SITE.supportUrl` queda vacío y el aviso no se muestra hasta que el producto esté publicado y se cargue el enlace.
+- Archivos: `js/results.js`, `js/i18n.js`, `js/config.js`, `index.html` (`?v=20261225b`).
+- Pruebas: `node tests/run_all.js`. Pendiente: prueba en tablet al activar el enlace.
+
 ## 20261225a · 2026-12-25 · Idioma de la landing pasa a la app
 
 - Seba 2026-12-25: quien elige idioma en la landing llega a la app en ese idioma. La app toma el idioma de interfaz en este orden: `?lang=es|en|fr` (se guarda en `pc_lang`), idioma ya guardado, idioma del navegador (`navigator.language`), inglés. Un `?lang=` inválido se ignora.
