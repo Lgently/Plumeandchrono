@@ -112,13 +112,15 @@ Modules[4] = (function Simulation() {
   }
 
   function showLocked() {
-    const url = (SITE.kit && SITE.kit.en) || '';
+    const url = (SITE.kit && SITE.kit.en) || SITE.kitCatalog || '';
     const hasForm = typeof Kit === 'object' && Kit && typeof Kit.form === 'function';
     frame(`${head()}
+      <p class="intro work" data-i18n="simIntro"></p>
       <div class="sim-block work mt-4"><h2 class="h-serif" style="font-size:1.2rem;margin:0" data-i18n="simLockedTitle"></h2>
+        <ul class="kit-points mt-2">${t('simLockedPoints')((window.PC_SIM || []).length).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         <p class="pre-note mt-2" data-i18n="simLockedText"></p>
-        ${hasForm ? Kit.form('simKit') : ''}
-        ${url ? `<p class="mt-3"><a class="btn alt" href="${esc(url)}" target="_blank" rel="noopener" data-i18n="simGetKit"></a></p>` : ''}</div>${legal()}`);
+        ${url ? `<p class="mt-3"><a class="btn quill" href="${esc(url)}" target="_blank" rel="noopener" data-i18n="simGetKit"></a></p>` : ''}
+        ${hasForm ? `<div class="mt-4">${Kit.form('simKit')}</div>` : ''}</div>${legal()}`);
     if (hasForm) Kit.bindForm('simKit', () => showStart());
   }
 
@@ -132,7 +134,7 @@ Modules[4] = (function Simulation() {
     const it = pick(run.list[run.step]);
     if (!it) return showStart();
     run.item = it; run.text = ''; run.startedAt = 0; run.left = it.minutes * 60; run.done = false; hintsOn = false;
-    screen = 'task'; setBusy(true); Timers.clearAll(); draw();
+    screen = 'task'; setBusy(true); Timers.clearAll(); draw(); quiet(() => window.scrollTo(0, 0));   // on phones the start button is far down: show the prompt first
   }
   function draw() {
     const it = run.item, free = run.free, prev = hist()[it.id];

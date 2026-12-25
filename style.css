@@ -587,7 +587,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .kit-bubble .k { font-size: .78rem; font-weight: 600; color: var(--ink-soft); }
 .kit-bubble .s { font-family: var(--serif); }
 .kit-bubble .kb-tip { font-style: italic; }
-.kit-code { display: grid; gap: 6px; margin-top: 8px; }
+.kit-code { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 8px; }
 .kit-code-label { font-size: .85rem; font-weight: 600; }
 .kit-code-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .kit-code-input { min-height: 44px; min-width: 0; flex: 1 1 12rem; max-width: 18rem; padding: 6px 10px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--paper); color: var(--ink); font: inherit; letter-spacing: .04em; }
@@ -734,3 +734,6 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 .prog-bar.on { background: #3B4A63; }
 .prog-note, .prog-empty { font-size: .85rem; margin: 12px 0 8px; opacity: .85; }
 #progBtn, #progReset { min-height: 44px; }
+/* Exam simulation open to everybody (v=20261224b): long option rows wrap on phones instead of widening the page. */
+#mod4 .pill-group { flex-wrap: wrap; border-radius: 22px; max-width: 100%; }
+#mod4 a.btn { text-decoration: none; }

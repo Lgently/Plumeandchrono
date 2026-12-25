@@ -1,6 +1,6 @@
 const { chromium } = require('playwright');
 // Exam simulation (Module IV, js/mod-sim.js + js/sim-data.js). Run from the repository root: node tests/sim_test.js [folder]
-// Checks the data (112 prompts: 60 original + 32 from CELPIP Weekend 4 topics + 12 + 8 from Weekend 3 topics, model answers), the switch (tab hidden by default), the gate,
+// Checks the data (112 prompts: 60 original + 32 from CELPIP Weekend 4 topics + 12 + 8 from Weekend 3 topics, model answers), the switch (tab visible by default), the gate,
 // and a full run in the browser: full section, single task, free practice, language change while writing, clock, result.
 const path = require('path');
 const dir = path.resolve(process.argv[2] || path.join(__dirname, '..'));
@@ -12,9 +12,9 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   const srv = await serve(dir), br = await chromium.launch();
   const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); return p; };
 
-  // 1. default: switch off
+  // 1. default: visible to everybody (Seba 2026-12-24), locked without a kit
   let p = await mk();
-  ok('tab IV is hidden by default', await p.evaluate(() => getComputedStyle(document.getElementById('tab4')).display === 'none'));
+  ok('tab IV is visible by default', await p.evaluate(() => SITE.simulacro === true && getComputedStyle(document.getElementById('tab4')).display !== 'none'));
   const data = await p.evaluate(() => window.PC_SIM);
   ok('112 prompts', data.length === 112, data.length);
   ok('ids are unique', new Set(data.map(x => x.id)).size === 112);
@@ -25,10 +25,18 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   ok('formats: CELPIP 27/26 min 150-200, IELTS 20/40 min 150+/250+', data.every(x => x.exam === 'celpip' ? (x.maxWords === 200 && x.minWords === 150 && x.minutes === (x.task === 1 ? 27 : 26)) : (!x.maxWords && x.minWords === (x.task === 1 ? 150 : 250) && x.minutes === (x.task === 1 ? 20 : 40))));
   ok('surveys carry options A and B; letters carry an opening', data.filter(x => x.kind === 'survey').every(x => x.options && x.options.length === 2) && data.filter(x => x.kind === 'letter').every(x => x.opening));
   ok('English text is ASCII (apostrophe allowed), no double quotes', data.every(x => [x.situation, x.task_line, x.model, x.wordsLine, x.extraLine || '', ...x.points.map(q => q.text), ...(x.options || [])].every(s => !/[^\x00-\x7F’]/.test(s) && !s.includes('"'))));
-  // gate: switch on at run time, no kit code => locked
-  await p.evaluate(() => { SITE.simulacro = true; document.getElementById('tab4').hidden = !Sim.visible(); document.getElementById('tab4').click(); });
+  // gate: no kit code => locked
+  await p.click('#tab4');
   await p.waitForTimeout(200);
   ok('with the switch on and no kit code, the simulation is locked', await p.evaluate(() => !Sim.unlocked() && document.getElementById('mod4').textContent.includes(I18N[lang].simLockedTitle) && !document.getElementById('simStartBtn')));
+  ok('the notice says what it holds, links the kits and takes a key', await p.evaluate(() => { const m = document.getElementById('mod4'), a = m.querySelector('a.btn'); return /112/.test(m.textContent) && a && a.href === SITE.kitCatalog && !!document.getElementById('simKitInput'); }));
+  for (const w of [320, 360, 412]) for (const kit of [false, true]) { await p.setViewportSize({ width: w, height: 800 }); await p.evaluate((k) => { if (k) localStorage.setItem('pc_kit', '{"en-A1A2":1}'); else localStorage.removeItem('pc_kit'); Modules[4].onLang(); }, kit);
+    const m = await p.evaluate(() => { const r = document.getElementById('mod4').getBoundingClientRect(); return { doc: document.documentElement.scrollWidth - document.documentElement.clientWidth, over: [...document.querySelectorAll('#mod4 *')].filter(x => x.getBoundingClientRect().right > r.right + 1).length }; });
+    ok(`${w} px, ${kit ? 'open' : 'locked'}: nothing wider than the card`, m.over === 0, JSON.stringify(m)); }
+  await p.click('#simStartBtn'); await p.waitForTimeout(150);
+  ok('phone: a task opens with its prompt in view', await p.evaluate(() => { const r = document.querySelector('#mod4 .sim-prompt').getBoundingClientRect(); return scrollY === 0 && r.top < innerHeight; }));
+  await p.click('#simLeave');
+  await p.evaluate(() => { localStorage.removeItem('pc_kit'); Modules[4].onLang(); });
   ok('no script error (default)', !p.errs.length, p.errs.join('|'));
   // a kit code on the device opens it
   await p.evaluate(() => { localStorage.setItem('pc_kit', JSON.stringify({ 'en-A1A2': 1 })); Modules[4].onLang(); });
