@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261225a · 2026-12-25 · Idioma de la landing pasa a la app
+
+- Seba 2026-12-25: quien elige idioma en la landing llega a la app en ese idioma. La app toma el idioma de interfaz en este orden: `?lang=es|en|fr` (se guarda en `pc_lang`), idioma ya guardado, idioma del navegador (`navigator.language`), inglés. Un `?lang=` inválido se ignora.
+- La landing agrega `?lang=` al enlace Start y al enlace a la app de /kits/ (PR 69, rama de la landing).
+- Archivos: `js/shell.js`, `index.html` (versión `20261225a`).
+- Pruebas: `node tests/run_all.js` (9 de 9 OK) y prueba manual en Chromium con perfil de tablet táctil.
+
 ## 20261224b · 2026-12-24 · Simulacro: pestaña visible para todos, se abre con el kit
 
 - Seba 2026-12-24: la pestaña IV pasa a llamarse «Exam Prep» en los tres idiomas (antes «Simulacro de examen») y se ve siempre (`SITE.simulacro: true`). Sin kit, muestra qué incluye, el enlace al catálogo y el campo de la clave; con la clave de cualquier kit de inglés se abre el simulacro. Antes, activar un kit no la mostraba.
