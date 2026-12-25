@@ -9,7 +9,14 @@ const ACCENT_KEYS = PRACTICE.keys, UPPER = PRACTICE.upper, BASE = PRACTICE.base;
 const DOUBLE_PUNCT = PRACTICE.doublePunct;
 const PL = PRACTICE.htmlLang;               // lang attribute for every practice-language text
 
-let lang = (() => { const v = store.get('pc_lang', null); return v === 'es' || v === 'fr' || v === 'en' ? v : 'en'; })();   // English by default; Spanish or French only when chosen
+/* Interface language: ?lang= from the landing wins and is remembered; else the saved choice; else the browser language; else English. */
+let lang = (() => {
+  const ok = (v) => (v === 'es' || v === 'fr' || v === 'en') ? v : null;
+  let q = null; try { q = ok((new URLSearchParams(location.search).get('lang') || '').toLowerCase().slice(0, 2)); } catch (e) { q = null; }
+  if (q) { store.set('pc_lang', q); return q; }
+  const saved = ok(store.get('pc_lang', null)); if (saved) return saved;
+  return ok(((navigator.language || navigator.languages && navigator.languages[0] || 'en') + '').toLowerCase().slice(0, 2)) || 'en';
+})();
 const t = (k) => I18N[lang][k];
 /* Connector role shown next to each connector, in the interface language. The bank carries en / es glosses; the French
    interface maps the English gloss (fr is the connector word itself in the French bank, so it is never read here). */
