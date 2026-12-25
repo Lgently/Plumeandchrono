@@ -148,14 +148,15 @@ var c1=prep(p1),ch=prep(h1);
 var dp=Math.round((p2.offsetHeight+14)/2);
 p1.style.transition="none";p1.style.transform="translateY("+dp+"px)";void p1.offsetWidth;p1.style.transition="";
 setTimeout(function(){on(pain);type(c1,38,function(){setTimeout(step2,500)})},300);
-function step2(){p1.style.transform="translateY(0)";on(p2);setTimeout(step3,4200)}
+/* la frase que sigue entra recien cuando el gancho termino de subir (transicion de 0,8 s) */
+function step2(){p1.style.transform="translateY(0)";setTimeout(function(){on(p2);setTimeout(step3,4000)},900)}
 function step3(){pain.classList.remove("in");setTimeout(step4,700)}
 function step4(){
   var dy=Math.max(0,(stage.offsetHeight-h1.offsetHeight)/2);
   h1.style.transition="none";h1.style.transform="translateY("+dy+"px)";void h1.offsetWidth;h1.style.transition="";
   on(h1);type(ch,45,function(){setTimeout(step5,500)});
 }
-function step5(){h1.style.transform="translateY(0)";on(desc);setTimeout(function(){on(cta);on(kits)},1700)}
+function step5(){h1.style.transform="translateY(0)";setTimeout(function(){on(desc);setTimeout(function(){on(cta);on(kits)},1700)},900)}
 })();
 </script>
 </body>
