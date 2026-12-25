@@ -25,7 +25,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
 | — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
-| 15 | `js/welcome.js` | `Welcome` (guía de bienvenida) | tarjeta de bienvenida |
+| 15 | `js/welcome.js` | `Welcome` (guía de bienvenida; pregunta por el kit mientras `Kit.asks()`, con el formulario de `js/kit.js`; dueño de `#kitBtn` en el pie) | tarjeta de bienvenida |
 | 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
 | 16b | `js/progress.js` | `Progress` (historial local `pc_hist`, racha, hoja «Mi progreso» del pie; `Results.show` lo llama dentro de `safe()`) | racha o totales mal contados, hoja que no abre |
 | 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
