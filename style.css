@@ -485,6 +485,14 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-pl span { font-size: .78rem; font-weight: 500; color: var(--ink-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .w-pl[aria-pressed="true"] span { color: var(--quill); }
 .w-test { margin: 12px 0 0; padding: 8px 12px; border: 1px dashed var(--pencil); border-radius: 10px; font-family: var(--serif); font-size: .86rem; line-height: 1.45; color: var(--ink); }
+.w-kit { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 12px; font-size: .88rem; }
+.w-kit-q { font-family: var(--serif); font-weight: 600; font-size: .95rem; }
+.w-kit-btn { border: 1px solid var(--quill); background: transparent; color: var(--quill); border-radius: 999px; min-height: 40px; padding: 4px 16px; font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer; }
+.w-kit-open { display: block; }
+#wKitOk:focus { outline: none; }
+.w-kit-open .kit-code { margin-top: 0; }
+.w-kit-open .kit-code-input { max-width: none; }
+.guide-link[hidden] { display: none; }
 .w-go { width: 100%; margin-top: 12px; }
 .guide-link { border: 0; background: transparent; font: inherit; color: var(--quill); padding: 10px 2px; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .guide-q { display: inline-grid; place-items: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; font-size: .7rem; font-weight: 700; text-decoration: none; }
@@ -549,6 +557,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .fix-got { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--seal); text-decoration-thickness: 1px; }
 .fix-want { color: var(--quill); font-weight: 600; }
 .fix-why { font-size: .82rem; color: var(--ink-soft); }
+.welcome-scrim.w-still:not([hidden]) .sheet.welcome { transition: none; }
 /* Results come in with the same slow fade and small rise as the welcome card (no motion with reduced motion). */
 /* Results as a window over the app (v=20261120u, Seba): same dark backdrop and slow entrance as the welcome card.
    Below the ranking sheet (z 40, it can open from the results) and the welcome card (z 45). The card scrolls inside. */

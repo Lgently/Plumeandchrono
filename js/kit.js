@@ -55,6 +55,10 @@ const Kit = (() => {
     /* Edition that covers this practice language and level, or '' when no kit exists for it yet. */
     edition(plang, lvl) { const ed = plang + '-' + band(lvl); return band(lvl) && KIT_GUIDE[ed] ? ed : ''; },
     has(ed) { return !!ed && !!read()[ed]; },
+    /* True when any edition is unlocked on this device (the welcome card and the footer stop asking for a key). */
+    any() { const s = read(); return Object.keys(s).some(e => !!s[e]); },
+    /* True when at least one edition can be unlocked with a key. */
+    asks() { return !Kit.any() && Object.keys(KIT_GUIDE).some(e => Kit.onSale(e)); },
     onSale(ed) { return !!ed && (remote() ? !!KIT_GUIDE[ed] : codes(ed).length > 0); },
     /* Why the last unlock failed (to pick the message). */
     why() { return why; },

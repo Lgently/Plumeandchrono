@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261224a · 2026-12-24 · Bienvenida: la app pregunta por el kit
+
+- Seba 2026-12-24: el campo de la clave estaba escondido en la etiqueta «Tono». Ahora la tarjeta de bienvenida pregunta «¿Tienes un kit de Plume?» con un botón que abre el campo ahí mismo, y el pie suma «Tengo un kit». Con la clave activada, ninguno de los dos vuelve a preguntar. EN, ES y FR.
+- La tarjeta ya no parpadea al cambiar de nivel o de idioma (la entrada suave corre solo al abrirse).
+- Archivos: `js/welcome.js`, `js/kit.js` (`any()`, `asks()`), `js/i18n.js`, `style.css`, `index.html` (`?v=20261224a`), `CONTAINMENT.md`, `tests/welcome_kit_test.js` (nueva, en `run_all.js`). Pendiente al publicar: mapa visual.
+
 ## 20261223b · 2026-12-23 · Resultados: feedback discreto y kit hacia el catálogo
 
 - Seba 2026-12-23: la tarjeta «How did it go?» pasa a una sola línea opcional; se quita el aviso duplicado «Notify me» (llevaba al formulario de opiniones, no a la lista de espera). Mientras `SITE.kit` esté vacío, el botón de la tarjeta del kit lleva al catálogo (`SITE.kitCatalog`); si queda vacío, vuelve el aviso anterior.
