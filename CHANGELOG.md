@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261226b · 2026-12-25 · «Invítanos un café» en una franja debajo de «¿Seguimos practicando?»
+
+- Seba 2026-12-25: el párrafo y el botón de apoyo se reemplazan por un enlace corto («Invítanos un café» / «Buy us a coffee» / «Offrez-nous un café») en una franja gris suave debajo de la tarjeta de «¿Seguimos practicando?». Mismo tono (tuteo) que el resto de la app.
+- Archivos: `js/results.js`, `js/i18n.js`, `style.css`, `index.html` (`?v=20261226b`).
+
 ## 20261226a · 2026-12-25 · Se activa el aviso de aporte libre
 
 - Seba publicó «Apoyá Plume» en Gumroad (mínimo 5 CAD, pagar lo que quieras, PDF de gracias en 3 idiomas). `SITE.supportUrl` apunta a gentlelife4.gumroad.com/l/ohftvo y el aviso aparece en la pantalla de resultados.
