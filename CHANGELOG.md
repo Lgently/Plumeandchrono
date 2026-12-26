@@ -5,14 +5,25 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261226a · 2026-12-26 · Bloque de anuncio (AdSense) en resultados
+## 20261226c · 2026-12-26 · Bloque de anuncio (AdSense) en resultados
 
 - Seba 2026-12-26: se activa el bloque de anuncio al final de Resultados (unidad «Resultados»). Etiqueta «Publicidad», alto fijo (100 px en celular, 250 px desde 768 px), sin animación ni posición fija, nunca dentro de la práctica.
 - `SITE.ads` ahora lleva el client y el slot. El script de AdSense ya NO está en el `<head>`: lo carga `js/consent.js` solo si la persona acepta.
 - Consentimiento (Seba 2026-12-26): aviso con Aceptar y Rechazar (mismo peso) dentro de Resultados, sin ventana flotante ni animación; enlace «Elecciones de anuncios» en el pie para cambiar la decisión. Rechazar quita el bloque y la app funciona igual. Se pide a todas las personas, no solo en la UE.
 - Política de privacidad (EN/ES/FR) actualizada: ya hay un anuncio, con consentimiento previo.
-- Archivos: `js/consent.js` (nuevo), `js/results.js`, `js/boot.js`, `js/i18n.js`, `js/config.js`, `index.html` (`?v=20261226a`), `style.css`, `privacy.html`, `CONTAINMENT.md`.
+- Archivos: `js/consent.js` (nuevo), `js/results.js`, `js/boot.js`, `js/i18n.js`, `js/config.js`, `index.html` (`?v=20261226c`), `style.css`, `privacy.html`, `CONTAINMENT.md`.
 - Pruebas: `node tests/run_all.js`. Pendiente: prueba en tablet y revisar el consentimiento de anuncios en la UE (política de privacidad).
+
+## 20261226b · 2026-12-25 · «Invítanos un café» en una franja debajo de «¿Seguimos practicando?»
+
+- Seba 2026-12-25: el párrafo y el botón de apoyo se reemplazan por un enlace corto («Invítanos un café» / «Buy us a coffee» / «Offrez-nous un café») en una franja gris suave debajo de la tarjeta de «¿Seguimos practicando?». Mismo tono (tuteo) que el resto de la app.
+- Archivos: `js/results.js`, `js/i18n.js`, `style.css`, `index.html` (`?v=20261226b`).
+
+## 20261226a · 2026-12-25 · Se activa el aviso de aporte libre
+
+- Seba publicó «Apoyá Plume» en Gumroad (mínimo 5 CAD, pagar lo que quieras, PDF de gracias en 3 idiomas). `SITE.supportUrl` apunta a gentlelife4.gumroad.com/l/ohftvo y el aviso aparece en la pantalla de resultados.
+- Archivos: `js/config.js`, `index.html` (`?v=20261226a`).
+- Pendiente: prueba en tablet y revisión de los textos EN/FR.
 
 ## 20261225b · 2026-12-25 · Aviso de aporte libre en resultados (oculto)
 

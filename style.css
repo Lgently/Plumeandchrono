@@ -139,6 +139,8 @@
   .fb-later { border: 0; background: transparent; min-height: 44px; padding: 8px 6px; font: inherit; font-size: .86rem; color: var(--ink-soft); text-decoration: underline; text-underline-offset: 3px; }
   /* Results: "Shall we keep practising?" (continuity) before the closing line */
   .go-box { border: 1px solid var(--pencil); border-radius: 12px; padding: 12px 14px; background: var(--card); max-width: 560px; }
+  .go-support { max-width: 560px; margin: 8px 0 0; padding: 0 14px; border-radius: 12px; font-size: .85rem; background: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+  .go-support a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-soft); text-decoration: underline; }
   .go-q { margin: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; }
   .go-next { margin: 0 0 10px; font-size: .86rem; color: var(--ink-soft); }
   .go-bye { margin: 0; font-family: var(--serif); color: var(--ink-soft); }
