@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261226a · 2026-12-25 · Se activa el aviso de aporte libre
+
+- Seba publicó «Apoyá Plume» en Gumroad (mínimo 5 CAD, pagar lo que quieras, PDF de gracias en 3 idiomas). `SITE.supportUrl` apunta a gentlelife4.gumroad.com/l/ohftvo y el aviso aparece en la pantalla de resultados.
+- Archivos: `js/config.js`, `index.html` (`?v=20261226a`).
+- Pendiente: prueba en tablet y revisión de los textos EN/FR.
+
 ## 20261225b · 2026-12-25 · Aviso de aporte libre en resultados (oculto)
 
 - Seba 2026-12-25: aviso en la pantalla de resultados («Plume es gratis. Si te sirvió, tu aporte nos ayuda a seguir mejorando la app. No es obligatorio y no cambia nada de lo que ya podés usar.») con botón al producto de aporte libre de Gumroad (mínimo 5 USD, borrador). EN y FR traducidos, por revisar.
