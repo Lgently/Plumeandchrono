@@ -738,3 +738,13 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 /* Exam simulation open to everybody (v=20261224b): long option rows wrap on phones instead of widening the page. */
 #mod4 .pill-group { flex-wrap: wrap; border-radius: 22px; max-width: 100%; }
 #mod4 a.btn { text-decoration: none; }
+
+/* ===== Ad consent (js/consent.js): box in Results and footer panel. No animation, nothing fixed, never during practice. ===== */
+.adc-box, .adc-prefs { max-width: 728px; margin: 0 auto 10px; padding: 12px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--card); }
+.adc-prefs { margin-top: 6px; }
+.adc-prefs[hidden], .adc-box[hidden] { display: none; }
+.adc-txt { margin: 0 0 8px; font-size: .85rem; line-height: 1.5; color: var(--ink-soft); }
+.adc-txt a { color: var(--quill); text-underline-offset: 3px; }
+.adc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.adc-actions .btn { flex: 1 1 140px; }
+.ad-slot[hidden] { display: none; }

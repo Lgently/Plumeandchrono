@@ -8,8 +8,10 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 ## 20261226a · 2026-12-26 · Bloque de anuncio (AdSense) en resultados
 
 - Seba 2026-12-26: se activa el bloque de anuncio al final de Resultados (unidad «Resultados»). Etiqueta «Publicidad», alto fijo (100 px en celular, 250 px desde 768 px), sin animación ni posición fija, nunca dentro de la práctica.
-- `SITE.ads` ahora lleva el client y el slot; el script de AdSense se carga en el `<head>` de la app.
-- Archivos: `index.html` (script y `?v=20261226a`), `js/config.js`, `style.css`.
+- `SITE.ads` ahora lleva el client y el slot. El script de AdSense ya NO está en el `<head>`: lo carga `js/consent.js` solo si la persona acepta.
+- Consentimiento (Seba 2026-12-26): aviso con Aceptar y Rechazar (mismo peso) dentro de Resultados, sin ventana flotante ni animación; enlace «Elecciones de anuncios» en el pie para cambiar la decisión. Rechazar quita el bloque y la app funciona igual. Se pide a todas las personas, no solo en la UE.
+- Política de privacidad (EN/ES/FR) actualizada: ya hay un anuncio, con consentimiento previo.
+- Archivos: `js/consent.js` (nuevo), `js/results.js`, `js/boot.js`, `js/i18n.js`, `js/config.js`, `index.html` (`?v=20261226a`), `style.css`, `privacy.html`, `CONTAINMENT.md`.
 - Pruebas: `node tests/run_all.js`. Pendiente: prueba en tablet y revisar el consentimiento de anuncios en la UE (política de privacidad).
 
 ## 20261225b · 2026-12-25 · Aviso de aporte libre en resultados (oculto)
