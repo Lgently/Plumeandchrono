@@ -248,7 +248,7 @@
   .kit-pending { opacity: .75; cursor: default; }
   .ad-wrap { max-width: 728px; margin-left: auto; margin-right: auto; padding-top: 12px; border-top: 1px dashed var(--pencil); }
   .ad-label { font-size: .66rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); text-align: center; margin-bottom: 6px; }
-  .ad-slot { min-height: 250px; display: grid; place-items: center; text-align: center; border: 1px dashed var(--pencil); border-radius: 10px; color: var(--ink-soft); font-size: .85rem; background: transparent; padding: 12px; }
+  .ad-slot { height: 100px; overflow: hidden; display: grid; place-items: center; text-align: center; border: 1px solid var(--pencil); border-radius: 10px; color: var(--ink-soft); font-size: .85rem; background: transparent; padding: 12px; }
   #boardBtn:disabled { opacity: .5; cursor: not-allowed; }
   .mt-6 { margin-top: 1.5rem; }
 
@@ -339,7 +339,8 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 /* ===== Compact header on phones (360 px and up), hidden empty ad slot, Plume Writing Kit ===== */
 .lbl-short { display: none; }
 .mast-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.ad-wrap.ads-off, .ad-wrap[hidden] { display: none !important; }   /* #adSlot stays in the DOM for Results.ads() */
+.ad-wrap.ads-off, .ad-wrap[hidden] { display: none !important; }
+@media (min-width: 768px) { .ad-slot { height: 250px; } }   /* fixed heights: no layout jump, no animation, nothing sticky. #adSlot stays in the DOM for Results.ads() */
 .kit-lead { margin: 0 0 8px; font-size: .9rem; color: var(--ink-soft); font-style: italic; }
 .kit-status { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; font-weight: 600; color: var(--ink-soft); border: 1px dashed var(--pencil); border-radius: 999px; padding: 5px 12px; }
 .kit-status .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pending, var(--pencil)); }

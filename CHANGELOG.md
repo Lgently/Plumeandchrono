@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261226a · 2026-12-26 · Bloque de anuncio (AdSense) en resultados
+
+- Seba 2026-12-26: se activa el bloque de anuncio al final de Resultados (unidad «Resultados»). Etiqueta «Publicidad», alto fijo (100 px en celular, 250 px desde 768 px), sin animación ni posición fija, nunca dentro de la práctica.
+- `SITE.ads` ahora lleva el client y el slot; el script de AdSense se carga en el `<head>` de la app.
+- Archivos: `index.html` (script y `?v=20261226a`), `js/config.js`, `style.css`.
+- Pruebas: `node tests/run_all.js`. Pendiente: prueba en tablet y revisar el consentimiento de anuncios en la UE (política de privacidad).
+
 ## 20261225b · 2026-12-25 · Aviso de aporte libre en resultados (oculto)
 
 - Seba 2026-12-25: aviso en la pantalla de resultados («Plume es gratis. Si te sirvió, tu aporte nos ayuda a seguir mejorando la app. No es obligatorio y no cambia nada de lo que ya podés usar.») con botón al producto de aporte libre de Gumroad (mínimo 5 USD, borrador). EN y FR traducidos, por revisar.
