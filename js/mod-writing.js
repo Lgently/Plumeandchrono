@@ -312,7 +312,7 @@ Modules[2] = (function Improv() {
     const win = words >= scenario.goal && det.every(d => d.found);
     if (words === 0) { coach.mime('calm'); coach.say('empty'); }
     else if (win) { coach.mime('victory'); coach.say(free ? 'winFree' : 'win'); }
-    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : free ? 'closeFree' : 'close'); }
+    else { coach.mime('calm'); coach.say(reason === 'time' ? 'timeup' : words < scenario.goal ? 'short' : free ? 'closeFree' : 'close'); }
     setBusy(false); setLabels(); Results.show(2, lastRes);
   }
   /* ----- input ----- */

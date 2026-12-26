@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261226d · 2026-12-26 · Pulido de textos de la app (auditoría UX)
+
+- Aviso legal (EN/ES/FR): se quitan CCIP, France Éducation international e IRCC (restos del francés); queda CELPIP, IELTS y «cualquier otra entidad examinadora».
+- Campo de clave: el texto de ejemplo ahora es corto («License key» / «Clave de licencia» / «Clé de licence») y ya no se corta en 412 px.
+- Expresión escrita: si el texto queda por debajo de la meta de palabras, el entrenador ya no dice «Good draft»; dice que el borrador está bajo la meta y manda a las notas (`say2.short`, 3 idiomas).
+- Archivos: `js/i18n.js`, `js/mod-writing.js`, `index.html` (`?v=20261226d`).
+- Pendiente: actualizar el mapa visual al fusionar.
+
 ## 20261226c · 2026-12-26 · Bloque de anuncio (AdSense) en resultados
 
 - Seba 2026-12-26: se activa el bloque de anuncio al final de Resultados (unidad «Resultados»). Etiqueta «Publicidad», alto fijo (100 px en celular, 250 px desde 768 px), sin animación ni posición fija, nunca dentro de la práctica.
