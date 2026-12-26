@@ -10,7 +10,7 @@ const SITE = {
   kit: { en: '', es: '', fr: '' },
   kitCatalog: 'https://plume.lifeandgently.com/kits/',   // catalogo de kits: la pantalla de resultados lo ofrece mientras SITE.kit esta vacio. Vacio = vuelve el aviso viejo.
   kitCodes: {},         // capa del kit: { 'en-A1A2': ['<sha256 del código normalizado>'] }. Vacío = sin formulario de código (el kit no está a la venta). Ver js/kit.js.
-  supportUrl: 'https://gentlelife4.gumroad.com/l/ohftvo',   // aporte libre (Gumroad, pagar lo que quieras, minimo 5 USD). Vacio = el aviso no se muestra.
+  supportUrl: 'https://gentlelife4.gumroad.com/l/ohftvo',   // aporte libre (Gumroad, pagar lo que quieras, minimo 5 CAD). Vacio = el aviso no se muestra.
   ads: { client: '', slot: '' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',

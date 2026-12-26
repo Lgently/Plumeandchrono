@@ -7,7 +7,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 ## 20261226a · 2026-12-25 · Se activa el aviso de aporte libre
 
-- Seba publicó «Apoyá Plume» en Gumroad (mínimo 5 USD, pagar lo que quieras, PDF de gracias en 3 idiomas). `SITE.supportUrl` apunta a gentlelife4.gumroad.com/l/ohftvo y el aviso aparece en la pantalla de resultados.
+- Seba publicó «Apoyá Plume» en Gumroad (mínimo 5 CAD, pagar lo que quieras, PDF de gracias en 3 idiomas). `SITE.supportUrl` apunta a gentlelife4.gumroad.com/l/ohftvo y el aviso aparece en la pantalla de resultados.
 - Archivos: `js/config.js`, `index.html` (`?v=20261226a`).
 - Pendiente: prueba en tablet y revisión de los textos EN/FR.
 
