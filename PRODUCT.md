@@ -30,7 +30,7 @@ Práctica con cronómetro y teclado real, más un cuaderno imprimible con explic
 Identidad papel Kindle: Lora (títulos) e Inter (texto de práctica), igual que la app. Plume Training Kit en azul tinta #3B4A63; Plume Exam Prep en terracota apagado #8A5A44. Sin fotos de stock, sin degradados, sin sombras pesadas. No afiliado a ningún organismo oficial de examen.
 
 ## Evidence on Hand
-Catálogo en `landing/kits/`, precio de lanzamiento 18,99 USD (del catálogo). No hay reseñas ni cifras de ventas: no inventarlas.
+Catálogo en `landing/kits/`, precio de lanzamiento 24,99 CAD (del catálogo). No hay reseñas ni cifras de ventas: no inventarlas.
 
 ## Product Principles
 - Papel primero: tiene que funcionar impreso en blanco y negro.
