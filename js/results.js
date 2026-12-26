@@ -156,7 +156,7 @@ const Results = {
         <p style="margin:0 0 8px;max-width:60ch">${esc(t('kitShort')(plangName()))}</p>
         <div class="flex flex-wrap items-center gap-3">${cta}</div>${mine}
       </aside>`;
-    const adsOn = !!(SITE.ads.client && SITE.ads.slot);
+    const adsOn = AdConsent.on() && AdConsent.state() !== 'no', adYes = AdConsent.state() === 'yes';
     const others = [1, 2, 3].filter(m => m !== n && (m !== 3 || READING_ON));
     view.innerHTML = `<div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle" tabindex="-1">
       <button type="button" class="rv-close" id="rvClose" aria-label="${esc(t('close'))}" title="${esc(t('close'))}"><span aria-hidden="true">×</span></button>
@@ -174,7 +174,8 @@ const Results = {
       <div id="rvGo" class="mt-5">${Results.goBox(n, c, ready)}</div>
       ${n === 2 ? '' : kit}
       <div class="ad-wrap mt-6${adsOn ? '' : ' ads-off'}" id="adWrap" ${adsOn ? '' : 'hidden aria-hidden="true"'}><div class="ad-label">${esc(t('adLabel'))}</div>
-        <div class="ad-slot" id="adSlot" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div></div>`;
+        ${adYes ? '' : AdConsent.box()}
+        <div class="ad-slot" id="adSlot"${adYes ? '' : ' hidden'} data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}"><span>${esc(t('adReserved'))}</span></div></div></div>`;
     $('rvClose').onclick = () => Results.close();
     $('rvAgain').onclick = () => { Results.hide(); safe(() => Modules[n].retry()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
@@ -182,6 +183,7 @@ const Results = {
     Kit.bindForm('rvKitC', () => { const b = $('rvKitCode'); if (b) b.innerHTML = have; });
     Results.bindGo(n);
     Results.ads();
+    AdConsent.bind($('adWrap'), () => Results.adChoice());
     if (n === 1) Results.board(p);
     if (n === 2) Results.copyDraft(p);
   },
@@ -220,9 +222,17 @@ const Results = {
       box.querySelectorAll('a[data-fb]').forEach(a => a.addEventListener('click', () => Timers.after(off, 0)));
     }
   },
-  ads() {                                  // AdSense: empty placeholder until SITE.ads is filled and the page loads the AdSense script
-    const slot = $('adSlot'); if (!slot || !SITE.ads.client || !SITE.ads.slot) return;
+  adChoice() {                              // la persona decidio dentro de Resultados: mostrar el anuncio o quitar el bloque
+    const w = $('adWrap'), b = $('adcBox'); if (!w) return;
+    if (b) b.remove();
+    if (AdConsent.state() === 'yes') { const sl = $('adSlot'); if (sl) sl.hidden = false; Results.ads(); }
+    else { w.hidden = true; w.classList.add('ads-off'); w.setAttribute('aria-hidden', 'true'); }
+  },
+  ads() {                                  // AdSense: solo con SITE.ads completo Y consentimiento; el script de Google lo carga AdConsent.load()
+    const slot = $('adSlot'); if (!slot || !AdConsent.on() || AdConsent.state() !== 'yes' || slot.dataset.filled) return;
+    AdConsent.load();
     quiet(() => {
+      slot.dataset.filled = '1';
       slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });

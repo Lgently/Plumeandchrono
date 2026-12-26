@@ -11,7 +11,7 @@ const SITE = {
   kitCatalog: 'https://plume.lifeandgently.com/kits/',   // catalogo de kits: la pantalla de resultados lo ofrece mientras SITE.kit esta vacio. Vacio = vuelve el aviso viejo.
   kitCodes: {},         // capa del kit: { 'en-A1A2': ['<sha256 del código normalizado>'] }. Vacío = sin formulario de código (el kit no está a la venta). Ver js/kit.js.
   supportUrl: 'https://gentlelife4.gumroad.com/l/ohftvo',   // aporte libre (Gumroad, pagar lo que quieras, minimo 5 CAD). Vacio = el aviso no se muestra.
-  ads: { client: '', slot: '' },
+  ads: { client: 'ca-pub-8756015163065703', slot: '7435203975' },
   supabase: { url: '', anonKey: '' },
   feedbackEmail: 'lifeandgently@gmail.com',
   ranking: false,       // Seba 2026-12-02: ranking hidden for now (header button and the Sprint results block). true shows it again; scores keep being saved on the device meanwhile.

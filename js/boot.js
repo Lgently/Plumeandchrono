@@ -30,6 +30,7 @@ function applyLang() {
   safe(() => Welcome.onLang());
   safe(() => Tips.onLang());
   safe(() => Progress.onLang());
+  safe(() => AdConsent.onLang());
   safe(() => Levels.note());
   if (!$('boardSheet').hidden) Board.refresh();
 }
@@ -96,5 +97,6 @@ quiet(() => {
 });
 safe(() => Welcome.init());
 safe(() => Kit.recheck());   // re-checks the kit license at most every 30 days; no-op while SITE.licenseEndpoint is empty (js/kit.js)
+safe(() => AdConsent.init());   // ad choices link in the footer; loads AdSense only if the person already accepted (js/consent.js)
 safe(() => Tips.init());   // help tips after the welcome card (js/tips.js)   // first visit: opens the welcome guide (texts follow the applyLang() below)
 applyLang();
