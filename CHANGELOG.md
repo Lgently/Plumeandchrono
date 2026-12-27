@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228d · 2026-12-27 · Privacidad: cierre de las listas de espera
+
+- `privacy.html` (EN, ES, FR): quita las secciones de lista de espera de Training Kit y Exam Prep, que ya no se usan (ambos kits están a la venta y los botones van a Gumroad). Las reemplaza por «Former waiting lists / Antiguas listas de espera / Anciennes listes d’attente»: avisamos una sola vez a quien se anotó y después borramos su email; puede retirar el consentimiento escribiendo a lifeandgently@gmail.com.
+- `index.html`: `?v=20261228d` en las 29 líneas. No cambia ningún archivo de `js/`.
+- La casilla de novedades del formulario de opiniones de Tally pasó a «novedades y actualizaciones»; la privacidad dice lo mismo.
+
 ## 20261228c · 2026-12-28 · Corrección con IA apagada hasta cargar saldo
 
 - `js/config.js`: `writeAI.url` vacío. La IA queda apagada en la app; el Worker `plume-ai-correct` sigue desplegado y no se toca.
