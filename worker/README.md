@@ -32,4 +32,6 @@ Valida la clave de licencia de la compra y abre el kit en la app. `POST {key, de
 - Tono: `formal | semiformal | informal | none`.
 - KV `CORRECT_KV`: `ok:<hash de la clave>` (1 día), `day:<hash>:<fecha>` y `all:<fecha>` (2 días). KV no es atómico: los topes son aproximados, así que el tope de gasto real es el de la cuenta de Anthropic.
 - Prueba sin red: `node tests/correct_worker_test.js`.
-- Para encender (solo con OK de Seba): `wrangler kv namespace create CORRECT_KV` (pegar el id en `correct.wrangler.toml`), `wrangler secret put ANTHROPIC_API_KEY -c correct.wrangler.toml`, `wrangler deploy -c correct.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'`, copiar la URL a `SITE.writeAI.url` en `js/config.js` y probar con una clave real.
+- `correct.bundle.mjs`: todo en un solo archivo para pegar en el editor de Cloudflare. Se genera con `node tools/build_worker_bundle.js` después de tocar cualquiera de los otros.
+- Para encender desde el panel: Worker `plume-ai-correct` con ese archivo, KV `CORRECT_KV`, secreto `ANTHROPIC_API_KEY` y variables `GUMROAD_PRODUCTS` (igual que en `plume-license`), `ALLOWED_ORIGIN`, `MODEL`, `DAILY_CAP`, `GLOBAL_DAILY_CAP`.
+- Para encender por consola (solo con OK de Seba): `wrangler kv namespace create CORRECT_KV` (pegar el id en `correct.wrangler.toml`), `wrangler secret put ANTHROPIC_API_KEY -c correct.wrangler.toml`, `wrangler deploy -c correct.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'`, copiar la URL a `SITE.writeAI.url` en `js/config.js` y probar con una clave real.

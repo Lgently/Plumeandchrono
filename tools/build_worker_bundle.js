@@ -5,3 +5,10 @@ const items = fs.readFileSync(path.join(w, 'items.mjs'), 'utf8').replace(/^\/\*[
 const grade = fs.readFileSync(path.join(w, 'grade.mjs'), 'utf8').replace(/^import .*items\.mjs';\n/m, '');
 fs.writeFileSync(path.join(w, 'grade.bundle.mjs'), '/* GENERADO por tools/build_worker_bundle.js. Pegar entero en el editor del Worker de Cloudflare. No editar a mano. */\n' + items + grade);
 console.log('worker/grade.bundle.mjs', fs.statSync(path.join(w, 'grade.bundle.mjs')).size, 'bytes');
+
+// Lo mismo para la correccion de Expresion escrita: worker/correct.bundle.mjs (correr despues de tools/build_write_items.js).
+const read = (f) => fs.readFileSync(path.join(w, f), 'utf8').replace(/\r\n/g, '\n'), lic = read('license.mjs');
+const ask = 'const VERIFY = ' + /const VERIFY = ('[^']+')/.exec(lic)[1] + ';\n' + /export (async function ask\([\s\S]*?\n\}\n)/.exec(lic)[1];
+const bundle = (read('correct-prompt.mjs') + read('write-items.mjs') + ask + read('correct.mjs').replace(/^import .*\n/gm, '')).replace(/^export (?!default)/gm, '');   // Cloudflare solo admite el export por defecto: un numero o una lista exportados hacen fallar el Worker
+fs.writeFileSync(path.join(w, 'correct.bundle.mjs'), '/* GENERADO por tools/build_worker_bundle.js. Pegar entero en el editor del Worker de Cloudflare. No editar a mano. */\n' + bundle);
+console.log('worker/correct.bundle.mjs', fs.statSync(path.join(w, 'correct.bundle.mjs')).size, 'bytes');

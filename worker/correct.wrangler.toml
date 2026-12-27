@@ -1,7 +1,7 @@
 # Plantilla de Cloudflare Workers (plan gratis) para la correccion con IA de Expresion escrita. NO desplegada.
 # Desplegar con: wrangler deploy -c correct.wrangler.toml   (dentro de worker/)
 name = "plume-ai-correct"
-main = "correct.mjs"
+main = "correct.bundle.mjs"   # node tools/build_worker_bundle.js
 compatibility_date = "2026-11-01"
 
 [vars]

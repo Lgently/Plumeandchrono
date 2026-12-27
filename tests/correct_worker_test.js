@@ -36,6 +36,12 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
   for (const [l, tone, own] of [['en', '"Formal tone:"', 'in English, very simple'], ['fr', '"Ton formel :"', 'in French, with "vous"']]) { const q = promptFor(l); ok('prompt in ' + l + ': same rules, nothing left in Spanish', q.includes(tone) && q.includes(own) && !/Spanish|Tono|condicional/.test(q) && q.split('\n').length === PROMPT.split('\n').length); }
   for (const [l, want] of [['fr', 'fr'], ['en', 'en'], ['de', 'es'], [undefined, 'es']]) { const g = net([{ body: GOOD }]); await run(body({ lang: l }), mk(), g); ok('lang ' + l + ' uses the prompt in ' + want, g.calls[0].system === promptFor(want)); }
 
+  // the single file pasted in Cloudflare
+  { const src = fs.readFileSync(path.join(__dirname, '..', 'worker', 'correct.bundle.mjs'), 'utf8'), B = await W('correct.bundle.mjs'), real = globalThis.fetch, g = net([{ body: GOOD }]);
+    ok('bundle: only the default export, no imports', Object.keys(B).join() === 'default' && !/^import /m.test(src));
+    globalThis.fetch = g; const r = await B.default.fetch(req(body({ lang: 'fr' })), mk()), j = await r.json(); globalThis.fetch = real;
+    ok('bundle: corrects like the module and is up to date', r.status === 200 && /^I have a cat/.test(j.corrected) && g.calls[0].system === promptFor('fr') && g.calls[0].max_tokens === 8000, JSON.stringify(j)); }
+
   // applyErrors
   let a = C.applyErrors('A cat ate a fish. I like the fish.', [E('fish.', 'fishes.'), E('I like the', 'I like'), E('dog', 'cat'), E('cat', 'cat')]);
   ok('fixes are applied; missing or unchanged entries are dropped', a.corrected === 'A cat ate a fishes. I like fish.' && a.errors.length === 2, JSON.stringify(a));
