@@ -736,7 +736,7 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 .prog-bars { display: flex; align-items: flex-end; gap: 4px; height: 72px; margin-top: 6px; }
 .prog-bar { flex: 1; background: var(--pencil); border-radius: 3px; }
 .prog-bar.on { background: #3B4A63; }
-.prog-note, .prog-empty { font-size: .85rem; margin: 12px 0 8px; opacity: .85; }
+.prog-note, .prog-empty { font-size: .85rem; margin: 12px 0 8px; color: var(--ink-soft); }
 #progBtn, #progReset { min-height: 44px; }
 /* Exam simulation open to everybody (v=20261224b): long option rows wrap on phones instead of widening the page. */
 #mod4 .pill-group { flex-wrap: wrap; border-radius: 22px; max-width: 100%; }

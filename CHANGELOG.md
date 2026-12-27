@@ -5,10 +5,10 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261228a · 2026-12-28 · Registro de avance: «Mis errores», simulacros y descarga (sin publicar)
+## 20261228a · 2026-12-28 · Registro de avance: «Para mejorar», simulacros y descarga (sin publicar)
 
 - `js/log.js` (nuevo, `PracticeLog`): guarda en `pc_log` cada error corregido por la IA (fragmento, corrección, porqué, fecha; máximo 300) y cada intento de Exam Prep (tarea, palabras, tiempo, puntos cubiertos; sin puntaje). Nunca guarda el texto completo.
-- Dentro de «Mi progreso»: lista «Mis errores» (los repetidos cuentan veces), «Intentos de Exam Prep» y el botón «Descargar mi registro (PDF)», que abre la impresión del navegador con una hoja limpia.
+- Dentro de «Mi progreso»: lista «Para mejorar» (los repetidos cuentan veces), «Intentos de Exam Prep» y el botón «Descargar mi registro (PDF)», que abre la impresión del navegador con una hoja limpia.
 - `js/mod-sim.js`: cada simulacro terminado queda en el registro y cuenta en «Mi progreso». `js/write-ai.js`: cada corrección exitosa queda en «Mis errores». `js/progress.js`: tipo 4 = simulacro.
 - `index.html`: `js/log.js` antes de `js/write-ai.js`; `?v=20261228a`. `style.css`: estilos de la lista y de la impresión. `privacy.html`: menciona el registro. Textos en EN/ES/FR.
 - Pruebas: `tests/log_test.js` (nuevo, en `run_all.js`).

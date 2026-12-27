@@ -18,7 +18,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   await p.click('#waBtn'); await p.waitForSelector('#waRes');
   ok('one correction = one line, with the level', await p.evaluate(() => { const e = PracticeLog.read().err; return e.length === 1 && e[0].o === 'I has <i>' && e[0].lv === 'A1'; }));
   ok('the whole text is not saved', !(await p.evaluate(() => localStorage.getItem('pc_log'))).includes('small dog'));
-  await p.click('#waLog'); await p.waitForTimeout(150); ok('results link opens My progress on the log', await p.evaluate(() => !$('progSheet').hidden && /Mis errores/.test($('logBody').textContent))); await p.evaluate(() => Progress.close());
+  await p.click('#waLog'); await p.waitForTimeout(150); ok('results link opens My progress on the log', await p.evaluate(() => !$('progSheet').hidden && /Para mejorar/.test($('logBody').textContent))); await p.evaluate(() => Progress.close());
   await p.evaluate(() => { PracticeLog.corrections('A2', { errors: [{ original: 'i has <i>', fix: 'I have <i>', why: 'Otra vez.' }] }); PracticeLog.corrections('A1', { error: 'net' }); PracticeLog.corrections('A1', null); });
   ok('the same mistake is counted, failures are ignored', await p.evaluate(() => { const m = PracticeLog.mistakes(); return m.length === 1 && m[0].n === 2; }));
   // an exam attempt
@@ -30,7 +30,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   ok('a finished simulation is logged and counts as practice', await p.evaluate((n) => PracticeLog.read().sim.length === 2 && Progress.stats().runs === n + 1, before));
   // sheet
   await p.evaluate(() => Progress.open()); await p.waitForTimeout(100);
-  ok('sheet: both lists, text escaped', await p.evaluate(() => { const x = $('logBody'); return /Mis errores/.test(x.textContent) && /Intentos de Exam Prep/.test(x.textContent) && /2 veces/.test(x.textContent) && !x.querySelector('.log-fix i'); }));
+  ok('sheet: both lists, text escaped', await p.evaluate(() => { const x = $('logBody'); return /Para mejorar/.test(x.textContent) && /Intentos de Exam Prep/.test(x.textContent) && /2 veces/.test(x.textContent) && !x.querySelector('.log-fix i'); }));
   ok('footer button is a pill of at least 44 px', await p.evaluate(() => { const r = document.getElementById('progBtn').getBoundingClientRect(); return r.height >= 44 && getComputedStyle(document.getElementById('progBtn')).borderTopStyle !== 'none'; }));
   ok('phone: no side scroll, buttons >= 44 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && $('logSave').getBoundingClientRect().height >= 44));
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/registro-cel.png', fullPage: false });
@@ -40,7 +40,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   ok('print: only the log is visible, with both tables', await p.evaluate(() => __p.cls && /^plume-chrono-\d{4}-/.test(__p.title) && [...document.body.children].filter(e => e.getClientRects().length).map(e => e.id).join() === 'logPrint' && document.querySelectorAll('#logPrint table').length === 2));
   if (process.env.SHOT) await p.pdf({ path: process.env.SHOT + '/registro.pdf', format: 'A4', margin: { top: '14mm', bottom: '14mm', left: '12mm', right: '12mm' } });
   await p.emulateMedia({ media: null }); await p.evaluate(() => window.dispatchEvent(new Event('afterprint'))); ok('after printing the app is back', await p.evaluate(() => !document.body.classList.contains('log-print') && $('logPrint').innerHTML === '' && document.title === 'Plume & Chrono'), await p.title());
-  for (const [l, re] of [['en', /My mistakes/], ['fr', /Mes erreurs/]]) { await p.evaluate((x) => setLang(x), l); ok('log in ' + l, re.test(await p.textContent('#logBody'))); }
+  for (const [l, re] of [['en', /To improve/], ['fr', /À améliorer/]]) { await p.evaluate((x) => setLang(x), l); ok('log in ' + l, re.test(await p.textContent('#logBody'))); }
   await p.evaluate(() => { for (let i = 0; i < 320; i++) PracticeLog.corrections('A1', { errors: [{ original: 'a' + i, fix: 'b' + i, why: '' }] }); PracticeLog.open(); });
   ok('limits: 300 lines kept, 5 shown until "See all"', await p.evaluate(() => { const n = PracticeLog.read().err.length, a = document.querySelectorAll('#logBody ul')[0].children.length; $('logAll').click(); return n === 300 && a === 5 && document.querySelectorAll('#logBody ul')[0].children.length === 300; }));
   await p.click('#progReset'); await p.click('#progReset'); ok('erase clears the log too', await p.evaluate(() => !PracticeLog.has() && $('logBody').textContent === ''));

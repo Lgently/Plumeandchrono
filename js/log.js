@@ -1,5 +1,5 @@
 /* Plume & Chrono · js/log.js · después de js/practice.js y antes de js/write-ai.js en el orden de carga de index.html.
-   Registro de avance (PracticeLog): correcciones de la IA («Mis errores») e intentos de Exam Prep, y la hoja para imprimir o guardar en PDF.
+   Registro de avance (PracticeLog): correcciones de la IA («Para mejorar») e intentos de Exam Prep, y la hoja para imprimir o guardar en PDF.
    Todo vive en este dispositivo (pc_log), sin servidor. Los archivos de js/ comparten un mismo ámbito global: ver CONTAINMENT.md. */
 'use strict';
 
