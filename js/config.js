@@ -20,7 +20,7 @@ const SITE = {
   simulacro: true,       // Seba 2026-12-24: writing exam simulation (tab IV) visible to everybody. Without a kit the tab explains how to open it; a kit key (pc_kit, English edition) opens it. false = tab hidden.
   licenseEndpoint: 'https://plume-license.lifeandgently.workers.dev/',   // Seba 2026-12-21: URL of the license function (worker/license.mjs, Cloudflare). Empty = kit codes of kitCodes; with a URL the kit opens with the Gumroad license key from the purchase email. Not public until the function is deployed.
   simAI: { url: '' },    // AI correction of the exam simulation: URL of the Cloudflare function (worker/grade.mjs). Empty = off, shows 'coming soon'.
-  writeAI: { url: '' },  // AI correction of Written Expression (English, every level, kit open): URL of the Cloudflare function (worker/correct.mjs). Empty = off, nothing is shown.
+  writeAI: { url: 'https://plume-ai-correct.lifeandgently.workers.dev/' },  // AI correction of Written Expression (English, every level, kit open): URL of the Cloudflare function (worker/correct.mjs). Empty = off, nothing is shown.
   prizesLive: false,     // prizes stay hidden until this is true AND the ranking is live with server-side validation
   feedbackForm: 'https://tally.so/r/jePzJa'   // external feedback + updates form (optional email, two unchecked consent boxes). Empty = mailto to feedbackEmail.
 };

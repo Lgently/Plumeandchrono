@@ -25,7 +25,7 @@ Valida la clave de licencia de la compra y abre el kit en la app. `POST {key, de
 - Gumroad no desactiva sola la clave al reembolsar: la función revisa `refunded` y `chargebacked` en cada comprobación.
 
 ---
-# Corrección con IA de Expresión escrita (`correct.mjs`, sin desplegar)
+# Corrección con IA de Expresión escrita (`correct.mjs`, desplegada como `plume-ai-correct` el 2026-12-27)
 `POST {key, itemId, text, lang}`; en tema libre, `{key, itemId: "own", tone, level, text, lang}`. `lang` (`es`, `en`, `fr`) es el idioma de las explicaciones. Devuelve `{good, errors: [{original, fix, why, at}], unfinished, missed, suggestions, task_check, corrected, left}` o `{error}`. No guarda ni registra textos.
 - `correct-prompt.mjs`: el prompt universal 1.8 (A1-C2), probado el 2026-12-27. `promptFor(lang)` arma las versiones en inglés y en francés a partir del mismo texto. No editar sin volver a probarlo.
 - `write-items.mjs`: consignas de inglés (todos los niveles) con nivel y tono. Si cambian en `exercises.js`: `node tools/build_write_items.js` (la prueba avisa si quedó viejo).

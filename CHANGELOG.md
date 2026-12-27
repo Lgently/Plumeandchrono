@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261227c · 2026-12-27 · Corrección con IA conectada al servidor
+
+- `js/config.js`: `SITE.writeAI.url` apunta a la función `plume-ai-correct` de Cloudflare, probada con una clave real de kit en los tres idiomas. Al publicar esta versión, la corrección queda encendida para quien tenga un kit de inglés abierto. Para apagarla: dejar la URL vacía.
+- `SITE.aiPitch` sigue en `false`. Prueba: `write_ai_test.js`.
+
 ## 20261227b · 2026-12-27 · Corrección con IA con la app en inglés y en francés (APAGADA)
 
 - `worker/correct-prompt.mjs`: `promptFor(lang)` da las explicaciones en español (texto 1.8 sin cambios), inglés o francés. La versión francesa usa errores y falsos amigos típicos de francófonos; la inglesa no supone un idioma de origen. Las dos se probaron con la IA real.
