@@ -763,3 +763,6 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 .log-why, .log-d { font-size: .85rem; color: var(--ink-soft); } .log-n { font-family: inherit; font-size: .78rem; font-weight: 600; border: 1px solid var(--pencil); border-radius: 999px; padding: 1px 8px; white-space: nowrap; } .log-btn { min-height: 44px; } #logAll { margin-top: 10px; }
 #logPrint { display: none; }
 @media print { body.log-print { background: #fff; } body.log-print > *:not(#logPrint) { display: none !important; } body.log-print > #logPrint { display: block; color: #000; font-size: 10.5pt; } #logPrint h1 { font-size: 16pt; margin: 0; } #logPrint h2 { font-size: 12.5pt; margin: 14pt 0 4pt; } #logPrint .log-sum { display: flex; gap: 18pt; list-style: none; padding: 0; } #logPrint table { width: 100%; border-collapse: collapse; } #logPrint th, #logPrint td { border: 1px solid #999; padding: 4pt 5pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; } #logPrint tr { break-inside: avoid; } }
+
+/* the footer button that opens My progress: a pill like the other buttons, not a link */
+.prog-open { min-height: 44px; padding: 6px 16px; font-size: .85rem; font-weight: 600; color: var(--quill); border-color: var(--quill); }

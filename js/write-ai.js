@@ -33,6 +33,7 @@ const WriteAI = (() => {
       ${n ? `<h4 class="sim-ai-h">${esc(t('simAiCorrected'))}</h4><div class="draft wa-text" lang="en">${marked(clean(p.text), r.errors)}</div>` : ''}
       ${block('waSug', t('waSug'), t('waSugNote'), sg.map(e => pair(e.original, e.suggestion, e.why, 'wa-keep')))}
       ${r.task_check ? `<h4 class="sim-ai-h">${esc(t('simAiTask'))}</h4><p class="rv-note">${esc(r.task_check)}</p>` : ''}
+      ${n ? `<p class="mt-2"><button type="button" class="copy-btn" id="waLog">${esc(t('waLogLink'))}</button></p>` : ''}
       <p class="pre-note mt-2">${esc(t('waNotice'))}${typeof r.left === 'number' ? ' ' + esc(t('waLeft')(r.left)) : ''}</p></div>`;
   }
   function html(p) {
@@ -45,6 +46,7 @@ const WriteAI = (() => {
   }
   /* The answer stays in the payload of this result: a language change or a redraw never asks (or pays) twice. */
   function bind(p) {
+    const lg = $('waLog'); if (lg) lg.addEventListener('click', () => Progress.open());   // opens «Mi progreso» on the log
     const b = $('waBtn'); if (!b) return;
     const redraw = () => { const c = Results.cur, box = $('rvAi'); if (!c || c.p !== p || !box) return; box.outerHTML = html(p); bind(p); };
     $('waOk').addEventListener('change', (e) => store.set('pc_ai_ok', e.target.checked));

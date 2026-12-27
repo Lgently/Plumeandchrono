@@ -18,6 +18,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   await p.click('#waBtn'); await p.waitForSelector('#waRes');
   ok('one correction = one line, with the level', await p.evaluate(() => { const e = PracticeLog.read().err; return e.length === 1 && e[0].o === 'I has <i>' && e[0].lv === 'A1'; }));
   ok('the whole text is not saved', !(await p.evaluate(() => localStorage.getItem('pc_log'))).includes('small dog'));
+  await p.click('#waLog'); await p.waitForTimeout(150); ok('results link opens My progress on the log', await p.evaluate(() => !$('progSheet').hidden && /Mis errores/.test($('logBody').textContent))); await p.evaluate(() => Progress.close());
   await p.evaluate(() => { PracticeLog.corrections('A2', { errors: [{ original: 'i has <i>', fix: 'I have <i>', why: 'Otra vez.' }] }); PracticeLog.corrections('A1', { error: 'net' }); PracticeLog.corrections('A1', null); });
   ok('the same mistake is counted, failures are ignored', await p.evaluate(() => { const m = PracticeLog.mistakes(); return m.length === 1 && m[0].n === 2; }));
   // an exam attempt
@@ -30,6 +31,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   // sheet
   await p.evaluate(() => Progress.open()); await p.waitForTimeout(100);
   ok('sheet: both lists, text escaped', await p.evaluate(() => { const x = $('logBody'); return /Mis errores/.test(x.textContent) && /Intentos de Exam Prep/.test(x.textContent) && /2 veces/.test(x.textContent) && !x.querySelector('.log-fix i'); }));
+  ok('footer button is a pill of at least 44 px', await p.evaluate(() => { const r = document.getElementById('progBtn').getBoundingClientRect(); return r.height >= 44 && getComputedStyle(document.getElementById('progBtn')).borderTopStyle !== 'none'; }));
   ok('phone: no side scroll, buttons >= 44 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && $('logSave').getBoundingClientRect().height >= 44));
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/registro-cel.png', fullPage: false });
   // print view
