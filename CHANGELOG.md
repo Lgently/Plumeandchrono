@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261226e · 2026-12-26 · Corrección con IA en Expresión escrita (APAGADA, sin publicar)
+
+- `worker/correct.mjs` (función de Cloudflare, sin desplegar): corrige textos en inglés A1-A2 con `claude-haiku-5-5` y el prompt de la ronda 6 (`worker/correct-prompt.mjs`, texto fijo: si cambia, se vuelve a probar). La consigna, el nivel y el tono salen del servidor (`worker/write-items.mjs`, generado por `tools/build_write_items.js`). El texto corregido se arma en código aplicando la lista de errores, y descarta entradas que no están en el texto o no cambian nada. `max_tokens` 4000; reintenta ante 429, 529 o corte de red (1,5 s y 5 s). Valida la clave del kit con Gumroad una vez por día; 10 correcciones por clave y 150 pedidos en total por día. No guarda textos ni claves.
+- Contrato de tono: `formal | semiformal | informal | none`. Con consigna, el tono es el de la consigna. `none` = consigna sin tono.
+- `js/write-ai.js` (`WriteAI`): bloque «Corrección con IA» en Resultados, con consentimiento, lista completa de errores y texto corregido. Solo aparece con `SITE.writeAI.url` completo, práctica en inglés, nivel A1 o A2, interfaz en español y kit abierto.
+- Expresión escrita, modo Libre: selector «Con consigna / Tema libre»; en tema libre se elige el tono antes de empezar. Mismas condiciones que el bloque de IA: con la IA apagada no se ve.
+- `SITE.writeAI.url` vacío y `SITE.aiPitch=false`: en la app publicada no cambia nada.
+- Pruebas: `tests/correct_worker_test.js` (sin red) y `tests/write_ai_test.js`.
+
 ## 20261226d · 2026-12-26 · Pulido de textos de la app (auditoría UX)
 
 - Aviso legal (EN/ES/FR): se quitan CCIP, France Éducation international e IRCC (restos del francés); queda CELPIP, IELTS y «cualquier otra entidad examinadora».

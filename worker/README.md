@@ -23,3 +23,13 @@ Valida la clave de licencia de la compra y abre el kit en la app. `POST {key, de
 - Prueba sin red: `node tests/license_worker_test.js`.
 - Para encender (solo con OK de Seba): `wrangler kv namespace create ACTIVATIONS` (pegar el id en `license.wrangler.toml`), `wrangler deploy -c license.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'`, copiar la URL a `SITE.licenseEndpoint` en `js/config.js`, y probar con una compra de prueba. El product_id sale de Gumroad (Contenido > Insertar > Clave de licencia). Los ids de producto no van en el repo.
 - Gumroad no desactiva sola la clave al reembolsar: la función revisa `refunded` y `chargebacked` en cada comprobación.
+
+---
+# Corrección con IA de Expresión escrita (`correct.mjs`, sin desplegar)
+`POST {key, itemId, text}`; en tema libre, `{key, itemId: "own", tone, level, text}`. Devuelve `{good, errors: [{original, fix, why, at}], task_check, corrected, left}` o `{error}`. No guarda ni registra textos.
+- `correct-prompt.mjs`: el prompt probado en la ronda 6. No editar sin volver a probarlo.
+- `write-items.mjs`: consignas A1-A2 con nivel y tono. Si cambian en `exercises.js`: `node tools/build_write_items.js` (la prueba avisa si quedó viejo).
+- Tono: `formal | semiformal | informal | none`.
+- KV `CORRECT_KV`: `ok:<hash de la clave>` (1 día), `day:<hash>:<fecha>` y `all:<fecha>` (2 días). KV no es atómico: los topes son aproximados, así que el tope de gasto real es el de la cuenta de Anthropic.
+- Prueba sin red: `node tests/correct_worker_test.js`.
+- Para encender (solo con OK de Seba): `wrangler kv namespace create CORRECT_KV` (pegar el id en `correct.wrangler.toml`), `wrangler secret put ANTHROPIC_API_KEY -c correct.wrangler.toml`, `wrangler deploy -c correct.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'`, copiar la URL a `SITE.writeAI.url` en `js/config.js` y probar con una clave real.

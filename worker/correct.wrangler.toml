@@ -1,0 +1,18 @@
+# Plantilla de Cloudflare Workers (plan gratis) para la correccion con IA de Expresion escrita. NO desplegada.
+# Desplegar con: wrangler deploy -c correct.wrangler.toml   (dentro de worker/)
+name = "plume-ai-correct"
+main = "correct.mjs"
+compatibility_date = "2026-11-01"
+
+[vars]
+MODEL = "claude-haiku-5-5"
+ALLOWED_ORIGIN = "https://app.lifeandgently.com"
+DAILY_CAP = "10"           # correcciones por clave y por dia
+GLOBAL_DAILY_CAP = "150"   # pedidos por dia entre todos (unos USD 0,13): freno del gasto
+GUMROAD_PRODUCTS = ""      # igual que en license.wrangler.toml; se carga al desplegar
+
+[[kv_namespaces]]
+binding = "CORRECT_KV"
+id = ""   # wrangler kv namespace create CORRECT_KV
+
+# Secreto (nunca en este archivo): wrangler secret put ANTHROPIC_API_KEY -c correct.wrangler.toml

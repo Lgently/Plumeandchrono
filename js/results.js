@@ -60,6 +60,7 @@ const Results = {
         </div>
         <div class="goalbar mt-3" aria-hidden="true"><i style="width:${pct}%"></i></div>
         <p class="rv-note">${esc(p.words >= p.goal ? t('m2goalMet') : t('m2goalShort')(p.goal - p.words))}</p>
+        ${WriteAI.html(p)}
         ${p.free ? Results.free(p) : `<div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
         <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>`}
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
@@ -185,7 +186,7 @@ const Results = {
     Results.ads();
     AdConsent.bind($('adWrap'), () => Results.adChoice());
     if (n === 1) Results.board(p);
-    if (n === 2) Results.copyDraft(p);
+    if (n === 2) { Results.copyDraft(p); safe(() => WriteAI.bind(p)); }
   },
   /* Continuity and exit: first "Shall we keep practising?" with the next mode in the rotation (Sprint → Written Expression → Reading → Sprint,
      same level filter). "Yes" opens a fresh exercise of that mode and starts it. "No" closes the screen with the feedback line

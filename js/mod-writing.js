@@ -23,6 +23,13 @@ Modules[2] = (function Improv() {
         <span class="eyebrow conn-tone-l" id="m2toneLabel" data-i18n="m2connToneLabel"></span>
         <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="semiformal" aria-pressed="false" data-i18n="tone_semiformal"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
       </div>
+      <div class="conn-mode mt-2" id="m2own" hidden>
+        <span class="eyebrow" id="m2topicLabel" data-i18n="m2topicLabel"></span>
+        <div class="pill-group" role="group" id="m2topicGroup" aria-labelledby="m2topicLabel"><button type="button" data-topic="prompt" aria-pressed="true" data-i18n="m2topicPrompt"></button><button type="button" data-topic="own" aria-pressed="false" data-i18n="m2topicOwn"></button></div>
+        <span class="eyebrow conn-tone-l" id="m2ownToneLabel" data-i18n="m2ownToneLabel" hidden></span>
+        <div class="pill-group" role="group" id="m2ownToneGroup" aria-labelledby="m2ownToneLabel" hidden>${WriteAI.TONES.map(k => `<button type="button" data-otone="${k}" aria-pressed="false" data-i18n="tone_${k}"></button>`).join('')}</div>
+      </div>
+      <p class="pre-note mt-2" id="m2ownHint" aria-live="polite" hidden></p>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
@@ -72,6 +79,12 @@ Modules[2] = (function Improv() {
      pc_conn_mode is global; pc_conn_pick keeps the chosen words per practice language: { fr: { dev, turn }, … }. */
   let cmode = ((v) => (v === 'pick' || v === 'free') ? v : 'random')(store.get('pc_conn_mode', 'random')), pools = null, ctone = ((v) => Levels.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_conn_tone', '')), toneNote = false;   // free = no required connectors (Seba 2026-12-10)
   const isFree = () => cmode === 'free';
+  /* Own topic (Free mode, only while the AI correction is available: js/write-ai.js): no prompt, the learner chooses the tone before writing.
+     The scenario is a stand-in with id 'own'; with a prompt, the tone is always the one of the prompt. */
+  let topic = store.get('pc_own_topic', false) === true, ownTone = ((v) => WriteAI.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_own_tone', ''));
+  const ownOk = () => isFree() && WriteAI.on(Levels.cur), isOwn = () => !!scenario && scenario.id === 'own';
+  const ownScenario = () => ({ id: 'own', level: Levels.cur, kind: '', tone: ownTone, goal: Levels.cur === 'A1' ? 40 : 60, text: t('m2ownPrompt') });
+  const canStart = () => !!scenario && (isFree() || conns.length >= 2) && (!isOwn() || !!ownTone);
   /* Register of the connectors. Chosen by the learner; on "Any" the Surprise draw follows the prompt's own tone when it has one
      (no tone on the prompt = no filter). Semiformal words show under every tone (Levels.toneOk). */
   const promptTone = () => scenario && Levels.TONES.indexOf(scenario.tone) !== -1 ? scenario.tone : '';
@@ -97,11 +110,16 @@ Modules[2] = (function Improv() {
       scenario = null; conns = []; seen = [false, false]; $('m2prompt').textContent = t('lvlNoBank'); $('m2lvl').textContent = ''; toneOpen = false; paintTone();
       renderConns(''); Levels.note('improv'); return;
     }
+    if (topic && ownOk()) {
+      scenario = ownScenario(); pools = null; conns = []; seen = [false, false]; exOpen = -1;
+    } else {
     let k, guard = 0; do { k = Math.floor(Math.random() * P.length); } while (P.length > 1 && P[k].item.id === lastId && guard++ < 50);
     scenario = P[k].item; lastId = scenario.id || null; store.set('pc_imp_last', lastId);
-    pools = poolsFor();
+    }
+    pools = isOwn() ? null : poolsFor();
     conns = isFree() ? [] : Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1;
     renderPick();
+    $('m2prompt').lang = $('m2sbText').lang = isOwn() ? lang : PL;
     $('m2prompt').textContent = scenario.text; $('m2sbText').textContent = scenario.text; $('m2lvl').textContent = Levels.full(lvlOf(scenario)); toneOpen = false; hintN = 0; glossOpen = false; paintTone();
     renderConns(editor.value); kindLabels();
     Levels.note('improv');
@@ -127,7 +145,8 @@ Modules[2] = (function Improv() {
   function renderPick() {
     const canPick = !!pools && !!scenario;
     if (cmode === 'pick' && !canPick) cmode = 'random';
-    document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick; });
+    renderOwn();
+    document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick && !isOwn(); });
     $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom') + (toneNote && !isFree() ? ' ' + t('m2toneFallback') : '');
     document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === ctone)));
     $('m2connToneGroup').hidden = $('m2toneLabel').hidden = isFree();
@@ -138,6 +157,24 @@ Modules[2] = (function Improv() {
     const p = picks(), a = fillSelect($('m2pickDev'), pools[0], p.dev), b = fillSelect($('m2pickTurn'), pools[1], p.turn);
     conns = [a, b]; seen = [false, false]; exOpen = -1;
   }
+  function renderOwn() {
+    const own = isOwn(), show = ownOk();
+    $('m2own').hidden = !show; $('m2modeHint').parentNode.hidden = own;   // that note talks about the situation of the prompt
+    document.querySelectorAll('#m2topicGroup [data-topic]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.topic === 'own') === own)));
+    $('m2ownToneLabel').hidden = $('m2ownToneGroup').hidden = !own;
+    document.querySelectorAll('#m2ownToneGroup [data-otone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.otone === ownTone)));
+    $('m2ownHint').hidden = !(show && own); $('m2ownHint').textContent = show && own ? t(ownTone ? 'm2ownHint_' + ownTone : 'm2ownPick') : '';
+  }
+  document.querySelectorAll('#m2topicGroup [data-topic]').forEach(b => b.addEventListener('click', () => {
+    const v = b.dataset.topic === 'own'; if (phase !== 'ready' || v === isOwn()) return;
+    topic = v; store.set('pc_own_topic', topic); loadScenario(); reset();
+  }));
+  document.querySelectorAll('#m2ownToneGroup [data-otone]').forEach(b => b.addEventListener('click', () => {
+    if (phase !== 'ready' || !isOwn()) return;
+    ownTone = b.dataset.otone; store.set('pc_own_tone', ownTone); scenario.tone = ownTone; renderPick(); paintTone(); reset();
+  }));
+  /* The own topic comes and goes with the AI correction (mode, level, language, kit): keep the scenario in step. */
+  function syncOwn() { if (isOwn() !== (topic && ownOk())) loadScenario(); else renderOwn(); }
   function onPick() {
     if (!pools) return;
     const a = pools[0][+$('m2pickDev').value] || pools[0][0], b = pools[1][+$('m2pickTurn').value] || pools[1][0];
@@ -148,7 +185,7 @@ Modules[2] = (function Improv() {
   document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => b.addEventListener('click', () => {
     if (phase !== 'ready' || b.disabled) return;
     const m = b.dataset.cmode; if (m === cmode) return;
-    cmode = m; store.set('pc_conn_mode', cmode);
+    cmode = m; store.set('pc_conn_mode', cmode); syncOwn();
     if (cmode === 'random' && scenario) { conns = Levels.connectors(lvlOf(scenario), scenario.kind, wantTone()); seen = [false, false]; exOpen = -1; }
     renderPick(); renderConns(editor.value); reset();
   }));
@@ -233,8 +270,8 @@ Modules[2] = (function Improv() {
   const isBasic = () => !!scenario && !isLetter() && (lvlOf(scenario) === 'A1' || lvlOf(scenario) === 'A2');
   const kindKey = (base) => base + (isLetter() ? 'Letter' : isBasic() ? 'Basic' : '');
   function kindLabels() {
-    $('m2intro').textContent = t(isFree() ? 'm2introFree' : kindKey('m2intro'));
-    $('m2editorLabel').textContent = t(kindKey('m2editorLabel'));
+    $('m2intro').textContent = t(isOwn() ? 'm2ownIntro' : isFree() ? 'm2introFree' : kindKey('m2intro'));
+    $('m2editorLabel').textContent = t(isOwn() ? 'm2ownLabel' : kindKey('m2editorLabel'));
   }
   function setLabels() {
     kindLabels();
@@ -274,10 +311,10 @@ Modules[2] = (function Improv() {
     $('m2pre').hidden = false; $('m2body').hidden = true; $('m2writeBox').hidden = true; setBusy(false);
     coach.critical(false); coach.mime('calm'); coach.say('ready'); coach.clock(PLAN); coach.bar(1);
     accents.setDisabled(true); renderConns(''); setLabels(); setKb(false);
-    $('m2startBtn').disabled = !scenario || (!isFree() && conns.length < 2);
+    $('m2startBtn').disabled = !canStart();
   }
   function start() {
-    if (!scenario || (!isFree() && conns.length < 2)) return;
+    if (!canStart()) return;
     Sound.unlock(); Sound.ding(); setBusy(true);
     phase = 'plan'; dur = PLAN; phaseT0 = performance.now(); lastSec = PLAN + 1;
     $('m2pre').hidden = true; $('m2body').hidden = false;
@@ -291,7 +328,7 @@ Modules[2] = (function Improv() {
     phase = 'write'; dur = WRITE; phaseT0 = performance.now(); lastSec = WRITE + 1; firstKeyAt = null;
     notes.readOnly = true; $('m2writeBox').hidden = false;
     Sound.ding();
-    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : kindKey('write'));
+    coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : isOwn() ? 'writeOwn' : kindKey('write'));
     coach.clock(WRITE); coach.bar(1); setLabels();
     timerId = Timers.every(tick, 150);
     editor.focus({ preventScroll: true });
@@ -306,7 +343,7 @@ Modules[2] = (function Improv() {
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
     const free = isFree(), fr = free ? ConnFree.scan(v, lvlOf(scenario), scenario.kind) : null;
-    lastRes = { words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : [], suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
+    lastRes = { id: scenario.id, tone: scenario.tone || 'none', words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : [], suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
                 react: firstKeyAt === null ? null : Math.max(0, (firstKeyAt - phaseT0) / 1000),
                 secs: Math.min(WRITE, Math.max(0, fin((now - phaseT0) / 1000))) };
     const win = words >= scenario.goal && det.every(d => d.found);
@@ -342,11 +379,13 @@ Modules[2] = (function Improv() {
 
   loadScenario(); reset();
   return {
-    mount() { reset(); Levels.note('improv'); },
+    mount() { syncOwn(); reset(); Levels.note('improv'); },
     unmount() { reset(); },
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); if (phase === 'ready') renderPick(); renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
+    onLang() { coach.refresh(); if (phase === 'ready') { syncOwn(); renderPick(); reset(); }
+      if (isOwn()) { scenario.text = t('m2ownPrompt'); $('m2prompt').textContent = $('m2sbText').textContent = scenario.text; $('m2prompt').lang = $('m2sbText').lang = lang; }
+      renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
   };
 })();

@@ -8,7 +8,7 @@ const json = (o, status, origin) => new Response(status === 204 ? null : JSON.st
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 /* Asks Gumroad about one key and one product, without raising the use counter. Resolves 'ok' | 'invalid' | 'refunded' | 'unavailable'. */
-async function ask(fetchFn, productId, key) {
+export async function ask(fetchFn, productId, key) {
   let res;
   try { res = await fetchFn(VERIFY, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ product_id: productId, license_key: key, increment_uses_count: 'false' }).toString() }); } catch (e) { return 'unavailable'; }
   if (res.status >= 500) return 'unavailable';
