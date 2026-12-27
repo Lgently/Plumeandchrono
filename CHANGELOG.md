@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228b · 2026-12-28 · Corrección con IA publicada, registro «Para mejorar» y Mi progreso visible
+
+- Publicada la corrección con IA en inglés (Cloudflare Worker `plume-ai-correct` con Haiku 5.5, cuota diaria por clave y global). Explicaciones en EN, ES y FR; el alumno decide cuándo corregir y da su consentimiento la primera vez. `js/config.js`: `writeAI.url` apuntando al Worker.
+- `js/write-ai.js`: enlace «Ver mi registro» debajo de cada corrección; abre «Mi progreso» en la lista de errores.
+- `js/log.js` y `js/i18n.js`: la lista se llama «Para mejorar» (EN «To improve», FR «À améliorer»).
+- `index.html`: el botón «Mi progreso» del pie es una píldora de 44 px (`style.css`, `.prog-open`).
+- `style.css`: notas de «Mi progreso» con color sólido en vez de opacidad 85 %; contraste 5,2:1 (antes 3,8:1).
+- Pruebas: las 20 agrupaciones pasan (`tests/log_test.js` suma el enlace, el botón y el nombre nuevo).
+
 ## 20261228a · 2026-12-28 · Registro de avance: «Para mejorar», simulacros y descarga (sin publicar)
 
 - `js/log.js` (nuevo, `PracticeLog`): guarda en `pc_log` cada error corregido por la IA (fragmento, corrección, porqué, fecha; máximo 300) y cada intento de Exam Prep (tarea, palabras, tiempo, puntos cubiertos; sin puntaje). Nunca guarda el texto completo.
