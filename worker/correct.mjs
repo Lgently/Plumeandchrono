@@ -91,7 +91,7 @@ export async function handle(request, env, deps) {
   for (let i = 0; ; i++) {
     try { res = await fetchFn(API, init); } catch (e) { res = null; }
     if ((res && res.status !== 429 && res.status !== 529) || i >= WAITS.length) break;   // rate limit, overload or no connection: wait and try again
-    await sleep(WAITS[i]);
+    await sleep(WAITS[i] + Math.floor(Math.random() * 500));       // small random extra, so that waiting requests do not come back together
   }
   if (!res || !res.ok) return reply({ error: 'upstream' }, 502);
   const data = await res.json().catch(() => null), blocks = data && Array.isArray(data.content) ? data.content : [];
