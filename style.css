@@ -757,3 +757,9 @@ footer a { display: inline-flex; align-items: center; justify-content: center; m
 .tone-grid { display: grid; gap: 10px; margin-top: 10px; } @media (min-width: 768px) { .tone-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tone-card { border: 1px solid var(--pencil); border-radius: 10px; padding: 10px 12px; background: var(--card); font-size: .9rem; } .tone-card h3 { margin: 0 0 4px; font-family: var(--serif); font-size: 1rem; }
 .tone-card dl { margin: 0; } .tone-card dt { margin-top: 6px; font-size: .78rem; font-weight: 600; color: var(--ink-soft); } .tone-card dd { margin: 0; overflow-wrap: anywhere; } .tone-card [lang=en] { font-family: var(--serif); }
+
+/* ---------- practice log (js/log.js) ---------- */
+.log-list { list-style: none; margin: 6px 0 0; padding: 0; } .log-list li { padding: 10px 0; border-bottom: 1px dashed var(--pencil); } .log-fix { font-family: var(--serif); overflow-wrap: anywhere; } .log-fix b { color: var(--quill); }
+.log-why, .log-d { font-size: .85rem; color: var(--ink-soft); } .log-n { font-family: inherit; font-size: .78rem; font-weight: 600; border: 1px solid var(--pencil); border-radius: 999px; padding: 1px 8px; white-space: nowrap; } .log-btn { min-height: 44px; } #logAll { margin-top: 10px; }
+#logPrint { display: none; }
+@media print { body.log-print { background: #fff; } body.log-print > *:not(#logPrint) { display: none !important; } body.log-print > #logPrint { display: block; color: #000; font-size: 10.5pt; } #logPrint h1 { font-size: 16pt; margin: 0; } #logPrint h2 { font-size: 12.5pt; margin: 14pt 0 4pt; } #logPrint .log-sum { display: flex; gap: 18pt; list-style: none; padding: 0; } #logPrint table { width: 100%; border-collapse: collapse; } #logPrint th, #logPrint td { border: 1px solid #999; padding: 4pt 5pt; text-align: left; vertical-align: top; overflow-wrap: anywhere; } #logPrint tr { break-inside: avoid; } }

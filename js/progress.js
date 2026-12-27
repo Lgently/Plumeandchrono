@@ -5,7 +5,7 @@
 
 /* =================== PROGRESS (isolated: records one line per finished run; shows a sheet from the footer) ===================
    Owns: #progSheet and #progBtn. Results.show() calls Progress.record(n, payload) inside safe(); nothing else reads or writes pc_hist.
-   Stores only numbers and a local date (no texts). Max 400 lines. No animation, no sound, no purchase messages. */
+   Stores only numbers and a local date; the corrected fragments live in js/log.js (pc_log), drawn under it and erased with it. Max 400 lines. No animation, no sound, no purchase messages. */
 const Progress = (function () {
   const KEY = 'pc_hist', MAX = 400, DAYS = 14;
   let opener = null, armed = false;
@@ -14,9 +14,10 @@ const Progress = (function () {
   const shift = (d, n) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; };
   const list = () => { const v = store.get(KEY, []); return Array.isArray(v) ? v.filter(e => e && typeof e.d === 'string') : []; };
   function record(n, p) {
-    if (!p || (n !== 1 && n !== 2)) return;
+    if (!p || (n !== 1 && n !== 2 && n !== 4)) return;
     let e;
     if (n === 1) { if (!(fin(p.typed) > 0) || p.flagged) return; e = { d: dayKey(new Date()), m: 1, lv: p.level || '', s: Math.round(fin(p.score)), w: Math.round(fin(p.wpm)), a: Math.round(fin(p.acc)) }; }
+    else if (n === 4) { if (!(fin(p.words) > 0)) return; e = { d: dayKey(new Date()), m: 4, w: Math.round(fin(p.words)) }; }   // exam simulation
     else { if (!(fin(p.words) > 0)) return; e = { d: dayKey(new Date()), m: 2, lv: p.level || '', w: Math.round(fin(p.words)), g: Math.round(fin(p.goal)), c: p.free ? (p.used || []).length : (p.det || []).filter(x => x.found).length }; }
     const all = list(); all.push(e); store.set(KEY, all.slice(-MAX));
   }
@@ -28,7 +29,7 @@ const Progress = (function () {
     const week = new Set(perDay.slice(-7).map(x => x.n ? x.k : null).filter(Boolean)).size;
     const w2 = all.filter(e => e.m === 2);
     return { runs: all.length, streak, doneToday: days.has(dayKey(today)), perDay, week,
-      words: w2.reduce((a, e) => a + fin(e.w), 0), texts: w2.length, bestScore: all.reduce((a, e) => e.m === 1 ? Math.max(a, fin(e.s)) : a, 0) };
+      words: all.reduce((a, e) => e.m === 1 ? a : a + fin(e.w), 0), texts: w2.length, bestScore: all.reduce((a, e) => e.m === 1 ? Math.max(a, fin(e.s)) : a, 0) };
   }
   function render() {
     const b = $('progBody'); if (!b) return;
@@ -43,7 +44,7 @@ const Progress = (function () {
   }
   function open() {
     if (busy) return;
-    opener = document.activeElement; armed = false; render(); $('progReset').textContent = t('progReset');
+    opener = document.activeElement; armed = false; render(); quiet(() => PracticeLog.open()); $('progReset').textContent = t('progReset');
     $('progSheet').hidden = false; quiet(() => $('progClose').focus());
   }
   function close() {
@@ -52,9 +53,9 @@ const Progress = (function () {
   }
   function reset() {
     if (!armed) { armed = true; $('progReset').textContent = t('progResetSure'); return; }
-    store.set(KEY, []); armed = false; $('progReset').textContent = t('progReset'); render();
+    store.set(KEY, []); quiet(() => PracticeLog.erase()); armed = false; $('progReset').textContent = t('progReset'); render();
   }
-  function onLang() { if (!$('progSheet').hidden) { render(); $('progReset').textContent = t(armed ? 'progResetSure' : 'progReset'); } }
+  function onLang() { if (!$('progSheet').hidden) { render(); quiet(() => PracticeLog.render()); $('progReset').textContent = t(armed ? 'progResetSure' : 'progReset'); } }
   $('progBtn').addEventListener('click', open);
   $('progClose').addEventListener('click', close);
   $('progReset').addEventListener('click', reset);

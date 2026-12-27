@@ -60,7 +60,7 @@ const WriteAI = (() => {
         r = await res.json().catch(() => null);
         if (!r || (!res.ok && !r.error) || (res.ok && !(Array.isArray(r.errors) && Array.isArray(r.good)))) r = { error: 'other' };
       } catch (e) { r = { error: 'net' }; }
-      p.aiBusy = false; p.ai = r; redraw();
+      p.aiBusy = false; p.ai = r; quiet(() => PracticeLog.corrections(p.level, r)); redraw();
     });
   }
   return { on, html, bind, TONES };

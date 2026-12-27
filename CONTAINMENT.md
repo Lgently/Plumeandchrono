@@ -29,6 +29,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |
 | 15 | `js/welcome.js` | `Welcome` (guía de bienvenida; pregunta por el kit mientras `Kit.asks()`, con el formulario de `js/kit.js`; dueño de `#kitBtn` en el pie) | tarjeta de bienvenida |
 | 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
+| 16a | `js/log.js` | `PracticeLog`: registro de avance (`pc_log`): errores corregidos por la IA y simulacros; la hoja del PDF | «Mis errores» vacío o repetido, PDF sin tablas |
 | 16b | `js/progress.js` | `Progress` (historial local `pc_hist`, racha, hoja «Mi progreso» del pie; `Results.show` lo llama dentro de `safe()`) | racha o totales mal contados, hoja que no abre |
 | 16c | `js/consent.js` | `AdConsent` (consentimiento de anuncios: clave `pc_ads_consent`, carga del script de AdSense solo tras aceptar, aviso en Resultados y enlace «Elecciones de anuncios» del pie; `Results.ads()` lo consulta) | anuncio que carga sin consentimiento, aviso que no aparece o no se puede cambiar |
 | 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |

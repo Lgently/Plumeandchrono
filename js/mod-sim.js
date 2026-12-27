@@ -200,6 +200,7 @@ Modules[4] = (function Simulation() {
     const h = hist(), old = h[it.id], fp = Sim.fp(text);
     rec.fp = fp; if (old && old.ai && old.fp === fp) rec.ai = old.ai;   // same text as the last attempt: its saved AI result is reused, never paid twice
     if (rec.words > 0) { h[it.id] = { text, words: rec.words, at: Date.now(), fp }; if (rec.ai) h[it.id].ai = rec.ai; store.set('pc_sim_hist', h); }
+    quiet(() => { Progress.record(4, { words: rec.words }); PracticeLog.sim(it, rec); });   // local log (js/progress.js, js/log.js); never blocks the result
     run.results.push(rec); run.lastId = it.id;
     screen = 'result'; setBusy(false); drawResult(rec, run.step < run.list.length - 1 ? 'next' : run.list.length > 1 ? 'full' : 'end');
   }
