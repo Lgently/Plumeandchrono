@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261227a · 2026-12-27 · Corrección con IA de A1 a C2 (APAGADA) y guía de tonos
+
+- `worker/correct-prompt.mjs`: prompt universal 1.8 (A1-C2), igual al probado. `worker/correct.mjs`: mensaje `LEVEL / TONE / TASK / LEARNER_TEXT`, `max_tokens` 8000 (incluye el razonamiento) y modelo por nivel con `MODELS` (opcional; el resto usa `MODEL`).
+- La respuesta suma `unfinished` (frases por completar: los « ...» no entran en el texto corregido), `missed` (correcciones que no se ubicaron en el texto) y `suggestions` (ideas opcionales, desde B2, nunca aplicadas). `js/write-ai.js` las muestra en bloques aparte.
+- La corrección se abre en todos los niveles con cualquier kit de inglés (antes, solo A1-A2). `worker/write-items.mjs` tiene ahora las 100 consignas de inglés.
+- `js/tone-guide.js` (`ToneGuide`): «¿Qué tono uso?» en Expresión escrita, en EN / ES / FR, libre y visible también con la IA apagada. El tono semiformal acepta contracciones en toda la app; la guía del kit aclara cuándo un jefe o un arrendador piden tono formal.
+- `privacy.html`: qué se envía en tema libre, la comprobación con Gumroad y el conteo diario por clave.
+- Pruebas: `correct_worker_test.js` y `write_ai_test.js`. `SITE.writeAI.url` sigue vacío y `SITE.aiPitch=false`.
+
 ## 20261226e · 2026-12-26 · Corrección con IA en Expresión escrita (APAGADA, sin publicar)
 
 - `worker/correct.mjs` (función de Cloudflare, sin desplegar): corrige textos en inglés A1-A2 con `claude-haiku-5-5` y el prompt de la ronda 6 (`worker/correct-prompt.mjs`, texto fijo: si cambia, se vuelve a probar). La consigna, el nivel y el tono salen del servidor (`worker/write-items.mjs`, generado por `tools/build_write_items.js`). El texto corregido se arma en código aplicando la lista de errores, y descarta entradas que no están en el texto o no cambian nada. `max_tokens` 4000; reintenta ante 429, 529 o corte de red (1,5 s y 5 s). Valida la clave del kit con Gumroad una vez por día; 10 correcciones por clave y 150 pedidos en total por día. No guarda textos ni claves.

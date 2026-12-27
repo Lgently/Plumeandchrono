@@ -29,10 +29,27 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
   await write(p, TEXT); ok('off: no AI block in the results', !(await vis(p, '#rvAi')) && !p.sent.length);
 
   // ---- where it is not tested, it does not show
-  for (const [n, seed] of [['interface in English', { pc_lang: '"en"' }], ['level B1', { pc_level: '"B1"' }], ['no kit', { pc_kit: '{}' }]]) {
+  for (const [n, seed] of [['interface in English', { pc_lang: '"en"' }], ['no kit', { pc_kit: '{}' }], ['only a French kit', { pc_kit: '{"fr-A1A2":1}' }]]) {
     p = await open({ seed }); const sel = await vis(p, '#m2own'); await write(p, TEXT); ok('hidden with ' + n, !sel && !(await vis(p, '#rvAi')));
   }
   p = await open({ seed: { pc_conn_mode: '"random"' } }); ok('the topic selector is only in Free mode', !(await vis(p, '#m2own')));
+
+  // ---- tone guide: free, with the AI off too, three languages
+  const TG = '#m2toneAll', guide = (q) => q.evaluate(() => ({ cards: document.querySelectorAll('#m2toneAll .tone-card').length, sum: document.querySelector('#m2toneAll summary').textContent, txt: $('m2toneAll').textContent }));
+  p = await open({ off: true, seed: { pc_kit: '{}' } }); ok('tone guide: visible and closed with the AI off and no kit', (await vis(p, TG)) && !(await p.evaluate(() => $('m2toneAll').open)));
+  await p.click(TG + ' summary'); let g = await guide(p); ok('tone guide: opens with the three tones and the name of the kit', (await vis(p, '.tone-card')) && g.cards === 3 && /¿Qué tono uso\?/.test(g.sum) && /neutro/.test(g.txt));
+  for (const [l, re] of [['en', /Which tone/], ['fr', /Quel ton/]]) { await p.evaluate((x) => setLang(x), l); g = await guide(p); ok('tone guide in ' + l + ', still open', re.test(g.sum) && await vis(p, '.tone-card'), g.sum); }
+  await p.click('#m2startBtn'); ok('tone guide: out of the way while writing', !(await vis(p, TG)));
+  p = await open({ off: true, vp: { width: 390, height: 800 } }); await p.click(TG + ' summary'); ok('tone guide on a phone: no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
+  // ---- levels B1 to C1, optional ideas, unfinished sentences and corrections that could not be placed
+  for (const lv of ['B1', 'C1']) { p = await open({ seed: { pc_level: `"${lv}"`, pc_ai_ok: 'true' } }); await write(p, TEXT); ok('level ' + lv + ': own topic and AI block', await vis(p, '#rvAi')); }
+  p.reply = { status: 200, body: Object.assign({}, ANSWER, { unfinished: [{ original: 'milk.', why: 'Falta terminar.', at: 28 }], missed: [{ original: 'zzz', fix: 'yyy', why: 'No esta.' }], suggestions: [{ original: 'a <b>', suggestion: 'one <i>', why: 'Mas claro.' }] }) };
+  await p.click('#waBtn'); await p.waitForSelector('#waRes');
+  ok('blocks apart: to finish, to check by hand, optional', /milk\./.test(await p.textContent('#waOpen')) && /yyy/.test(await p.textContent('#waMissed')) && /one <i>/.test(await p.textContent('#waSug')) && !(await p.$('#waSug i')));
+  ok('none of them enters the corrected text', (await p.textContent('.wa-text')) === 'I have a <b>cat</b>. She likes milk.');
+  if (process.env.SHOT) await p.locator('#rvAi').screenshot({ path: process.env.SHOT + '/ia.png' });
+  p = await open({ seed: { pc_ai_ok: 'true' } }); await write(p, TEXT); await p.click('#waBtn'); await p.waitForSelector('#waRes'); ok('without extras, no empty blocks', !(await p.$('#waOpen, #waMissed, #waSug')));
 
   // ---- with a prompt
   p = await open(); ok('Free mode shows the topic selector, tone hidden while there is a prompt', (await vis(p, '#m2own')) && !(await vis(p, '#m2ownToneGroup')));

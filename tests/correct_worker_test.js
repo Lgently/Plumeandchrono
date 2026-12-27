@@ -26,8 +26,8 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
 
   // items: same prompts as the app
   global.window = {}; require('../exercises.js');
-  const bank = window.PC_BANK.langs.en.improv.filter(s => s.level === 'A1' || s.level === 'A2');
-  ok('items match the A1 / A2 English prompts of the bank (run tools/build_write_items.js if not)', bank.length === Object.keys(WRITE_ITEMS).length && bank.every(s => WRITE_ITEMS[s.id] && WRITE_ITEMS[s.id].text === s.text && WRITE_ITEMS[s.id].tone === (s.tone || 'none') && WRITE_ITEMS[s.id].level === s.level));
+  const bank = window.PC_BANK.langs.en.improv;
+  ok('items match all the English prompts of the bank (run tools/build_write_items.js if not)', bank.length === Object.keys(WRITE_ITEMS).length && bank.every(s => WRITE_ITEMS[s.id] && WRITE_ITEMS[s.id].text === s.text && WRITE_ITEMS[s.id].tone === (s.tone || 'none') && WRITE_ITEMS[s.id].level === s.level));
   ok('TONE contract: formal, semiformal, informal, none; every item respects it', C.TONES.join() === 'formal,semiformal,informal,none' && Object.values(WRITE_ITEMS).every(i => C.TONES.includes(i.tone)));
   ok('the prompt describes the four tones', ['- formal:', '- semiformal:', '- informal:', '- none:'].every(x => PROMPT.includes(x)));
 
@@ -45,17 +45,30 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
 
   // happy path
   let env = mk(), f = net([{ body: GOOD }]), r = await run(body(), env, f);
-  ok('valid request: corrected text built from the list, not from the model', r.s === 200 && r.j.corrected === 'I have a cat. She likes milk. I am happy because ...' && r.j.errors.length === 3 && r.j.left === 9, JSON.stringify(r));
+  ok('valid request: corrected text built from the list, not from the model', r.s === 200 && r.j.corrected === 'I have a cat. She likes milk. I am happy because.' && r.j.errors.length === 2 && r.j.left === 9, JSON.stringify(r));
+  ok('unfinished sentence: a hint apart, the dots never enter the corrected text', r.j.unfinished.length === 1 && r.j.unfinished[0].original === 'because.' && !/\.\.\./.test(r.j.corrected), JSON.stringify(r.j.unfinished));
+  a = C.applyErrors('The water is cold but.', [E('water is cold but.', 'water was cold but ...')]);
+  ok('unfinished sentence with an error inside: the error is applied, the dots are not', a.corrected === 'The water was cold but.' && a.errors.length === 1 && a.unfinished.length === 1, JSON.stringify(a));
+  a = C.applyErrors('I wait... and wait...', [E('I wait...', 'I waited...')]);
+  ok('dots written by the learner stay', a.corrected === 'I waited... and wait...' && !a.unfinished.length, JSON.stringify(a));
+  r = await run(body(), mk(), net([{ body: Object.assign({}, GOOD, { errors: GOOD.errors.concat(E('a dog', 'dogs'), E('has a', 'have a')) }) }]));
+  ok('entries that cannot be placed come back apart', r.s === 200 && r.j.missed.map(x => x.original).join() === 'a dog,has a' && r.j.errors.length === 2, JSON.stringify(r.j));
+  // suggestions: optional, from B2 on, never on top of a correction
+  const SG = { suggestions: [{ original: 'I am happy', suggestion: 'I feel happy', why: 'x' }, { original: 'like milk', suggestion: 'love milk', why: 'x' }, { original: 'zebra', suggestion: 'horse', why: 'x' }] };
+  for (const [level, n] of [['A2', 0], ['B1', 0], ['B2', 1], ['C2', 1]]) { r = await run(body({ itemId: 'own', tone: 'none', level }), mk(), net([{ body: Object.assign({}, GOOD, SG) }])); ok('suggestions at ' + level + ': ' + n, r.s === 200 && r.j.suggestions.length === n && !/feel/.test(r.j.corrected), JSON.stringify(r.j)); }
+  // model by level
+  for (const [level, m] of [['B1', 'claude-haiku-5-5'], ['B2', 'other-model']]) { const g = net([{ body: GOOD }]); await run(body({ itemId: 'own', tone: 'none', level }), mk({ MODELS: '{"B2":"other-model"}' }), g); ok('model at ' + level + ': ' + m, g.calls[0].model === m); }
+  ok('broken MODELS: the default model', C.modelFor({ MODELS: '{oops' }, 'B2') === 'claude-haiku-5-5');
   const sent = f.calls[0];
-  ok('request: tested model, tested prompt, max_tokens 4000 or more', sent.model === 'claude-haiku-5-5' && sent.system === PROMPT && sent.max_tokens >= 4000);
-  ok('message: task, tone and level come from the server', sent.messages[0].content === `TASK: ${WRITE_ITEMS.en_a2_01.text}\nTONE: semiformal\nLEVEL: A2\nTEXT:\n${TEXT}`, sent.messages[0].content);
+  ok('request: tested model, tested prompt, max_tokens 8000, tested effort', sent.model === 'claude-haiku-5-5' && sent.system === PROMPT && sent.max_tokens === 8000 && sent.output_config.effort === 'medium');
+  ok('message: task, tone and level come from the server', sent.messages[0].content === `LEVEL: A2\nTONE: semiformal\nTASK: ${WRITE_ITEMS.en_a2_01.text}\nLEARNER_TEXT:\n${TEXT}`, sent.messages[0].content);
   ok('neither the text nor the key is stored', ![...env.CORRECT_KV.m.entries()].some(([k, v]) => /cat|ABCD/.test(k + v)));
   await run(body(), env, f); ok('the kit key is checked with Gumroad once a day', f.gum === 1, f.gum);
   f = net([{ body: GOOD }]); await run(body({ tone: 'formal', level: 'A1' }), mk(), f);
-  ok('with a prompt, the tone of the browser is ignored', /TONE: semiformal\nLEVEL: A2/.test(f.calls[0].messages[0].content));
-  for (const tone of C.TONES) { f = net([{ body: GOOD }]); r = await run(body({ itemId: 'own', tone, level: 'A1' }), mk(), f); ok('own topic, tone ' + tone, r.s === 200 && f.calls[0].messages[0].content.startsWith(`TASK: FREE PRACTICE\nTONE: ${tone}\nLEVEL: A1\n`)); }
+  ok('with a prompt, the tone of the browser is ignored', /^LEVEL: A2\nTONE: semiformal\n/.test(f.calls[0].messages[0].content));
+  for (const tone of C.TONES) { f = net([{ body: GOOD }]); r = await run(body({ itemId: 'own', tone, level: 'A1' }), mk(), f); ok('own topic, tone ' + tone, r.s === 200 && f.calls[0].messages[0].content.startsWith(`LEVEL: A1\nTONE: ${tone}\nTASK: FREE PRACTICE\n`)); }
   f = net([{ body: GOOD }]);
-  ok('own topic with an unknown tone or level: 400, no model call', (await run(body({ itemId: 'own', tone: 'neutral', level: 'A1' }), mk(), f)).s === 400 && (await run(body({ itemId: 'own', tone: 'formal', level: 'B2' }), mk(), f)).s === 400 && !f.calls.length);
+  ok('own topic with an unknown tone or level: 400, no model call', (await run(body({ itemId: 'own', tone: 'neutral', level: 'A1' }), mk(), f)).s === 400 && (await run(body({ itemId: 'own', tone: 'formal', level: 'D1' }), mk(), f)).s === 400 && !f.calls.length);
 
   // refusals: never reach the model
   f = net([{ body: GOOD }]);

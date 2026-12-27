@@ -30,6 +30,7 @@ Modules[2] = (function Improv() {
         <div class="pill-group" role="group" id="m2ownToneGroup" aria-labelledby="m2ownToneLabel" hidden>${WriteAI.TONES.map(k => `<button type="button" data-otone="${k}" aria-pressed="false" data-i18n="tone_${k}"></button>`).join('')}</div>
       </div>
       <p class="pre-note mt-2" id="m2ownHint" aria-live="polite" hidden></p>
+      <div id="m2toneHelp"></div>
       <p class="pre-note mt-2"><span id="m2modeHint"></span> <span data-i18n="m2preNote"></span></p>
       <div class="conn-pick mt-2" id="m2pick" hidden>
         <label class="conn-pick-row"><span class="eyebrow" data-i18n="m2pickDev"></span><select class="conn-select" id="m2pickDev" lang="${PL}"></select></label>
@@ -83,7 +84,7 @@ Modules[2] = (function Improv() {
      The scenario is a stand-in with id 'own'; with a prompt, the tone is always the one of the prompt. */
   let topic = store.get('pc_own_topic', false) === true, ownTone = ((v) => WriteAI.TONES.indexOf(v) !== -1 ? v : '')(store.get('pc_own_tone', ''));
   const ownOk = () => isFree() && WriteAI.on(Levels.cur), isOwn = () => !!scenario && scenario.id === 'own';
-  const ownScenario = () => ({ id: 'own', level: Levels.cur, kind: '', tone: ownTone, goal: Levels.cur === 'A1' ? 40 : 60, text: t('m2ownPrompt') });
+  const ownScenario = () => ({ id: 'own', level: Levels.cur, kind: '', tone: ownTone, goal: ({ A1: 40, A2: 60, B1: 90, B2: 110 })[Levels.cur] || 120, text: t('m2ownPrompt') });
   const canStart = () => !!scenario && (isFree() || conns.length >= 2) && (!isOwn() || !!ownTone);
   /* Register of the connectors. Chosen by the learner; on "Any" the Surprise draw follows the prompt's own tone when it has one
      (no tone on the prompt = no filter). Semiformal words show under every tone (Levels.toneOk). */
@@ -377,14 +378,14 @@ Modules[2] = (function Improv() {
   $('m2finishBtn').addEventListener('click', () => finish('manual'));
   $('m2restartBtn').addEventListener('click', reset);
 
-  loadScenario(); reset();
+  loadScenario(); reset(); ToneGuide.paint($('m2toneHelp'));
   return {
     mount() { syncOwn(); reset(); Levels.note('improv'); },
     unmount() { reset(); },
     retry() { reset(); },
     next() { loadScenario(); reset(); },
     onLevel() { loadScenario(); reset(); },
-    onLang() { coach.refresh(); if (phase === 'ready') { syncOwn(); renderPick(); reset(); }
+    onLang() { coach.refresh(); ToneGuide.paint($('m2toneHelp')); if (phase === 'ready') { syncOwn(); renderPick(); reset(); }
       if (isOwn()) { scenario.text = t('m2ownPrompt'); $('m2prompt').textContent = $('m2sbText').textContent = scenario.text; $('m2prompt').lang = $('m2sbText').lang = lang; }
       renderConns(editor.value); setLabels(); if (scenario) $('m2lvl').textContent = Levels.full(lvlOf(scenario)); else $('m2prompt').textContent = t('lvlNoBank'); paintTone(); }
   };

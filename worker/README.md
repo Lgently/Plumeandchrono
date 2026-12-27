@@ -26,9 +26,9 @@ Valida la clave de licencia de la compra y abre el kit en la app. `POST {key, de
 
 ---
 # Corrección con IA de Expresión escrita (`correct.mjs`, sin desplegar)
-`POST {key, itemId, text}`; en tema libre, `{key, itemId: "own", tone, level, text}`. Devuelve `{good, errors: [{original, fix, why, at}], task_check, corrected, left}` o `{error}`. No guarda ni registra textos.
-- `correct-prompt.mjs`: el prompt probado en la ronda 6. No editar sin volver a probarlo.
-- `write-items.mjs`: consignas A1-A2 con nivel y tono. Si cambian en `exercises.js`: `node tools/build_write_items.js` (la prueba avisa si quedó viejo).
+`POST {key, itemId, text}`; en tema libre, `{key, itemId: "own", tone, level, text}`. Devuelve `{good, errors: [{original, fix, why, at}], unfinished, missed, suggestions, task_check, corrected, left}` o `{error}`. No guarda ni registra textos.
+- `correct-prompt.mjs`: el prompt universal 1.8 (A1-C2), probado el 2026-12-27. No editar sin volver a probarlo.
+- `write-items.mjs`: consignas de inglés (todos los niveles) con nivel y tono. Si cambian en `exercises.js`: `node tools/build_write_items.js` (la prueba avisa si quedó viejo).
 - Tono: `formal | semiformal | informal | none`.
 - KV `CORRECT_KV`: `ok:<hash de la clave>` (1 día), `day:<hash>:<fecha>` y `all:<fecha>` (2 días). KV no es atómico: los topes son aproximados, así que el tope de gasto real es el de la cuenta de Anthropic.
 - Prueba sin red: `node tests/correct_worker_test.js`.

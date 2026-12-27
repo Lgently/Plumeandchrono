@@ -1,6 +1,6 @@
 /* Plume & Chrono · js/write-ai.js · se carga antes de results.js (index.html).
    Corrección con IA de Expresión escrita (WriteAI): pide la corrección a la función de Cloudflare (worker/correct.mjs) y la muestra en Resultados.
-   Apagada mientras SITE.writeAI.url esté vacío: no se ve nada. Solo donde el prompt está probado: práctica en inglés, nivel A1 o A2, interfaz en español y kit abierto.
+   Apagada mientras SITE.writeAI.url esté vacío: no se ve nada. Solo donde el prompt está probado: práctica en inglés (todos los niveles), interfaz en español y kit de inglés abierto.
    Guarda en el dispositivo solo el consentimiento (pc_ai_ok, el mismo del simulacro).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
@@ -10,7 +10,7 @@ const WriteAI = (() => {
   const TONES = ['formal', 'semiformal', 'informal'];   // TONE contract with worker/correct.mjs (there, 'none' = a prompt without tone)
   const KNOWN = ['license', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
   const url = () => (SITE.writeAI && SITE.writeAI.url) || '';
-  const on = (lvl) => { const ed = url() && UI.indexOf(lang) !== -1 && PRACTICE.code === 'en' ? Kit.edition(PRACTICE.code, lvl) : ''; return !!ed && Kit.has(ed); };
+  const on = () => !!url() && UI.indexOf(lang) !== -1 && PRACTICE.code === 'en' && Kit.hasLang('en');
   /* Learner's text with every fix in place, marked. `at` counts from the trimmed text, the one that was sent. */
   function marked(text, errors) {
     let h = '', p = 0;
@@ -21,12 +21,17 @@ const WriteAI = (() => {
   function result(p) {
     const r = p.ai; if (!r) return '';
     if (r.error) return `<p class="sim-ai-err" role="alert">${esc(t('waErr_' + (KNOWN.indexOf(r.error) !== -1 ? r.error : 'other')))}</p>`;
-    const n = r.errors.length;
+    const n = r.errors.length, un = r.unfinished || [], ms = r.missed || [], sg = r.suggestions || [];
+    const pair = (a, b, why, cls) => `<li><span class="fix-pair"><span class="${cls || 'fix-got'}" lang="en">${esc(a)}</span>${b === null ? '' : ` <span aria-hidden="true">→</span> <b class="fix-want" lang="en">${esc(b || '—')}</b>`}</span><span class="fix-why">${esc(why)}</span></li>`;
+    const block = (id, title, note, items) => items.length ? `<div id="${id}"><h4 class="sim-ai-h">${esc(title)}</h4>${note ? `<p class="rv-note">${esc(note)}</p>` : ''}<ul class="fix-list">${items.join('')}</ul></div>` : '';
     return `<div class="sim-ai-res" id="waRes">
       ${r.good.length ? `<h4 class="sim-ai-h">${esc(t('simAiStrengths'))}</h4><ul class="sim-ai-list">${r.good.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
-      <h4 class="sim-ai-h">${esc(t('waErrors')(n))}</h4>
-      ${n ? `<ul class="fix-list">${r.errors.map(e => `<li><span class="fix-pair"><span class="fix-got" lang="en">${esc(e.original)}</span> <span aria-hidden="true">→</span> <b class="fix-want" lang="en">${esc(e.fix || '—')}</b></span><span class="fix-why">${esc(e.why)}</span></li>`).join('')}</ul>` : `<p class="rv-note">${esc(t('waNone'))}</p>`}
+      ${n || !(un.length || ms.length) ? `<h4 class="sim-ai-h">${esc(t('waErrors')(n))}</h4>` : ''}
+      ${n ? `<ul class="fix-list">${r.errors.map(e => pair(e.original, e.fix, e.why)).join('')}</ul>` : un.length || ms.length ? '' : `<p class="rv-note">${esc(t('waNone'))}</p>`}
+      ${block('waMissed', t('waMissed'), t('waMissedNote'), ms.map(e => pair(e.original, e.fix, e.why, 'wa-keep')))}
+      ${block('waOpen', t('waOpen'), t('waOpenNote'), un.map(e => pair(e.original, null, e.why, 'wa-keep')))}
       ${n ? `<h4 class="sim-ai-h">${esc(t('simAiCorrected'))}</h4><div class="draft wa-text" lang="en">${marked(clean(p.text), r.errors)}</div>` : ''}
+      ${block('waSug', t('waSug'), t('waSugNote'), sg.map(e => pair(e.original, e.suggestion, e.why, 'wa-keep')))}
       ${r.task_check ? `<h4 class="sim-ai-h">${esc(t('simAiTask'))}</h4><p class="rv-note">${esc(r.task_check)}</p>` : ''}
       <p class="pre-note mt-2">${esc(t('waNotice'))}${typeof r.left === 'number' ? ' ' + esc(t('waLeft')(r.left)) : ''}</p></div>`;
   }

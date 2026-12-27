@@ -6,9 +6,10 @@ compatibility_date = "2026-11-01"
 
 [vars]
 MODEL = "claude-haiku-5-5"
+MODELS = ""                # opcional, modelo por nivel: '{"B2":"claude-sonnet-5-6","C1":"claude-sonnet-5-6","C2":"claude-sonnet-5-6"}'. Sonnet cuesta unas 14 veces mas por correccion: bajar antes GLOBAL_DAILY_CAP
 ALLOWED_ORIGIN = "https://app.lifeandgently.com"
 DAILY_CAP = "10"           # correcciones por clave y por dia
-GLOBAL_DAILY_CAP = "150"   # pedidos por dia entre todos (unos USD 0,13): freno del gasto
+GLOBAL_DAILY_CAP = "150"   # pedidos por dia entre todos (con Haiku, unos USD 0,15): freno del gasto
 GUMROAD_PRODUCTS = ""      # igual que en license.wrangler.toml; se carga al desplegar
 
 [[kv_namespaces]]

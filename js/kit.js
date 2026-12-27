@@ -20,7 +20,7 @@ const KIT_GUIDE = {
     },
     formal: {
       open: ['Dear Sir or Madam,', 'Dear Ms Lopez,'], close: ['Best regards,', 'Sincerely,'],
-      who: { en: 'For an agency, customer service, a school, an organization, a clinic, a manager or a landlord. In the app it starts at A2.', es: 'Para una inmobiliaria, atención al cliente, una escuela, una organización, una clínica, un jefe o el dueño del apartamento. En la app empieza en A2.', fr: 'Pour une agence immobilière, un service client, une école, un organisme, une clinique, un responsable ou un propriétaire. Dans l’app, il commence au niveau A2.' },
+      who: { en: 'For an agency, customer service, a school, an organization, a clinic, or a manager or landlord you do not know well. In the app it starts at A2.', es: 'Para una inmobiliaria, atención al cliente, una escuela, una organización, una clínica, o un jefe o dueño del apartamento con quien no tienes confianza. En la app empieza en A2.', fr: 'Pour une agence immobilière, un service client, une école, un organisme, une clinique, ou un responsable ou un propriétaire que vous connaissez peu. Dans l’app, il commence au niveau A2.' },
       tip: { en: 'No contractions: write I am and I would like, not I\'m or I\'d like.', es: 'Sin contracciones: escribe I am y I would like, no I\'m ni I\'d like.', fr: 'Sans contractions : écrivez I am et I would like, pas I\'m ni I\'d like.' }
     },
     informal: {
@@ -55,6 +55,8 @@ const Kit = (() => {
     /* Edition that covers this practice language and level, or '' when no kit exists for it yet. */
     edition(plang, lvl) { const ed = plang + '-' + band(lvl); return band(lvl) && KIT_GUIDE[ed] ? ed : ''; },
     has(ed) { return !!ed && !!read()[ed]; },
+    /* True when any edition of this practice language is unlocked (the AI correction covers every level with it). */
+    hasLang(plang) { const s = read(); return Object.keys(s).some(e => e.indexOf(plang + '-') === 0 && !!s[e]); },
     /* True when any edition is unlocked on this device (the welcome card and the footer stop asking for a key). */
     any() { const s = read(); return Object.keys(s).some(e => !!s[e]); },
     /* True when at least one edition can be unlocked with a key. */
