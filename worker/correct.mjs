@@ -1,13 +1,13 @@
 /* Plume & Chrono · worker/correct.mjs · Funcion de Cloudflare (Workers): correccion con IA de Expresion escrita (ingles, A1 a C2, kit abierto).
    NO se despliega desde GitHub Pages: se publica aparte con `wrangler deploy -c correct.wrangler.toml` (ver worker/README.md). No guarda ni registra los textos.
-   POST { key, itemId, text } o, en tema libre, { key, itemId: 'own', tone, level, text }
+   POST { key, itemId, text, lang } o, en tema libre, { key, itemId: 'own', tone, level, text, lang }. `lang` = idioma de las explicaciones: es | en | fr (sin dato, es)
      -> 200 { good, errors: [{ original, fix, why, at }], unfinished: [{ original, why, at }], missed: [{ original, fix, why }], suggestions: [{ original, suggestion, why }], task_check, corrected, left } | { error }.
    `unfinished` = frases sin terminar (el prompt las marca con " ..."): son un aviso, no se aplican. `missed` = correcciones que no se pudieron ubicar en el texto.
    `suggestions` = ideas opcionales sobre algo que ya esta bien (B2 o mas): nunca se aplican.
    Contrato TONE: formal | semiformal | informal | none. Con consigna, el tono sale de write-items.mjs (el navegador no lo decide); en tema libre lo elige el alumno.
    `corrected` se arma aca, aplicando `errors` al texto: nunca hay un cambio que la lista no explique.
    Entorno: ANTHROPIC_API_KEY (secreto), CORRECT_KV (KV), GUMROAD_PRODUCTS (JSON { "<product_id>": "<edicion>" }), MODEL, MODELS (JSON opcional { "B2": "<modelo>" }: modelo por nivel; el resto usa MODEL), ALLOWED_ORIGIN, DAILY_CAP, GLOBAL_DAILY_CAP (opcionales). */
-import { PROMPT } from './correct-prompt.mjs';
+import { promptFor, LANGS } from './correct-prompt.mjs';
 import { WRITE_ITEMS } from './write-items.mjs';
 import { ask } from './license.mjs';
 
@@ -93,6 +93,7 @@ export async function handle(request, env, deps) {
     item = { text: 'FREE PRACTICE', tone: b.tone, level: b.level };
   }
   if (!item) return reply({ error: 'bad_item' }, 400);
+  const lang = LANGS.indexOf(b.lang) !== -1 ? b.lang : 'es';
   if (text.length > MAX_TEXT) return reply({ error: 'too_long' }, 413);
   if ((text.match(/\S+/g) || []).length < MIN_WORDS) return reply({ error: 'too_short' }, 422);
 
@@ -113,7 +114,7 @@ export async function handle(request, env, deps) {
   await KV.put(ka, String(all + 1), ttl);                       // counts every attempt: this is the brake on the spend
 
   const init = { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: modelFor(env, item.level), max_tokens: MAX_TOKENS, output_config: { effort: 'medium' }, system: PROMPT, messages: [{ role: 'user', content: buildUser(item, text) }] }) };
+    body: JSON.stringify({ model: modelFor(env, item.level), max_tokens: MAX_TOKENS, output_config: { effort: 'medium' }, system: promptFor(lang), messages: [{ role: 'user', content: buildUser(item, text) }] }) };
   let res = null;
   for (let i = 0; ; i++) {
     try { res = await fetchFn(API, init); } catch (e) { res = null; }

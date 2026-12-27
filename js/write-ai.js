@@ -1,12 +1,12 @@
 /* Plume & Chrono · js/write-ai.js · se carga antes de results.js (index.html).
    Corrección con IA de Expresión escrita (WriteAI): pide la corrección a la función de Cloudflare (worker/correct.mjs) y la muestra en Resultados.
-   Apagada mientras SITE.writeAI.url esté vacío: no se ve nada. Solo donde el prompt está probado: práctica en inglés (todos los niveles), interfaz en español y kit de inglés abierto.
+   Apagada mientras SITE.writeAI.url esté vacío: no se ve nada. Solo donde el prompt está probado: práctica en inglés (todos los niveles) y kit de inglés abierto. Las explicaciones llegan en el idioma de la interfaz (es, en, fr).
    Guarda en el dispositivo solo el consentimiento (pc_ai_ok, el mismo del simulacro).
    Los archivos de js/ comparten un mismo ámbito global (scripts clásicos, sin build): ver CONTAINMENT.md. */
 'use strict';
 
 const WriteAI = (() => {
-  const UI = ['es'];            // the explanations of the prompt are in Spanish
+  const UI = ['es', 'en', 'fr'];   // languages of the explanations (promptFor in worker/correct-prompt.mjs)
   const TONES = ['formal', 'semiformal', 'informal'];   // TONE contract with worker/correct.mjs (there, 'none' = a prompt without tone)
   const KNOWN = ['license', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
   const url = () => (SITE.writeAI && SITE.writeAI.url) || '';
@@ -51,7 +51,7 @@ const WriteAI = (() => {
     b.addEventListener('click', async () => {
       if (p.aiBusy || (p.ai && !p.ai.error)) return;
       if (!$('waOk').checked) { $('waMsg').textContent = t('simAiNeedConsent'); return; }
-      const lic = store.get('pc_kit_lic', null), body = { key: (lic && lic.key) || '', itemId: p.id, text: clean(p.text) };
+      const lic = store.get('pc_kit_lic', null), body = { key: (lic && lic.key) || '', itemId: p.id, text: clean(p.text), lang };
       if (p.id === 'own') { body.tone = p.tone; body.level = p.level; }
       p.aiBusy = true; p.ai = null; redraw();
       let r;

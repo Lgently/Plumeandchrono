@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261227b · 2026-12-27 · Corrección con IA con la app en inglés y en francés (APAGADA)
+
+- `worker/correct-prompt.mjs`: `promptFor(lang)` da las explicaciones en español (texto 1.8 sin cambios), inglés o francés. La versión francesa usa errores y falsos amigos típicos de francófonos; la inglesa no supone un idioma de origen. Las dos se probaron con la IA real.
+- `js/write-ai.js` envía el idioma de la interfaz y muestra el bloque en los tres idiomas. Una corrección ya hecha no se vuelve a pedir al cambiar de idioma.
+- `privacy.html`: también se envía el idioma de la app.
+
 ## 20261227a · 2026-12-27 · Corrección con IA de A1 a C2 (APAGADA) y guía de tonos
 
 - `worker/correct-prompt.mjs`: prompt universal 1.8 (A1-C2), igual al probado. `worker/correct.mjs`: mensaje `LEVEL / TONE / TASK / LEARNER_TEXT`, `max_tokens` 8000 (incluye el razonamiento) y modelo por nivel con `MODELS` (opcional; el resto usa `MODEL`).

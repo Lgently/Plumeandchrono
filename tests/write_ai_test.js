@@ -29,7 +29,7 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
   await write(p, TEXT); ok('off: no AI block in the results', !(await vis(p, '#rvAi')) && !p.sent.length);
 
   // ---- where it is not tested, it does not show
-  for (const [n, seed] of [['interface in English', { pc_lang: '"en"' }], ['no kit', { pc_kit: '{}' }], ['only a French kit', { pc_kit: '{"fr-A1A2":1}' }]]) {
+  for (const [n, seed] of [['no kit', { pc_kit: '{}' }], ['only a French kit', { pc_kit: '{"fr-A1A2":1}' }]]) {
     p = await open({ seed }); const sel = await vis(p, '#m2own'); await write(p, TEXT); ok('hidden with ' + n, !sel && !(await vis(p, '#rvAi')));
   }
   p = await open({ seed: { pc_conn_mode: '"random"' } }); ok('the topic selector is only in Free mode', !(await vis(p, '#m2own')));
@@ -58,12 +58,12 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
   await p.check('#waOk'); await p.click('#waBtn'); await p.waitForTimeout(40);
   ok('while it works the button is blocked', await p.evaluate(() => $('waBtn').disabled));
   await p.waitForSelector('#waRes');
-  ok('sends key, prompt id and text; no tone with a prompt', p.sent.length === 1 && p.sent[0].key === 'ABCD-1234-EFGH' && /^en_a1_/.test(p.sent[0].itemId) && p.sent[0].text === TEXT && !('tone' in p.sent[0]), JSON.stringify(p.sent));
+  ok('sends key, prompt id and text; no tone with a prompt', p.sent.length === 1 && p.sent[0].key === 'ABCD-1234-EFGH' && /^en_a1_/.test(p.sent[0].itemId) && p.sent[0].text === TEXT && p.sent[0].lang === 'es' && !('tone' in p.sent[0]), JSON.stringify(p.sent));
   ok('lists every error with its reason', (await p.$$('#waRes .fix-list li')).length === 2 && /Falta la -s/.test(await p.textContent('#waRes')));
   ok('corrected text: learner text with the fixes marked, HTML escaped', (await p.textContent('.wa-text')) === 'I have a <b>cat</b>. She likes milk.' && (await p.$$('.wa-text mark')).length === 2 && !(await p.$('.wa-text b')), await p.textContent('.wa-text'));
   ok('one correction per text: the button is gone', !(await p.$('#waBtn')));
-  await p.evaluate(() => { setLang('en'); }); ok('interface in English: the block hides', !(await vis(p, '#rvAi')));
-  await p.evaluate(() => { setLang('es'); }); ok('back to Spanish: the saved answer returns without asking again', (await vis(p, '#waRes')) && p.sent.length === 1);
+  for (const [l, re] of [['en', /Errors to review/], ['fr', /Erreurs à revoir/], ['es', /Errores para revisar/]]) { await p.evaluate((x) => { setLang(x); }, l); ok('interface in ' + l + ': the answer stays, nothing is asked again', (await vis(p, '#waRes')) && re.test(await p.textContent('#waRes')) && p.sent.length === 1); }
+  for (const l of ['en', 'fr']) { p = await open({ seed: { pc_lang: `"${l}"`, pc_ai_ok: 'true' } }); await write(p, TEXT); await p.click('#waBtn'); await p.waitForSelector('#waRes'); ok('interface in ' + l + ': asks for explanations in that language', p.sent[0].lang === l, JSON.stringify(p.sent)); }
 
   // ---- errors
   p = await open({ seed: { pc_ai_ok: 'true' } }); await write(p, TEXT);
@@ -84,7 +84,7 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
   ok('topic and tone are remembered', await p.evaluate(() => document.querySelector('[data-topic=own]').getAttribute('aria-pressed') === 'true' && document.querySelector('[data-otone=semiformal]').getAttribute('aria-pressed') === 'true'));
   await p.click('[data-cmode=random]'); ok('Surprise mode goes back to a prompt with 2 connectors', await p.evaluate(() => $('m2own').hidden && !$('m2startBtn').disabled && document.querySelectorAll('#m2conns .chip').length === 2 && !/Tema libre/.test($('m2prompt').textContent)));
   await p.click('[data-cmode=free]'); await p.click('[data-topic=prompt]'); ok('back to a prompt from the own topic', (await vis(p, '#m2modeHint')) && await p.evaluate(() => $('m2ownToneGroup').hidden && !/Tema libre/.test($('m2prompt').textContent)));
-  await p.click('[data-topic=own]'); await p.evaluate(() => setLang('en')); ok('interface in English: own topic closes, a prompt loads', await p.evaluate(() => $('m2own').hidden && !/topic/.test($('m2prompt').textContent)));
+  await p.click('[data-topic=own]'); await p.evaluate(() => setLang('fr')); ok('interface in French: the own topic stays, translated', await p.evaluate(() => !$('m2own').hidden && /Sujet libre/.test($('m2prompt').textContent)));
   ok('no page errors', !p.errs.length, p.errs.join('|'));
 
   p = await open({ vp: { width: 390, height: 800 }, seed: { pc_ai_ok: 'true', pc_own_topic: 'true', pc_own_tone: '"formal"' } });

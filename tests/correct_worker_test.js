@@ -21,7 +21,7 @@ const req = (b, origin) => new Request('https://x.test/', { method: 'POST', head
 const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', text: TEXT }, o || {});
 
 (async () => {
-  const C = await W('correct.mjs'), { WRITE_ITEMS } = await W('write-items.mjs'), { PROMPT } = await W('correct-prompt.mjs');
+  const C = await W('correct.mjs'), { WRITE_ITEMS } = await W('write-items.mjs'), { PROMPT, promptFor, LANGS } = await W('correct-prompt.mjs');
   const slept = [], run = async (b, env, f, origin) => { const r = await C.handle(req(b, origin), env, { fetch: f, sleep: async (ms) => { slept.push(ms); } }); return { s: r.status, j: await r.json() }; };
 
   // items: same prompts as the app
@@ -30,6 +30,11 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
   ok('items match all the English prompts of the bank (run tools/build_write_items.js if not)', bank.length === Object.keys(WRITE_ITEMS).length && bank.every(s => WRITE_ITEMS[s.id] && WRITE_ITEMS[s.id].text === s.text && WRITE_ITEMS[s.id].tone === (s.tone || 'none') && WRITE_ITEMS[s.id].level === s.level));
   ok('TONE contract: formal, semiformal, informal, none; every item respects it', C.TONES.join() === 'formal,semiformal,informal,none' && Object.values(WRITE_ITEMS).every(i => C.TONES.includes(i.tone)));
   ok('the prompt describes the four tones', ['- formal:', '- semiformal:', '- informal:', '- none:'].every(x => PROMPT.includes(x)));
+
+  // language of the explanations
+  ok('Spanish is the tested prompt, untouched', promptFor('es') === PROMPT && promptFor() === PROMPT && LANGS.join() === 'es,en,fr');
+  for (const [l, tone, own] of [['en', '"Formal tone:"', 'in English, very simple'], ['fr', '"Ton formel :"', 'in French, with "vous"']]) { const q = promptFor(l); ok('prompt in ' + l + ': same rules, nothing left in Spanish', q.includes(tone) && q.includes(own) && !/Spanish|Tono|condicional/.test(q) && q.split('\n').length === PROMPT.split('\n').length); }
+  for (const [l, want] of [['fr', 'fr'], ['en', 'en'], ['de', 'es'], [undefined, 'es']]) { const g = net([{ body: GOOD }]); await run(body({ lang: l }), mk(), g); ok('lang ' + l + ' uses the prompt in ' + want, g.calls[0].system === promptFor(want)); }
 
   // applyErrors
   let a = C.applyErrors('A cat ate a fish. I like the fish.', [E('fish.', 'fishes.'), E('I like the', 'I like'), E('dog', 'cat'), E('cat', 'cat')]);
