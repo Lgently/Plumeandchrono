@@ -24,7 +24,7 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
 
   // ---- off: nothing changes for the published app
   let p = await open({ off: true, seed: { pc_own_topic: 'true', pc_own_tone: '"formal"' } });
-  ok('the repository points to the deployed function; aiPitch stays off', /writeAI: \{ url: 'https:\/\/plume-ai-correct\.lifeandgently\.workers\.dev\/' \}/.test(require('fs').readFileSync(path.join(dir, 'js', 'config.js'), 'utf8')) && await p.evaluate(() => SITE.aiPitch === false));
+  ok('the repository points to the deployed function; aiPitch stays off', /writeAI: \{ url: '' \}/.test(require('fs').readFileSync(path.join(dir, 'js', 'config.js'), 'utf8')) && await p.evaluate(() => SITE.aiPitch === false));
   ok('off: no topic or tone selector, normal prompt', !(await vis(p, '#m2own')) && !(await vis(p, '#m2ownHint')) && await p.evaluate(() => !$('m2startBtn').disabled));
   await write(p, TEXT); ok('off: no AI block in the results', !(await vis(p, '#rvAi')) && !p.sent.length);
 

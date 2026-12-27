@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228c · 2026-12-28 · Corrección con IA apagada hasta cargar saldo
+
+- `js/config.js`: `writeAI.url` vacío. La IA queda apagada en la app; el Worker `plume-ai-correct` sigue desplegado y no se toca.
+- `tests/write_ai_test.js`: la prueba de configuración espera la URL vacía.
+- Pruebas: las 20 agrupaciones pasan.
+
 ## 20261228b · 2026-12-28 · Corrección con IA publicada, registro «Para mejorar» y Mi progreso visible
 
 - Publicada la corrección con IA en inglés (Cloudflare Worker `plume-ai-correct` con Haiku 5.5, cuota diaria por clave y global). Explicaciones en EN, ES y FR; el alumno decide cuándo corregir y da su consentimiento la primera vez. `js/config.js`: `writeAI.url` apuntando al Worker.
