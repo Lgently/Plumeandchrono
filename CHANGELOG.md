@@ -5,11 +5,31 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261228d · 2026-12-28 · Corrección con IA encendida de nuevo (saldo de 5 USD cargado)
+## 20261228g · 2026-12-28 · Corrección con IA encendida de nuevo (saldo de 5 USD, tope de la API en 5 USD)
 
-- `js/config.js`: `writeAI.url` vuelve a apuntar al Worker `plume-ai-correct` (Haiku 5.5, cuota diaria por clave y global).
+- `js/config.js`: `writeAI.url` vuelve a apuntar al Worker `plume-ai-correct` (Haiku 5.5, cuota diaria por clave y global). Se había apagado en 20261228c.
 - `tests/write_ai_test.js`: la prueba de configuración espera la URL del Worker otra vez.
+- `index.html`: `?v=20261228g` en todas las líneas.
 - Pruebas: las 20 agrupaciones pasan.
+
+## 20261228f · 2026-12-27 · Textos alineados con los kits (sin publicar)
+
+- `js/i18n.js` (`simAiSoon`, EN, ES, FR): el aviso «Próximamente» del simulador ya no anuncia un puntaje estimado; habla de correcciones para mejorar el texto. La IA sigue apagada.
+- `privacy.html` (EN, ES, FR): el título de la corrección con IA dice que corresponde a cualquier kit de Plume, no solo al Training Kit.
+- `index.html`: `?v=20261228f` en todas las líneas.
+
+## 20261228e · 2026-12-27 · Exam Prep pasa a ser la pestaña III y el simulador deja de ofrecer «Neutral»
+
+- `js/boot.js`: mientras Lectura está oculta, la pestaña y el encabezado del simulador dicen III (antes I, II, IV). Si Lectura se enciende, vuelve a IV. EN, ES y FR.
+- `js/mod-sim.js`: el selector de registro ofrece Cualquiera, Formal, Semiformal e Informal. Las consignas neutrales siguen saliendo con «Cualquiera».
+- `index.html`: `?v=20261228e` en todas las líneas.
+- Reemplaza al PR 64, que quedó viejo. Pruebas: `tests/sim_test.js` suma los números de pestaña, el encabezado y el selector.
+
+## 20261228d · 2026-12-27 · Privacidad: cierre de las listas de espera
+
+- `privacy.html` (EN, ES, FR): quita las secciones de lista de espera de Training Kit y Exam Prep, que ya no se usan (ambos kits están a la venta y los botones van a Gumroad). Las reemplaza por «Former waiting lists / Antiguas listas de espera / Anciennes listes d’attente»: avisamos una sola vez a quien se anotó y después borramos su email; puede retirar el consentimiento escribiendo a lifeandgently@gmail.com.
+- `index.html`: `?v=20261228d` en las 29 líneas. No cambia ningún archivo de `js/`.
+- La casilla de novedades del formulario de opiniones de Tally pasó a «novedades y actualizaciones»; la privacidad dice lo mismo.
 
 ## 20261228c · 2026-12-28 · Corrección con IA apagada hasta cargar saldo
 
