@@ -31,6 +31,10 @@ const KIT_GUIDE = {
   }
 };
 
+/* Las ediciones ES y FR (explicaciones en español y en francés) desbloquean lo mismo que EN: misma guía de tono. Seba 2026-12-28. */
+KIT_GUIDE['es-A1A2'] = KIT_GUIDE['en-A1A2'];
+KIT_GUIDE['fr-A1A2'] = KIT_GUIDE['en-A1A2'];
+
 const Kit = (() => {
   const KEY = 'pc_kit';
   const read = () => { const s = store.get(KEY, {}); return s && typeof s === 'object' ? s : {}; };
