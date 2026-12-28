@@ -9,6 +9,11 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261228j · 2026-12-28 · Aviso de anuncios: frase amable
+
+- `js/i18n.js`: el texto del aviso de anuncios (EN, ES, FR) dice que Plume es gratis y que un anuncio pequeño ayuda a seguir adelante, y que aceptar es opcional. Los botones no cambian.
+- `index.html`: `?v=20261228j` en todas las líneas.
+- Pedido por Sebastián (28/12). El consentimiento ya existía antes de cargar AdSense (js/consent.js); esto solo cambia la redacción.
 
 ## 20261228i · 2026-12-28 · Oculto el botón «Mi progreso» para lanzar
 
