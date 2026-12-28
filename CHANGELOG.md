@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228j · 2026-12-28 · Aviso de anuncios: frase amable
+
+- `js/i18n.js`: el texto del aviso de anuncios (EN, ES, FR) dice que Plume es gratis y que un anuncio pequeño ayuda a seguir adelante, y que aceptar es opcional. Los botones no cambian.
+- `index.html`: `?v=20261228j` en todas las líneas.
+- Pedido por Sebastián (28/12). El consentimiento ya existía antes de cargar AdSense (js/consent.js); esto solo cambia la redacción.
+
 ## 20261228i · 2026-12-28 · Oculto el botón «Mi progreso» para lanzar
 
 - `index.html`: el botón `#progBtn` queda oculto (atributo hidden). El panel en `js/progress.js` no se borra: se reactiva quitando ese atributo.
