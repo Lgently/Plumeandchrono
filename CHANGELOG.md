@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## Sin cambio de versión · 2026-12-28 · Términos: sin reembolsos
+
+- `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
+- Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+
 ## 20261228i · 2026-12-28 · Oculto el botón «Mi progreso» para lanzar
 
 - `index.html`: el botón `#progBtn` queda oculto (atributo hidden). El panel en `js/progress.js` no se borra: se reactiva quitando ese atributo.
