@@ -31,7 +31,7 @@ const serve = require('./serve'), AI = 'https://ai.test/';
   // sheet
   await p.evaluate(() => Progress.open()); await p.waitForTimeout(100);
   ok('sheet: both lists, text escaped', await p.evaluate(() => { const x = $('logBody'); return /Para mejorar/.test(x.textContent) && /Intentos de Exam Prep/.test(x.textContent) && /2 veces/.test(x.textContent) && !x.querySelector('.log-fix i'); }));
-  ok('footer button is a pill of at least 44 px', await p.evaluate(() => { const r = document.getElementById('progBtn').getBoundingClientRect(); return r.height >= 44 && getComputedStyle(document.getElementById('progBtn')).borderTopStyle !== 'none'; }));
+  ok('footer button: hidden for launch (20261228i), or a pill of at least 44 px when shown', await p.evaluate(() => { const b = document.getElementById('progBtn'); if (b.hidden) return getComputedStyle(b).display === 'none'; const r = b.getBoundingClientRect(); return r.height >= 44 && getComputedStyle(b).borderTopStyle !== 'none'; }));
   ok('phone: no side scroll, buttons >= 44 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth && $('logSave').getBoundingClientRect().height >= 44));
   if (process.env.SHOT) await p.screenshot({ path: process.env.SHOT + '/registro-cel.png', fullPage: false });
   // print view
