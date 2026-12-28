@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228e · 2026-12-27 · Exam Prep pasa a ser la pestaña III y el simulador deja de ofrecer «Neutral»
+
+- `js/boot.js`: mientras Lectura está oculta, la pestaña y el encabezado del simulador dicen III (antes I, II, IV). Si Lectura se enciende, vuelve a IV. EN, ES y FR.
+- `js/mod-sim.js`: el selector de registro ofrece Cualquiera, Formal, Semiformal e Informal. Las consignas neutrales siguen saliendo con «Cualquiera».
+- `index.html`: `?v=20261228e` en todas las líneas.
+- Reemplaza al PR 64, que quedó viejo. Pruebas: `tests/sim_test.js` suma los números de pestaña, el encabezado y el selector.
+
 ## 20261228d · 2026-12-27 · Privacidad: cierre de las listas de espera
 
 - `privacy.html` (EN, ES, FR): quita las secciones de lista de espera de Training Kit y Exam Prep, que ya no se usan (ambos kits están a la venta y los botones van a Gumroad). Las reemplaza por «Former waiting lists / Antiguas listas de espera / Anciennes listes d’attente»: avisamos una sola vez a quien se anotó y después borramos su email; puede retirar el consentimiento escribiendo a lifeandgently@gmail.com.
