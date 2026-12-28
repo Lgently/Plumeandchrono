@@ -87,6 +87,11 @@ quiet(() => { if (PRACTICE.srcAria) $('source').setAttribute('aria-label', PRACT
 quiet(() => { $('tab3').hidden = !READING_ON; });   // Speed Reading off: no tab, no way to reach it
 quiet(() => { $('boardBtn').hidden = !SITE.ranking; });   // SITE.ranking (js/config.js) turns the ranking on or off
 quiet(() => { $('tab4').hidden = !Sim.visible(); });   // SITE.simulacro (js/config.js) or the private preview switch pc_sim_preview
+quiet(() => {   // The simulator's roman numeral follows the tabs shown: III while Speed Reading is off, IV when it is on (tab and module heading)
+  if (READING_ON) return;
+  document.querySelector('#tab4 .num').textContent = 'III';
+  Object.values(I18N).forEach(l => { l.simEyebrow = l.simEyebrow.replace('IV', 'III'); });
+});
 safe(() => Feedback.init());
 Levels.paint();
 Levels.note({ 1: 'sprint', 2: 'improv', 3: 'reading' }[currentMod]);

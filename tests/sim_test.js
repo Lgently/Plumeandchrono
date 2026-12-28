@@ -14,7 +14,15 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
 
   // 1. default: visible to everybody (Seba 2026-12-24), locked without a kit
   let p = await mk();
-  ok('tab IV is visible by default', await p.evaluate(() => SITE.simulacro === true && getComputedStyle(document.getElementById('tab4')).display !== 'none'));
+  ok('the simulator tab is visible by default', await p.evaluate(() => SITE.simulacro === true && getComputedStyle(document.getElementById('tab4')).display !== 'none'));
+  const nums = (q) => q.evaluate(() => [...document.querySelectorAll('.tab')].filter(b => !b.hidden).map(b => b.querySelector('.num').textContent).join(' '));
+  ok('tab numbers have no gap while Speed Reading is off', await nums(p) === 'I II III', await nums(p));
+  for (const l of ['en', 'es', 'fr']) { await p.evaluate((x) => setLang(x), l); await p.click('#tab4'); await p.waitForTimeout(150); const h = await p.evaluate(() => document.querySelector('#mod4 [data-i18n="simEyebrow"]').textContent); ok('module heading says III (' + l + ')', / III · /.test(h), h); }
+  const pr = await mk(() => { localStorage.setItem('pc_reading', '1'); });
+  ok('with Speed Reading on, the simulator is IV', await nums(pr) === 'I II III IV', await nums(pr));
+  await pr.click('#tab4'); await pr.waitForTimeout(150);
+  ok('with Speed Reading on, the module heading says IV', await pr.evaluate(() => / IV · /.test(document.querySelector('#mod4 [data-i18n="simEyebrow"]').textContent)));
+  await pr.context().close();
   const data = await p.evaluate(() => window.PC_SIM);
   ok('112 prompts', data.length === 112, data.length);
   ok('ids are unique', new Set(data.map(x => x.id)).size === 112);
@@ -121,6 +129,8 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   ok('range check: below, inside and above the official range', await p.evaluate(() => !Sim.inRange(149, 150, 200) && Sim.inRange(150, 150, 200) && Sim.inRange(200, 150, 200) && !Sim.inRange(201, 150, 200) && Sim.inRange(400, 250, 0) && !Sim.inRange(249, 250, 0)));
   await p.evaluate(() => { Modules[4].onLang(); document.getElementById('simBack') && document.getElementById('simBack').click(); });
   await p.waitForTimeout(150);
+  ok('register filter: Any, formal, semiformal and informal only', await p.evaluate(() => { const g = [...document.querySelectorAll('#simTone [data-tone]')].map(b => b.dataset.tone); return g[0] === '' && !g.includes('neutral') && g.slice(1).every(x => ['formal', 'semiformal', 'informal'].includes(x)); }));
+  ok('neutral prompts are still in the draw', await p.evaluate(() => PC_SIM.some(x => x.tone === 'neutral')));
   ok('register filter: offers the registers of the exam and narrows the draw', await p.evaluate(() => { const b = document.querySelectorAll('#simTone [data-tone]'); if (b.length < 3) return false; const f = document.querySelector('#simTone [data-tone="informal"]'); if (!f) return false; f.click(); return JSON.parse(localStorage.getItem('pc_sim_pref')).tone === 'informal' && document.querySelector('#simTone [data-tone="informal"]').getAttribute('aria-pressed') === 'true'; }));
   await p.evaluate(() => { document.querySelector('#simTone [data-tone=""]').click(); });
   // 5. AI correction block (function simulated with page.route; no network, no key)
