@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228i · 2026-12-28 · Oculto el botón «Mi progreso» para lanzar
+
+- `index.html`: el botón `#progBtn` queda oculto (atributo hidden). El panel en `js/progress.js` no se borra: se reactiva quitando ese atributo.
+- `index.html`: `?v=20261228i` en todas las líneas.
+- Decidido por Sebastián (28/12): lanzar ya y sumar las mejoras de a una.
+
 ## 20261228h · 2026-12-28 · Kit ES y FR: misma guía de tono que EN
 
 - `js/kit.js`: `KIT_GUIDE` suma `es-A1A2` y `fr-A1A2` (misma guía que `en-A1A2`). Sin esto, una clave ES/FR no abre nada.

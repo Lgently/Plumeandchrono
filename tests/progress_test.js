@@ -34,13 +34,13 @@ const server = http.createServer((req, res) => {
   ok('a finished run saves one line', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_hist')).length) === 1);
   await p.evaluate(() => Results.hide());
   // sheet
-  await p.click('#progBtn'); await p.waitForTimeout(200);
+  await p.evaluate(() => Progress.open()); await p.waitForTimeout(200);
   ok('sheet opens with totals and 14 bars', await p.evaluate(() => !document.getElementById('progSheet').hidden && document.querySelectorAll('.prog-bar').length === 14 && document.querySelectorAll('#progBody .stat').length === 5));
   ok('button sizes >= 44 px', await p.evaluate(() => ['progClose', 'progReset'].every(i => document.getElementById(i).getBoundingClientRect().height >= 44)));
   await p.keyboard.press('Escape');
   ok('Escape closes it', await p.evaluate(() => document.getElementById('progSheet').hidden));
   // reset needs two taps
-  await p.click('#progBtn'); await p.click('#progReset');
+  await p.evaluate(() => Progress.open()); await p.click('#progReset');
   ok('first tap does not erase', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_hist')).length) === 1);
   await p.click('#progReset');
   ok('second tap erases', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_hist')).length) === 0);
