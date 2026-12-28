@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228f · 2026-12-27 · Textos alineados con los kits (sin publicar)
+
+- `js/i18n.js` (`simAiSoon`, EN, ES, FR): el aviso «Próximamente» del simulador ya no anuncia un puntaje estimado; habla de correcciones para mejorar el texto. La IA sigue apagada.
+- `privacy.html` (EN, ES, FR): el título de la corrección con IA dice que corresponde a cualquier kit de Plume, no solo al Training Kit.
+- `index.html`: `?v=20261228f` en todas las líneas.
+
 ## 20261228e · 2026-12-27 · Exam Prep pasa a ser la pestaña III y el simulador deja de ofrecer «Neutral»
 
 - `js/boot.js`: mientras Lectura está oculta, la pestaña y el encabezado del simulador dicen III (antes I, II, IV). Si Lectura se enciende, vuelve a IV. EN, ES y FR.
