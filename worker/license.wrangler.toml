@@ -1,4 +1,4 @@
-# Plantilla de Cloudflare Workers (plan gratis) para la validacion de claves de Gumroad. NO desplegada.
+# Cloudflare Workers (plan gratis) para la validacion de claves de Gumroad. Desplegada como plume-license.
 # Desplegar con: wrangler deploy -c license.wrangler.toml   (dentro de worker/)
 name = "plume-license"
 main = "license.mjs"
@@ -7,7 +7,7 @@ compatibility_date = "2026-11-01"
 [vars]
 ALLOWED_ORIGIN = "https://app.lifeandgently.com"
 MAX_DEVICES = "3"
-# Mapa de productos de Gumroad -> edicion que abren. Los ids de producto no son secretos, pero se cargan al desplegar (no estan en el repo):
+# Mapa de productos de Gumroad -> edicion que abren. Vive en Cloudflare (variable GUMROAD_PRODUCTS del Worker plume-license), no en el repo. Los ids no van aqui:
 # wrangler deploy -c license.wrangler.toml --var 'GUMROAD_PRODUCTS:{"<product_id>":"en-A1A2"}'
 GUMROAD_PRODUCTS = ""
 
