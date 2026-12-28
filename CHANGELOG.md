@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228h · 2026-12-28 · Kit ES y FR: misma guía de tono que EN
+
+- `js/kit.js`: `KIT_GUIDE` suma `es-A1A2` y `fr-A1A2` (misma guía que `en-A1A2`). Sin esto, una clave ES/FR no abre nada.
+- `index.html`: `?v=20261228h` en todas las líneas.
+- Pruebas: `node tests/run_all.js`. El Worker `plume-license` todavía no mapea ES/FR: se hace aparte con «publica Cloudflare».
+
 ## 20261228g · 2026-12-28 · Corrección con IA encendida de nuevo (saldo de 5 USD, tope de la API en 5 USD)
 
 - `js/config.js`: `writeAI.url` vuelve a apuntar al Worker `plume-ai-correct` (Haiku 5.5, cuota diaria por clave y global). Se había apagado en 20261228c.
