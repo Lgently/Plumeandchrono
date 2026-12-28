@@ -81,3 +81,13 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
 .langbuy{display:flex;flex-wrap:wrap;gap:8px;flex-basis:100%}
 .langbuy .btn{padding:0 18px;font-size:.86rem}
 .btn.alt{background:transparent;color:var(--quill);box-shadow:inset 0 0 0 1.5px var(--quill)}
+/* Tapas con la proporcion real del cuaderno (194:281), sin estirarse hasta el final del texto; cada tarjeta toma su propio alto */
+@media(min-width:901px){.grid{grid-auto-rows:auto}.kit{grid-template-columns:340px 1fr}.cover{align-self:start;min-height:0;height:auto;aspect-ratio:194/281}}
+/* Tablet vertical: la tapa va arriba, como en el celular */
+@media(min-width:641px) and (max-width:900px){.grid{grid-auto-rows:auto}
+ .kit{grid-template-columns:1fr}
+ .cover{grid-template-columns:44px 1fr;min-height:0;height:auto;border-radius:2px 22px 0 0;border-right:1px solid var(--sp);border-bottom:0}.front{padding:30px 14px 12px}.front::before{inset:7px}
+ .label{max-width:340px}
+ .leaf{padding:20px 22px;border-radius:0 0 22px 2px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
+/* Boton Ir a la app: en pantallas anchas va fijo en la esquina, fuera de la tarjeta */
+@media(min-width:1100px){.back.app{position:fixed;right:28px;bottom:28px;margin:0}}
