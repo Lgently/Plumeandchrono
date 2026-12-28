@@ -91,7 +91,7 @@ const serve = require('./serve');
     ok('kit: the right code (any case, dashes) opens the tone guide', await q.evaluate(() => { const b = document.getElementById('m2toneGuide'); return !!b.querySelector('.kb-title') && !b.querySelector('form'); }));
     await q.reload(); await q.waitForTimeout(300); await q.click('#tab2'); await q.waitForTimeout(300); await q.click('#m2startBtn'); await q.waitForTimeout(150); await q.click('#m2tone'); await q.waitForTimeout(100);
     ok('kit: the unlock is kept on the device', await q.evaluate(() => !!document.querySelector('#m2toneGuide .kb-title')));
-    ok('kit: French practice has no kit yet (chip not clickable)', await q.evaluate(() => Kit.edition('fr', 'A1') === '' && Kit.edition('en', 'B1') === ''));
+    ok('kit: French A1 uses the French guide (fr-A1A2); B1 has no kit', await q.evaluate(() => Kit.edition('fr', 'A1') === 'fr-A1A2' && Kit.edition('en', 'B1') === ''));
     await c3.close();
   }
   // Kit layer, step 3: hints and key words (kit-data.js) appear only with the kit unlocked. The sample entry is copied to every
