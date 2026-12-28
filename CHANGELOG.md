@@ -5,6 +5,12 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261228d · 2026-12-28 · Corrección con IA encendida de nuevo (saldo de 5 USD cargado)
+
+- `js/config.js`: `writeAI.url` vuelve a apuntar al Worker `plume-ai-correct` (Haiku 5.5, cuota diaria por clave y global).
+- `tests/write_ai_test.js`: la prueba de configuración espera la URL del Worker otra vez.
+- Pruebas: las 20 agrupaciones pasan.
+
 ## 20261228c · 2026-12-28 · Corrección con IA apagada hasta cargar saldo
 
 - `js/config.js`: `writeAI.url` vacío. La IA queda apagada en la app; el Worker `plume-ai-correct` sigue desplegado y no se toca.
