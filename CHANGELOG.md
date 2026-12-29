@@ -9,6 +9,14 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261229b · 2026-12-29 · El anuncio ya no se corta y el aviso es neutro
+
+- `style.css`: la caja del anuncio (`.ad-slot`) tenía alto fijo (100 px en celular, 250 px en pantallas anchas) y cortaba los anuncios más altos. Ahora reserva 280 px y crece si hace falta. El anuncio ocupa todo el ancho de la caja y, si Google no tiene ninguno para mostrar, el bloque se oculta.
+- `js/results.js`: el anuncio no se estira más allá de la ventana de resultados en el celular (`data-full-width-responsive="false"`).
+- `js/i18n.js`: el aviso de consentimiento (EN/ES/FR) ya no dice que el anuncio «ayuda a seguir adelante». Google prohíbe pedir apoyo a través de los anuncios. Los botones y el consentimiento no cambian.
+- `tests/ads_test.js`: prueba nueva del bloque de anuncio.
+- `index.html`: `?v=20261229b` en todas las líneas.
+
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 
 - `js/boot.js` ya muestra III mientras Lectura esté oculta, así que la pestaña ya dice III en la app. El HTML queda en IV: si Lectura está encendida, la numeración es I II III IV y no debe repetir III.
