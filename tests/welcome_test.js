@@ -33,6 +33,7 @@ const server = http.createServer((req, res) => {
   ok('first visit: practice in English', await p.evaluate(() => PC_BANK.active === 'en' && JSON.parse(localStorage.getItem('pc_plang')) === 'en'));
   ok('first visit: card not shown right away (waits 1.5 s)', p.early === false);
   ok('first visit: welcome card opens', await shown(p));
+  ok('card shows the header keycap logo, not the old mark', await p.evaluate(() => { const b = document.querySelector('#welcomeSheet .w-brand'); return !b.querySelector('.pc-mark') && b.querySelectorAll('.lk').length === 12 && /Plume & Chrono/.test(b.textContent); }));
   ok('card has the beta tag, both steps, the test note and the CTA', await p.evaluate(() => { const s = document.getElementById('welcomeSheet').textContent;
     return /Public Beta · Testing Version/.test(s) && !/Choose the language/.test(s) && /1\. Choose your current level/.test(s) && /Give my feedback/.test(s) && /Start practicing →/.test(s); }));
   ok('no practice-language buttons (English only)', await p.evaluate(() => !document.querySelector('[data-wpl]')));

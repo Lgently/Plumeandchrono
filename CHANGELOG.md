@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261229f · 2026-12-29 · La ventana de bienvenida usa el logo vigente
+
+- `js/welcome.js`: la ventana de bienvenida (la que pregunta «¿Tienes un kit de Plume?») mostraba el isotipo viejo y el nombre en letra corrida. Ahora copia el logo de teclas de la cabecera.
+- `style.css`: el logo entra en una sola línea y se achica según el ancho del celular.
+- `index.html`: `?v=20261229f` en todas las líneas.
+- `tests/welcome_test.js`: comprueba que la ventana muestra el logo de teclas y no el isotipo viejo.
+- Reportado por Sebastián (29/12).
+
 ## Sin cambio de versión · 2026-12-28 · Términos: sin reembolsos
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).

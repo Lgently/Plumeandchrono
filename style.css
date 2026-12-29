@@ -468,10 +468,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-ui { flex: none; }
 .w-ui button { min-height: 32px; padding: 3px 9px; font-size: .74rem; }
 .w-brand { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ink); }
-.w-brand .pc-mark { width: 32px; height: 32px; flex: none; }
 .w-title { margin: 0; font-weight: inherit; display: flex; flex-direction: column; }
 .w-hello { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--ink-soft); line-height: 1.2; }
-.w-brand .brand-name { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.w-brand .brand-name { margin: 6px 0 4px; line-height: 0; }
 .w-thanks { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--pencil); border-radius: 6px; background: rgba(0,0,0,.03); }
 .w-thanks .w-h { margin: 0; }
 .w-thanks p { margin: 4px 0 0; font-size: .88rem; line-height: 1.45; color: var(--ink); }
@@ -503,7 +502,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .sheet.welcome { padding: 12px 14px 14px; }
   .w-beta { font-size: .6rem; letter-spacing: .04em; padding: 2px 8px; }
   .w-ui button { padding: 3px 7px; }
-  .w-brand .brand-name { font-size: 1.35rem; }
   .w-intro { font-size: .83rem; line-height: 1.4; }
   .w-pl { gap: 4px; }
   .w-pl span { font-size: .74rem; }
@@ -516,7 +514,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .w-go { min-height: 44px; }
 }
 @media (max-height: 600px) and (max-width: 520px) {
-  .w-brand .pc-mark { display: none; }
   .w-intro { font-size: .78rem; }
   .w-test { font-size: .76rem; }
   .w-opt { min-height: 36px; }
@@ -649,6 +646,10 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   box-shadow: 0 calc(var(--s) * .07) 0 #9E9D97; display: grid; place-items: center; font: 600 calc(var(--s) * .56)/1 var(--serif); font-style: normal; color: var(--ink); }
 .lk-amp svg { width: 62%; height: 62%; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) { .lk-row { --s: 22px; display: block; } .lk-line { display: flex; gap: calc(var(--s) * .12); } .lk-line + .lk-line { margin-top: calc(var(--s) * .22); } }
+
+/* Welcome card: the same keycap row, always on one line (as on the landing), shrunk to the card on phones. */
+.w-brand .lk-row { --s: min(26px, calc((100vw - 60px) / 13.4)); display: flex; }
+.w-brand .lk-line { display: contents; }
 
 /* The coach row has the speech bubble and the clock only (no mascot). */
 .coach { grid-template-columns: 1fr auto; }
