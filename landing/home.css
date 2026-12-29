@@ -125,10 +125,17 @@ a{color:inherit}
 }
 @media(max-height:820px) and (max-width:600px){.page{padding-top:50px}.stage{min-height:13rem}}
 
-/* Brillo de los botones: con cursor (hover) y al tocarlos (active) */
-.btn,.kits,.lang button{transition:box-shadow .18s ease,filter .18s ease}
+/* Botones sin pintar; se pintan al pasar el cursor o al tocarlos */
+.btn,.kits,.lang button{transition:background-color .15s ease,color .15s ease}
+.btn,.card .btn,.card .btn.alt{background:transparent;color:var(--quill);box-shadow:inset 0 0 0 1.5px var(--quill)}
+.btn:hover{filter:none}
+.kits:hover{background:var(--card);color:var(--ink)}.kits:hover small{color:var(--ink-soft);border-color:var(--pencil)}
 @media (hover:hover){
-  .btn:hover,.kits:hover,.lang button:hover,.card .btn.alt:hover{box-shadow:0 0 0 3px rgba(111,148,214,.45),0 0 20px 6px rgba(111,148,214,.55);filter:brightness(1.12)}
+  .btn:hover,.card .btn:hover,.card .btn.alt:hover{background:var(--quill);color:#fff}
+  .kits:hover{background:var(--ink);color:var(--card)}.kits:hover small{color:#DCD6C8;border-color:#6B655C}
+  .lang button[aria-pressed="false"]:hover{background:var(--quill-wash);color:var(--ink)}
 }
-.btn:active,.kits:active,.lang button:active,.card .btn.alt:active{box-shadow:0 0 0 4px rgba(111,148,214,.65),0 0 24px 8px rgba(111,148,214,.7);filter:brightness(1.2)}
+.btn:active,.card .btn:active,.card .btn.alt:active{background:var(--quill);color:#fff}
+.kits:active{background:var(--ink);color:var(--card)}.kits:active small{color:#DCD6C8;border-color:#6B655C}
+.lang button[aria-pressed="false"]:active{background:var(--quill-wash);color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.btn,.kits,.lang button{transition:none}}
