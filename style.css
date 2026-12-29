@@ -369,8 +369,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 /* ===== Brand mark (isotipo) ===== */
 /* The mark is one ink (currentColor) on a 32 x 32 grid: 32 px in the colophon, favicon in <head>. No keyframes. */
 .pc-mark { display: block; flex: none; color: var(--ink); }
-.colo-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink); font-size: .85rem; }
-.colo-brand b { font-family: var(--serif); font-weight: 600; }
+.colo-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink); font-size: .85rem; }
 
 /* ===== Header row stays put when switching EN <-> ES =====
    Audio and Ranking always show their short label (the long one stays in the DOM as aria-label) and have a fixed width,
@@ -650,6 +649,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 /* Welcome card: the same keycap row, always on one line (as on the landing), shrunk to the card on phones. */
 .w-brand .lk-row { --s: min(26px, calc((100vw - 60px) / 13.4)); display: flex; }
 .w-brand .lk-line { display: contents; }
+/* Footer signature: the same row, small, on one line. */
+.colo-brand .lk-row { --s: 18px; display: flex; }
+.colo-brand .lk-line { display: contents; }
 
 /* The coach row has the speech bubble and the clock only (no mascot). */
 .coach { grid-template-columns: 1fr auto; }
