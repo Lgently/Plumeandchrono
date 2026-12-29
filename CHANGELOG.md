@@ -5,16 +5,24 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261229d · 2026-12-29 · El Sprint ya no repite el texto terminado
+
+- `js/mod-sprint.js`: al terminar un texto se guarda su id (`pc_ex_done`). Al cambiar de pestaña o recargar la app, el Sprint pasa al siguiente texto del nivel. Antes volvía a mostrar el mismo.
+- Sin cambios: «Intentar de nuevo» y cerrar Resultados muestran el mismo texto, y un texto sin terminar se conserva. No cambian los textos ni los niveles.
+- Prueba nueva: `tests/sprint_repeat_test.js`, sumada a `tests/run_all.js`.
+- `index.html`: `?v=20261229d` en todas las líneas (b y c están usadas en los PR 89 y 95).
+- Reportado por Sebastián (29/12), nivel A1, celular Android.
+
 ## Sin cambio de versión · 2026-12-28 · Términos: sin reembolsos
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
-## 20261229e · 2026-12-29 · Los tonos entran en la pantalla del celular
+## 20261229e · 2026-12-29 · El tono es un desplegable en el celular
 
-- `style.css`: en Expresión escrita, la fila de tono (Cualquiera, formal, semiformal, informal) era más ancha que la tarjeta y estiraba toda la página en el celular. Hasta 600 px, los cuatro tonos van de a dos, las otras filas de opciones bajan de línea si no entran, y cada título queda arriba de sus opciones. En tablet y computadora no cambia nada. Sin cambios de textos ni de lógica.
-- `tests/tone_test.js`: comprueba en 320, 360 y 412 px, en los tres idiomas, que nada se salga de la tarjeta.
-- `index.html`: `?v=20261229e` en todas las líneas (b, c y d están tomadas por los PR 89, 95 y 96).
-- Reportado por Sebastián (29/12) con una captura de su celular.
+- `style.css` y `js/mod-writing.js`: en Expresión escrita, la fila de tono (Cualquiera, formal, semiformal, informal) era más ancha que la tarjeta y estiraba toda la página en el celular. Hasta 600 px el tono es una lista desplegable, como el nivel, también en Tema libre. Elegir en la lista hace lo mismo que tocar el botón. Cada título queda arriba de sus opciones. En tablet y computadora siguen los botones. Sin textos nuevos.
+- `tests/tone_test.js`: comprueba en 320, 360 y 412 px, en los tres idiomas, que nada se salga de la tarjeta, y que la lista cambie, guarde y recuerde el tono.
+- `index.html`: `?v=20261229e` en todas las líneas.
+- Reportado por Sebastián (29/12) con una captura de su celular; el desplegable es idea suya.
 
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 

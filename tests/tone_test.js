@@ -58,13 +58,25 @@ const serve = require('./serve');
   for (const w of [320, 360, 412]) for (const l of ['en', 'es', 'fr']) {
     await p.setViewportSize({ width: w, height: 800 }); await p.evaluate((x) => setLang(x), l);
     const m = await p.evaluate(() => {
-      const own = ['m2own', 'm2ownToneLabel', 'm2ownToneGroup'].map($), was = own.map(e => e.hidden); own.forEach(e => { e.hidden = false; });
+      const own = ['m2own', 'm2ownToneLabel', 'm2ownToneGroup', 'm2ownToneSel'].map($), was = own.map(e => e.hidden); own.forEach(e => { e.hidden = false; });
       const r = $('mod2').getBoundingClientRect(), d = document.documentElement;
       const o = { page: d.scrollWidth - d.clientWidth, over: [...document.querySelectorAll('#mod2 *')].filter(x => x.getBoundingClientRect().right > r.right + 1).length };
       own.forEach((e, i) => { e.hidden = was[i]; }); return o;
     });
     ok(`${w} px, ${l}: tone and topic rows stay inside the card`, m.page <= 0 && m.over === 0, JSON.stringify(m));
   }
+  await p.evaluate(() => setLang('es'));
+  const vis = (q) => p.evaluate((x) => getComputedStyle(document.querySelector(x)).display !== 'none', q);
+  ok('phone: the tone is a list, not buttons', await vis('#m2connToneSel') && !(await vis('#m2connToneGroup')));
+  ok('phone: the list has the same 4 options, in the interface language', await p.evaluate(() => [...$('m2connToneSel').options].map(o => o.textContent).join() === [...document.querySelectorAll('#m2connToneGroup button')].map(b => b.textContent).join() && $('m2connToneSel').options[0].textContent === 'Cualquiera'));
+  await p.selectOption('#m2connToneSel', 'formal');
+  ok('phone: choosing in the list sets, saves and presses the tone', await p.evaluate(() => $('m2connToneSel').value === 'formal' && store.get('pc_conn_tone') === 'formal' && document.querySelector('#m2connToneGroup [data-ctone=formal]').getAttribute('aria-pressed') === 'true'));
+  await p.reload(); await p.click('#tab2');
+  ok('phone: the tone is remembered after a reload', await p.evaluate(() => $('m2connToneSel').value === 'formal'));
+  await p.click('[data-cmode=free]'); ok('phone: free connectors hide the list', !(await vis('#m2connToneSel')));
+  await p.setViewportSize({ width: 820, height: 1000 }); await p.click('[data-cmode=random]');
+  ok('tablet: buttons, no list', await vis('#m2connToneGroup') && !(await vis('#m2connToneSel')));
+  ok('no script error (phone list)', !p.errs.length, p.errs.join('|'));
   await p.ctx.close();
 
   // ---------- UI ----------
