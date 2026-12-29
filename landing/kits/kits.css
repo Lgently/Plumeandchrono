@@ -91,3 +91,19 @@ h1{margin:0 0 10px;font:600 clamp(1.6rem,5vw,2.2rem)/1.15 var(--serif);text-wrap
  .leaf{padding:20px 22px;border-radius:0 0 22px 2px}.leaf::before{left:16px;right:16px;top:9px;bottom:auto;border-left:0;border-top:2px dashed var(--pencil)}}
 /* Boton Ir a la app: en pantallas anchas va fijo en la esquina, fuera de la tarjeta */
 @media(min-width:1100px){.back.app{position:fixed;right:28px;bottom:28px;margin:0}}
+
+/* Botones sin pintar; se pintan al pasar el cursor o al tocarlos */
+.btn,.back,.lang button{transition:background-color .15s ease,color .15s ease}
+.btn{background:transparent;color:var(--quill);box-shadow:inset 0 0 0 1.5px var(--quill)}
+.btn:hover{filter:none}
+.back:hover{background:var(--card);color:var(--ink)}
+.back.app,.back.app:hover{background:var(--card);color:var(--ink);border:1.5px solid var(--ink)}
+@media (hover:hover){
+  .btn:not([aria-disabled="true"]):hover{background:var(--quill);color:#fff}
+  .back:hover,.back.app:hover{background:var(--ink);color:var(--card)}
+  .lang button[aria-pressed="false"]:hover{background:var(--quill-wash);color:var(--ink)}
+}
+.btn:not([aria-disabled="true"]):active{background:var(--quill);color:#fff}
+.back:active,.back.app:active{background:var(--ink);color:var(--card)}
+.lang button[aria-pressed="false"]:active{background:var(--quill-wash);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.btn,.back,.lang button{transition:none}}

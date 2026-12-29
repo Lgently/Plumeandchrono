@@ -124,3 +124,18 @@ a{color:inherit}
   .more{margin-top:-10px;height:26px}
 }
 @media(max-height:820px) and (max-width:600px){.page{padding-top:50px}.stage{min-height:13rem}}
+
+/* Botones sin pintar; se pintan al pasar el cursor o al tocarlos */
+.btn,.kits,.lang button{transition:background-color .15s ease,color .15s ease}
+.btn,.card .btn,.card .btn.alt{background:transparent;color:var(--quill);box-shadow:inset 0 0 0 1.5px var(--quill)}
+.btn:hover{filter:none}
+.kits:hover{background:var(--card);color:var(--ink)}.kits:hover small{color:var(--ink-soft);border-color:var(--pencil)}
+@media (hover:hover){
+  .btn:hover,.card .btn:hover,.card .btn.alt:hover{background:var(--quill);color:#fff}
+  .kits:hover{background:var(--ink);color:var(--card)}.kits:hover small{color:#DCD6C8;border-color:#6B655C}
+  .lang button[aria-pressed="false"]:hover{background:var(--quill-wash);color:var(--ink)}
+}
+.btn:active,.card .btn:active,.card .btn.alt:active{background:var(--quill);color:#fff}
+.kits:active{background:var(--ink);color:var(--card)}.kits:active small{color:#DCD6C8;border-color:#6B655C}
+.lang button[aria-pressed="false"]:active{background:var(--quill-wash);color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.btn,.kits,.lang button{transition:none}}
