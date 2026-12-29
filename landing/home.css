@@ -57,9 +57,9 @@ a{color:inherit}
 .foot{position:relative;z-index:1;background:var(--paper);padding:6px 20px 28px;text-align:center;font-size:.8rem;line-height:1.6;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1rem}
 .foot .legal{flex-basis:100%;margin-bottom:6px}
-.foot .proj{font-family:var(--serif);font-style:italic;color:var(--ink-soft)}
+.foot .proj{font-family:var(--serif);font-style:italic;color:var(--ink-soft);flex-basis:100%}
 .foot a,.foot .proj{position:relative;padding:4px 0}
-.foot a+a::before,.foot a+.proj::before{content:"";position:absolute;left:-.5rem;top:30%;height:40%;width:1px;background:var(--ink-soft);opacity:.45;pointer-events:none}
+.foot a+a::before{content:"";position:absolute;left:-.5rem;top:30%;height:40%;width:1px;background:var(--ink-soft);opacity:.45;pointer-events:none}
 
 /* Secuencia: solo con JS y movimiento permitido. La hoja reserva el espacio, sin saltos de layout. */
 .seq .pain{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .6s ease}
