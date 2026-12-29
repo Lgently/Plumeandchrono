@@ -26,6 +26,13 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261229e · 2026-12-29 · El tono es un desplegable en el celular
+
+- `style.css` y `js/mod-writing.js`: en Expresión escrita, la fila de tono (Cualquiera, formal, semiformal, informal) era más ancha que la tarjeta y estiraba toda la página en el celular. Hasta 600 px el tono es una lista desplegable, como el nivel, también en Tema libre. Elegir en la lista hace lo mismo que tocar el botón. Cada título queda arriba de sus opciones. En tablet y computadora siguen los botones. Sin textos nuevos.
+- `tests/tone_test.js`: comprueba en 320, 360 y 412 px, en los tres idiomas, que nada se salga de la tarjeta, y que la lista cambie, guarde y recuerde el tono.
+- `index.html`: `?v=20261229e` en todas las líneas.
+- Reportado por Sebastián (29/12) con una captura de su celular; el desplegable es idea suya.
+
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 
 - `js/boot.js` ya muestra III mientras Lectura esté oculta, así que la pestaña ya dice III en la app. El HTML queda en IV: si Lectura está encendida, la numeración es I II III IV y no debe repetir III.

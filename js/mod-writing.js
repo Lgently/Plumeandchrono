@@ -22,12 +22,14 @@ Modules[2] = (function Improv() {
         <div class="pill-group" role="group" id="m2modeGroup"><button type="button" data-cmode="random" aria-pressed="true" data-i18n="m2modeRandom"></button><button type="button" data-cmode="pick" aria-pressed="false" data-i18n="m2modePick"></button><button type="button" data-cmode="free" aria-pressed="false" data-i18n="m2modeFree"></button></div>
         <span class="eyebrow conn-tone-l" id="m2toneLabel" data-i18n="m2connToneLabel"></span>
         <div class="pill-group" role="group" id="m2connToneGroup" aria-labelledby="m2toneLabel"><button type="button" data-ctone="" aria-pressed="true" data-i18n="m2toneAny"></button><button type="button" data-ctone="formal" aria-pressed="false" data-i18n="tone_formal"></button><button type="button" data-ctone="semiformal" aria-pressed="false" data-i18n="tone_semiformal"></button><button type="button" data-ctone="informal" aria-pressed="false" data-i18n="tone_informal"></button></div>
+        <select class="tone-select" id="m2connToneSel" aria-labelledby="m2toneLabel"><option value="" data-i18n="m2toneAny"></option>${Levels.TONES.map(k => `<option value="${k}" data-i18n="tone_${k}"></option>`).join('')}</select>
       </div>
       <div class="conn-mode mt-2" id="m2own" hidden>
         <span class="eyebrow" id="m2topicLabel" data-i18n="m2topicLabel"></span>
         <div class="pill-group" role="group" id="m2topicGroup" aria-labelledby="m2topicLabel"><button type="button" data-topic="prompt" aria-pressed="true" data-i18n="m2topicPrompt"></button><button type="button" data-topic="own" aria-pressed="false" data-i18n="m2topicOwn"></button></div>
         <span class="eyebrow conn-tone-l" id="m2ownToneLabel" data-i18n="m2ownToneLabel" hidden></span>
         <div class="pill-group" role="group" id="m2ownToneGroup" aria-labelledby="m2ownToneLabel" hidden>${WriteAI.TONES.map(k => `<button type="button" data-otone="${k}" aria-pressed="false" data-i18n="tone_${k}"></button>`).join('')}</div>
+        <select class="tone-select" id="m2ownToneSel" aria-labelledby="m2ownToneLabel" hidden><option value="" disabled data-i18n="m2ownPick"></option>${WriteAI.TONES.map(k => `<option value="${k}" data-i18n="tone_${k}"></option>`).join('')}</select>
       </div>
       <p class="pre-note mt-2" id="m2ownHint" aria-live="polite" hidden></p>
       <div id="m2toneHelp"></div>
@@ -150,7 +152,7 @@ Modules[2] = (function Improv() {
     document.querySelectorAll('#m2modeGroup [data-cmode]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.cmode === cmode)); b.disabled = b.dataset.cmode === 'pick' && !canPick && !isOwn(); });
     $('m2modeHint').textContent = t(cmode === 'pick' ? 'm2modeHintPick' : cmode === 'free' ? 'm2modeHintFree' : 'm2modeHintRandom') + (toneNote && !isFree() ? ' ' + t('m2toneFallback') : '');
     document.querySelectorAll('#m2connToneGroup [data-ctone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.ctone === ctone)));
-    $('m2connToneGroup').hidden = $('m2toneLabel').hidden = isFree();
+    $('m2connToneSel').value = ctone; $('m2connToneSel').hidden = $('m2connToneGroup').hidden = $('m2toneLabel').hidden = isFree();
     ['m2connLabelEl', 'm2connWhyEl', 'm2conns'].forEach(id => { $(id).hidden = isFree(); });
     if (isFree()) { $('m2pick').hidden = true; conns = []; seen = [false, false]; exOpen = -1; return; }
     $('m2pick').hidden = cmode !== 'pick';
@@ -162,7 +164,7 @@ Modules[2] = (function Improv() {
     const own = isOwn(), show = ownOk();
     $('m2own').hidden = !show; $('m2modeHint').parentNode.hidden = own;   // that note talks about the situation of the prompt
     document.querySelectorAll('#m2topicGroup [data-topic]').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.topic === 'own') === own)));
-    $('m2ownToneLabel').hidden = $('m2ownToneGroup').hidden = !own;
+    $('m2ownToneSel').value = ownTone || ''; $('m2ownToneLabel').hidden = $('m2ownToneGroup').hidden = $('m2ownToneSel').hidden = !own;
     document.querySelectorAll('#m2ownToneGroup [data-otone]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.otone === ownTone)));
     $('m2ownHint').hidden = !(show && own); $('m2ownHint').textContent = show && own ? t(ownTone ? 'm2ownHint_' + ownTone : 'm2ownPick') : '';
   }
@@ -200,6 +202,9 @@ Modules[2] = (function Improv() {
     }
     renderPick(); renderConns(editor.value); reset();
   }));
+  /* Phones: the same tones as a native list (CSS shows the buttons or the list). Choosing in the list presses the matching button. */
+  $('m2connToneSel').addEventListener('change', (e) => { document.querySelector(`#m2connToneGroup [data-ctone="${e.target.value}"]`).click(); renderPick(); });
+  $('m2ownToneSel').addEventListener('change', (e) => { document.querySelector(`#m2ownToneGroup [data-otone="${e.target.value}"]`).click(); renderOwn(); });
   function renderConns(v) {
     const box = $('m2conns'); box.innerHTML = '';
     conns.forEach((c, i) => {
