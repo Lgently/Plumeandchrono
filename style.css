@@ -327,6 +327,14 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .conn-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .conn-mode .conn-tone-l { margin-left: 6px; }
 .conn-mode .pill-group button { min-height: 44px; padding: 6px 14px; font-size: .86rem; }
+/* Phones (v=20261229d): each label sits on its own line above its options, and the options stay inside the card
+   (the tone row was wider than the screen and widened the whole page). The four tones go two by two. */
+@media (max-width: 600px) {
+  .conn-mode > .eyebrow { flex-basis: 100%; }
+  .conn-mode .conn-tone-l { margin-left: 0; }
+  .conn-mode .pill-group { flex-wrap: wrap; max-width: 100%; border-radius: 24px; }
+  #m2connToneGroup:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+}
 .conn-pick { display: grid; gap: 10px; grid-template-columns: 1fr; max-width: 560px; }
 @media (min-width: 601px) { .conn-pick { grid-template-columns: 1fr 1fr; } }
 .conn-pick-row { display: flex; flex-direction: column; gap: 4px; }

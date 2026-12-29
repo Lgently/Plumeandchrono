@@ -9,6 +9,13 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261229d · 2026-12-29 · Los tonos entran en la pantalla del celular
+
+- `style.css`: en Expresión escrita, la fila de tono (Cualquiera, formal, semiformal, informal) era más ancha que la tarjeta y estiraba toda la página en el celular. Hasta 600 px, los cuatro tonos van de a dos, las otras filas de opciones bajan de línea si no entran, y cada título queda arriba de sus opciones. En tablet y computadora no cambia nada. Sin cambios de textos ni de lógica.
+- `tests/tone_test.js`: comprueba en 320, 360 y 412 px, en los tres idiomas, que nada se salga de la tarjeta.
+- `index.html`: `?v=20261229d` en todas las líneas (b y c están reservadas por los PR 89 y 95).
+- Reportado por Sebastián (29/12) con una captura de su celular.
+
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 
 - `js/boot.js` ya muestra III mientras Lectura esté oculta, así que la pestaña ya dice III en la app. El HTML queda en IV: si Lectura está encendida, la numeración es I II III IV y no debe repetir III.

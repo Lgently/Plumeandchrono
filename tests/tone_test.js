@@ -53,6 +53,20 @@ const serve = require('./serve');
   ok('connectors without a tone field count as semiformal', await p.evaluate(() => Levels.toneOf({ fr: 'x', type: 'cause' }) === 'semiformal' && Levels.toneOk({ fr: 'x' }, 'formal') && Levels.toneOk({ fr: 'x' }, 'informal')));
   await p.ctx.close();
 
+  // ---------- phones: the option rows stay inside the card ----------
+  p = await open(); await p.click('#tab2');
+  for (const w of [320, 360, 412]) for (const l of ['en', 'es', 'fr']) {
+    await p.setViewportSize({ width: w, height: 800 }); await p.evaluate((x) => setLang(x), l);
+    const m = await p.evaluate(() => {
+      const own = ['m2own', 'm2ownToneLabel', 'm2ownToneGroup'].map($), was = own.map(e => e.hidden); own.forEach(e => { e.hidden = false; });
+      const r = $('mod2').getBoundingClientRect(), d = document.documentElement;
+      const o = { page: d.scrollWidth - d.clientWidth, over: [...document.querySelectorAll('#mod2 *')].filter(x => x.getBoundingClientRect().right > r.right + 1).length };
+      own.forEach((e, i) => { e.hidden = was[i]; }); return o;
+    });
+    ok(`${w} px, ${l}: tone and topic rows stay inside the card`, m.page <= 0 && m.over === 0, JSON.stringify(m));
+  }
+  await p.ctx.close();
+
   // ---------- UI ----------
   p = await open({ pc_conn_tone: JSON.stringify('informal') });
   await p.click('#tab2'); await p.waitForTimeout(200);
