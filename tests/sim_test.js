@@ -10,7 +10,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
 
 (async () => {
   const srv = await serve(dir), br = await chromium.launch();
-  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); return p; };
+  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); await p.evaluate(() => { SITE.simAI.url = ''; }); return p; };   // AI off unless a test turns it on
 
   // 1. default: visible to everybody (Seba 2026-12-24), locked without a kit
   let p = await mk();

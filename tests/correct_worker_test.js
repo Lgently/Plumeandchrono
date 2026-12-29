@@ -95,8 +95,8 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
   // limits
   env = mk({ KEY_TOTAL: '2' }); f = net([{ body: GOOD }]); const st = []; for (let i = 0; i < 3; i++) st.push((await run(body(), env, f)).s);
   ok('total per key, no daily limit', st.join() === '200,200,402', st.join());
-  env = mk({ GLOBAL_DAILY_CAP: '1' }); f = net([{ body: 'broken' }]); await run(body(), env, f); r = await run(body(), env, f);
-  ok('daily limit for everybody counts failed attempts too', r.s === 503 && r.j.error === 'busy' && f.calls.length === 1);
+  env = mk({ GLOBAL_DAILY_CAP: '1' }); f = net([{ body: GOOD }]); await run(body(), env, f); r = await run(body(), env, f);
+  ok('no daily limit for everybody, even with the old variable set', r.s === 200 && ![...env.CORRECT_KV.m.keys()].some(k => k.startsWith('all:')));
 
   // retries and bad answers
   slept.length = 0; f = net([{ status: 429, body: {} }, { status: 529, body: {} }, { body: GOOD }]); r = await run(body(), mk(), f);

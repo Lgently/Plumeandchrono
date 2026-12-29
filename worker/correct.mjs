@@ -6,7 +6,7 @@
    `suggestions` = ideas opcionales sobre algo que ya esta bien (B2 o mas): nunca se aplican.
    Contrato TONE: formal | semiformal | informal | none. Con consigna, el tono sale de write-items.mjs (el navegador no lo decide); en tema libre lo elige el alumno.
    `corrected` se arma aca, aplicando `errors` al texto: nunca hay un cambio que la lista no explique.
-   Entorno: ANTHROPIC_API_KEY (secreto), CORRECT_KV (KV), GUMROAD_PRODUCTS (JSON { "<product_id>": "<edicion>" }), MODEL, MODELS (JSON opcional { "B2": "<modelo>" }: modelo por nivel; el resto usa MODEL), ALLOWED_ORIGIN, KEY_TOTAL (correcciones por clave en total, 500), GLOBAL_DAILY_CAP (opcionales). */
+   Entorno: ANTHROPIC_API_KEY (secreto), CORRECT_KV (KV), GUMROAD_PRODUCTS (JSON { "<product_id>": "<edicion>" }), MODEL, MODELS (JSON opcional { "B2": "<modelo>" }: modelo por nivel; el resto usa MODEL), ALLOWED_ORIGIN, KEY_TOTAL (opcional: correcciones por clave en total, 500). */
 import { promptFor, LANGS } from './correct-prompt.mjs';
 import { WRITE_ITEMS } from './write-items.mjs';
 import { ask } from './license.mjs';
@@ -16,7 +16,7 @@ import { buildPrompt, parseGrade, SIM_MAX_TEXT, SIM_MIN_WORDS } from './sim-prom
 export const TONES = ['formal', 'semiformal', 'informal', 'none'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const MAX_TOKENS = 8000;   // reasoning included: about two thirds of the answer
-const MAX_TEXT = 3000, MIN_WORDS = 5, KEY_TOTAL = 500, ALL_CAP = 150, EDITION = /^en-/, API = 'https://api.anthropic.com/v1/messages', WAITS = [1500, 5000];
+const MAX_TEXT = 3000, MIN_WORDS = 5, KEY_TOTAL = 500, EDITION = /^en-/, API = 'https://api.anthropic.com/v1/messages', WAITS = [1500, 5000];
 
 const json = (o, status, origin) => new Response(status === 204 ? null : JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': origin || '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST, OPTIONS', vary: 'origin' } });
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -110,11 +110,9 @@ export async function handle(request, env, deps) {
     if (!good) return down ? reply({ error: 'upstream' }, 503) : reply({ error: 'license' }, 401);
     await KV.put('ok:' + h, '1', { expirationTtl: 86400 });
   }
-  const day = now().toISOString().slice(0, 10), kk = 'used:' + h, ka = 'all:' + day, ttl = { expirationTtl: 172800 };
-  const cap = Number(env.KEY_TOTAL) || KEY_TOTAL, used = Number(await KV.get(kk)) || 0, all = Number(await KV.get(ka)) || 0;
+  const kk = 'used:' + h;
+  const cap = Number(env.KEY_TOTAL) || KEY_TOTAL, used = Number(await KV.get(kk)) || 0;
   if (used >= cap) return reply({ error: 'no_credits', cap }, 402);   // corrections included in the kit: no daily limit per key
-  if (all >= (Number(env.GLOBAL_DAILY_CAP) || ALL_CAP)) return reply({ error: 'busy' }, 503);
-  await KV.put(ka, String(all + 1), ttl);                       // counts every attempt: this is the brake on the spend
 
   const prompt = sim ? buildPrompt(item, text, lang) : { system: promptFor(lang), user: buildUser(item, text) };
   const init = { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },

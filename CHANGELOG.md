@@ -8,7 +8,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 ## 20261229c · 2026-12-29 · Corrección con IA en el simulacro
 
 - El simulacro de escritura usa la misma función que Expresión escrita (`worker/correct.mjs`, `sim: true`): puntaje estimado, puntos fuertes, mejoras y texto corregido. Se abre con la clave del kit; ya no hay «código de IA».
-- 500 correcciones por clave en total, sin límite diario (antes 10 por día), compartidas entre las dos correcciones. Queda el freno general de `GLOBAL_DAILY_CAP` (150 por día entre todos).
+- 500 correcciones por clave en total, sin límite diario (antes 10 por día), compartidas entre las dos correcciones. Se quita el freno general de 150 por día entre todos (decisión de Seba, 29/12).
 - Archivos: `worker/correct.mjs`, `worker/sim-prompt.mjs` (nuevo), `worker/grade.mjs`, los dos `*.bundle.mjs`, `js/sim-ai.js`, `js/config.js`, `js/i18n.js`. Pruebas: `tests/correct_worker_test.js`, `tests/sim_test.js`.
 - Antes de publicar: pegar `worker/correct.bundle.mjs` en el Worker `plume-ai-correct`.
 
