@@ -327,7 +327,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .conn-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .conn-mode .conn-tone-l { margin-left: 6px; }
 .conn-mode .pill-group button { min-height: 44px; padding: 6px 14px; font-size: .86rem; }
-/* Phones (v=20261229d): each label sits on its own line above its options, and the options stay inside the card
+/* Phones (v=20261229e): each label sits on its own line above its options, and the options stay inside the card
    (the tone row was wider than the screen and widened the whole page). The four tones go two by two. */
 @media (max-width: 600px) {
   .conn-mode > .eyebrow { flex-basis: 100%; }
