@@ -8,7 +8,7 @@
 const WriteAI = (() => {
   const UI = ['es', 'en', 'fr'];   // languages of the explanations (promptFor in worker/correct-prompt.mjs)
   const TONES = ['formal', 'semiformal', 'informal'];   // TONE contract with worker/correct.mjs (there, 'none' = a prompt without tone)
-  const KNOWN = ['license', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
+  const KNOWN = ['license', 'no_credits', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
   const url = () => (SITE.writeAI && SITE.writeAI.url) || '';
   const on = () => !!url() && UI.indexOf(lang) !== -1 && PRACTICE.code === 'en' && Kit.hasLang('en');
   /* Learner's text with every fix in place, marked. `at` counts from the trimmed text, the one that was sent. */
