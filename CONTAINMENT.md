@@ -190,7 +190,7 @@ Qué probar en la tablet:
 | Responsabilidad | Dueño en el código | Qué previene |
 |---|---|---|
 | Isotipo | `<symbol id="pcMark">` al inicio del `<body>` de `index.html` (grilla de 32 × 32, una sola tinta con `currentColor`) y la misma figura como favicon SVG en `<head>` | Una sola fuente del dibujo: tecla redondeada con la corona de un cronómetro arriba y una plumilla en el centro. Sin `keyframes` ni transiciones |
-| Dónde se ve el isotipo | Favicon y firma del pie (`.colo-brand`, 32 px) | El encabezado no cambia de altura: a 360 px sigue en 192 px. |
+| Dónde se ve el isotipo | En ningún lado desde `?v=20261229f`: la ventana de bienvenida y el pie usan el logo de teclas (`.lk-row`), y el favicon es su tecla del reloj de arena | El encabezado no cambia de altura: a 360 px sigue en 192 px. |
 | Personajes | Eliminados el 2026-12-17 (`js/characters.js` borrado). La fila del coach (`Coach()` en `js/practice.js` y el bloque de Sprint) solo tiene burbuja y reloj; el estado `calm / typing / critical / victory` sigue en la lógica de cada módulo, sin dibujo | Nadie debe volver a llamar a `mimeSVG()`, `charSVG()` ni `practiceChar()`. El aviso de tiempo crítico se ve por el color del reloj, de la barra y de la tarjeta |
 | Contención | Sin cambios en `Timers.clearAll()`, en los IDs ni en `#adSlot` (oculto, sigue en el DOM) ni en el Plume Writing Kit | El personaje del encabezado no tiene transición de opacidad (`#mimeHeader .mime .st { transition: none }`). En crítico, el aro de los relojes solo cambia de color; nada tiembla. `prefers-reduced-motion` sigue anulando las transiciones |
 

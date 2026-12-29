@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261229f · 2026-12-29 · El logo vigente en la ventana de bienvenida, el pie y la pestaña
+
+- `js/welcome.js`: la ventana de bienvenida (la que pregunta «¿Tienes un kit de Plume?») mostraba el isotipo viejo y el nombre en letra corrida. Ahora copia el logo de teclas de la cabecera.
+- `index.html`: el pie usa el mismo logo de teclas, y el ícono de la pestaña es la tecla del reloj de arena del logo (antes, el isotipo viejo).
+- `style.css`: el logo entra en una sola línea y se achica según el ancho del celular.
+- `index.html`: `?v=20261229f` en todas las líneas.
+- `tests/welcome_test.js`: comprueba que la ventana y el pie muestran el logo de teclas y no el isotipo viejo.
+- Reportado por Sebastián (29/12).
+
 ## 20261229d · 2026-12-29 · El Sprint ya no repite el texto terminado
 
 - `js/mod-sprint.js`: al terminar un texto se guarda su id (`pc_ex_done`). Al cambiar de pestaña o recargar la app, el Sprint pasa al siguiente texto del nivel. Antes volvía a mostrar el mismo.

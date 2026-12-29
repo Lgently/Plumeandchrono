@@ -36,6 +36,8 @@ const Welcome = (function () {
   let pick = null, opener = null, kitOpen = false, kitNew = false;   // kitOpen: key form unfolded. kitNew: a key has just worked in this card
   const box = () => $('welcomeSheet');
   const isOpen = () => { const b = box(); return !!b && !b.hidden; };
+  // Same logo as the header (keycap row), copied from there so the card can never show a different one.
+  const logo = () => { const r = document.querySelector('.masthead .lk-row'); return `<span class="sr-only">Plume &amp; Chrono</span>${r ? r.outerHTML : ''}`; };
   function kitBlock() {
     if (kitNew) return `<p class="w-kit kit-have" id="wKitOk" role="status" tabindex="-1">✓ ${esc(t('kitHave'))}</p>`;
     if (!Kit.asks()) return '';
@@ -55,7 +57,7 @@ const Welcome = (function () {
     b.innerHTML = `<div class="sheet welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle" aria-describedby="wIntro">
       <div class="w-top"><span class="w-beta">${esc(t('wBeta'))}</span><div class="pill-group w-ui" role="group" aria-label="${esc(t('langLabel'))}">${ui}</div></div>
       ${thanks ? `<div class="w-thanks" role="status"><h3 class="w-h">${esc(t('wThanksTitle'))}</h3><p>${esc(t('wThanks')(thanks))}</p></div>` : ''}
-      <div class="w-brand"><svg class="pc-mark" width="36" height="36" aria-hidden="true" focusable="false"><use href="#pcMark"/></svg><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span><span class="brand-name">Plume <em>&amp;</em> Chrono</span></h2></div>
+      <div class="w-brand"><h2 class="w-title" id="wTitle"><span class="w-hello">${esc(t('wHello'))}</span> <span class="brand-name">${logo()}</span></h2></div>
       <p class="w-intro" id="wIntro">${esc(t('wIntro'))}</p>
       ${PLANG.codes.length > 1 ? `<div class="w-step"><h3 class="w-h">${esc(t('wStep1'))}</h3><div class="w-pls" role="group" aria-label="${esc(t('plangAria'))}">${pl}</div></div>` : ''}
       <div class="w-step"><h3 class="w-h">${esc(PLANG.codes.length > 1 ? t('wStep2') : t('wStep2').replace(/^2\./, '1.'))}</h3><div class="w-lvs" role="group" aria-label="${esc(t('lvlLabel'))}">${lv}</div></div>
