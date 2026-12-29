@@ -11,7 +11,7 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 
-- `index.html`: la pestaña Exam Prep dice III desde el primer momento (antes decía IV hasta que corría el arranque). Lo que hace `js/boot.js` no cambia: sigue mostrando III mientras Lectura esté oculta.
+- `js/boot.js` ya muestra III mientras Lectura esté oculta, así que la pestaña ya dice III en la app. El HTML queda en IV: si Lectura está encendida, la numeración es I II III IV y no debe repetir III.
 - `index.html`: `?v=20261229a` en todas las líneas.
 - Decidido por Sebastián (29/12): Exam Prep es la pestaña III.
 
