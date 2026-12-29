@@ -16,8 +16,8 @@ a{color:inherit}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
 .lang button:focus-visible{outline:2px solid var(--quill);outline-offset:2px}
 
-.page{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:56px 20px 20px;transition:opacity .35s ease}
-.leaving .page>.logo,.leaving .page>.by,.leaving .page>.kits,.leaving .lang{opacity:0;transition:opacity .35s ease}
+.page{position:relative;z-index:1;min-height:calc(100vh - 84px);min-height:calc(100svh - 84px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:56px 20px 4px;transition:opacity .35s ease}
+.leaving .page>.logo,.leaving .page>.by,.leaving .page>.kits,.leaving .page>.more,.leaving .lang{opacity:0;transition:opacity .35s ease}
 
 /* Logo: fila de teclas. La tecla del reloj de arena hace de "&" hasta que este el logo propio. */
 .lk-row{--s:clamp(22px,calc((100vw - 40px)/14.5),32px);display:flex;gap:calc(var(--s)*.12);justify-content:center}
@@ -83,7 +83,7 @@ a{color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Franja de los dos kits: Exam Prep primero (gris pizarra), Training Kit segundo (azul tinta) */
-.kitsec{position:relative;z-index:1;background:var(--paper);border-top:1px solid var(--pencil);padding:40px 20px 8px}
+.kitsec{position:relative;z-index:1;background:var(--paper);border-top:1px solid var(--pencil);padding:24px 20px 8px}
 .kitsec>*{max-width:880px;margin-left:auto;margin-right:auto}
 .kitsec h2{margin-top:0;margin-bottom:18px;text-align:center;font:600 1.4rem/1.25 var(--serif)}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -102,3 +102,25 @@ a{color:inherit}
 @media(max-width:700px){.cards{grid-template-columns:1fr}}
 
 .welcome .desc{margin-top:12px}
+
+/* Invitacion a bajar: flecha bajo el boton de kits; la franja de kits asoma al pie de la primera pantalla */
+.more{display:flex;align-items:center;justify-content:center;width:44px;height:32px;margin-top:-16px;color:var(--ink-soft);border-radius:8px}
+.more svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more:focus-visible{outline:2px solid var(--quill);outline-offset:2px}
+.kitsec h2{scroll-margin-top:24px}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+/* Pantallas de poca altura (notebook y celular): primera pantalla mas compacta */
+@media(max-height:820px){
+  .page{gap:14px;padding-top:44px}
+  .by{margin-top:-8px}
+  .sheet{padding:12px 12px 26px}
+  .screen{padding:18px 18px;gap:12px}
+  .led{bottom:11px}
+  .stage{min-height:12rem;gap:12px}
+  .welcome h1{margin-bottom:8px;font-size:clamp(1.45rem,4.2vw,1.8rem)}
+  .pain-2{margin-top:8px;font-size:.92rem;line-height:1.4}
+  .welcome .desc{margin-top:8px;font-size:.92rem;line-height:1.45}
+  .levels{display:none}
+  .more{margin-top:-10px;height:26px}
+}
+@media(max-height:820px) and (max-width:600px){.page{padding-top:50px}.stage{min-height:13rem}}
