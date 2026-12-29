@@ -124,3 +124,11 @@ a{color:inherit}
   .more{margin-top:-10px;height:26px}
 }
 @media(max-height:820px) and (max-width:600px){.page{padding-top:50px}.stage{min-height:13rem}}
+
+/* Brillo de los botones: con cursor (hover) y al tocarlos (active) */
+.btn,.kits,.lang button{transition:box-shadow .18s ease,filter .18s ease}
+@media (hover:hover){
+  .btn:hover,.kits:hover,.lang button:hover,.card .btn.alt:hover{box-shadow:0 0 0 3px rgba(111,148,214,.45),0 0 20px 6px rgba(111,148,214,.55);filter:brightness(1.12)}
+}
+.btn:active,.kits:active,.lang button:active,.card .btn.alt:active{box-shadow:0 0 0 4px rgba(111,148,214,.65),0 0 24px 8px rgba(111,148,214,.7);filter:brightness(1.2)}
+@media (prefers-reduced-motion: reduce){.btn,.kits,.lang button{transition:none}}
