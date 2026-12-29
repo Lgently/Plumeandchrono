@@ -329,6 +329,17 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .conn-mode { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .conn-mode .conn-tone-l { margin-left: 6px; }
 .conn-mode .pill-group button { min-height: 44px; padding: 6px 14px; font-size: .86rem; }
+/* Phones (v=20261229e): the tone is a native list, like the level (the row of four buttons was wider than the screen and
+   widened the whole page). Each label sits on its own line above its options. From 601 px the buttons are used. */
+.tone-select { display: none; }
+@media (max-width: 600px) {
+  .conn-mode > .eyebrow { flex-basis: 100%; }
+  .conn-mode .conn-tone-l { margin-left: 0; }
+  .conn-mode .pill-group { flex-wrap: wrap; max-width: 100%; border-radius: 24px; }
+  #m2connToneGroup, #m2ownToneGroup { display: none; }
+  .tone-select { display: block; width: 100%; min-height: 48px; padding: 6px 14px; font: 600 1rem/1.2 var(--sans); color: var(--ink); background: var(--card); border: 1px solid var(--pencil); border-radius: 999px; }
+  .tone-select:focus-visible { outline: 2px solid var(--quill); outline-offset: 2px; }
+}
 .conn-pick { display: grid; gap: 10px; grid-template-columns: 1fr; max-width: 560px; }
 @media (min-width: 601px) { .conn-pick { grid-template-columns: 1fr 1fr; } }
 .conn-pick-row { display: flex; flex-direction: column; gap: 4px; }
@@ -371,8 +382,7 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 /* ===== Brand mark (isotipo) ===== */
 /* The mark is one ink (currentColor) on a 32 x 32 grid: 32 px in the colophon, favicon in <head>. No keyframes. */
 .pc-mark { display: block; flex: none; color: var(--ink); }
-.colo-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink); font-size: .85rem; }
-.colo-brand b { font-family: var(--serif); font-weight: 600; }
+.colo-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 10px; color: var(--ink); font-size: .85rem; }
 
 /* ===== Header row stays put when switching EN <-> ES =====
    Audio and Ranking always show their short label (the long one stays in the DOM as aria-label) and have a fixed width,
@@ -470,10 +480,9 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .w-ui { flex: none; }
 .w-ui button { min-height: 32px; padding: 3px 9px; font-size: .74rem; }
 .w-brand { display: flex; align-items: center; gap: 10px; margin-top: 10px; color: var(--ink); }
-.w-brand .pc-mark { width: 32px; height: 32px; flex: none; }
 .w-title { margin: 0; font-weight: inherit; display: flex; flex-direction: column; }
 .w-hello { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--ink-soft); line-height: 1.2; }
-.w-brand .brand-name { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+.w-brand .brand-name { margin: 6px 0 4px; line-height: 0; }
 .w-thanks { margin: 10px 0 0; padding: 8px 12px; border-left: 3px solid var(--pencil); border-radius: 6px; background: rgba(0,0,0,.03); }
 .w-thanks .w-h { margin: 0; }
 .w-thanks p { margin: 4px 0 0; font-size: .88rem; line-height: 1.45; color: var(--ink); }
@@ -505,7 +514,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .sheet.welcome { padding: 12px 14px 14px; }
   .w-beta { font-size: .6rem; letter-spacing: .04em; padding: 2px 8px; }
   .w-ui button { padding: 3px 7px; }
-  .w-brand .brand-name { font-size: 1.35rem; }
   .w-intro { font-size: .83rem; line-height: 1.4; }
   .w-pl { gap: 4px; }
   .w-pl span { font-size: .74rem; }
@@ -518,7 +526,6 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   .w-go { min-height: 44px; }
 }
 @media (max-height: 600px) and (max-width: 520px) {
-  .w-brand .pc-mark { display: none; }
   .w-intro { font-size: .78rem; }
   .w-test { font-size: .76rem; }
   .w-opt { min-height: 36px; }
@@ -651,6 +658,13 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
   box-shadow: 0 calc(var(--s) * .07) 0 #9E9D97; display: grid; place-items: center; font: 600 calc(var(--s) * .56)/1 var(--serif); font-style: normal; color: var(--ink); }
 .lk-amp svg { width: 62%; height: 62%; fill: none; stroke: var(--ink); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 600px) { .lk-row { --s: 22px; display: block; } .lk-line { display: flex; gap: calc(var(--s) * .12); } .lk-line + .lk-line { margin-top: calc(var(--s) * .22); } }
+
+/* Welcome card: the same keycap row, always on one line (as on the landing), shrunk to the card on phones. */
+.w-brand .lk-row { --s: min(26px, calc((100vw - 60px) / 13.4)); display: flex; }
+.w-brand .lk-line { display: contents; }
+/* Footer signature: the same row, small, on one line. */
+.colo-brand .lk-row { --s: 18px; display: flex; }
+.colo-brand .lk-line { display: contents; }
 
 /* The coach row has the speech bubble and the clock only (no mascot). */
 .coach { grid-template-columns: 1fr auto; }
