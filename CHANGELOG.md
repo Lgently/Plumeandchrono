@@ -9,6 +9,12 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261229a · 2026-12-29 · Exam Prep se muestra como III
+
+- `index.html`: la pestaña Exam Prep dice III desde el primer momento (antes decía IV hasta que corría el arranque). Lo que hace `js/boot.js` no cambia: sigue mostrando III mientras Lectura esté oculta.
+- `index.html`: `?v=20261229a` en todas las líneas.
+- Decidido por Sebastián (29/12): Exam Prep es la pestaña III.
+
 ## 20261228j · 2026-12-28 · Aviso de anuncios: frase amable
 
 - `js/i18n.js`: el texto del aviso de anuncios (EN, ES, FR) dice que Plume es gratis y que un anuncio pequeño ayuda a seguir adelante, y que aceptar es opcional. Los botones no cambian.
