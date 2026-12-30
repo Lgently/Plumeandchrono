@@ -234,7 +234,7 @@ const Results = {
     AdConsent.load();
     quiet(() => {
       slot.dataset.filled = '1';
-      slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}" data-ad-format="auto" data-full-width-responsive="true"></ins>`;
+      slot.innerHTML = `<ins class="adsbygoogle" style="display:block" data-ad-client="${esc(SITE.ads.client)}" data-ad-slot="${esc(SITE.ads.slot)}" data-ad-format="auto" data-full-width-responsive="false"></ins>`;
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     });
   },
