@@ -1,0 +1,16 @@
+# Plume & Chrono
+
+> Web app to practise writing in English against the clock, levels A1 to C1. Free practice without sign-up; optional paid kits. Made by Life and Gently (Winnipeg, Canada).
+
+## Facts
+- Practice language: English. Interface and explanations: English, Spanish, French.
+- Free: Typing Sprint (2 minutes) and timed Written Expression with a form check (connectors, punctuation). The free check does not check spelling or grammar.
+- Paid: Plume Training Kit (A1-A2) and Plume Exam Prep, 24.99 CAD each. A kit key includes 500 AI corrections, with no daily limit.
+- Exam Prep: timed writing tasks in a format similar to CELPIP and IELTS General Training. Independent practice, not affiliated with either; scores are not official.
+
+## Pages
+- [Home, English](https://plume.lifeandgently.com/)
+- [Inicio, español](https://plume.lifeandgently.com/es/): práctica de writing en inglés
+- [Accueil, français](https://plume.lifeandgently.com/fr/)
+- [Kits](https://plume.lifeandgently.com/kits/)
+- [App](https://app.lifeandgently.com/)

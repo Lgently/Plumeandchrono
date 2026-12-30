@@ -54,6 +54,7 @@ a{color:inherit}
 .about h2{font:600 1.4rem/1.25 var(--serif);margin-top:0;margin-bottom:12px}
 .about p{margin:0 auto 14px}
 .about ul{padding-left:1.1rem;margin-top:0;margin-bottom:0}.about li{margin-bottom:8px}
+.about h3{font:600 1.05rem/1.35 var(--serif);margin-top:18px;margin-bottom:4px}
 .foot{position:relative;z-index:1;background:var(--paper);padding:6px 20px 28px;text-align:center;font-size:.8rem;line-height:1.6;color:var(--ink)}
 .foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:1rem}
 .foot .legal{flex-basis:100%;margin-bottom:6px}
