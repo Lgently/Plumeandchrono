@@ -10,7 +10,7 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
 
 (async () => {
   const srv = await serve(dir), br = await chromium.launch();
-  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); return p; };
+  const mk = async (init) => { const ctx = await br.newContext({ viewport: { width: 820, height: 1000 }, hasTouch: true }); await ctx.addInitScript(() => { localStorage.setItem('pc_onboarding_done', '1'); localStorage.setItem('pc_tips_off', 'true'); }); if (init) await ctx.addInitScript(init); const p = await ctx.newPage(); p.errs = []; p.on('pageerror', e => p.errs.push(e.message)); await p.goto(srv.url); await p.waitForTimeout(300); await p.evaluate(() => { SITE.simAI.url = ''; }); return p; };   // AI off unless a test turns it on
 
   // 1. default: visible to everybody (Seba 2026-12-24), locked without a kit
   let p = await mk();
@@ -138,15 +138,19 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   await p.click('#tab4'); await p.click('#simStartBtn'); await p.click('#simGo'); await p.fill('#simField', 'Dear Sam,\n\n' + words(60) + '\n\nBest regards,\nA'); await p.click('#simDone'); await p.waitForTimeout(150);
   ok('AI off: shows coming soon and no button', await p.evaluate(() => /Coming soon/.test(document.getElementById('mod4').textContent) && !document.getElementById('simAiBtn')));
   await p.evaluate(() => { SITE.simAI.url = 'https://ai.test/grade'; Modules[4].onLang(); });
-  ok('AI on: code field, consent box and button', await p.evaluate(() => !!document.getElementById('simAiBtn') && !!document.getElementById('simAiOk') && !!document.getElementById('simAiCode')));
-  let sentBody = null;
-  await p.route('https://ai.test/grade', async (route) => { sentBody = JSON.parse(route.request().postData()); await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ scores: { task: 7, organization: 8, vocabulary: 7, grammar: 6 }, strengths: [{ note: 'Clear', quote: 'Dear Sam' }], improve: [{ note: 'Fix', quote: 'word3' }], corrected: 'Corrected text here.', remaining: 99 }) }); });
-  await p.fill('#simAiCode', 'ABC-123-XYZ'); await p.click('#simAiBtn'); await p.waitForTimeout(150);
+  ok('AI on: consent box and button, no code field', await p.evaluate(() => !!document.getElementById('simAiBtn') && !!document.getElementById('simAiOk') && !document.getElementById('simAiCode')));
+  await p.evaluate(() => localStorage.setItem('pc_kit_lic', JSON.stringify({ key: 'TEST-KEY-1234' })));
+  let sentBody = null; const asked = [];
+  await p.route('https://ai.test/grade', async (route) => { const q = JSON.parse(route.request().postData()); if (q.balance) { asked.push(q); return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ left: 500, cap: 500 }) }); } sentBody = q; await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ scores: { task: 7, organization: 8, vocabulary: 7, grammar: 6 }, strengths: [{ note: 'Clear', quote: 'Dear Sam' }], improve: [{ note: 'Fix', quote: 'word3' }], corrected: 'Corrected text here.', remaining: 499 }) }); });
+  // the box is redrawn after a new attempt: the balance shows before any choice
+  await p.evaluate(() => Modules[4].onLang()); await p.waitForTimeout(200);
+  ok('corrections left are visible before deciding; only the key is asked', await p.evaluate(() => /500 of 500/.test(document.getElementById('simAiBal').textContent)) && asked.length > 0 && asked.every(q => q.key === 'TEST-KEY-1234' && !('text' in q)));
+  await p.click('#simAiBtn'); await p.waitForTimeout(150);
   ok('without consent nothing is sent', sentBody === null && await p.evaluate(() => /Tick the box/.test(document.getElementById('simAiMsg').textContent)));
   await p.check('#simAiOk'); await p.click('#simAiBtn'); await p.waitForTimeout(400);
-  ok('request carries licence, prompt id, exam, text and interface language', !!sentBody && sentBody.license === 'ABC-123-XYZ' && /^en_sim_cp1_/.test(sentBody.itemId) && sentBody.exam === 'celpip' && sentBody.text.startsWith('Dear Sam') && sentBody.uiLang === 'en', JSON.stringify(sentBody));
-  ok('result shows estimated score with the not-official notice, notes and corrected text', await p.evaluate(() => { const m = document.getElementById('simAiOut').textContent; return /Estimated score: 7 \/ 12/.test(m) && /not your real exam score/.test(m) && /Clear/.test(m) && /Corrected text here/.test(m) && /99 corrections left/.test(m); }));
-  ok('code and consent are remembered on the device', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_ai_license')) === 'ABC-123-XYZ' && JSON.parse(localStorage.getItem('pc_ai_ok')) === true));
+  ok('request carries kit key, prompt id, text and interface language', !!sentBody && sentBody.sim === true && sentBody.key === 'TEST-KEY-1234' && /^en_sim_cp1_/.test(sentBody.itemId) && sentBody.text.startsWith('Dear Sam') && sentBody.lang === 'en', JSON.stringify(sentBody));
+  ok('result shows estimated score with the not-official notice, notes and corrected text', await p.evaluate(() => { const m = document.getElementById('simAiOut').textContent; return /Estimated score: 7 \/ 12/.test(m) && /not your real exam score/.test(m) && /Clear/.test(m) && /Corrected text here/.test(m) && /499 corrections left/.test(m); }));
+  ok('consent is remembered on the device', await p.evaluate(() => JSON.parse(localStorage.getItem('pc_ai_ok')) === true));
   await p.evaluate(() => setLang('es')); await p.waitForTimeout(150);
   ok('AI result is translated and kept after a language change', await p.evaluate(() => /Puntaje estimado: 7 \/ 12/.test(document.getElementById('simAiOut').textContent)));
   // a graded text is saved with its fingerprint: pressing again sends nothing and spends nothing
@@ -155,9 +159,9 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   ok('graded result is stored in the history without the balance', await p.evaluate(() => { const h = JSON.parse(localStorage.getItem('pc_sim_hist')); const r = Object.values(h)[0]; return !!(r && r.fp && r.ai && r.ai.scores && !('remaining' in r.ai)); }));
   // a new attempt with another text is a new correction: the error cases below run on it
   await p.click('#simBack'); await p.click('#simStartBtn'); await p.click('#simGo'); await p.fill('#simField', 'Dear Sam,\n\n' + words(61) + '\n\nBest regards,\nB'); await p.click('#simDone'); await p.waitForTimeout(150);
-  await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.fulfill({ status: 402, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: 'no_credits', remaining: 0 }) }));
+  await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.fulfill({ status: 402, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ error: 'no_credits', cap: 500 }) }));
   await p.click('#simAiBtn'); await p.waitForTimeout(400);
-  ok('no credits: clear message, no score', await p.evaluate(() => /No te quedan correcciones/.test(document.getElementById('simAiOut').textContent) && !/Puntaje estimado/.test(document.getElementById('simAiOut').textContent)));
+  ok('corrections used up: clear message, no score', await p.evaluate(() => /No te quedan correcciones/.test(document.getElementById('simAiOut').textContent) && !/Puntaje estimado/.test(document.getElementById('simAiOut').textContent)));
   await p.unroute('https://ai.test/grade'); await p.route('https://ai.test/grade', (route) => route.abort());
   await p.click('#simAiBtn'); await p.waitForTimeout(400);
   ok('network failure: says nothing was charged', await p.evaluate(() => /No se cobró nada/.test(document.getElementById('simAiOut').textContent)));

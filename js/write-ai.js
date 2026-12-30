@@ -8,7 +8,7 @@
 const WriteAI = (() => {
   const UI = ['es', 'en', 'fr'];   // languages of the explanations (promptFor in worker/correct-prompt.mjs)
   const TONES = ['formal', 'semiformal', 'informal'];   // TONE contract with worker/correct.mjs (there, 'none' = a prompt without tone)
-  const KNOWN = ['license', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
+  const KNOWN = ['license', 'no_credits', 'daily_cap', 'busy', 'too_short', 'too_long', 'upstream', 'bad_model_output', 'net'];
   const url = () => (SITE.writeAI && SITE.writeAI.url) || '';
   const on = () => !!url() && UI.indexOf(lang) !== -1 && PRACTICE.code === 'en' && Kit.hasLang('en');
   /* Learner's text with every fix in place, marked. `at` counts from the trimmed text, the one that was sent. */
@@ -36,11 +36,25 @@ const WriteAI = (() => {
       ${n ? `<p class="mt-2"><button type="button" class="copy-btn" id="waLog">${esc(t('waLogLink'))}</button></p>` : ''}
       <p class="pre-note mt-2">${esc(t('waNotice'))}${typeof r.left === 'number' ? ' ' + esc(t('waLeft')(r.left)) : ''}</p></div>`;
   }
+  let bal = null;   // { key, left, cap }: corrections left for the kit key, asked before the learner decides
+  const balText = () => { const lic = store.get('pc_kit_lic', null); return bal && lic && bal.key === lic.key ? t('aiBalance')(bal.left, bal.cap) : ''; };
+  async function loadBalance(url, el) {
+    const lic = store.get('pc_kit_lic', null); if (!lic || !lic.key) return;
+    const show = () => { const n = $(el); if (n) n.textContent = balText(); };
+    show();
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ balance: true, key: lic.key }) });
+      const r = await res.json();
+      if (res.ok && typeof r.left === 'number') { bal = { key: lic.key, left: r.left, cap: r.cap }; show(); }
+    } catch (e) { /* no balance shown: the button still works */ }
+  }
+  /* A correction answers with what is left: keep the figure above the button in step. */
+  const spent = (left) => { if (bal && typeof left === 'number') bal.left = left; };
   function html(p) {
     if (!on(p.level) || !p.words) return '';
     const done = p.ai && !p.ai.error;
     return `<section class="sim-ai mt-4" id="rvAi" aria-labelledby="rvAiT"><h3 class="fix-h" id="rvAiT">${esc(t('simAiTitle'))}</h3>
-      ${done ? '' : `<label class="sim-ai-consent"><input type="checkbox" id="waOk" ${store.get('pc_ai_ok', false) === true ? 'checked' : ''}> <span>${esc(t('simAiConsent'))}</span></label>
+      ${done ? '' : `<p class="pre-note" id="waBal">${esc(balText())}</p><label class="sim-ai-consent"><input type="checkbox" id="waOk" ${store.get('pc_ai_ok', false) === true ? 'checked' : ''}> <span>${esc(t('simAiConsent'))}</span></label>
       <div class="flex flex-wrap items-center gap-2 mt-2"><button type="button" class="btn quill" id="waBtn" ${p.aiBusy ? 'disabled' : ''}>${esc(t('simAiBtn'))}</button><span class="pre-note" id="waMsg" role="status" aria-live="polite">${p.aiBusy ? esc(t('simAiBusy')) : ''}</span></div>`}
       <div aria-live="polite">${result(p)}</div></section>`;
   }
@@ -48,6 +62,7 @@ const WriteAI = (() => {
   function bind(p) {
     const lg = $('waLog'); if (lg) lg.addEventListener('click', () => Progress.open());   // opens «Mi progreso» on the log
     const b = $('waBtn'); if (!b) return;
+    loadBalance(url(), 'waBal');
     const redraw = () => { const c = Results.cur, box = $('rvAi'); if (!c || c.p !== p || !box) return; box.outerHTML = html(p); bind(p); };
     $('waOk').addEventListener('change', (e) => store.set('pc_ai_ok', e.target.checked));
     b.addEventListener('click', async () => {
@@ -62,8 +77,8 @@ const WriteAI = (() => {
         r = await res.json().catch(() => null);
         if (!r || (!res.ok && !r.error) || (res.ok && !(Array.isArray(r.errors) && Array.isArray(r.good)))) r = { error: 'other' };
       } catch (e) { r = { error: 'net' }; }
-      p.aiBusy = false; p.ai = r; quiet(() => PracticeLog.corrections(p.level, r)); redraw();
+      spent(r.left); p.aiBusy = false; p.ai = r; quiet(() => PracticeLog.corrections(p.level, r)); redraw();
     });
   }
-  return { on, html, bind, TONES };
+  return { on, html, bind, TONES, balText, loadBalance, spent };
 })();

@@ -6,15 +6,17 @@
    `suggestions` = ideas opcionales sobre algo que ya esta bien (B2 o mas): nunca se aplican.
    Contrato TONE: formal | semiformal | informal | none. Con consigna, el tono sale de write-items.mjs (el navegador no lo decide); en tema libre lo elige el alumno.
    `corrected` se arma aca, aplicando `errors` al texto: nunca hay un cambio que la lista no explique.
-   Entorno: ANTHROPIC_API_KEY (secreto), CORRECT_KV (KV), GUMROAD_PRODUCTS (JSON { "<product_id>": "<edicion>" }), MODEL, MODELS (JSON opcional { "B2": "<modelo>" }: modelo por nivel; el resto usa MODEL), ALLOWED_ORIGIN, DAILY_CAP, GLOBAL_DAILY_CAP (opcionales). */
+   Entorno: ANTHROPIC_API_KEY (secreto), CORRECT_KV (KV), GUMROAD_PRODUCTS (JSON { "<product_id>": "<edicion>" }), MODEL, MODELS (JSON opcional { "B2": "<modelo>" }: modelo por nivel; el resto usa MODEL), ALLOWED_ORIGIN, KEY_TOTAL (opcional: correcciones por clave en total, 500). */
 import { promptFor, LANGS } from './correct-prompt.mjs';
 import { WRITE_ITEMS } from './write-items.mjs';
 import { ask } from './license.mjs';
+import { ITEMS } from './items.mjs';
+import { buildPrompt, parseGrade, SIM_MAX_TEXT, SIM_MIN_WORDS } from './sim-prompt.mjs';
 
 export const TONES = ['formal', 'semiformal', 'informal', 'none'];
 export const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 export const MAX_TOKENS = 8000;   // reasoning included: about two thirds of the answer
-const MAX_TEXT = 3000, MIN_WORDS = 5, KEY_CAP = 10, ALL_CAP = 150, EDITION = /^en-/, API = 'https://api.anthropic.com/v1/messages', WAITS = [1500, 5000];
+const MAX_TEXT = 3000, MIN_WORDS = 5, KEY_TOTAL = 500, EDITION = /^en-/, API = 'https://api.anthropic.com/v1/messages', WAITS = [1500, 5000];
 
 const json = (o, status, origin) => new Response(status === 204 ? null : JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': origin || '*', 'access-control-allow-headers': 'content-type', 'access-control-allow-methods': 'POST, OPTIONS', vary: 'origin' } });
 async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
@@ -87,15 +89,17 @@ export async function handle(request, env, deps) {
   let b; try { b = await request.json(); } catch (e) { return reply({ error: 'bad_json' }, 400); }
   b = b || {};
   const text = (typeof b.text === 'string' ? b.text : '').replace(/\r/g, '').trim();
-  let item = Object.prototype.hasOwnProperty.call(WRITE_ITEMS, b.itemId) ? WRITE_ITEMS[b.itemId] : null;
-  if (b.itemId === 'own') {
+  const balance = b.balance === true;                     // only asks how many corrections the key has left
+  const sim = b.sim === true, bank = sim ? ITEMS : WRITE_ITEMS;   // sim: the writing exam simulation (score, notes, corrected text)
+  let item = Object.prototype.hasOwnProperty.call(bank, b.itemId) ? bank[b.itemId] : null;
+  if (!sim && b.itemId === 'own') {
     if (TONES.indexOf(b.tone) === -1 || LEVELS.indexOf(b.level) === -1) return reply({ error: 'bad_tone' }, 400);
     item = { text: 'FREE PRACTICE', tone: b.tone, level: b.level };
   }
-  if (!item) return reply({ error: 'bad_item' }, 400);
+  if (!item && !balance) return reply({ error: 'bad_item' }, 400);
   const lang = LANGS.indexOf(b.lang) !== -1 ? b.lang : 'es';
-  if (text.length > MAX_TEXT) return reply({ error: 'too_long' }, 413);
-  if ((text.match(/\S+/g) || []).length < MIN_WORDS) return reply({ error: 'too_short' }, 422);
+  if (!balance && text.length > (sim ? SIM_MAX_TEXT : MAX_TEXT)) return reply({ error: 'too_long' }, 413);
+  if (!balance && (text.match(/\S+/g) || []).length < (sim ? SIM_MIN_WORDS : MIN_WORDS)) return reply({ error: 'too_short' }, 422);
 
   const key = String(b.key || '').trim();
   if (key.length < 8 || key.length > 100 || /\s/.test(key)) return reply({ error: 'license' }, 401);
@@ -107,14 +111,14 @@ export async function handle(request, env, deps) {
     if (!good) return down ? reply({ error: 'upstream' }, 503) : reply({ error: 'license' }, 401);
     await KV.put('ok:' + h, '1', { expirationTtl: 86400 });
   }
-  const day = now().toISOString().slice(0, 10), kk = 'day:' + h + ':' + day, ka = 'all:' + day, ttl = { expirationTtl: 172800 };
-  const cap = Number(env.DAILY_CAP) || KEY_CAP, used = Number(await KV.get(kk)) || 0, all = Number(await KV.get(ka)) || 0;
-  if (used >= cap) return reply({ error: 'daily_cap', cap }, 429);
-  if (all >= (Number(env.GLOBAL_DAILY_CAP) || ALL_CAP)) return reply({ error: 'busy' }, 503);
-  await KV.put(ka, String(all + 1), ttl);                       // counts every attempt: this is the brake on the spend
+  const kk = 'used:' + h;
+  const cap = Number(env.KEY_TOTAL) || KEY_TOTAL, used = Number(await KV.get(kk)) || 0;
+  if (balance) return reply({ left: Math.max(0, cap - used), cap }, 200);
+  if (used >= cap) return reply({ error: 'no_credits', cap }, 402);   // corrections included in the kit: no daily limit per key
 
+  const prompt = sim ? buildPrompt(item, text, lang) : { system: promptFor(lang), user: buildUser(item, text) };
   const init = { method: 'POST', headers: { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    body: JSON.stringify({ model: modelFor(env, item.level), max_tokens: MAX_TOKENS, output_config: { effort: 'medium' }, system: promptFor(lang), messages: [{ role: 'user', content: buildUser(item, text) }] }) };
+    body: JSON.stringify({ model: modelFor(env, item.level), max_tokens: MAX_TOKENS, output_config: { effort: 'medium' }, system: prompt.system, messages: [{ role: 'user', content: prompt.user }] }) };
   let res = null;
   for (let i = 0; ; i++) {
     try { res = await fetchFn(API, init); } catch (e) { res = null; }
@@ -123,10 +127,12 @@ export async function handle(request, env, deps) {
   }
   if (!res || !res.ok) return reply({ error: 'upstream' }, 502);
   const data = await res.json().catch(() => null), blocks = data && Array.isArray(data.content) ? data.content : [];
-  const g = data && data.stop_reason !== 'max_tokens' ? parseCorrection(blocks.filter(x => x.type === 'text').map(x => x.text).join(''), text, item.level) : null;
+  const raw = blocks.filter(x => x.type === 'text').map(x => x.text).join('');
+  const g = data && data.stop_reason !== 'max_tokens' ? (sim ? parseGrade(raw, item.exam) : parseCorrection(raw, text, item.level)) : null;
   if (!g) return reply({ error: 'bad_model_output' }, 502);     // does not count for the learner
-  await KV.put(kk, String(used + 1), ttl);
-  return reply(Object.assign(g, { left: cap - used - 1 }));
+  if (sim && g.scores === null) return reply({ scores: null, reason: g.reason, remaining: cap - used });   // not gradable: does not count for the learner
+  await KV.put(kk, String(used + 1));                           // no expiry: the total of the key
+  return reply(Object.assign(g, sim ? { remaining: cap - used - 1 } : { left: cap - used - 1 }));
 }
 
 export default { fetch: (request, env) => handle(request, env) };

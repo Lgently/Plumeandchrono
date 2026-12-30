@@ -5,6 +5,15 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261229h · 2026-12-29 · Corrección con IA en el simulacro
+
+- El simulacro de escritura usa la misma función que Expresión escrita (`worker/correct.mjs`, `sim: true`): puntaje estimado, puntos fuertes, mejoras y texto corregido. Se abre con la clave del kit; ya no hay «código de IA».
+- La revisión sin IA avisa que no revisa ortografía ni gramática.
+- Antes de decidir se ve cuántas correcciones quedan (simulacro y Expresión escrita). La consulta manda solo la clave, no el texto, y no descuenta.
+- 500 correcciones por clave en total, sin límite diario (antes 10 por día), compartidas entre las dos correcciones. Se quita el freno general de 150 por día entre todos (decisión de Seba, 29/12).
+- Archivos: `worker/correct.mjs`, `worker/sim-prompt.mjs` (nuevo), `worker/grade.mjs`, los dos `*.bundle.mjs`, `js/sim-ai.js`, `js/config.js`, `js/i18n.js`. Pruebas: `tests/correct_worker_test.js`, `tests/sim_test.js`.
+- Antes de publicar: pegar `worker/correct.bundle.mjs` en el Worker `plume-ai-correct`.
+
 ## 20261229g · 2026-12-29 · El anuncio ya no se corta y el aviso es neutro
 
 - `style.css`: la caja del anuncio (`.ad-slot`) tenía alto fijo (100 px en celular, 250 px en pantallas anchas) y cortaba los anuncios más altos. Ahora reserva 280 px y crece si hace falta. El anuncio ocupa todo el ancho de la caja y, si Google no tiene ninguno para mostrar, el bloque se oculta.
