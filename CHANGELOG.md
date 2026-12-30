@@ -12,6 +12,14 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - Archivos: `worker/correct.mjs`, `worker/sim-prompt.mjs` (nuevo), `worker/grade.mjs`, los dos `*.bundle.mjs`, `js/sim-ai.js`, `js/config.js`, `js/i18n.js`. Pruebas: `tests/correct_worker_test.js`, `tests/sim_test.js`.
 - Antes de publicar: pegar `worker/correct.bundle.mjs` en el Worker `plume-ai-correct`.
 
+## 20261229g · 2026-12-29 · El anuncio ya no se corta y el aviso es neutro
+
+- `style.css`: la caja del anuncio (`.ad-slot`) tenía alto fijo (100 px en celular, 250 px en pantallas anchas) y cortaba los anuncios más altos. Ahora reserva 280 px y crece si hace falta. El anuncio ocupa todo el ancho de la caja y, si Google no tiene ninguno para mostrar, el bloque se oculta.
+- `js/results.js`: el anuncio no se estira más allá de la ventana de resultados en el celular (`data-full-width-responsive="false"`).
+- `js/i18n.js`: el aviso de consentimiento (EN/ES/FR) ya no dice que el anuncio «ayuda a seguir adelante». Google prohíbe pedir apoyo a través de los anuncios. Los botones y el consentimiento no cambian.
+- `tests/ads_test.js`: prueba nueva del bloque de anuncio.
+- `index.html`: `?v=20261229g` en todas las líneas.
+
 ## 20261229f · 2026-12-29 · El logo vigente en la ventana de bienvenida, el pie y la pestaña
 
 - `js/welcome.js`: la ventana de bienvenida (la que pregunta «¿Tienes un kit de Plume?») mostraba el isotipo viejo y el nombre en letra corrida. Ahora copia el logo de teclas de la cabecera.
