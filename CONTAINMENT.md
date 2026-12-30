@@ -24,6 +24,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | — | `js/sim-data.js` | `PC_SIM`: 92 consignas del simulacro de escritura, con notas «por qué funciona este modelo» en IELTS GT (generado por `tools/build_sim_data.js`) | modo IV |
 | — | `js/sim-ai.js` | `SimAI`: corrección con IA del simulacro (apagada con `SITE.simAI.url` vacío) | modo IV |
 | — | `js/tone-guide.js` | `ToneGuide`: guía «¿Qué tono uso?» de Expresión escrita, libre, solo con práctica en inglés; va antes de `js/mod-writing.js` | modo II |
+| — | `js/conn-tips.js` | `ConnTips`: para qué sirve cada conector del banco en inglés y un consejo de uso (EN / ES / FR); solo textos y su tarjeta; va antes de `js/mod-writing.js` | modo II |
 | — | `js/write-ai.js` | `WriteAI`: corrección con IA de Expresión escrita (se apaga con `SITE.writeAI.url` vacío); va antes de `js/results.js` | modo II, Resultados |
 | — | `js/mod-sim.js` | `Sim` y `Modules[4]`: simulacro de escritura (apagado con `SITE.simulacro`) | modo IV |
 | 14 | `js/feedback.js` | `Feedback` (enlaces al formulario de Tally) | botón de opiniones |

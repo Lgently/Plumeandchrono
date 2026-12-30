@@ -50,6 +50,7 @@ Modules[2] = (function Improv() {
       <p class="pre-note conn-why" id="m2connWhyEl" data-i18n="m2connWhy"></p>
       <div class="chips mt-2" id="m2conns"></div>
       <p class="conn-ex" id="m2connEx" aria-live="polite" hidden></p>
+      <div class="conn-tips" id="m2connTips" hidden></div>
       <div class="flex items-center justify-between gap-2 mt-4 mb-2" data-keyrow><div class="eyebrow" data-i18n="keysLabel"></div><div class="eyebrow" style="text-transform:none;letter-spacing:0;font-weight:500" data-i18n="keysHint"></div></div>
       <div class="accents" id="m2accents"></div>
       <div class="eyebrow mt-4" id="m2notesLabel"></div>
@@ -228,6 +229,8 @@ Modules[2] = (function Improv() {
       ex.querySelector('.k').textContent = `${t('m2exLabel')} · ${c.fr}:`; ex.querySelector('.s').textContent = c.ex;
       ex.hidden = false;
     } else { ex.hidden = true; ex.textContent = ''; }
+    /* What each one is for + a tip: both while planning; while writing only the tapped one, so the editor keeps its room. */
+    ConnTips.paint($('m2connTips'), phase === 'write' || phase === 'done' ? (c ? [c] : []) : conns);
   }
   /* The intro, editor label and writing cue follow the prompt kind: an opinion asks for an introduction and a first
      argument, a letter (message, email) asks for the message itself. No scenario yet = the opinion wording. */
@@ -337,6 +340,7 @@ Modules[2] = (function Improv() {
     coach.critical(false); coach.mime('typing'); coach.say(reason === 'time' ? 'locked' : isOwn() ? 'writeOwn' : kindKey('write'));
     coach.clock(WRITE); coach.bar(1); setLabels();
     timerId = Timers.every(tick, 150);
+    renderConns(editor.value);
     editor.focus({ preventScroll: true });
     editor.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
