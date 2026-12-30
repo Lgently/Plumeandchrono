@@ -5,17 +5,41 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
-## 20261229c · 2026-12-29 · Corrección con IA en el simulacro
+## 20261229h · 2026-12-29 · Corrección con IA en el simulacro
 
 - El simulacro de escritura usa la misma función que Expresión escrita (`worker/correct.mjs`, `sim: true`): puntaje estimado, puntos fuertes, mejoras y texto corregido. Se abre con la clave del kit; ya no hay «código de IA».
 - 500 correcciones por clave en total, sin límite diario (antes 10 por día), compartidas entre las dos correcciones. Se quita el freno general de 150 por día entre todos (decisión de Seba, 29/12).
 - Archivos: `worker/correct.mjs`, `worker/sim-prompt.mjs` (nuevo), `worker/grade.mjs`, los dos `*.bundle.mjs`, `js/sim-ai.js`, `js/config.js`, `js/i18n.js`. Pruebas: `tests/correct_worker_test.js`, `tests/sim_test.js`.
 - Antes de publicar: pegar `worker/correct.bundle.mjs` en el Worker `plume-ai-correct`.
 
+## 20261229f · 2026-12-29 · El logo vigente en la ventana de bienvenida, el pie y la pestaña
+
+- `js/welcome.js`: la ventana de bienvenida (la que pregunta «¿Tienes un kit de Plume?») mostraba el isotipo viejo y el nombre en letra corrida. Ahora copia el logo de teclas de la cabecera.
+- `index.html`: el pie usa el mismo logo de teclas, y el ícono de la pestaña es la tecla del reloj de arena del logo (antes, el isotipo viejo).
+- `style.css`: el logo entra en una sola línea y se achica según el ancho del celular.
+- `index.html`: `?v=20261229f` en todas las líneas.
+- `tests/welcome_test.js`: comprueba que la ventana y el pie muestran el logo de teclas y no el isotipo viejo.
+- Reportado por Sebastián (29/12).
+
+## 20261229d · 2026-12-29 · El Sprint ya no repite el texto terminado
+
+- `js/mod-sprint.js`: al terminar un texto se guarda su id (`pc_ex_done`). Al cambiar de pestaña o recargar la app, el Sprint pasa al siguiente texto del nivel. Antes volvía a mostrar el mismo.
+- Sin cambios: «Intentar de nuevo» y cerrar Resultados muestran el mismo texto, y un texto sin terminar se conserva. No cambian los textos ni los niveles.
+- Prueba nueva: `tests/sprint_repeat_test.js`, sumada a `tests/run_all.js`.
+- `index.html`: `?v=20261229d` en todas las líneas (b y c están usadas en los PR 89 y 95).
+- Reportado por Sebastián (29/12), nivel A1, celular Android.
+
 ## Sin cambio de versión · 2026-12-28 · Términos: sin reembolsos
 
 - `terms.html` (EN, ES, FR): «Ventas finales» pasa a «No ofrecemos reembolsos», porque el producto es un PDF que se entrega al momento de la compra. Pedido por Sebastián (28/12).
 - Pendiente de decisión: los términos siguen con las excepciones (archivo dañado, sin acceso, cobro doble); las descripciones de Gumroad ya no las tienen.
+## 20261229e · 2026-12-29 · El tono es un desplegable en el celular
+
+- `style.css` y `js/mod-writing.js`: en Expresión escrita, la fila de tono (Cualquiera, formal, semiformal, informal) era más ancha que la tarjeta y estiraba toda la página en el celular. Hasta 600 px el tono es una lista desplegable, como el nivel, también en Tema libre. Elegir en la lista hace lo mismo que tocar el botón. Cada título queda arriba de sus opciones. En tablet y computadora siguen los botones. Sin textos nuevos.
+- `tests/tone_test.js`: comprueba en 320, 360 y 412 px, en los tres idiomas, que nada se salga de la tarjeta, y que la lista cambie, guarde y recuerde el tono.
+- `index.html`: `?v=20261229e` en todas las líneas.
+- Reportado por Sebastián (29/12) con una captura de su celular; el desplegable es idea suya.
+
 ## 20261229a · 2026-12-29 · Exam Prep se muestra como III
 
 - `js/boot.js` ya muestra III mientras Lectura esté oculta, así que la pestaña ya dice III en la app. El HTML queda en IV: si Lectura está encendida, la numeración es I II III IV y no debe repetir III.

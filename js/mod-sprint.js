@@ -14,6 +14,14 @@ Modules[1] = (function TypingSprint() {
     const old = 0; return Number.isInteger(old) && old >= 0 && SP().length ? old % SP().length : 0;
   })();
   exIndex = Levels.keep('sprint', exIndex);
+  /* A finished text is not offered again when the learner comes back (tab change or reload): pc_ex_done keeps the id of the last
+     finished one. "Try again" and closing Results still show the same text, on purpose. `fresh`: loaded by that move and not started,
+     so next() does not skip it. */
+  let doneId = store.get('pc_ex_done', null), fresh = false;
+  const leaveDone = () => {
+    if (!doneId || Bank.idAt('sprint', exIndex) !== doneId) return false;
+    exIndex = Levels.next('sprint', exIndex); return true;
+  };
   let target = '', spans = [];
   let phase = 'ready';           // ready | running | done
   let t0 = 0, timerId = null, lastSec = DURATION;
@@ -40,7 +48,7 @@ Modules[1] = (function TypingSprint() {
       target = ''; src.textContent = t('lvlNoBank'); $('srcTitle').textContent = '—'; $('srcMeta').textContent = '';
       reset(); Levels.note('sprint'); return;
     }
-    exIndex = ((i % n) + n) % n; store.set('pc_ex_id', Bank.idAt('sprint', exIndex));
+    exIndex = ((i % n) + n) % n; fresh = false; store.set('pc_ex_id', Bank.idAt('sprint', exIndex));
     target = SP()[exIndex].text;
     const frag = document.createDocumentFragment();
     for (const ch of target) { const s = document.createElement('span'); s.textContent = ch; s.className = 'p'; frag.appendChild(s); spans.push(s); }
@@ -253,7 +261,7 @@ Modules[1] = (function TypingSprint() {
     renderText(''); paintStats(compute('')); paintQc();
   }
   function begin() {
-    phase = 'running'; t0 = performance.now(); lastSec = DURATION + 1; setBusy(true);
+    fresh = false; phase = 'running'; t0 = performance.now(); lastSec = DURATION + 1; setBusy(true);
     setMime('typing'); say('typing');
     Sound.ding();
     $('startBtn').hidden = true; paintQc();
@@ -264,6 +272,7 @@ Modules[1] = (function TypingSprint() {
     if (timerId !== null) { Timers.stop(timerId); timerId = null; }
     const r = compute(prev);
     phase = 'done';
+    if (r.typed > 0) { doneId = Bank.idAt('sprint', exIndex); store.set('pc_ex_done', doneId); }
     field.readOnly = true; field.blur(); $('finishBtn').hidden = true;
     accents.setDisabled(true);
     setCritical(false);
@@ -373,18 +382,18 @@ Modules[1] = (function TypingSprint() {
   $('finishBtn').addEventListener('click', () => finish('complete'));
   $('nextBtn').addEventListener('click', () => loadExercise(Levels.next('sprint', exIndex)));
 
-  loadExercise(exIndex);
+  { const moved = leaveDone(); loadExercise(exIndex); fresh = moved; }
 
   return {
     mount() { reset(); Levels.note('sprint'); },
-    unmount() { reset(); },                          // stops the clock and clears the run
+    unmount() { if (leaveDone()) { loadExercise(exIndex); fresh = true; } else reset(); },   // stops the clock and clears the run; a finished text gives way to the next one
     onLang() {
       field.placeholder = target ? t('placeholder') : '';
       say(lastSay, $('bubble').classList.contains('warn'));
       renderMeta(); paintQc();
     },
     retry() { reset(); },
-    next() { loadExercise(Levels.next('sprint', exIndex)); },
+    next() { if (fresh) reset(); else loadExercise(Levels.next('sprint', exIndex)); },
     onLevel() { loadExercise(Levels.keep('sprint', exIndex)); }
   };
 })();
