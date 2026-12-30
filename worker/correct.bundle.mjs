@@ -214,16 +214,17 @@ async function handle(request, env, deps) {
   let b; try { b = await request.json(); } catch (e) { return reply({ error: 'bad_json' }, 400); }
   b = b || {};
   const text = (typeof b.text === 'string' ? b.text : '').replace(/\r/g, '').trim();
+  const balance = b.balance === true;                     // only asks how many corrections the key has left
   const sim = b.sim === true, bank = sim ? ITEMS : WRITE_ITEMS;   // sim: the writing exam simulation (score, notes, corrected text)
   let item = Object.prototype.hasOwnProperty.call(bank, b.itemId) ? bank[b.itemId] : null;
   if (!sim && b.itemId === 'own') {
     if (TONES.indexOf(b.tone) === -1 || LEVELS.indexOf(b.level) === -1) return reply({ error: 'bad_tone' }, 400);
     item = { text: 'FREE PRACTICE', tone: b.tone, level: b.level };
   }
-  if (!item) return reply({ error: 'bad_item' }, 400);
+  if (!item && !balance) return reply({ error: 'bad_item' }, 400);
   const lang = LANGS.indexOf(b.lang) !== -1 ? b.lang : 'es';
-  if (text.length > (sim ? SIM_MAX_TEXT : MAX_TEXT)) return reply({ error: 'too_long' }, 413);
-  if ((text.match(/\S+/g) || []).length < (sim ? SIM_MIN_WORDS : MIN_WORDS)) return reply({ error: 'too_short' }, 422);
+  if (!balance && text.length > (sim ? SIM_MAX_TEXT : MAX_TEXT)) return reply({ error: 'too_long' }, 413);
+  if (!balance && (text.match(/\S+/g) || []).length < (sim ? SIM_MIN_WORDS : MIN_WORDS)) return reply({ error: 'too_short' }, 422);
 
   const key = String(b.key || '').trim();
   if (key.length < 8 || key.length > 100 || /\s/.test(key)) return reply({ error: 'license' }, 401);
@@ -237,6 +238,7 @@ async function handle(request, env, deps) {
   }
   const kk = 'used:' + h;
   const cap = Number(env.KEY_TOTAL) || KEY_TOTAL, used = Number(await KV.get(kk)) || 0;
+  if (balance) return reply({ left: Math.max(0, cap - used), cap }, 200);
   if (used >= cap) return reply({ error: 'no_credits', cap }, 402);   // corrections included in the kit: no daily limit per key
 
   const prompt = sim ? buildPrompt(item, text, lang) : { system: promptFor(lang), user: buildUser(item, text) };

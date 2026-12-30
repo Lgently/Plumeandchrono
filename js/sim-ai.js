@@ -27,6 +27,7 @@ const SimAI = (() => {
     if (!enabled()) return `<div class="sim-ai mt-4"><b>${esc(t('simAiTitle'))}</b> <span class="chip">${esc(t('soon'))}</span><p class="pre-note" style="margin:4px 0 0">${esc(t('simAiSoon'))}</p></div>`;
     const ok = store.get('pc_ai_ok', false) === true;
     return `<div class="sim-ai mt-4" id="simAi"><b>${esc(t('simAiTitle'))}</b>
+      <p class="pre-note" id="simAiBal">${esc(WriteAI.balText())}</p>
       <label class="sim-ai-consent"><input type="checkbox" id="simAiOk" ${ok ? 'checked' : ''}> <span>${esc(t('simAiConsent'))}</span></label>
       <div class="flex flex-wrap items-center gap-2 mt-2"><button type="button" class="btn quill" id="simAiBtn">${esc(t('simAiBtn'))}</button><span class="pre-note" id="simAiMsg" role="status" aria-live="polite"></span></div>
       <div id="simAiOut" aria-live="polite">${result(rec)}</div></div>`;
@@ -34,6 +35,7 @@ const SimAI = (() => {
   /* persist(): saves a good result (scores present) in the device history, keyed to the exact text. A saved result is shown again without calling the function. */
   function bind(rec, redraw, persist) {
     const b = $('simAiBtn'); if (!b) return;
+    WriteAI.loadBalance(SITE.simAI.url, 'simAiBal');
     $('simAiOk').addEventListener('change', (e) => store.set('pc_ai_ok', e.target.checked));
     b.addEventListener('click', async () => {
       const msg = $('simAiMsg');
@@ -46,7 +48,7 @@ const SimAI = (() => {
         const res = await fetch(SITE.simAI.url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ sim: true, key: (lic && lic.key) || '', itemId: rec.id, text: rec.text, lang }) });
         r = await res.json().catch(() => ({})); if (!res.ok) r = { error: r.error || 'other', remaining: r.remaining };
       } catch (e) { r = { error: 'net' }; }
-      rec.ai = r; if (r && r.scores && typeof persist === 'function') persist();
+      WriteAI.spent(r.remaining); rec.ai = r; if (r && r.scores && typeof persist === 'function') persist();
       if (typeof redraw === 'function') redraw();
     });
   }

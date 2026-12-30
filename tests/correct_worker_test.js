@@ -98,6 +98,13 @@ const body = (o) => Object.assign({ key: 'ABCD-1234-EFGH', itemId: 'en_a2_01', t
   env = mk({ GLOBAL_DAILY_CAP: '1' }); f = net([{ body: GOOD }]); await run(body(), env, f); r = await run(body(), env, f);
   ok('no daily limit for everybody, even with the old variable set', r.s === 200 && ![...env.CORRECT_KV.m.keys()].some(k => k.startsWith('all:')));
 
+  env = mk({ KEY_TOTAL: '3' }); f = net([{ body: GOOD }]); r = await run({ balance: true, key: body().key }, env, f);
+  ok('balance: answers what is left, no model call, nothing charged', r.s === 200 && r.j.left === 3 && r.j.cap === 3 && f.calls.length === 0 && ![...env.CORRECT_KV.m.keys()].some(k => k.startsWith('used:')), JSON.stringify(r));
+  await run(body(), env, f); r = await run({ balance: true, key: body().key }, env, f);
+  ok('balance goes down after a correction', r.j.left === 2, JSON.stringify(r));
+  r = await run({ balance: true, key: 'short' }, env, f);
+  ok('balance needs a kit key', r.s === 401);
+
   // retries and bad answers
   slept.length = 0; f = net([{ status: 429, body: {} }, { status: 529, body: {} }, { body: GOOD }]); r = await run(body(), mk(), f);
   ok('429 and 529: waits longer each time and tries again', r.s === 200 && f.calls.length === 3 && slept.length === 2 && slept[1] > slept[0], slept.join());

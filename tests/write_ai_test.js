@@ -12,9 +12,9 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
     const ctx = await b.newContext({ viewport: o.vp || { width: 1024, height: 900 } });
     await ctx.addInitScript((s) => { if (sessionStorage.getItem('f')) return; sessionStorage.setItem('f', '1'); for (const k in s) localStorage.setItem(k, s[k]); },
       Object.assign({ pc_onboarding_done: '1', pc_tips_off: 'true', pc_lang: '"es"', pc_plang: '"en"', pc_level: '"A1"', pc_conn_mode: '"free"', pc_kit: '{"en-A1A2":1}', pc_kit_lic: JSON.stringify({ key: 'ABCD-1234-EFGH', ed: 'en-A1A2', at: 9e15 }) }, o.seed));
-    const p = await ctx.newPage(); p.errs = []; p.sent = []; p.reply = { status: 200, body: ANSWER };
+    const p = await ctx.newPage(); p.errs = []; p.sent = []; p.asked = []; p.reply = { status: 200, body: ANSWER };
     p.on('pageerror', e => p.errs.push(e.message));
-    await p.route(URL_AI, async (r) => { p.sent.push(JSON.parse(r.request().postData())); if (p.reply === 'net') return r.abort(); await new Promise(x => setTimeout(x, 150)); await r.fulfill({ status: p.reply.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(p.reply.body) }).catch(() => {}); });
+    await p.route(URL_AI, async (r) => { const q = JSON.parse(r.request().postData()); if (q.balance) { p.asked.push(q); return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ left: 500, cap: 500 }) }); } p.sent.push(q); if (p.reply === 'net') return r.abort(); await new Promise(x => setTimeout(x, 150)); await r.fulfill({ status: p.reply.status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(p.reply.body) }).catch(() => {}); });
     await p.route('https://plume-license.lifeandgently.workers.dev/', r => r.abort());
     await p.goto(srv.url); await p.waitForTimeout(300);
     await p.evaluate((u) => { SITE.writeAI.url = u; showMod(2); }, o.off ? '' : URL_AI); return p;
@@ -45,6 +45,7 @@ const ANSWER = { good: ['Bien.'], errors: [{ original: 'I has', fix: 'I have', w
   // ---- levels B1 to C1, optional ideas, unfinished sentences and corrections that could not be placed
   for (const lv of ['B1', 'C1']) { p = await open({ seed: { pc_level: `"${lv}"`, pc_ai_ok: 'true' } }); await write(p, TEXT); ok('level ' + lv + ': own topic and AI block', await vis(p, '#rvAi')); }
   p.reply = { status: 200, body: Object.assign({}, ANSWER, { unfinished: [{ original: 'milk.', why: 'Falta terminar.', at: 28 }], missed: [{ original: 'zzz', fix: 'yyy', why: 'No esta.' }], suggestions: [{ original: 'a <b>', suggestion: 'one <i>', why: 'Mas claro.' }] }) };
+  await p.waitForTimeout(200); ok('corrections left are visible before deciding; the text is not sent', /500 de 500/.test(await p.textContent('#waBal')) && !p.sent.length && p.asked.length > 0 && p.asked.every(q => !('text' in q)));
   await p.click('#waBtn'); await p.waitForSelector('#waRes');
   ok('blocks apart: to finish, to check by hand, optional', /milk\./.test(await p.textContent('#waOpen')) && /yyy/.test(await p.textContent('#waMissed')) && /one <i>/.test(await p.textContent('#waSug')) && !(await p.$('#waSug i')));
   ok('none of them enters the corrected text', (await p.textContent('.wa-text')) === 'I have a <b>cat</b>. She likes milk.');

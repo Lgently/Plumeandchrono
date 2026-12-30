@@ -140,8 +140,11 @@ const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
   await p.evaluate(() => { SITE.simAI.url = 'https://ai.test/grade'; Modules[4].onLang(); });
   ok('AI on: consent box and button, no code field', await p.evaluate(() => !!document.getElementById('simAiBtn') && !!document.getElementById('simAiOk') && !document.getElementById('simAiCode')));
   await p.evaluate(() => localStorage.setItem('pc_kit_lic', JSON.stringify({ key: 'TEST-KEY-1234' })));
-  let sentBody = null;
-  await p.route('https://ai.test/grade', async (route) => { sentBody = JSON.parse(route.request().postData()); await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ scores: { task: 7, organization: 8, vocabulary: 7, grammar: 6 }, strengths: [{ note: 'Clear', quote: 'Dear Sam' }], improve: [{ note: 'Fix', quote: 'word3' }], corrected: 'Corrected text here.', remaining: 499 }) }); });
+  let sentBody = null; const asked = [];
+  await p.route('https://ai.test/grade', async (route) => { const q = JSON.parse(route.request().postData()); if (q.balance) { asked.push(q); return route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ left: 500, cap: 500 }) }); } sentBody = q; await route.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ scores: { task: 7, organization: 8, vocabulary: 7, grammar: 6 }, strengths: [{ note: 'Clear', quote: 'Dear Sam' }], improve: [{ note: 'Fix', quote: 'word3' }], corrected: 'Corrected text here.', remaining: 499 }) }); });
+  // the box is redrawn after a new attempt: the balance shows before any choice
+  await p.evaluate(() => Modules[4].onLang()); await p.waitForTimeout(200);
+  ok('corrections left are visible before deciding; only the key is asked', await p.evaluate(() => /500 of 500/.test(document.getElementById('simAiBal').textContent)) && asked.length > 0 && asked.every(q => q.key === 'TEST-KEY-1234' && !('text' in q)));
   await p.click('#simAiBtn'); await p.waitForTimeout(150);
   ok('without consent nothing is sent', sentBody === null && await p.evaluate(() => /Tick the box/.test(document.getElementById('simAiMsg').textContent)));
   await p.check('#simAiOk'); await p.click('#simAiBtn'); await p.waitForTimeout(400);
