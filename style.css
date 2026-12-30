@@ -349,6 +349,15 @@ table.board td .tag.ex { border-style: dashed; font-style: normal; }
 .conn-ex { margin: 8px 0 0; font-size: .9rem; color: var(--ink-soft); border-left: 2px solid var(--pencil); padding: 2px 0 2px 10px; max-width: 70ch; }
 .conn-ex .k { font-size: .76rem; letter-spacing: .02em; }
 .conn-ex .s { font-family: var(--serif); font-style: italic; color: var(--ink); }
+/* What each connector is for + a usage tip (js/conn-tips.js): side by side, stacked on phones. */
+.conn-tips { display: grid; gap: 10px; grid-template-columns: 1fr; margin-top: 10px; }
+.conn-tips[hidden] { display: none; }
+@media (min-width: 601px) { .conn-tips { grid-template-columns: 1fr 1fr; } }
+.conn-tip { padding: 10px 12px; border: 1px solid var(--pencil); border-radius: 10px; background: var(--paper); font-size: .9rem; line-height: 1.45; }
+.conn-tip p { margin: 0; }
+.conn-tip .s { font-family: var(--serif); font-size: 1rem; margin-right: 4px; }
+.conn-tip .ct-tip { margin-top: 4px; color: var(--ink-soft); }
+.conn-tip .k { font-weight: 600; }
 
 
 /* ===== Compact header on phones (360 px and up), hidden empty ad slot, Plume Writing Kit ===== */

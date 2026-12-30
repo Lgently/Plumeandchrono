@@ -17,7 +17,7 @@ function applyLang() {
   $('langEN').setAttribute('aria-pressed', lang === 'en');
   $('langES').setAttribute('aria-pressed', lang === 'es');
   $('langFR').setAttribute('aria-pressed', lang === 'fr');
-  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); $('boardBtn').setAttribute('aria-label', t('board'));
+  quiet(() => { $('langGroup').setAttribute('aria-label', t('langLabel')); $('tabBar').setAttribute('aria-label', t('tabsLabel')); [1, 2, 3, 4].forEach(n => { $('tab' + n).title = t('tab' + n + 'Tip'); }); $('boardBtn').setAttribute('aria-label', t('board'));
     $('fbBox').setAttribute('aria-label', t('fbAria'));
     document.querySelectorAll('.key.shift').forEach(b => b.setAttribute('aria-label', t('shiftAria'))); });
   paintAudio();

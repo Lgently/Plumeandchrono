@@ -211,7 +211,8 @@ const I18N = {
     m2gr_frAux: (f) => `Check ${f}. Movement verbs such as aller, venir, arriver, partir and rester take être in the passé composé: je suis allé, elle est venue.`,
     m2gr_frSi: (f) => `Check ${f}. After si, French uses the imparfait, not the conditional: si j’avais le temps, je viendrais.`,
     m2gr_frBon: (f) => `Check ${f}. Plus bon becomes meilleur, and plus bien becomes mieux: c’est meilleur, ça va mieux.`,
-    m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example',
+    m2exLabel: 'Example', m2exHint: 'Tap to see a one-line example', m2tipLabel: 'Tip',
+    tab1Tip: 'Copy a short text in 2 minutes to gain speed and accuracy at the keyboard.', tab2Tip: 'Plan and write a short text on a situation, with connectors, in 5 minutes.', tab3Tip: 'Read a short text and answer 3 questions in 3 minutes.', tab4Tip: 'Practise the writing section with exam time limits, in a format similar to CELPIP-General and IELTS General Training.',
     m2reactNote: (s) => `Time to first key: ${s} s.`,
     say2: {
       writeOwn: 'Now write your text in the tone you chose.',
@@ -490,7 +491,8 @@ const I18N = {
     m2gr_frAux: (f) => `Revisa ${f}. Los verbos de movimiento como aller, venir, arriver, partir y rester usan être en el passé composé: je suis allé, elle est venue.`,
     m2gr_frSi: (f) => `Revisa ${f}. Después de si, el francés usa el imparfait, no el condicional: si j’avais le temps, je viendrais.`,
     m2gr_frBon: (f) => `Revisa ${f}. Plus bon pasa a ser meilleur, y plus bien pasa a ser mieux: c’est meilleur, ça va mieux.`,
-    m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea',
+    m2exLabel: 'Ejemplo', m2exHint: 'Toca para ver un ejemplo de una línea', m2tipLabel: 'Consejo',
+    tab1Tip: 'Copia un texto breve en 2 minutos para ganar velocidad y precisión al teclado.', tab2Tip: 'Planifica y escribe un texto corto sobre una situación, con conectores, en 5 minutos.', tab3Tip: 'Lee un texto breve y responde 3 preguntas en 3 minutos.', tab4Tip: 'Practica la parte de escritura con los tiempos del examen, en un formato similar al de CELPIP-General y IELTS General Training.',
     m2reactNote: (s) => `Tiempo hasta la primera tecla: ${s} s.`,
     say2: {
       writeOwn: 'Ahora escribe tu texto en el tono que elegiste.',
@@ -769,7 +771,8 @@ const I18N = {
     m2gr_frAux: (f) => `Vérifiez ${f}. Les verbes de mouvement comme aller, venir, arriver, partir et rester se conjuguent avec être au passé composé : je suis allé, elle est venue.`,
     m2gr_frSi: (f) => `Vérifiez ${f}. Après si, on emploie l’imparfait, pas le conditionnel : si j’avais le temps, je viendrais.`,
     m2gr_frBon: (f) => `Vérifiez ${f}. Plus bon devient meilleur, et plus bien devient mieux : c’est meilleur, ça va mieux.`,
-    m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne',
+    m2exLabel: 'Exemple', m2exHint: 'Touchez pour voir un exemple d’une ligne', m2tipLabel: 'Conseil',
+    tab1Tip: 'Recopiez un court texte en 2 minutes pour gagner en vitesse et en précision au clavier.', tab2Tip: 'Préparez et rédigez un court texte sur une situation, avec des connecteurs, en 5 minutes.', tab3Tip: 'Lisez un court texte et répondez à 3 questions en 3 minutes.', tab4Tip: 'Entraînez-vous à la partie écrite avec les durées de l’examen, dans un format semblable au CELPIP-General et à l’IELTS General Training.',
     m2reactNote: (s) => `Temps avant la première touche : ${s} s.`,
     say2: {
       writeOwn: 'Écrivez maintenant votre texte dans le ton choisi.',

@@ -5,6 +5,13 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261230a · 2026-12-30 · Para qué sirve cada conector y consejos de uso
+
+- Expresión escrita: al empezar, debajo de los dos conectores que tocaron, una tarjeta por conector dice para qué sirve y da un consejo de uso. Solo esos dos, no la lista completa.
+- Al pasar a escribir, las tarjetas se guardan para dejar lugar al texto; tocando un conector vuelven la suya y el ejemplo.
+- Al pasar el cursor sobre las pestañas (Sprint, Expresión escrita, Exam Prep) aparece una descripción breve. En pantallas táctiles no hay cursor, así que no se ve.
+- Archivos: `js/conn-tips.js` (nuevo, 34 conectores en EN / ES / FR), `js/mod-writing.js`, `js/boot.js`, `js/i18n.js`, `style.css`, `index.html` (`?v=20261230a`), `CONTAINMENT.md`. Prueba: `tests/conn_tips_test.js`. El Worker no cambia.
+
 ## 20261229h · 2026-12-29 · Corrección con IA en el simulacro
 
 - El simulacro de escritura usa la misma función que Expresión escrita (`worker/correct.mjs`, `sim: true`): puntaje estimado, puntos fuertes, mejoras y texto corregido. Se abre con la clave del kit; ya no hay «código de IA».
