@@ -13,7 +13,7 @@ const Feedback = (function () {
   const ver = () => { const sc = document.querySelector('script[src*="js/boot.js"]'), m = sc && /[?&]v=([\w.-]+)/.exec(sc.getAttribute('src') || ''); return m ? m[1] : ''; };
   const ready = () => /^https:\/\//.test(SITE.feedbackForm || '');
   function url(where) {
-    if (!ready()) return 'mailto:' + (SITE.feedbackEmail || 'lifeandgently@gmail.com') + '?subject=' + encodeURIComponent('[Plume & Chrono] Feedback');
+    if (!ready()) return 'mailto:' + (SITE.feedbackEmail || 'support@lifeandgently.com') + '?subject=' + encodeURIComponent('[Plume & Chrono] Feedback');
     const q = { where: where || 'footer', mode: CTX_BY_MOD[currentMod] || '', ui: lang, practice: practiceCode(PRACTICE.code), level: (typeof Levels !== 'undefined' && Levels.cur) || '', v: ver() };
     return SITE.feedbackForm + (SITE.feedbackForm.indexOf('?') === -1 ? '?' : '&') + Object.keys(q).map(k => k + '=' + encodeURIComponent(q[k])).join('&');
   }

@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20261230b · 2026-12-30 · Nuevo correo de contacto
+
+- El contacto público pasa de la dirección de Gmail a `support@lifeandgently.com`: pie de la app, envío de opiniones por correo, Privacidad y Términos (EN / ES / FR), con la fecha de actualización de las dos páginas.
+- Archivos: `index.html` (`?v=20261230b`), `js/config.js`, `js/feedback.js`, `privacy.html`, `terms.html`, `README.md`, `CONTAINMENT.md`.
+
 ## 20261230a · 2026-12-30 · Para qué sirve cada conector y consejos de uso
 
 - Expresión escrita: al empezar, debajo de los dos conectores que tocaron, una tarjeta por conector dice para qué sirve y da un consejo de uso. Solo esos dos, no la lista completa.

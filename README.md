@@ -38,4 +38,4 @@ Real prizes need the live Supabase ranking with server-side checks.
 
 Adding exercises: append items to `exercises.js` (see the shape described at its top). Adding English or Spanish exercise sets later: fill `langs.en` / `langs.es` and set `PC_BANK.active`. See `DEPLOY.md` for the upload and test checklist.
 
-Not affiliated with CCIP, France Éducation international or IRCC. Contact: lifeandgently@gmail.com
+Not affiliated with CCIP, France Éducation international or IRCC. Contact: support@lifeandgently.com
