@@ -9,10 +9,12 @@
 const accShown = (acc) => { const x = fin(acc), r = Math.round(x * 10) / 10; const v = Number.isInteger(r) ? r : r.toFixed(1); return lang === 'en' ? String(v) : String(v).replace('.', ','); };
 const Results = {
   cur: null, tok: 0, submitted: {},
-  show(n, payload) {
+  worked(n, p) { return n === 1 ? p.typed > 0 : n === 2 ? p.words > 0 : p.blank < 3; },   // something was written or answered
+  show(n, payload, back) {                  // back: the same result again after a trip to another page (js/stars.js); not counted twice
     setBusy(false);
-    safe(() => Progress.record(n, payload));   // local history (js/progress.js); never blocks the results
-    Results.cur = { n, p: payload, nudge: Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
+    if (!back) safe(() => Stars.done(Results.worked(n, payload)));
+    if (!back) safe(() => Progress.record(n, payload));   // local history (js/progress.js); never blocks the results
+    Results.cur = { n, p: payload, nudge: !back && Feedback.countResult(), stage: 'ask' };   // stage: ask (keep practising?) → closed (feedback line or goodbye)
     document.querySelectorAll('.page.showing-results').forEach(s => s.classList.remove('showing-results'));
     const sec = $('mod' + n); sec.classList.add('showing-results'); sec.appendChild($('resultsView'));
     $('resultsView').hidden = false;
@@ -164,6 +166,7 @@ const Results = {
       <div class="eyebrow">${esc(t('rvEyebrow'))}${p.level ? ` <span class="chip lvl">${esc(t('rvLevel'))} ${esc(Levels.full(p.level))}</span>` : ''}</div>
       <h2 class="h-serif" id="rvTitle" style="font-size:1.45rem;margin:2px 0 2px">${esc(t('tab' + n))}${p.title && n === 1 ? ` <span class="rv-sub">· ${esc(p.title)}</span>` : ''}</h2>
       <p class="rv-note" style="margin:0 0 4px">${esc((t('rvReason') || {})[p.reason] || '')}</p>
+      ${safe(() => Stars.html(p, Results.worked(n, p)), '')}
       <div id="rvBody">${Results.body(n, p)}</div>
       ${n === 1 && SITE.ranking ? '<div id="rvBoard" class="mt-5"></div>' : ''}
       ${n === 2 ? kit : ''}
@@ -182,6 +185,7 @@ const Results = {
     if ($('rvNew')) $('rvNew').onclick = () => { Results.hide(); safe(() => Modules[n].next()); $('mod' + n).scrollIntoView({ behavior: 'smooth' }); };
     view.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { showMod(+b.dataset.go); window.scrollTo({ top: 0, behavior: 'smooth' }); }));
     Kit.bindForm('rvKitC', () => { const b = $('rvKitCode'); if (b) b.innerHTML = have; });
+    safe(() => Stars.bind());
     Results.bindGo(n);
     Results.ads();
     AdConsent.bind($('adWrap'), () => Results.adChoice());
@@ -200,7 +204,7 @@ const Results = {
         <div class="flex flex-wrap items-center gap-3"><button type="button" class="btn quill" id="rvGoYes">${esc(t('goYes'))}</button>
         <button type="button" class="fb-later" id="rvGoNo">${esc(t('goNo'))}</button></div></div>${SITE.supportUrl ? `<p class="go-support"><a href="${esc(SITE.supportUrl)}" target="_blank" rel="noopener">${esc(t('supportBtn'))}</a></p>` : ''}`;
     }
-    if (c.stage === 'closed' && c.nudge) {
+    if (c.stage === 'closed' && c.nudge && !Stars.shown(c.p)) {
       return `<p class="fb-line" id="rvNudge"><a href="${esc(Feedback.url('results'))}" data-fb="results" target="_blank" rel="noopener">${esc(t('nudgeLine'))}</a></p>`;
     }
     if (c.stage === 'closed') return `<p class="go-bye" role="status">${esc(t('goBye'))}</p>`;
@@ -293,5 +297,5 @@ const Results = {
 };
 
 /* Results window: Escape (when no other sheet is open) and a tap on the dark backdrop close it. */
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('boardSheet').hidden && !(typeof Welcome !== 'undefined' && Welcome.isOpen()) && Results.visible()) Results.close(); }, true);   // capture: runs before the sheet's own Escape, so one Escape closes only the top window
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('boardSheet').hidden && !(typeof Welcome !== 'undefined' && Welcome.isOpen()) && !Stars.isOpen() && Results.visible()) Results.close(); }, true);   // capture: runs before the sheet's own Escape, so one Escape closes only the top window
 $('resultsView').addEventListener('click', (e) => { if (e.target.id === 'resultsView') Results.close(); });

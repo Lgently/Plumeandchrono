@@ -201,6 +201,7 @@ Modules[4] = (function Simulation() {
     rec.fp = fp; if (old && old.ai && old.fp === fp) rec.ai = old.ai;   // same text as the last attempt: its saved AI result is reused, never paid twice
     if (rec.words > 0) { h[it.id] = { text, words: rec.words, at: Date.now(), fp }; if (rec.ai) h[it.id].ai = rec.ai; store.set('pc_sim_hist', h); }
     quiet(() => { Progress.record(4, { words: rec.words }); PracticeLog.sim(it, rec); });   // local log (js/progress.js, js/log.js); never blocks the result
+    safe(() => Stars.done(rec.words > 0));
     run.results.push(rec); run.lastId = it.id;
     screen = 'result'; setBusy(false); drawResult(rec, run.step < run.list.length - 1 ? 'next' : run.list.length > 1 ? 'full' : 'end');
   }
@@ -215,6 +216,7 @@ Modules[4] = (function Simulation() {
     frame(`${head()}
       <div class="work mt-4">${timeUp}${after === 'full' ? `<p class="sim-notice"><b>${esc(t('simFullDone'))}</b> ${esc(t('simFullDoneText'))}</p>` : ''}<h2 class="h-serif" style="font-size:1.25rem;margin:0">${esc(t('simResTitle'))}${run.list.length > 1 ? ' · ' + esc(t('simTaskOf')(run.step + 1, run.list.length)) : ''}</h2>
         <p class="sim-notice mt-2">${esc(t('simResNotice'))}</p>
+        ${after === 'next' ? '' : safe(() => Stars.html(rec, rec.words > 0), '')}
         <h3 class="eyebrow mt-4">${esc(t('simChkTitle'))}</h3><ul class="sim-rows mt-2">${rows}</ul>
         <h3 class="eyebrow mt-4">${esc(t('simSelfTitle'))}</h3><p class="pre-note">${esc(t('simSelfHint'))}</p>
         <div class="sim-self mt-2">${crit.map((c, i) => `<div class="sim-self-row"><span>${esc(t(c))}</span><span class="pill-group" role="group" aria-label="${esc(t(c))}" data-crit="${i}">${[1, 2, 3, 4].map(n => `<button type="button" data-n="${n}" aria-pressed="${rec.self[i] === n}">${n}</button>`).join('')}</span></div>`).join('')}</div>
@@ -231,6 +233,7 @@ Modules[4] = (function Simulation() {
       $('simAvg').textContent = rec.self.every(v => v) ? t('simSelfAvg')((rec.self.reduce((a, c) => a + c, 0) / 4).toFixed(1)) : t('simSelfPick');
     }));
     $('simModelBtn').addEventListener('click', () => { const m = $('simModel'); m.hidden = !m.hidden; $('simModelBtn').textContent = t(m.hidden ? 'simModelShow' : 'simModelHide'); $('simModelBtn').setAttribute('aria-expanded', String(!m.hidden)); });
+    safe(() => Stars.bind());
     const n = $('simNext'); if (n) n.addEventListener('click', () => { run.step++; openTask(); });
     $('simAgain').addEventListener('click', () => { run.step = 0; run.results = []; openTask(); });
     $('simBack').addEventListener('click', showStart);

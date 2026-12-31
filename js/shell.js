@@ -35,6 +35,7 @@ let currentMod = 1;
 
 let busy = false;                        // true while any module has a run in progress
 function setBusy(b) {
+  if (b && !busy) safe(() => Stars.start());   // a run begins (js/stars.js counts it; nothing while SITE.stars.endpoint is empty)
   busy = !!b; const btn = $('boardBtn');
   btn.disabled = busy; btn.title = busy ? t('boardBusy') : '';
   document.querySelectorAll('#levelBar .lvl, #lvlSelect').forEach(b => { b.disabled = busy; b.title = busy ? t('lvlBusy') : ''; });
