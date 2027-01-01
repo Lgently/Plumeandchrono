@@ -5,6 +5,11 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20270101b · 2027-01-01 · Estrellas y encuesta encendidas
+
+- Las estrellas quedan visibles para todos: contador `plume-stars` (Cloudflare Worker + D1, ya creado, sin registro de pedidos) y encuesta de Tally en EN / ES / FR.
+- Archivos: `js/config.js` (`SITE.stars`), `index.html` (`?v=20270101b`), `worker/README.md`, `CONTAINMENT.md`, `tests/serve.js` (las pruebas corren con las estrellas apagadas para no tocar el contador real).
+
 ## 20270101a · 2027-01-01 · Revisión gratis de la forma de los conectores
 
 - Expresión escrita, en todos los modos (antes, solo en Libre): al terminar, hasta 3 avisos sobre la forma de los conectores, sin IA y citando el fragmento. Reglas: coma después de However, Therefore, For example y similares; «Although … but» y «Because … so» en la misma oración; coma de más después de Although o Because; «in spite the», «despite of»; sujeto y verbo después de In spite of, Due to o Because of; «in order to» con -ing; oración que queda sin principal; repetición.
