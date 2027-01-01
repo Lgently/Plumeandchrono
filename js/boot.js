@@ -104,4 +104,5 @@ safe(() => Welcome.init());
 safe(() => Kit.recheck());   // re-checks the kit license at most every 30 days; no-op while SITE.licenseEndpoint is empty (js/kit.js)
 safe(() => AdConsent.init());   // ad choices link in the footer; loads AdSense only if the person already accepted (js/consent.js)
 safe(() => Tips.init());   // help tips after the welcome card (js/tips.js)   // first visit: opens the welcome guide (texts follow the applyLang() below)
+safe(() => Stars.init());   // may reopen a result after a trip to the quiz in another tab (js/stars.js)
 applyLang();
