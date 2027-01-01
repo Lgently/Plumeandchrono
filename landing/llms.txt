@@ -1,6 +1,6 @@
 # Plume & Chrono
 
-> Web app to practise writing in English against the clock, levels A1 to C1. Free practice without sign-up; optional paid kits. Made by Life and Gently (Winnipeg, Canada).
+> Web app to practise writing in English against the clock, levels A1 to C1. Free practice; optional paid kits. Made by Life and Gently (Winnipeg, Canada).
 
 ## Facts
 - Practice language: English. Interface and explanations: English, Spanish, French.
