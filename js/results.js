@@ -64,7 +64,7 @@ const Results = {
         <p class="rv-note">${esc(p.words >= p.goal ? t('m2goalMet') : t('m2goalShort')(p.goal - p.words))}</p>
         ${WriteAI.html(p)}
         ${p.free ? Results.free(p) : `<div class="eyebrow mt-4">${esc(t('m2connLabel'))}</div>
-        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>`}
+        <div class="chips mt-2">${p.conns.map((c, i) => { const d = p.det[i]; return `<span class="chip conn ${d.found ? 'ok' : 'miss'}">${d.found ? '✓' : '✗'} <b>${esc(c.fr)}</b> <small>· ${esc(t(d.found ? 'm2used' : 'm2missing'))}${d.accentMissing ? ' · ' + esc(t('m2noAccent')) : ''}</small></span>`; }).join('')}</div>${p.words > 0 ? ConnForm.list(p.hints, p.det.some(d => d.found)) + ConnForm.note() : ''}`}
         ${p.words === 0 ? `<div class="flag mt-3">${esc(t('say2').empty)}</div>` : ''}
         ${Results.coach(p)}
         ${Results.draft(p)}
@@ -83,16 +83,14 @@ const Results = {
         <div class="why" lang="${PL}">${esc(it.why)}</div></div>`).join('')}`;
   },
   free(p) {                                // Free mode only: connectors found in the whole bank + soft hints + up to 2 suggestions (ConnFree). Automatic review, not AI.
-    const used = Array.isArray(p.used) ? p.used : [], hints = Array.isArray(p.hints) ? p.hints : [], sug = Array.isArray(p.suggest) ? p.suggest : [];
-    const q = (w) => lang === 'en' ? `"${w}"` : `« ${w} »`;
-    const hint = (h) => h.kind === 'comma' ? t('m2freeHintComma')(q(h.w)) : h.kind === 'sub' ? t('m2freeHintSub')(q(h.w)) : t('m2freeHintRepeat')(q(h.w), h.n);
+    const used = Array.isArray(p.used) ? p.used : [], sug = Array.isArray(p.suggest) ? p.suggest : [];
     const pitch = typeof SITE !== 'undefined' && SITE.aiPitch && !Results.aiPitchShown && p.words > 0;   // AI-DEPENDENT line: off until the AI correction is live (SITE.aiPitch); once per session
     if (pitch) Results.aiPitchShown = true;
     return `<section class="fixes wfb mt-4" id="rvFree" aria-labelledby="rvFreeT"><h3 class="fix-h" id="rvFreeT">${esc(t('m2freeLabel'))}</h3>
       ${used.length ? `<div class="chips mt-2">${used.map(c => `<span class="chip conn ok">✓ <b lang="${PL}">${esc(c.fr)}</b></span>`).join('')}</div>` : `<p class="rv-note">${esc(t('m2freeNone'))}</p>`}
-      ${hints.length ? `<ul class="obs mt-2">${hints.map(h => `<li>${esc(hint(h))}</li>`).join('')}</ul>` : ''}
+      ${ConnForm.list(p.hints, used.length > 0)}
       ${sug.length ? `<div class="wfb-row mt-2"><b>${esc(t('m2freeTry'))}</b><ul class="obs mt-1">${sug.map(c => `<li><b lang="${PL}">${esc(c.fr)}</b> · ${esc(connGloss(c))}${c.ex ? ` <span lang="${PL}">${esc(c.ex)}</span>` : ''}</li>`).join('')}</ul></div>` : ''}
-      <p class="rv-note">${esc(t('m2freeNote'))}${pitch ? ' ' + esc(t('m2freeAi')) : ''}</p></section>`;
+      ${ConnForm.note()}${pitch ? `<p class="rv-note">${esc(t('m2freeAi'))}</p>` : ''}</section>`;
   },
   coach(p) {                               // Written Expression only: one thing that went well + at most 2 next steps (WritingCoach)
     const fb = WritingCoach.analyze(p); if (!fb) return '';

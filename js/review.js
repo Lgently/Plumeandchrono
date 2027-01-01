@@ -46,40 +46,23 @@ const ConnMatch = (() => {
 })();
 
 /* =================== FREE MODE: connectors found in the text (pure, post-test only) ===================
-   Free mode (no required connectors): scans the WHOLE connector bank with ConnMatch, then reports (1) the connectors used, (2) up to
-   MAX_HINTS soft hints (missing comma after a sentence-initial connector, Because/Although/Whereas opening a sentence with no comma,
-   one connector 3+ times) and (3) up to 2 suggestions of an unused connector type (level-aware, bank example included).
+   Free mode (no required connectors): scans the WHOLE connector bank with ConnMatch, then reports (1) the connectors used, (2) the
+   remarks about their form (ConnForm, js/conn-form.js) and (3) up to 2 suggestions of an unused connector type (level-aware, bank example included).
    It never judges meaning: hints are worded as "check", not as errors. Any failure = empty result. */
 const ConnFree = (function () {
-  const MAX_HINTS = 3, MAX_SUG = 2, MIN_WORDS_SUG = 15;
+  const MAX_SUG = 2, MIN_WORDS_SUG = 15;
   const ORDER = { opinion: ['contrast', 'explain', 'cause', 'conclusion', 'addition'], letter: ['cause', 'sequence', 'conclusion', 'addition'] };
-  const SUB = ['because', 'although', 'whereas'];
   const WORD = /[\p{L}\p{N}][\p{L}\p{N}'’\-]*/gu;
-  const lc = (s) => String(s || '').trim().toLowerCase();
   const bank = () => { try { return Bank.list('connectors') || []; } catch (e) { return []; } };
-  const commaStyle = (c) => !!c.ex && lc(c.ex).indexOf(lc(c.fr) + ',') === 0;   // the bank example shows "Word, ..." = takes a comma
-  function sentenceEnd(text, from) {                 // index where the sentence containing `from` ends
-    const m = /[.!?…\n]/.exec(text.slice(from)); return m ? from + m.index : text.length;
-  }
   function scan(text, level, kind) {
     text = String(text || '');
     const out = { used: [], hints: [], suggest: [] };
     if (!text.trim()) return out;
     try {
-      const hitsOf = [];
       bank().forEach(c => {
-        const ok = ConnMatch.find(text, c).filter(h => h.ok);
-        if (ok.length) { out.used.push(c); hitsOf.push({ c, ok }); }
+        if (ConnMatch.find(text, c).some(h => h.ok)) out.used.push(c);
       });
-      /* hints */
-      hitsOf.forEach(({ c, ok }) => {
-        const w = lc(c.fr);
-        const starts = ok.filter(h => { let i = h.s - 1; while (i >= 0 && /[\s"“”(]/.test(text[i])) i--; return i < 0 || /[.!?…\n]/.test(text[i]); });
-        if (commaStyle(c) && starts.some(h => !/^\s*,/.test(text.slice(h.e)))) out.hints.push({ kind: 'comma', w: c.fr });
-        else if (SUB.indexOf(w) !== -1 && starts.some(h => text.slice(h.e, sentenceEnd(text, h.e)).indexOf(',') === -1)) out.hints.push({ kind: 'sub', w: c.fr });
-        if (ok.length >= 3) out.hints.push({ kind: 'repeat', w: c.fr, n: ok.length });
-      });
-      out.hints = out.hints.slice(0, MAX_HINTS);
+      out.hints = ConnForm.scan(text);   // form only (js/conn-form.js)
       /* suggestions: types not covered yet, in the order that fits the kind of text */
       const nWords = (text.match(WORD) || []).length;
       if (nWords >= MIN_WORDS_SUG) {
