@@ -353,7 +353,7 @@ Modules[2] = (function Improv() {
     if (reason === 'time') { coach.clock(0); coach.bar(0); Sound.alarm(); } else Sound.ding();
     const words = countWords(v), det = conns.map(c => detect(v, c));
     const free = isFree(), fr = free ? ConnFree.scan(v, lvlOf(scenario), scenario.kind) : null;
-    lastRes = { id: scenario.id, tone: scenario.tone || 'none', words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : [], suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
+    lastRes = { id: scenario.id, tone: scenario.tone || 'none', words, goal: scenario.goal, det, conns: conns.slice(), free, used: free ? fr.used : [], hints: free ? fr.hints : ConnForm.scan(v), suggest: free ? fr.suggest : [], reason, level: lvlOf(scenario), kind: scenario.kind || '', text: String(v || '').slice(0, 3000),
                 react: firstKeyAt === null ? null : Math.max(0, (firstKeyAt - phaseT0) / 1000),
                 secs: Math.min(WRITE, Math.max(0, fin((now - phaseT0) / 1000))) };
     const win = words >= scenario.goal && det.every(d => d.found);

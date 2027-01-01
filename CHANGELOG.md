@@ -5,6 +5,14 @@ Para cada entrada: qué cambió, en qué archivos y qué pruebas lo cubren. El d
 
 Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con la versión nueva, la fecha y los archivos tocados, y actualizá el mapa visual: https://claude.ai/artifact/54SKgevwVsec8Df8HtzaJq
 
+## 20270101a · 2027-01-01 · Revisión gratis de la forma de los conectores
+
+- Expresión escrita, en todos los modos (antes, solo en Libre): al terminar, hasta 3 avisos sobre la forma de los conectores, sin IA y citando el fragmento. Reglas: coma después de However, Therefore, For example y similares; «Although … but» y «Because … so» en la misma oración; coma de más después de Although o Because; «in spite the», «despite of»; sujeto y verbo después de In spite of, Due to o Because of; «in order to» con -ing; oración que queda sin principal; repetición.
+- Se quitan avisos falsos de la versión anterior: pedía coma en «Then we left», «Next week», «First of all», «Instead of», «Besides the», «In addition to» y «As a result of».
+- Ya no dice «Buen uso de…» de un conector, porque sin IA no se sabe si encaja con el sentido: dice «Usaste…». La nota aclara qué revisa y qué no.
+- El Worker y la corrección con IA no cambian.
+- Archivos: `js/conn-form.js` (nuevo), `js/review.js`, `js/results.js`, `js/mod-writing.js`, `js/i18n.js`, `index.html` (`?v=20270101a`), `CONTAINMENT.md`. Prueba: `tests/conn_form_test.js`.
+
 ## 20261230b · 2026-12-30 · Nuevo correo de contacto
 
 - El contacto público pasa de la dirección de Gmail a `support@lifeandgently.com`: pie de la app, envío de opiniones por correo, Privacidad y Términos (EN / ES / FR), con la fecha de actualización de las dos páginas.
