@@ -13,6 +13,14 @@ Cómo sumar una entrada: al abrir un cambio nuevo, agregá un bloque arriba con 
 - El Worker y la corrección con IA no cambian.
 - Archivos: `js/conn-form.js` (nuevo), `js/review.js`, `js/results.js`, `js/mod-writing.js`, `js/i18n.js`, `index.html` (`?v=20270101a`), `CONTAINMENT.md`. Prueba: `tests/conn_form_test.js`.
 
+## 20261230c · 2026-12-30 · Estrellas al terminar un ejercicio (apagado)
+
+- Al terminar un ejercicio, una vez por sesión: «¿Qué te pareció?» con 5 estrellas. Después del voto, invitación Sí / No a la encuesta corta de Tally, que se abre en una ventana dentro de la app (con enlace a otra pestaña). Textos en EN / ES / FR.
+- Apagado mientras `SITE.stars.endpoint` esté vacío: no se muestra ni se envía nada. Prueba privada: abrir la app con `?stars=1`; muestra todo y no envía votos.
+- El botón Atrás del celular cierra la encuesta sin salir de la app. Si la encuesta se abre en otra pestaña y el navegador reemplaza la página, al volver se reabre el resultado con el texto escrito.
+- Contador nuevo en `worker/stars.mjs` (sin desplegar): solo totales por día. Privacidad suma «Estrellas y encuesta corta» y corrige la sede de Tally (Bélgica, no Estados Unidos).
+- Archivos: `js/stars.js` (nuevo), `js/results.js`, `js/mod-sim.js`, `js/shell.js`, `js/boot.js`, `js/config.js`, `js/i18n.js`, `style.css`, `privacy.html`, `index.html` (`?v=20261230c`), `worker/stars.mjs`, `worker/README.md`, `CONTAINMENT.md`. Pruebas: `tests/stars_test.js`, `tests/stars_worker_test.js`.
+
 ## 20261230b · 2026-12-30 · Nuevo correo de contacto
 
 - El contacto público pasa de la dirección de Gmail a `support@lifeandgently.com`: pie de la app, envío de opiniones por correo, Privacidad y Términos (EN / ES / FR), con la fecha de actualización de las dos páginas.

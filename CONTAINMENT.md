@@ -33,6 +33,7 @@ Hasta `20261202a` toda la lógica vivía en `app.js`. Ahora está en `js/`, un a
 | 16 | `js/tips.js` | `Tips` (globos de ayuda de primera visita, botón «?» del pie) | globos que no salen o no se pueden apagar |
 | 16a | `js/log.js` | `PracticeLog`: registro de avance (`pc_log`): errores corregidos por la IA y simulacros; la hoja del PDF | «Mis errores» vacío o repetido, PDF sin tablas |
 | 16b | `js/progress.js` | `Progress` (historial local `pc_hist`, racha, hoja «Mi progreso» del pie; `Results.show` lo llama dentro de `safe()`) | racha o totales mal contados, hoja que no abre |
+| 14b | `js/stars.js` | `Stars` (estrellas una vez por sesión, invitación y ventana de la encuesta de Tally; claves de sesión `pc_stars_seen`, `pc_stars_try`, `pc_stars_back`; avisa a `worker/stars.mjs`). Apagado con `SITE.stars.endpoint` vacío | estrellas que no aparecen o se repiten, encuesta que no abre, votos que no llegan |
 | 16c | `js/consent.js` | `AdConsent` (consentimiento de anuncios: clave `pc_ads_consent`, carga del script de AdSense solo tras aceptar, aviso en Resultados y enlace «Elecciones de anuncios» del pie; `Results.ads()` lo consulta) | anuncio que carga sin consentimiento, aviso que no aparece o no se puede cambiar |
 | 17 | `js/boot.js` | `applyLang()`, `setLang()`, botón de audio, pestañas (`showMod()`), barra de niveles (`pickLevel()`) y arranque | la app no arranca o no cambia de pestaña |
 
